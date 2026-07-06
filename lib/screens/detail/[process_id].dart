@@ -573,6 +573,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
       if (!mounted) return;
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
 =======
 =======
@@ -587,6 +588,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 >>>>>>> 3653fedf (fix: update to list)
 =======
 >>>>>>> e28148e9 (fix:)
+=======
+>>>>>>> f08e4da2 (fix: card navigate to update)
       Navigator.pushNamedAndRemoveUntil(context, widget.route, (_) => false);
     } catch (e) {
       rethrow;

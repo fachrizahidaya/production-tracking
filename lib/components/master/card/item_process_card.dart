@@ -13,7 +13,8 @@ class ItemProcessCard extends StatelessWidget {
   final String subtitleKey;
   final String subtitleField;
   final dynamic label;
-
+  final dynamic itemField;
+  final dynamic nestedField;
   final bool canUpdate;
   final bool canDelete;
   final VoidCallback? onUpdate;
@@ -26,6 +27,8 @@ class ItemProcessCard extends StatelessWidget {
     required this.subtitleKey,
     required this.subtitleField,
     this.label,
+    this.itemField,
+    this.nestedField,
     this.canUpdate = false,
     this.canDelete = false,
     this.onUpdate,
@@ -75,6 +78,8 @@ class ItemProcessCard extends StatelessWidget {
 
   /// Header dengan title dan status badge
   Widget _buildHeader(bool isTablet) {
+    final canShowDelete = canDelete && item['can_delete'] != false;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,6 +159,7 @@ class ItemProcessCard extends StatelessWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 827c1f75 (fix: hilangkan icon delete)
             // if (canShowDelete && onDelete != null)
@@ -173,6 +179,8 @@ class ItemProcessCard extends StatelessWidget {
             //   ),
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> f08e4da2 (fix: card navigate to update)
             if (canShowDelete && onDelete != null)
               IconButton(
                 tooltip: 'Hapus',
@@ -188,11 +196,14 @@ class ItemProcessCard extends StatelessWidget {
                 ),
                 onPressed: onDelete,
               ),
+<<<<<<< HEAD
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
 =======
 >>>>>>> 827c1f75 (fix: hilangkan icon delete)
 =======
 >>>>>>> bb29b60b (fix: clear warning)
+=======
+>>>>>>> f08e4da2 (fix: card navigate to update)
           ].separatedBy(CustomTheme().hGap('md')),
         ),
       ].separatedBy(CustomTheme().hGap('xl')),

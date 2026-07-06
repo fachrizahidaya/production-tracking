@@ -1090,6 +1090,7 @@ class _UpdateProcessState extends State<UpdateProcess>
 
             widget.form['wo_id'] = widget.data['wo_id'];
 
+<<<<<<< HEAD
             try {
               await widget.handleUpdate(widget.data['id'].toString());
             } catch (e) {
@@ -1101,6 +1102,9 @@ class _UpdateProcessState extends State<UpdateProcess>
                 );
               }
             }
+=======
+            await widget.handleUpdate(widget.data['id'].toString());
+>>>>>>> 993ef462 (fix: card navigate to update (#16))
           } finally {
             widget.isSubmitting.value = false;
           }

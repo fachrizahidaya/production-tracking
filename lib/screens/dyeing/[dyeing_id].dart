@@ -12,7 +12,9 @@ class DyeingDetail extends StatefulWidget {
   final String no;
   final canDelete;
   final canUpdate;
+  final bool openUpdateOnStart;
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -26,11 +28,14 @@ class DyeingDetail extends StatefulWidget {
   });
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 7a2dc490 (fix: card navigate to update)
   const DyeingDetail(
       {super.key,
       required this.id,
       required this.no,
       this.canDelete,
+<<<<<<< HEAD
 <<<<<<< HEAD
       this.canUpdate,
       this.openUpdateOnStart = false});
@@ -40,6 +45,10 @@ class DyeingDetail extends StatefulWidget {
 >>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
 =======
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+      this.canUpdate,
+      this.openUpdateOnStart = false});
+>>>>>>> 7a2dc490 (fix: card navigate to update)
 
   @override
   State<DyeingDetail> createState() => _DyeingDetailState();
@@ -154,6 +163,7 @@ class _DyeingDetailState extends State<DyeingDetail> {
       ),
       canDelete: widget.canDelete,
       canUpdate: widget.canUpdate,
+      openUpdateOnStart: widget.openUpdateOnStart,
       route: '/dyeings',
       withItemGrade: false,
       withQtyAndWeight: false,

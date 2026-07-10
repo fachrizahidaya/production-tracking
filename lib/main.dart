@@ -76,7 +76,10 @@ import 'package:textile_tracking/screens/tumbler/index.dart';
 import 'package:textile_tracking/screens/warping/list/index.dart';
 import 'package:textile_tracking/screens/warping/model/warping.dart';
 import 'package:textile_tracking/screens/weaving/list/index.dart';
+<<<<<<< HEAD
 import 'package:textile_tracking/services/fcm_service.dart';
+=======
+>>>>>>> 7fd183df (feat: create and finish warping, weaving)
 import 'package:textile_tracking/screens/weaving/model/weaving.dart';
 
 void main() async {
@@ -109,7 +112,10 @@ void main() async {
     ChangeNotifierProvider(create: (_) => SizingService()),
     ChangeNotifierProvider(create: (_) => WarpingService()),
     ChangeNotifierProvider(create: (_) => ShearingService()),
+<<<<<<< HEAD
     ChangeNotifierProvider(create: (_) => DyeingPreparationService()),
+=======
+>>>>>>> 7fd183df (feat: create and finish warping, weaving)
     ChangeNotifierProvider(create: (_) => UnitService()),
     ChangeNotifierProvider(create: (_) => OptionUnitService()),
     ChangeNotifierProvider(create: (_) => OptionMachineService()),
@@ -202,11 +208,18 @@ class MyApp extends StatelessWidget {
         '/sortings': (context) => SortingScreen(),
         '/packings': (context) => PackingScreen(),
         '/printings': (context) => PrintingScreen(),
+<<<<<<< HEAD
         '/weavings': (context) => WeavingScreen(),
         '/sizings': (context) => SizingScreen(),
         '/warpings': (context) => WarpingScreen(),
         '/shearings': (context) => ShearingScreen(),
         '/dyeing-preparations': (context) => DyeingPreparationScreen(),
+=======
+        '/weaving': (context) => WeavingScreen(),
+        '/sizing': (context) => SizingScreen(),
+        '/warping': (context) => WarpingScreen(),
+        '/shearing': (context) => ShearingScreen(),
+>>>>>>> 7fd183df (feat: create and finish warping, weaving)
         '/account': (context) => Account(),
         '/eula': (context) => Eula(),
         '/privacy-policy': (context) => PrivacyPolicy(),

@@ -301,10 +301,13 @@ class _EmbroideryScreenState extends State<EmbroideryScreen> {
                 subtitleKey: 'work_orders',
                 subtitleField: 'wo_no',
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 itemField: ItemField.get,
                 nestedField: ItemField.nested,
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
+=======
+>>>>>>> d8439a42 (fix: refactor code)
                 canUpdate: _canUpdate,
                 canDelete: _canDelete,
                 onUpdate: () => _openProcessDetail(

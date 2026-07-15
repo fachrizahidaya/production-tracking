@@ -387,8 +387,6 @@ class _SortingScreenState extends State<SortingScreen> {
                 titleKey: 'sorting_no',
                 subtitleKey: 'work_orders',
                 subtitleField: 'wo_no',
-                itemField: ItemField.get,
-                nestedField: ItemField.nested,
                 canUpdate: _canUpdate,
                 canDelete: _canDelete,
                 onUpdate: () => _openProcessDetail(
@@ -404,12 +402,8 @@ class _SortingScreenState extends State<SortingScreen> {
                 );
               },
               filterWidget: ListFilter(
-                title: 'Filter',
                 params: params,
                 onHandleFilter: _handleFilter,
-                onSubmitFilter: () {
-                  _submitFilter();
-                },
                 dariTanggal: dariTanggal,
                 sampaiTanggal: sampaiTanggal,
               ),

@@ -536,7 +536,16 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
       await widget.handleUpdateService(context, id, item, _isLoading);
 
       if (!mounted) return;
+<<<<<<< HEAD
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
+=======
+      if (widget.openUpdateOnStart) {
+        Navigator.pop(context);
+        Navigator.pop(context, true);
+        return;
+      }
+
+>>>>>>> 3653fedf (fix: update to list)
       Navigator.pushNamedAndRemoveUntil(context, widget.route, (_) => false);
     } catch (e) {
       rethrow;

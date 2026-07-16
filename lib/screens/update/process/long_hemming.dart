@@ -289,11 +289,14 @@ class _LongHemmingWeightSectionState extends State<LongHemmingWeightSection> {
                 tabAlignment: TabAlignment.start,
                 tabs: widget.items.asMap().entries.map((entry) {
                   final index = entry.key;
+<<<<<<< HEAD
                   final item = entry.value;
                   final itemCode = item['semifinished_product']?['code'] ??
                       item['finished_product']?['code'] ??
                       item['item_code'] ??
                       'Item ${index + 1}';
+=======
+>>>>>>> bb29b60b (fix: clear warning)
 
                   return Padding(
                     padding: const EdgeInsets.symmetric(

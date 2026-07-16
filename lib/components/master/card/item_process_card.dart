@@ -75,8 +75,6 @@ class ItemProcessCard extends StatelessWidget {
 
   /// Header dengan title dan status badge
   Widget _buildHeader(bool isTablet) {
-    final canShowDelete = canDelete && item['can_delete'] != false;
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,6 +153,7 @@ class ItemProcessCard extends StatelessWidget {
               ),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 827c1f75 (fix: hilangkan icon delete)
             // if (canShowDelete && onDelete != null)
@@ -192,6 +191,8 @@ class ItemProcessCard extends StatelessWidget {
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
 =======
 >>>>>>> 827c1f75 (fix: hilangkan icon delete)
+=======
+>>>>>>> bb29b60b (fix: clear warning)
           ].separatedBy(CustomTheme().hGap('md')),
         ),
       ].separatedBy(CustomTheme().hGap('xl')),

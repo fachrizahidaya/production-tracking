@@ -19,6 +19,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 version: 2.5.1+146
 =======
 version: 1.2.2+105
@@ -29,6 +30,9 @@ version: 1.2.2+106
 =======
 version: 1.2.2+109
 >>>>>>> c41d3470 (fix: update sortir (#25))
+=======
+version: 1.2.1+107
+>>>>>>> 9173a09f (chore: update app version)
 
 environment:
   sdk: ^3.6.0

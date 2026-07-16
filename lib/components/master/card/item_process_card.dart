@@ -160,8 +160,11 @@ class ItemProcessCard extends StatelessWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 827c1f75 (fix: hilangkan icon delete)
+=======
+>>>>>>> 128c1d05 (update version 1.2.2 (#21))
             // if (canShowDelete && onDelete != null)
             //   IconButton(
             //     tooltip: 'Hapus',
@@ -177,6 +180,7 @@ class ItemProcessCard extends StatelessWidget {
             //     ),
             //     onPressed: onDelete,
             //   ),
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
 =======
@@ -204,6 +208,8 @@ class ItemProcessCard extends StatelessWidget {
 >>>>>>> bb29b60b (fix: clear warning)
 =======
 >>>>>>> f08e4da2 (fix: card navigate to update)
+=======
+>>>>>>> 128c1d05 (update version 1.2.2 (#21))
           ].separatedBy(CustomTheme().hGap('md')),
         ),
       ].separatedBy(CustomTheme().hGap('xl')),

@@ -209,10 +209,14 @@ class MyApp extends StatelessWidget {
         '/packings': (context) => PackingScreen(),
         '/printings': (context) => PrintingScreen(),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a1ea7df4 (feat: warping)
         '/weavings': (context) => WeavingScreen(),
         '/sizings': (context) => SizingScreen(),
         '/warpings': (context) => WarpingScreen(),
         '/shearings': (context) => ShearingScreen(),
+<<<<<<< HEAD
         '/dyeing-preparations': (context) => DyeingPreparationScreen(),
 =======
         '/weaving': (context) => WeavingScreen(),
@@ -220,6 +224,8 @@ class MyApp extends StatelessWidget {
         '/warping': (context) => WarpingScreen(),
         '/shearing': (context) => ShearingScreen(),
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
+=======
+>>>>>>> a1ea7df4 (feat: warping)
         '/account': (context) => Account(),
         '/eula': (context) => Eula(),
         '/privacy-policy': (context) => PrivacyPolicy(),

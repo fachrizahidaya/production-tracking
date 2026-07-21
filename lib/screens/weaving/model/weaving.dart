@@ -191,10 +191,14 @@ class WeavingService extends BaseCrudService<Weaving> {
   WeavingService()
       : super(
 <<<<<<< HEAD
+<<<<<<< HEAD
           endpoint: 'weavings',
 =======
           endpoint: 'weaving',
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
+=======
+          endpoint: 'weavings',
+>>>>>>> a1ea7df4 (feat: warping)
           fromJson: (json) => Weaving.fromJson(json),
           toJson: (item) => item.toJson(),
         );

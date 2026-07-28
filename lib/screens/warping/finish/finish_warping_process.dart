@@ -54,6 +54,7 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
     'yarn_qty': null,
     'notes': '',
     'warping_type': '',
+<<<<<<< HEAD
     'beam_qty': null,
     'section': null,
     'length': null,
@@ -62,6 +63,8 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
     'gempor': null,
     'broken_yarns': [],
     'machines': [],
+=======
+>>>>>>> 5d1f483f (fix: warping, sizing)
   };
 
   @override

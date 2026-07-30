@@ -41,12 +41,15 @@ class _LongSittingScreenState extends State<LongSittingScreen> {
   bool _showFab = true;
   bool _menuLoaded = false;
 <<<<<<< HEAD
+<<<<<<< HEAD
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
 =======
 >>>>>>> d8439a42 (fix: refactor code)
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
 
   final List<dynamic> _dataList = [];
   String _search = '';
@@ -287,8 +290,11 @@ class _LongSittingScreenState extends State<LongSittingScreen> {
         ),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> d8439a42 (fix: refactor code)
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
         body: !_menuLoaded
             ? const Center(
                 child: CircularProgressIndicator(),
@@ -325,10 +331,15 @@ class _LongSittingScreenState extends State<LongSittingScreen> {
                       titleKey: 'ls_no',
                       subtitleKey: 'work_orders',
                       subtitleField: 'wo_no',
+<<<<<<< HEAD
                       canUpdate: _canUpdate,
                       canDelete: _canDelete,
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+                      itemField: ItemField.get,
+                      nestedField: ItemField.nested,
+>>>>>>> ceebe357 (fix: fetch list process)
                     ),
                     onItemTap: (context, item) {
                       Navigator.push(
@@ -347,6 +358,7 @@ class _LongSittingScreenState extends State<LongSittingScreen> {
                           return null;
                         }
                       });
+<<<<<<< HEAD
 =======
                       onUpdate: () => _openProcessDetail(
                         item,
@@ -384,6 +396,16 @@ class _LongSittingScreenState extends State<LongSittingScreen> {
                     filterWidget: ListFilter(
                       params: params,
                       onHandleFilter: _handleFilter,
+=======
+                    },
+                    filterWidget: ListFilter(
+                      title: 'Filter',
+                      params: params,
+                      onHandleFilter: _handleFilter,
+                      onSubmitFilter: () {
+                        _submitFilter();
+                      },
+>>>>>>> ceebe357 (fix: fetch list process)
                       dariTanggal: dariTanggal,
                       sampaiTanggal: sampaiTanggal,
                     ),
@@ -395,6 +417,7 @@ class _LongSittingScreenState extends State<LongSittingScreen> {
                     handleSearch: _handleSearch,
                     dataList: _dataList,
                   ),
+<<<<<<< HEAD
 <<<<<<< HEAD
                 ),
               ),
@@ -471,6 +494,10 @@ class _LongSittingScreenState extends State<LongSittingScreen> {
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
 =======
 >>>>>>> d8439a42 (fix: refactor code)
+=======
+                ),
+              ),
+>>>>>>> ceebe357 (fix: fetch list process)
         floatingActionButton: AnimatedSlide(
           duration: Duration(milliseconds: 200),
           offset: _showFab ? Offset.zero : Offset(0, 1),

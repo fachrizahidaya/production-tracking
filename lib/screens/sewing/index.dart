@@ -41,12 +41,15 @@ class _SewingScreenState extends State<SewingScreen> {
   bool _showFab = true;
   bool _menuLoaded = false;
 <<<<<<< HEAD
+<<<<<<< HEAD
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
 
   final List<dynamic> _dataList = [];
   String _search = '';
@@ -286,8 +289,11 @@ class _SewingScreenState extends State<SewingScreen> {
         ),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
         body: !_menuLoaded
             ? const Center(
                 child: CircularProgressIndicator(),
@@ -324,8 +330,13 @@ class _SewingScreenState extends State<SewingScreen> {
                       titleKey: 'sewing_no',
                       subtitleKey: 'work_orders',
                       subtitleField: 'wo_no',
+<<<<<<< HEAD
                       canUpdate: _canUpdate,
                       canDelete: _canDelete,
+=======
+                      itemField: ItemField.get,
+                      nestedField: ItemField.nested,
+>>>>>>> ceebe357 (fix: fetch list process)
                     ),
                     onItemTap: (context, item) {
                       Navigator.push(
@@ -346,8 +357,17 @@ class _SewingScreenState extends State<SewingScreen> {
                       });
                     },
                     filterWidget: ListFilter(
+<<<<<<< HEAD
                       params: params,
                       onHandleFilter: _handleFilter,
+=======
+                      title: 'Filter',
+                      params: params,
+                      onHandleFilter: _handleFilter,
+                      onSubmitFilter: () {
+                        _submitFilter();
+                      },
+>>>>>>> ceebe357 (fix: fetch list process)
                       dariTanggal: dariTanggal,
                       sampaiTanggal: sampaiTanggal,
                     ),
@@ -359,6 +379,7 @@ class _SewingScreenState extends State<SewingScreen> {
                     handleSearch: _handleSearch,
                     dataList: _dataList,
                   ),
+<<<<<<< HEAD
 <<<<<<< HEAD
                 ),
               ),
@@ -429,6 +450,10 @@ class _SewingScreenState extends State<SewingScreen> {
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+                ),
+              ),
+>>>>>>> ceebe357 (fix: fetch list process)
         floatingActionButton: AnimatedSlide(
           duration: Duration(milliseconds: 200),
           offset: _showFab ? Offset.zero : Offset(0, 1),

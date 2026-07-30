@@ -41,12 +41,15 @@ class _StenterScreenState extends State<StenterScreen> {
   bool _showFab = true;
   bool _menuLoaded = false;
 <<<<<<< HEAD
+<<<<<<< HEAD
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
 =======
 >>>>>>> d8439a42 (fix: refactor code)
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
 
   final List<dynamic> _dataList = [];
   String _search = '';
@@ -284,8 +287,11 @@ class _StenterScreenState extends State<StenterScreen> {
         ),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> d8439a42 (fix: refactor code)
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
         body: !_menuLoaded
             ? const Center(
                 child: CircularProgressIndicator(),
@@ -306,6 +312,7 @@ class _StenterScreenState extends State<StenterScreen> {
                       }
                     }
                     return false;
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
         body: SafeArea(
@@ -398,6 +405,8 @@ class _StenterScreenState extends State<StenterScreen> {
                       openUpdateOnStart: item['status'] == 'Diproses',
                     );
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
                   },
                   child: Column(
                     children: [
@@ -439,8 +448,17 @@ class _StenterScreenState extends State<StenterScreen> {
                           });
                         },
                         filterWidget: ListFilter(
+<<<<<<< HEAD
                           params: params,
                           onHandleFilter: _handleFilter,
+=======
+                          title: 'Filter',
+                          params: params,
+                          onHandleFilter: _handleFilter,
+                          onSubmitFilter: () {
+                            _submitFilter();
+                          },
+>>>>>>> ceebe357 (fix: fetch list process)
                           dariTanggal: dariTanggal,
                           sampaiTanggal: sampaiTanggal,
                         ),
@@ -454,8 +472,11 @@ class _StenterScreenState extends State<StenterScreen> {
                       ))
                     ],
                   ),
+<<<<<<< HEAD
 =======
 >>>>>>> d8439a42 (fix: refactor code)
+=======
+>>>>>>> ceebe357 (fix: fetch list process)
                 ),
               ),
         floatingActionButton: AnimatedSlide(

@@ -127,6 +127,7 @@ class _DashboardState extends State<Dashboard> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
 <<<<<<< HEAD
+<<<<<<< HEAD
       if (!mounted) return;
 
       setState(() {
@@ -140,10 +141,13 @@ class _DashboardState extends State<Dashboard> {
       _fetchDashboardWidgets();
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+>>>>>>> 2b8d7653 (fix: user name di appbar)
       if (mounted) {
         _loadDashboardData();
       }
     });
+<<<<<<< HEAD
 <<<<<<< HEAD
   }
 
@@ -334,6 +338,8 @@ class _DashboardState extends State<Dashboard> {
     );
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+>>>>>>> 2b8d7653 (fix: user name di appbar)
   }
 
   bool get shouldHideActiveMachine {
@@ -507,13 +513,19 @@ class _DashboardState extends State<Dashboard> {
         machineList = service.dataList;
       });
 <<<<<<< HEAD
+<<<<<<< HEAD
     } catch (e) {
 =======
+=======
+>>>>>>> 2b8d7653 (fix: user name di appbar)
     } catch (e, s) {
       debugPrint('Machine Error: $e');
       debugPrintStack(stackTrace: s);
 
+<<<<<<< HEAD
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+>>>>>>> 2b8d7653 (fix: user name di appbar)
       if (!mounted) return;
 
       setState(() {

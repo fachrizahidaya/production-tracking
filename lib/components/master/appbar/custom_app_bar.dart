@@ -24,7 +24,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 =======
   final bool isWithNotification;
   final bool isWithAccount;
+<<<<<<< HEAD
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+>>>>>>> 2b8d7653 (fix: user name di appbar)
   final bool showNameWithAvatar;
   final tab;
   final bool? canDelete;
@@ -87,6 +90,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 <<<<<<< HEAD
       this.handleFinish,
       this.isLoading = false,
+<<<<<<< HEAD
       this.isDashboardSettingsLoading = false,
       this.onDashboardSettings,
       this.onReportSettings,
@@ -100,6 +104,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.isLoading = false,
       this.showNameWithAvatar = false});
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+      this.showNameWithAvatar = false});
+>>>>>>> 2b8d7653 (fix: user name di appbar)
 
   @override
   Widget build(BuildContext context) {
@@ -179,6 +186,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
 <<<<<<< HEAD
+<<<<<<< HEAD
                   if (showAvatar)
                     CircleAvatar(
                       radius: 16,
@@ -195,6 +203,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   else
                     const Icon(Icons.account_circle_outlined),
 =======
+=======
+>>>>>>> 2b8d7653 (fix: user name di appbar)
                   CircleAvatar(
                     radius: 16,
                     backgroundColor: CustomTheme().colors('primary'),
@@ -207,7 +217,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
                   ),
+<<<<<<< HEAD
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+>>>>>>> 2b8d7653 (fix: user name di appbar)
                 ].separatedBy(CustomTheme().hGap('xl'))),
             color: Colors.white,
             offset: Offset(0, 40),

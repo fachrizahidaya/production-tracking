@@ -634,10 +634,14 @@ class _HomeState extends State<Home> {
               user: user,
               name: name,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d8439a42 (fix: refactor code)
 =======
               showNameWithAvatar: true,
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+              showNameWithAvatar: true,
+>>>>>>> 2b8d7653 (fix: user name di appbar)
             ),
           ),
         );

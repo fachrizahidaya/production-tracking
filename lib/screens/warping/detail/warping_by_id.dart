@@ -20,8 +20,11 @@ import 'package:textile_tracking/screens/warping/detail/edit_warping.dart';
 =======
 // ignore_for_file: use_build_context_synchronously, unused_element, unused_element_parameter
 
+<<<<<<< HEAD
 import 'package:easy_localization/easy_localization.dart';
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+>>>>>>> bc1ba6d7 (fix: detail proses)
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/components/detail/greige_process_detail_list.dart';
@@ -33,8 +36,13 @@ import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
 =======
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
+<<<<<<< HEAD
 import 'package:textile_tracking/helpers/util/format_number.dart';
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+import 'package:textile_tracking/models/option/option_greige_order.dart';
+import 'package:textile_tracking/screens/warping/detail/edit_warping.dart';
+>>>>>>> bc1ba6d7 (fix: detail proses)
 import 'package:textile_tracking/screens/warping/model/warping.dart';
 
 class WarpingDetailScreen extends StatefulWidget {
@@ -97,12 +105,15 @@ class _WarpingDetailScreenState extends State<WarpingDetailScreen> {
       OptionGreigeOrderService();
 
   Map<String, dynamic> _greigeOrder = {};
+<<<<<<< HEAD
   Map<String, dynamic> _data = {};
 =======
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
   bool _isLoading = true;
   String? _errorMessage;
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+>>>>>>> bc1ba6d7 (fix: detail proses)
 
   @override
   void initState() {
@@ -126,6 +137,9 @@ class _WarpingDetailScreenState extends State<WarpingDetailScreen> {
 
     try {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> bc1ba6d7 (fix: detail proses)
       final warpingService =
           Provider.of<WarpingService>(context, listen: false);
 
@@ -143,6 +157,7 @@ class _WarpingDetailScreenState extends State<WarpingDetailScreen> {
         await _greigeOrderService.getDataView(orderGreigeId.toString());
 
         final response = _greigeOrderService.dataView;
+<<<<<<< HEAD
         final fetchedOrderGreige = response['data'] is Map<String, dynamic>
             ? Map<String, dynamic>.from(response['data'])
             : Map<String, dynamic>.from(response);
@@ -175,12 +190,27 @@ class _WarpingDetailScreenState extends State<WarpingDetailScreen> {
 =======
       await Provider.of<WarpingService>(context, listen: false)
           .getDataView(context, widget.id);
+=======
+
+        _greigeOrder = response['data'] is Map<String, dynamic>
+            ? Map<String, dynamic>.from(response['data'])
+            : Map<String, dynamic>.from(response);
+      } else {
+        _greigeOrder = {};
+      }
+>>>>>>> bc1ba6d7 (fix: detail proses)
     } catch (e) {
       _errorMessage = e.toString();
     } finally {
       if (mounted) {
+<<<<<<< HEAD
         setState(() => _isLoading = false);
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+        setState(() {
+          _isLoading = false;
+        });
+>>>>>>> bc1ba6d7 (fix: detail proses)
       }
     }
   }
@@ -410,15 +440,37 @@ class _ErrorView extends StatelessWidget {
               );
             }
 
-            final data = _detailData(service.dataView);
+            final data = Map<String, dynamic>.from(
+              _detailData(service.dataView),
+            );
 
+            if (_greigeOrder.isNotEmpty) {
+              data['order_greige'] = _greigeOrder;
+            }
             return GreigeProcessDetailList(
               data: data,
               processName: 'Warping',
               processNoKey: 'warping_no',
               onRefresh: _fetchDetail,
-              canDelete: widget.canDelete == true,
+              canDelete: widget.canDelete,
+              canUpdate: widget.canUpdate,
               onDelete: () => _handleDelete(data),
+              onEdit: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => EditWarpingScreen(
+                      id: widget.id,
+                    ),
+                  ),
+                );
+
+                if (!mounted) return;
+
+                if (result == true) {
+                  Navigator.pop(context, true);
+                }
+              },
             );
           },
         ),
@@ -427,6 +479,7 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
 class _WarpingDetailHeader extends StatelessWidget {
   final Map<String, dynamic> data;
   final bool canDelete;
@@ -1325,6 +1378,8 @@ class _EmptyText extends StatelessWidget {
   }
 }
 
+=======
+>>>>>>> bc1ba6d7 (fix: detail proses)
 class _ErrorView extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
@@ -1360,6 +1415,7 @@ class _ErrorView extends StatelessWidget {
     );
   }
 }
+<<<<<<< HEAD
 
 extension _SeparatedWidgets on List<Widget> {
   List<Widget> separatedBy(Widget separator) {
@@ -1434,3 +1490,5 @@ String _formatType(dynamic value) {
       .join(' ');
 }
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+>>>>>>> bc1ba6d7 (fix: detail proses)

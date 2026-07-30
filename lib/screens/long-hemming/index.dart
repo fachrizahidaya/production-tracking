@@ -40,8 +40,11 @@ class _LongHemmingScreenState extends State<LongHemmingScreen> {
   bool _isLoadMore = false;
   bool _showFab = true;
   bool _menuLoaded = false;
+<<<<<<< HEAD
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
 
@@ -282,6 +285,9 @@ class _LongHemmingScreenState extends State<LongHemmingScreen> {
           },
         ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
         body: !_menuLoaded
             ? const Center(
                 child: CircularProgressIndicator(),
@@ -353,6 +359,7 @@ class _LongHemmingScreenState extends State<LongHemmingScreen> {
                     handleSearch: _handleSearch,
                     dataList: _dataList,
                   ),
+<<<<<<< HEAD
                 ),
               ),
 =======
@@ -392,9 +399,11 @@ class _LongHemmingScreenState extends State<LongHemmingScreen> {
                 onUpdate: () => _openProcessDetail(
                   item,
                   openUpdateOnStart: true,
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
                 ),
-                onDelete: () => _handleDeleteItem(item),
               ),
+<<<<<<< HEAD
               onItemTap: (context, item) {
                 _openProcessDetail(
                   item,
@@ -418,6 +427,8 @@ class _LongHemmingScreenState extends State<LongHemmingScreen> {
           ),
         ),
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
         floatingActionButton: AnimatedSlide(
           duration: Duration(milliseconds: 200),
           offset: _showFab ? Offset.zero : Offset(0, 1),

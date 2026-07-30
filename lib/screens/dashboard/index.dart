@@ -126,6 +126,7 @@ class _DashboardState extends State<Dashboard> {
     };
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+<<<<<<< HEAD
       if (!mounted) return;
 
       setState(() {
@@ -137,10 +138,13 @@ class _DashboardState extends State<Dashboard> {
       });
 
       _fetchDashboardWidgets();
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
       if (mounted) {
         _loadDashboardData();
       }
     });
+<<<<<<< HEAD
   }
 
   @override
@@ -328,6 +332,8 @@ class _DashboardState extends State<Dashboard> {
         ),
       ),
     );
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
   }
 
   bool get shouldHideActiveMachine {
@@ -409,6 +415,7 @@ class _DashboardState extends State<Dashboard> {
 
     setState(() => isLoading = true);
 
+<<<<<<< HEAD
     await _safeFetch(_handleFetchMenu);
 
     await Future.wait([
@@ -419,6 +426,17 @@ class _DashboardState extends State<Dashboard> {
       _safeFetch(_loadMore),
     ]);
 
+=======
+    await Future.wait([
+      _safeFetch(_handleFetchMenu),
+      _safeFetch(_handleFetchStats),
+      _safeFetch(_handleFetchPie),
+      _safeFetch(_handleFetchMachine),
+      _safeFetch(_handleFetchSummary),
+      _safeFetch(_loadMore),
+    ]);
+
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
     if (!mounted) return;
 
     setState(() => isLoading = false);
@@ -427,10 +445,16 @@ class _DashboardState extends State<Dashboard> {
   Future<void> _safeFetch(Future<void> Function() callback) async {
     try {
       await callback();
+<<<<<<< HEAD
     } catch (e) {
       if (mounted) {
         debugPrint('Dashboard request failed: $e');
       }
+=======
+    } catch (e, s) {
+      debugPrint(e.toString());
+      debugPrintStack(stackTrace: s);
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
     }
   }
 
@@ -464,7 +488,14 @@ class _DashboardState extends State<Dashboard> {
       setState(() {
         machineList = service.dataList;
       });
+<<<<<<< HEAD
     } catch (e) {
+=======
+    } catch (e, s) {
+      debugPrint('Machine Error: $e');
+      debugPrintStack(stackTrace: s);
+
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
       if (!mounted) return;
 
       setState(() {
@@ -497,6 +528,7 @@ class _DashboardState extends State<Dashboard> {
     setState(() {
       isSummaryLoading = true;
       summaryList = [];
+<<<<<<< HEAD
       greigeSummaryList = [];
     });
 
@@ -511,19 +543,39 @@ class _DashboardState extends State<Dashboard> {
         service.getPreDataList(context, summaryParams),
       ]);
       service.filterByProcessNames(menuProcessNames);
+=======
+    });
+
+    try {
+      final service =
+          Provider.of<WorkOrderSummaryService>(context, listen: false);
+
+      await service.getDataList(context, summaryParams);
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
 
       if (!mounted) return;
 
       setState(() {
         summaryList = service.dataList;
+<<<<<<< HEAD
         greigeSummaryList = service.preDataList;
       });
     } catch (e) {
+=======
+      });
+    } catch (e, s) {
+      debugPrint('Summary Error: $e');
+      debugPrintStack(stackTrace: s);
+
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
       if (!mounted) return;
 
       setState(() {
         summaryList = [];
+<<<<<<< HEAD
         greigeSummaryList = [];
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
       });
     } finally {
       if (!mounted) return;
@@ -608,7 +660,14 @@ class _DashboardState extends State<Dashboard> {
 
   Future<void> _loadMore() async {
     if (!mounted) return;
+<<<<<<< HEAD
     if (_isLoadMore) return;
+=======
+
+    setState(() {
+      _isLoadMore = true;
+    });
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
 
     final isReset = params['page'] == '0';
     if (!isReset && !_hasMore) return;
@@ -634,10 +693,15 @@ class _DashboardState extends State<Dashboard> {
     params['page'] = (currentPage + 1).toString();
 
     try {
+<<<<<<< HEAD
       final service = Provider.of<WorkOrderProcessService>(
         context,
         listen: false,
       );
+=======
+      final service =
+          Provider.of<WorkOrderProcessService>(context, listen: false);
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
 
       await service.getDataList(context, params);
 
@@ -651,15 +715,23 @@ class _DashboardState extends State<Dashboard> {
         }
 
         _dataList.addAll(loadData);
+<<<<<<< HEAD
         _hasMore = _isMobile ? loadData.length >= 10 : loadData.isNotEmpty;
+=======
+        _hasMore = loadData.isNotEmpty;
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
+<<<<<<< HEAD
         if (isReset) {
           _dataList.clear();
         }
+=======
+        _dataList.clear();
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
         _hasMore = false;
       });
     } finally {

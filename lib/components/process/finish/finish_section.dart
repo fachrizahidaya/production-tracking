@@ -69,9 +69,12 @@ class FinishSection extends StatefulWidget {
       this.id,
       this.processData,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       this.isLoading,
 >>>>>>> e98896ba (fix: finish)
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
       this.withItemGrade,
       this.itemGradeOption,
       this.qty,

@@ -186,6 +186,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     'semifinished_products': [],
     'items': [],
 <<<<<<< HEAD
+<<<<<<< HEAD
     'rework_category': null,
     'rework_type': [],
     'rework_method': [],
@@ -195,6 +196,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
      */
     'warping_weight': '0'
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
   };
 
   final fieldConfigs = [

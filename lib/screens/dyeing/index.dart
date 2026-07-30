@@ -331,6 +331,7 @@ class _DyeingScreenState extends State<DyeingScreen> {
                       canUpdate: _canUpdate,
                       canDelete: _canDelete,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     ),
                     onItemTap: (context, item) {
                       Navigator.push(
@@ -362,6 +363,26 @@ class _DyeingScreenState extends State<DyeingScreen> {
                         openUpdateOnStart: item['status'] == 'Diproses',
                       );
 >>>>>>> d8439a42 (fix: refactor code)
+=======
+                    ),
+                    onItemTap: (context, item) {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => DyeingDetail(
+                              id: item['id'].toString(),
+                              no: item['dyeing_no'].toString(),
+                              canDelete: _canDelete,
+                              canUpdate: _canUpdate,
+                            ),
+                          )).then((value) {
+                        if (value == true) {
+                          _refetch();
+                        } else {
+                          return null;
+                        }
+                      });
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
                     },
                     filterWidget: ListFilter(
                       params: params,

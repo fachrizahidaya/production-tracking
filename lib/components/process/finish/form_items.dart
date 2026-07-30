@@ -1568,9 +1568,7 @@ class _FormItemsState extends State<FormItems>
                 widget.label != 'Embroidery' &&
                 widget.label != 'Printing' &&
                 widget.label != 'Sorting' &&
-                widget.label != 'Packing' &&
-                widget.label != 'Warping' &&
-                widget.label != 'Weaving')
+                widget.label != 'Packing')
               Expanded(
                 child: WeightSection(
                   form: widget.form,
@@ -1649,6 +1647,7 @@ class _FormItemsState extends State<FormItems>
                 widget.label != 'Embroidery' &&
                 widget.label != 'Printing' &&
 <<<<<<< HEAD
+<<<<<<< HEAD
                 widget.label != 'Sorting')
 =======
                 widget.label != 'Sorting' &&
@@ -1657,6 +1656,9 @@ class _FormItemsState extends State<FormItems>
                 widget.label != 'Weaving' &&
                 widget.label != 'Shearing')
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
+=======
+                widget.label != 'Sorting')
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
               if (isLoadingSemiFinished)
                 Expanded(
                   child: SizedBox(
@@ -1760,10 +1762,7 @@ class _FormItemsState extends State<FormItems>
                 widget.label != 'Embroidery' &&
                 widget.label != 'Printing' &&
                 widget.label != 'Sorting' &&
-                widget.label != 'Packing' &&
-                widget.label != 'Sizing' &&
-                widget.label != 'Weaving' &&
-                widget.label != 'Shearing')
+                widget.label != 'Packing')
               if (isLoadingSemiFinished)
                 Expanded(
                   child: SizedBox(

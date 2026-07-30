@@ -328,6 +328,7 @@ class _TumblerScreenState extends State<TumblerScreen> {
                       canUpdate: _canUpdate,
                       canDelete: _canDelete,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     ),
                     onItemTap: (context, item) {
                       Navigator.push(
@@ -359,6 +360,26 @@ class _TumblerScreenState extends State<TumblerScreen> {
                         openUpdateOnStart: item['status'] == 'Diproses',
                       );
 >>>>>>> d8439a42 (fix: refactor code)
+=======
+                    ),
+                    onItemTap: (context, item) {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => TumblerDetail(
+                              id: item['id'].toString(),
+                              no: item['tumbler_no'].toString(),
+                              canDelete: _canDelete,
+                              canUpdate: _canUpdate,
+                            ),
+                          )).then((value) {
+                        if (value == true) {
+                          _refetch();
+                        } else {
+                          return null;
+                        }
+                      });
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
                     },
                     filterWidget: ListFilter(
                       params: params,

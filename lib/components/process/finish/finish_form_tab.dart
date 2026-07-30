@@ -129,9 +129,12 @@ class _FinishFormTabState extends State<FinishFormTab>
                   id: widget.id,
                   processData: widget.processData,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                   isLoading: widget.isLoading,
 >>>>>>> e98896ba (fix: finish)
+=======
+>>>>>>> 6f05bd35 (merge to fase 2  (#27))
                   withItemGrade: widget.withItemGrade,
                   itemGradeOption: widget.itemGradeOption,
                   qty: widget.qty,

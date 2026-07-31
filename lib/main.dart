@@ -113,9 +113,13 @@ void main() async {
     ChangeNotifierProvider(create: (_) => WarpingService()),
     ChangeNotifierProvider(create: (_) => ShearingService()),
 <<<<<<< HEAD
+<<<<<<< HEAD
     ChangeNotifierProvider(create: (_) => DyeingPreparationService()),
 =======
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
+=======
+    ChangeNotifierProvider(create: (_) => DyeingPreparationService()),
+>>>>>>> aaa92328 (feat: persiapan dyeing)
     ChangeNotifierProvider(create: (_) => UnitService()),
     ChangeNotifierProvider(create: (_) => OptionUnitService()),
     ChangeNotifierProvider(create: (_) => OptionMachineService()),
@@ -217,6 +221,7 @@ class MyApp extends StatelessWidget {
         '/warpings': (context) => WarpingScreen(),
         '/shearings': (context) => ShearingScreen(),
 <<<<<<< HEAD
+<<<<<<< HEAD
         '/dyeing-preparations': (context) => DyeingPreparationScreen(),
 =======
         '/weaving': (context) => WeavingScreen(),
@@ -226,6 +231,9 @@ class MyApp extends StatelessWidget {
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
 =======
 >>>>>>> a1ea7df4 (feat: warping)
+=======
+        '/dyeing-preparations': (context) => DyeingPreparationScreen(),
+>>>>>>> aaa92328 (feat: persiapan dyeing)
         '/account': (context) => Account(),
         '/eula': (context) => Eula(),
         '/privacy-policy': (context) => PrivacyPolicy(),

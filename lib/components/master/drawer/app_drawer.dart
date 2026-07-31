@@ -26,9 +26,13 @@ class _AppDrawerState extends State<AppDrawer> {
     'Weaving',
     'Shearing',
 <<<<<<< HEAD
+<<<<<<< HEAD
     'Persiapan Dyeing',
 =======
 >>>>>>> a1ea7df4 (feat: warping)
+=======
+    'Persiapan Dyeing',
+>>>>>>> aaa92328 (feat: persiapan dyeing)
     'Dyeing',
     'Press',
     'Tumbler',
@@ -64,8 +68,11 @@ class _AppDrawerState extends State<AppDrawer> {
     'Informasi',
 =======
     'Laporan',
+<<<<<<< HEAD
     'Persiapan Dyeing'
 >>>>>>> a1ea7df4 (feat: warping)
+=======
+>>>>>>> aaa92328 (feat: persiapan dyeing)
   ];
 
   List<MenuItem> flattenMenus(List<MenuItem> menus) {
@@ -206,6 +213,7 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                 ? Icons.content_cut_outlined
                                                                                                 : item.title == 'Persiapan Dyeing'
                                                                                                     ? Icons.format_color_fill_outlined
+<<<<<<< HEAD
                                                                                                     : item.title == 'Laporan Produksi'
                                                                                                         ? Icons.file_copy_outlined
                                                                                                         : item.title == 'Evaluasi Rework'
@@ -232,6 +240,9 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                 ? Icons.content_cut_outlined
                                                                                                 : Icons.menu,
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
+=======
+                                                                                                    : Icons.menu,
+>>>>>>> aaa92328 (feat: persiapan dyeing)
                           ),
                           onTap: () {
                             Navigator.pop(context);

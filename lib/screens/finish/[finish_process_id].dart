@@ -456,6 +456,7 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     }
   }
 
+<<<<<<< HEAD
   Future<void> _handleFetchReworkCategory() async {
     if (widget.label != 'Dyeing') return;
 
@@ -478,6 +479,8 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     }
   }
 
+=======
+>>>>>>> e28148e9 (fix:)
   void _setNumberControllerText(
     TextEditingController controller,
     dynamic value,
@@ -1169,6 +1172,9 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e28148e9 (fix:)
   bool canStartCurrentProcess(
     List<dynamic> processes,
     String currentProcess,
@@ -1638,7 +1644,10 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
                               // qtyWarning: _itemWarningValidationMessage,
 =======
                               qtyWarning: _itemWarningValidationMessage,
+<<<<<<< HEAD
 >>>>>>> e98896ba (fix: finish)
+=======
+>>>>>>> e28148e9 (fix:)
                               weightDefect: _weightDefectController,
                               combing: _combingController,
                               spraying: _sprayingController,

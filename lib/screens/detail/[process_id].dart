@@ -14,9 +14,12 @@ import 'package:textile_tracking/models/option/option_item.dart';
 import 'package:textile_tracking/models/option/option_machine.dart';
 import 'package:textile_tracking/models/option/option_master_item_grade.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:textile_tracking/models/process/dyeing.dart';
 =======
 >>>>>>> 12b70b7f (fix: mulai weaving)
+=======
+>>>>>>> e28148e9 (fix:)
 import 'package:textile_tracking/screens/update/%5Bupdate_process_id%5D.dart';
 
 class ProcessDetail<T> extends StatefulWidget {
@@ -187,6 +190,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     'items': [],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     'rework_category': null,
     'rework_type': [],
     'rework_method': [],
@@ -198,6 +202,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+>>>>>>> e28148e9 (fix:)
   };
 
   final fieldConfigs = [
@@ -271,6 +277,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
   Future<void> _postInit() async {
     await _getDataView();
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     if (!mounted) return;
 
@@ -301,9 +308,29 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     }
 
 =======
+=======
+    if (!mounted) return;
+
+    await _handleFetchMachine();
+    if (!mounted) return;
+
+    await _handleFetchItemGrade();
+    if (!mounted) return;
+
+    await _handleFetchItemType();
+    if (!mounted) return;
+
+>>>>>>> e28148e9 (fix:)
     await _handleFetchFinishedGrbMaterial();
+    if (!mounted) return;
+
     await _handleFetchFinishedGoodMaterial();
+<<<<<<< HEAD
 >>>>>>> bf8a2c09 (fix: update process)
+=======
+    if (!mounted) return;
+
+>>>>>>> e28148e9 (fix:)
     _syncGradesWithOptions();
     _syncDefectsWithOptions();
 
@@ -545,15 +572,21 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
       if (!mounted) return;
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
 =======
+=======
+>>>>>>> e28148e9 (fix:)
       if (widget.openUpdateOnStart) {
         Navigator.pop(context);
         Navigator.pop(context, true);
         return;
       }
 
+<<<<<<< HEAD
 >>>>>>> 3653fedf (fix: update to list)
+=======
+>>>>>>> e28148e9 (fix:)
       Navigator.pushNamedAndRemoveUntil(context, widget.route, (_) => false);
     } catch (e) {
       rethrow;
@@ -600,10 +633,13 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
           finishedItemGrb: finishedItemGrb,
           finishedItemGood: finishedItemGood,
 <<<<<<< HEAD
+<<<<<<< HEAD
           handleSelectReworkCategory: _selectReworkCategory,
           reworkCategoryOption: reworkCategoryOption,
 =======
 >>>>>>> 12b70b7f (fix: mulai weaving)
+=======
+>>>>>>> e28148e9 (fix:)
         ),
       ),
     );
@@ -612,6 +648,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
     if (widget.openUpdateOnStart) {
 <<<<<<< HEAD
+<<<<<<< HEAD
       final navigator = Navigator.of(context);
       if (navigator.canPop()) {
         navigator.pop(result == true);
@@ -619,6 +656,9 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 =======
       Navigator.pop(context, result == true);
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
+=======
+      Navigator.pop(context, result == true);
+>>>>>>> e28148e9 (fix:)
       return;
     }
 
@@ -773,6 +813,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
       setState(() {
         itemTypeOption = service.dataListOption;
+<<<<<<< HEAD
 =======
   String formatProcessLabel(String label) {
     final trimmed = label.trim().toLowerCase();
@@ -811,6 +852,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
       setState(() {
         finishedItemMaterial = data;
 >>>>>>> 12b70b7f (fix: mulai weaving)
+=======
+>>>>>>> e28148e9 (fix:)
       });
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -960,6 +1003,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   void _selectReworkCategory() {
     if (reworkCategoryOption.isEmpty) {
       showAlertDialog(
@@ -1029,6 +1073,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
 =======
 >>>>>>> bf8a2c09 (fix: update process)
+=======
+>>>>>>> e28148e9 (fix:)
   double _calculateTotalSortingFromWo() {
     final processes = woData['processes'];
 
@@ -1091,6 +1137,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     });
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   Future<void> _handleFetchReworkCategory() async {
     if (widget.label != 'Dyeing') return;
@@ -1232,6 +1279,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
 =======
 >>>>>>> 12b70b7f (fix: mulai weaving)
+=======
+>>>>>>> e28148e9 (fix:)
   @override
   Widget build(BuildContext context) {
     if (widget.openUpdateOnStart) {

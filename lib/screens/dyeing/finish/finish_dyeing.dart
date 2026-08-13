@@ -102,11 +102,14 @@ class _FinishDyeingState extends State<FinishDyeing> {
           'notes': form['notes'] ?? '',
           'rework': form['rework'] == true ? 1 : 0,
 <<<<<<< HEAD
+<<<<<<< HEAD
           'rework_category': form['rework_category'],
           'rework_type': form['rework_type'] ?? [],
           'rework_method': form['rework_method'] ?? [],
 =======
 >>>>>>> afaf3965 (fix: finish dyeing)
+=======
+>>>>>>> 8b50666c (fix: selesai dyeing)
           '_method': 'PATCH',
           'attachments': form['attachments'],
         };

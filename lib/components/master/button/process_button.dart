@@ -23,9 +23,12 @@ class ProcessButton extends StatefulWidget {
   final isAllMachineDone;
   final label;
   final hasItemQtyWarning;
+<<<<<<< HEAD
   final attachments;
   final hasAttachment;
   final bool hasPackingGradeAStocks;
+=======
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
   const ProcessButton(
       {super.key,
@@ -46,10 +49,14 @@ class ProcessButton extends StatefulWidget {
       this.withItemQtyAndWeight,
       this.isAllMachineDone,
       this.label,
+<<<<<<< HEAD
       this.hasItemQtyWarning = false,
       this.attachments,
       this.hasAttachment,
       this.hasPackingGradeAStocks = false});
+=======
+      this.hasItemQtyWarning = false});
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
   @override
   State<ProcessButton> createState() => _ProcessButtonState();
@@ -143,6 +150,7 @@ class _ProcessButtonState extends State<ProcessButton> {
             ? hasInvalidQtyItems()
             : false;
 
+<<<<<<< HEAD
     final bool hasPackingAttachmentError = widget.label == 'Packing' &&
         ((widget.attachments == null) ||
             (widget.attachments is! List) ||
@@ -158,6 +166,12 @@ class _ProcessButtonState extends State<ProcessButton> {
         (!ignoresWarnings &&
             widget.hasItemQtyWarning == true &&
             !widget.hasPackingGradeAStocks);
+=======
+    final bool isDisabled = hasBasicError ||
+        hasWeightItemError ||
+        hasQtyItemError ||
+        widget.hasItemQtyWarning == true;
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
     return SafeArea(
       child: Padding(

@@ -51,10 +51,14 @@ class FinishSection extends StatefulWidget {
   final dyeingQty;
   final finishedItemGrb;
   final isInitializing;
+<<<<<<< HEAD
   final reworkCategoryOption;
   final onMachineChanged;
   final handleItemQtyWarning;
   final onAttachmentChanged;
+=======
+  final handleItemQtyWarning;
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
   const FinishSection(
       {super.key,
@@ -103,10 +107,14 @@ class FinishSection extends StatefulWidget {
       this.dyeingQty,
       this.finishedItemGrb,
       this.isInitializing,
+<<<<<<< HEAD
       this.reworkCategoryOption,
       this.onMachineChanged,
       this.handleItemQtyWarning,
       this.onAttachmentChanged});
+=======
+      this.handleItemQtyWarning});
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
   @override
   State<FinishSection> createState() => _FinishSectionState();
@@ -338,8 +346,11 @@ class _FinishSectionState extends State<FinishSection> {
       dyeingQty: widget.dyeingQty,
       finishedItemGrb: widget.finishedItemGrb,
       isInitializing: widget.isInitializing,
+<<<<<<< HEAD
       reworkCategoryOption: widget.reworkCategoryOption,
       onMachineChanged: widget.onMachineChanged,
+=======
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
       handleItemQtyWarning: widget.handleItemQtyWarning,
     );
   }

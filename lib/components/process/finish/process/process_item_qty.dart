@@ -26,11 +26,16 @@ class ProcessItemsQtySection extends StatefulWidget {
 }
 
 class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
+<<<<<<< HEAD
   final Map<String, TextEditingController> _qtyControllers = {};
 
   String _itemKey(Map<String, dynamic> item) =>
       '${item['wo_item_id']}:${item['item_id'] ?? item['finished_product']?['id']}';
   final Map<String, String?> _qtyWarnings = {};
+=======
+  final Map<int, TextEditingController> _qtyControllers = {};
+  final Map<int, String?> _qtyWarnings = {};
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
   @override
   void initState() {
@@ -43,8 +48,12 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
         text: item['qty']?.toString() ?? '0',
       );
 
+<<<<<<< HEAD
       _qtyWarnings[_itemKey(Map<String, dynamic>.from(item))] =
           _validateItemQty(i, item['qty']);
+=======
+      _qtyWarnings[i] = _validateItemQty(i, item['qty']);
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
     }
   }
 
@@ -135,8 +144,13 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
 
       return 'Qty ${inputQty < referenceQty ? 'kurang' : 'lebih'} '
           '${differencePercent.abs().toStringAsFixed(2)}% '
+<<<<<<< HEAD
           '(Batas: ${formatNumber(lowerLimit)} – '
           '${formatNumber(upperLimit)})';
+=======
+          '(Batas: ${lowerLimit.toStringAsFixed(0)} – '
+          '${upperLimit.toStringAsFixed(0)})';
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
     }
 
     return null;
@@ -160,8 +174,12 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
     );
 
     setState(() {
+<<<<<<< HEAD
       _qtyWarnings[_itemKey(Map<String, dynamic>.from(widget.items[index]))] =
           warning;
+=======
+      _qtyWarnings[index] = warning;
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
     });
 
     widget.onChange(
@@ -327,7 +345,11 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
             ),
           ),
         ),
+<<<<<<< HEAD
         if (_qtyWarnings[warningKey] != null)
+=======
+        if (_qtyWarnings[index] != null)
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(12),
@@ -349,7 +371,11 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
+<<<<<<< HEAD
                     _qtyWarnings[warningKey]!,
+=======
+                    _qtyWarnings[index]!,
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
                     style: TextStyle(
                       color: Colors.orange.shade900,
                       fontWeight: FontWeight.w500,

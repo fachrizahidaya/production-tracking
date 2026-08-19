@@ -79,8 +79,11 @@ class FormItems extends StatefulWidget {
   final getMachineStatus;
   final handleSelectMachine;
   final newMachines;
+<<<<<<< HEAD
   final onMachineChanged;
   final reworkCategoryOption;
+=======
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
   final handleItemQtyWarning;
 
   const FormItems(
@@ -128,8 +131,11 @@ class FormItems extends StatefulWidget {
       this.getMachineStatus,
       this.handleSelectMachine,
       this.newMachines,
+<<<<<<< HEAD
       this.onMachineChanged,
       this.reworkCategoryOption,
+=======
+>>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
       this.handleItemQtyWarning});
 
   @override

@@ -203,9 +203,12 @@ class _TumblerScreenState extends State<TumblerScreen> {
           canDelete: _canDelete,
           canUpdate: _canUpdate,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
           openUpdateOnStart: openUpdateOnStart,
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
+=======
+>>>>>>> 41d0decb (fix: index dyeing - long slitting)
         ),
       ),
     );

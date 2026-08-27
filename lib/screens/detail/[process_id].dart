@@ -345,15 +345,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 >>>>>>> e28148e9 (fix:)
     _syncGradesWithOptions();
     _syncDefectsWithOptions();
-
-    if (widget.openUpdateOnStart && !_hasOpenedInitialUpdate && mounted) {
-      if (widget.canUpdate) {
-        _hasOpenedInitialUpdate = true;
-        await _handleNavigateToUpdate();
-      } else {
-        Navigator.pop(context, false);
-      }
-    }
   }
 
   void _handleChangeInput(String fieldName, dynamic value) {
@@ -594,8 +585,13 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 =======
 >>>>>>> c4e60ea2 (version 1.2.2 (#23))
       if (widget.openUpdateOnStart) {
-        Navigator.pop(context);
-        Navigator.pop(context, true);
+        final navigator = Navigator.of(context);
+        if (navigator.canPop()) {
+          navigator.pop();
+        }
+        if (navigator.canPop()) {
+          navigator.pop(true);
+        }
         return;
       }
 
@@ -670,16 +666,22 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     if (widget.openUpdateOnStart) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
       final navigator = Navigator.of(context);
       if (navigator.canPop()) {
         navigator.pop(result == true);
       }
+<<<<<<< HEAD
 =======
       Navigator.pop(context, result == true);
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
 =======
       Navigator.pop(context, result == true);
 >>>>>>> e28148e9 (fix:)
+=======
+>>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
       return;
     }
 

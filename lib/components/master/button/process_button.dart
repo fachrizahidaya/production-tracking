@@ -70,8 +70,20 @@ class _ProcessButtonState extends State<ProcessButton> {
     final bool hasBasicError = !ignoresWarnings &&
         (widget.weightWarning != null || widget.qtyWarning != null);
 
+<<<<<<< HEAD
     final bool isDyeingRework =
         widget.label == 'Dyeing' && widget.data?['rework'] == true;
+=======
+    final bool isNeedMachineValidation = [
+      'dyeing',
+      'press',
+      'tumbler',
+      'long slitting',
+      'long hemming',
+      'sewing',
+      'cross cutting'
+    ].contains(widget.label.toLowerCase());
+>>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
 
     bool hasDyeingReworkError() {
       if (!isDyeingRework) {

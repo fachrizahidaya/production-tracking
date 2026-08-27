@@ -61,6 +61,7 @@ class _WorkOrderStatsState extends State<WorkOrderStats> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (widget.data?.length == 0) return const SizedBox();
 
     if (widget.isFetching) {
@@ -280,6 +281,11 @@ class _WorkOrderStatsState extends State<WorkOrderStats> {
 =======
     if (widget.data?.length == 0) return SizedBox();
 >>>>>>> b5cf09b7 (fix: UI dashboard)
+=======
+    if (widget.data == null || widget.data.isEmpty) {
+      return const SizedBox.shrink();
+    }
+>>>>>>> e61620ef (fix: UI mobile dashboard)
 
     if (widget.isFetching) {
       return Padding(

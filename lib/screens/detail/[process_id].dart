@@ -278,6 +278,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     await _getDataView();
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     if (!mounted) return;
 
@@ -315,12 +316,23 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     if (!mounted) return;
 
     await _handleFetchItemGrade();
+=======
+    if (!mounted) return;
+
+    await _handleFetchMachine();
+    if (!mounted) return;
+
+    await _handleFetchItemGrade();
+>>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
     if (!mounted) return;
 
     await _handleFetchItemType();
     if (!mounted) return;
 
+<<<<<<< HEAD
 >>>>>>> e28148e9 (fix:)
+=======
+>>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
     await _handleFetchFinishedGrbMaterial();
     if (!mounted) return;
 
@@ -811,6 +823,9 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
   Future<void> _handleFetchItemType({String search = ''}) async {
     final service = context.read<OptionItemTypeService>();
 
@@ -822,6 +837,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
       setState(() {
         itemTypeOption = service.dataListOption;
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
   String formatProcessLabel(String label) {
@@ -863,6 +879,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 >>>>>>> 12b70b7f (fix: mulai weaving)
 =======
 >>>>>>> e28148e9 (fix:)
+=======
+>>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
       });
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -871,8 +889,11 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     }
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> bf8a2c09 (fix: update process)
+=======
+>>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
   Future<void> _handleFetchFinishedGrbMaterial() async {
     final service = Provider.of<OptionItemService>(context, listen: false);
 

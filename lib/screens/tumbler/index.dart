@@ -51,8 +51,6 @@ class _TumblerScreenState extends State<TumblerScreen> {
 =======
 >>>>>>> ceebe357 (fix: fetch list process)
 
-  final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
-
   final List<dynamic> _dataList = [];
   String _search = '';
   Map<String, String> params = {'search': '', 'page': '0'};

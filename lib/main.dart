@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import 'package:firebase_core/firebase_core.dart';
@@ -9,6 +12,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 =======
 >>>>>>> 505c15e8 (chore: main)
+=======
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+>>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/auth/auth_check.dart';
 import 'package:textile_tracking/models/dashboard/machine.dart';
@@ -253,5 +259,74 @@ class MyApp extends StatelessWidget {
         '/stock-usage-anomalies': (context) => StockUsageList(),
       },
     );
+  }
+}
+
+class InternetListener extends StatefulWidget {
+  final Widget child;
+
+  const InternetListener({
+    super.key,
+    required this.child,
+  });
+
+  @override
+  State<InternetListener> createState() => _InternetListenerState();
+}
+
+class _InternetListenerState extends State<InternetListener> {
+  StreamSubscription? _subscription;
+  bool _dialogShowing = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _subscription = InternetConnection().onStatusChange.listen((status) {
+      if (!mounted) return;
+
+      if (status == InternetStatus.disconnected) {
+        _showNoInternetDialog();
+      } else {
+        if (_dialogShowing && Navigator.canPop(context)) {
+          Navigator.pop(context);
+          _dialogShowing = false;
+        }
+      }
+    });
+  }
+
+  void _showNoInternetDialog() {
+    if (_dialogShowing) return;
+
+    _dialogShowing = true;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AlertDialog(
+        title: const Text("Tidak ada koneksi"),
+        content: const Text(
+          "Pastikan perangkat terhubung ke internet.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {},
+            child: const Text("Menunggu..."),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.child;
   }
 }

@@ -225,6 +225,7 @@
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 				B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */,
 				1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */,
 =======
@@ -233,6 +234,10 @@
 >>>>>>> 93a99ac9 (chore: ios)
 =======
 >>>>>>> 7005ae51 (chore: for iOS)
+=======
+				1DD1FA939E4E846AB735AF66 /* [CP] Embed Pods Frameworks */,
+				FC8DD28A70D3E52D14136F56 /* [CP] Copy Pods Resources */,
+>>>>>>> 1dbb047b (chore: ios)
 			);
 			buildRules = (
 			);

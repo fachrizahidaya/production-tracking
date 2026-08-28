@@ -6,14 +6,23 @@ import 'package:textile_tracking/components/dyeing/rework/list_form.dart';
 class CreateForm extends StatefulWidget {
   final formKey;
   final form;
+  final handleSubmit;
+  final data;
   final selectWorkOrder;
   final selectMachine;
   final selectReworkCategory;
   final reworkCategoryOption;
+<<<<<<< HEAD
   final onFormChanged;
+=======
+>>>>>>> 4b77f060 (feat: option rework dyeing)
   final id;
+  final isLoading;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4b77f060 (feat: option rework dyeing)
   const CreateForm(
       {super.key,
       this.formKey,
@@ -24,6 +33,7 @@ class CreateForm extends StatefulWidget {
       this.selectMachine,
       this.selectReworkCategory,
       this.reworkCategoryOption,
+<<<<<<< HEAD
       this.onFormChanged,
       this.id,
       this.isLoading});
@@ -37,6 +47,10 @@ class CreateForm extends StatefulWidget {
     this.id,
   });
 >>>>>>> dae95221 (fix: rework)
+=======
+      this.id,
+      this.isLoading});
+>>>>>>> 4b77f060 (feat: option rework dyeing)
 
   @override
   State<CreateForm> createState() => _CreateFormState();
@@ -44,11 +58,19 @@ class CreateForm extends StatefulWidget {
 
 class _CreateFormState extends State<CreateForm> {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4b77f060 (feat: option rework dyeing)
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
 
   bool get _isFormIncomplete {
     final woId = widget.form?['wo_id'];
 
+<<<<<<< HEAD
+=======
+    final machines = widget.form?['machines'] as List? ?? [];
+
+>>>>>>> 4b77f060 (feat: option rework dyeing)
     final reworkCategory = widget.form?['rework_category'];
 
     final reworkType = widget.form?['rework_type'] as List? ?? [];
@@ -60,6 +82,10 @@ class _CreateFormState extends State<CreateForm> {
     final isPerbaikanWarna = reworkType.contains('perbaikan_warna');
 
     return woId == null ||
+<<<<<<< HEAD
+=======
+        machines.isEmpty ||
+>>>>>>> 4b77f060 (feat: option rework dyeing)
         reworkCategory == null ||
         (isPerbaikan && reworkType.isEmpty) ||
         (isPerbaikanWarna && reworkMethod.isEmpty);
@@ -68,6 +94,11 @@ class _CreateFormState extends State<CreateForm> {
   String? _getValidationMessage() {
     final woId = widget.form?['wo_id'];
 
+<<<<<<< HEAD
+=======
+    final machines = widget.form?['machines'] as List? ?? [];
+
+>>>>>>> 4b77f060 (feat: option rework dyeing)
     final reworkCategory = widget.form?['rework_category'];
 
     final reworkType = widget.form?['rework_type'] as List? ?? [];
@@ -82,6 +113,13 @@ class _CreateFormState extends State<CreateForm> {
       return 'Work Order wajib dipilih.';
     }
 
+<<<<<<< HEAD
+=======
+    if (machines.isEmpty) {
+      return 'Minimal pilih satu mesin.';
+    }
+
+>>>>>>> 4b77f060 (feat: option rework dyeing)
     if (reworkCategory == null || reworkCategory.toString().isEmpty) {
       return 'Kategori Rework wajib dipilih.';
     }
@@ -97,8 +135,11 @@ class _CreateFormState extends State<CreateForm> {
     return null;
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> dae95221 (fix: rework)
+=======
+>>>>>>> 4b77f060 (feat: option rework dyeing)
   @override
   Widget build(BuildContext context) {
     return ListForm(
@@ -115,11 +156,14 @@ class _CreateFormState extends State<CreateForm> {
       isFormIncomplete: _isFormIncomplete,
       handleSubmit: widget.handleSubmit,
       handlePickAttachments: null,
+<<<<<<< HEAD
       onFormChanged: widget.onFormChanged,
 =======
       selectWorkOrder: widget.selectWorkOrder,
       selectMachine: widget.selectMachine,
 >>>>>>> dae95221 (fix: rework)
+=======
+>>>>>>> 4b77f060 (feat: option rework dyeing)
     );
   }
 }

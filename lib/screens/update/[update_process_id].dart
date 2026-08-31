@@ -91,11 +91,17 @@ class UpdateProcess extends StatefulWidget {
   final finishedItemGrb;
   final finishedItemGood;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final finishedItemMaterial;
   final handleSelectReworkCategory;
   final reworkCategoryOption;
 =======
 >>>>>>> 12b70b7f (fix: mulai weaving)
+=======
+  final finishedItemMaterial;
+  final handleSelectReworkCategory;
+  final reworkCategoryOption;
+>>>>>>> 492187ba (fix: rework dyeing)
 
   const UpdateProcess(
       {super.key,
@@ -1152,6 +1158,7 @@ class _UpdateProcessState extends State<UpdateProcess>
     }
   }
 
+<<<<<<< HEAD
   String _getErrorMessage(Object error) {
     final message = error.toString();
     return message.startsWith('Exception: ')
@@ -1159,6 +1166,8 @@ class _UpdateProcessState extends State<UpdateProcess>
         : message;
   }
 
+=======
+>>>>>>> 492187ba (fix: rework dyeing)
   Map<String, dynamic>? get _selectedDyeingReworkCategory {
     final categoryValue = widget.form?['rework_category']?.toString();
 
@@ -1669,6 +1678,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                       ],
                                     ),
                                   ),
+                                if (isReworkDyeing) _buildDyeingReworkForm(),
                                 if (widget.label == 'Packing')
                                   DefaultTabController(
                                     length: (widget.form['items'] ?? []).length,

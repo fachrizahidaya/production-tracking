@@ -47,10 +47,14 @@ class ListForm extends StatefulWidget {
   final finishedItemGrb;
   final isInitializing;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final reworkCategoryOption;
   final onMachineChanged;
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+  final reworkCategoryOption;
+>>>>>>> 492187ba (fix: rework dyeing)
   final handleItemQtyWarning;
 
   const ListForm(
@@ -98,10 +102,14 @@ class ListForm extends StatefulWidget {
       this.finishedItemGrb,
       this.isInitializing,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.reworkCategoryOption,
       this.onMachineChanged,
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+      this.reworkCategoryOption,
+>>>>>>> 492187ba (fix: rework dyeing)
       this.handleItemQtyWarning});
 
   @override
@@ -221,10 +229,14 @@ class _ListFormState extends State<ListForm> {
         finishedItemGrb: widget.finishedItemGrb,
         isInitializing: widget.isInitializing,
 <<<<<<< HEAD
+<<<<<<< HEAD
         reworkCategoryOption: widget.reworkCategoryOption,
         onMachineChanged: widget.onMachineChanged,
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+        reworkCategoryOption: widget.reworkCategoryOption,
+>>>>>>> 492187ba (fix: rework dyeing)
         handleItemQtyWarning: widget.handleItemQtyWarning,
       ),
     );

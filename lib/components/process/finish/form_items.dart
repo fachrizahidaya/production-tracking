@@ -80,10 +80,14 @@ class FormItems extends StatefulWidget {
   final handleSelectMachine;
   final newMachines;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final onMachineChanged;
   final reworkCategoryOption;
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+  final reworkCategoryOption;
+>>>>>>> 492187ba (fix: rework dyeing)
   final handleItemQtyWarning;
 
   const FormItems(
@@ -132,10 +136,14 @@ class FormItems extends StatefulWidget {
       this.handleSelectMachine,
       this.newMachines,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.onMachineChanged,
       this.reworkCategoryOption,
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+      this.reworkCategoryOption,
+>>>>>>> 492187ba (fix: rework dyeing)
       this.handleItemQtyWarning});
 
   @override
@@ -1533,9 +1541,13 @@ class _FormItemsState extends State<FormItems>
                     widget.label != 'Press' &&
                     widget.label != 'Tumbler' &&
 <<<<<<< HEAD
+<<<<<<< HEAD
                     widget.label != 'Long Slitting' &&
 =======
 >>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
+=======
+                    widget.label != 'Long Slitting' &&
+>>>>>>> 492187ba (fix: rework dyeing)
                     widget.label != 'Long Hemming' &&
                     widget.label != 'Cross Cutting' &&
                     widget.label != 'Sewing' &&

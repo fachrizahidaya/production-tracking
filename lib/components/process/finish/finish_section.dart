@@ -52,8 +52,12 @@ class FinishSection extends StatefulWidget {
   final finishedItemGrb;
   final isInitializing;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final reworkCategoryOption;
   final onMachineChanged;
+=======
+  final reworkCategoryOption;
+>>>>>>> 492187ba (fix: rework dyeing)
   final handleItemQtyWarning;
   final onAttachmentChanged;
 =======
@@ -108,11 +112,15 @@ class FinishSection extends StatefulWidget {
       this.finishedItemGrb,
       this.isInitializing,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.reworkCategoryOption,
       this.onMachineChanged,
       this.handleItemQtyWarning,
       this.onAttachmentChanged});
 =======
+=======
+      this.reworkCategoryOption,
+>>>>>>> 492187ba (fix: rework dyeing)
       this.handleItemQtyWarning});
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
@@ -347,10 +355,14 @@ class _FinishSectionState extends State<FinishSection> {
       finishedItemGrb: widget.finishedItemGrb,
       isInitializing: widget.isInitializing,
 <<<<<<< HEAD
+<<<<<<< HEAD
       reworkCategoryOption: widget.reworkCategoryOption,
       onMachineChanged: widget.onMachineChanged,
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+      reworkCategoryOption: widget.reworkCategoryOption,
+>>>>>>> 492187ba (fix: rework dyeing)
       handleItemQtyWarning: widget.handleItemQtyWarning,
     );
   }

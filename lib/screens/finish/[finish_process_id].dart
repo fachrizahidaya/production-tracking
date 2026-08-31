@@ -460,6 +460,9 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 492187ba (fix: rework dyeing)
   Future<void> _handleFetchReworkCategory() async {
     if (widget.label != 'Dyeing') return;
 
@@ -482,8 +485,11 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     }
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> e28148e9 (fix:)
+=======
+>>>>>>> 492187ba (fix: rework dyeing)
   void _setNumberControllerText(
     TextEditingController controller,
     dynamic value,
@@ -1667,10 +1673,14 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
                               finishedItemGrb: finishedItemGrb,
                               isInitializing: _isInitializingSorting,
 <<<<<<< HEAD
+<<<<<<< HEAD
                               reworkCategoryOption: reworkCategoryOption,
                               onMachineChanged: () => setState(() {}),
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+                              reworkCategoryOption: reworkCategoryOption,
+>>>>>>> 492187ba (fix: rework dyeing)
                               qtyWarning: _itemWarningValidationMessage,
                               handleItemQtyWarning: (hasWarning) {
                                 if (!mounted) return;

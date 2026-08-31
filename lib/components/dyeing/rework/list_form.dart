@@ -107,6 +107,7 @@ class _ListFormState extends State<ListForm> {
                         )),
                   ),
 <<<<<<< HEAD
+<<<<<<< HEAD
               ].separatedBy(CustomTheme().hGap('xl'))),
           if (widget.form?['wo_id'] != null) _buildSemiFinishedProducts(),
           if (widget.form?['wo_id'] != null)
@@ -122,8 +123,15 @@ class _ListFormState extends State<ListForm> {
                         icon: Icons.local_laundry_service_outlined,
                         child: _buildMultiMesin()),
                   ),
+=======
+>>>>>>> 492187ba (fix: rework dyeing)
               ].separatedBy(CustomTheme().hGap('xl'))),
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+          if (widget.form?['wo_id'] != null)
+            TemplateCard(
+                title: 'Mesin',
+                icon: Icons.local_laundry_service_outlined,
+                child: _buildMultiMesin()),
           if (widget.form?['wo_id'] != null)
             TemplateCard(
               title: 'Rework',

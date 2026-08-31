@@ -219,11 +219,16 @@ class _ListFormState extends State<ListForm> {
                       widget.label == 'Long Slitting' ||
                       widget.label == 'Long Hemming' ||
 <<<<<<< HEAD
+<<<<<<< HEAD
                       widget.label == 'Cross Cutting' ||
                       widget.label == 'Sewing')
 =======
                       widget.label == 'Cross Cutting')
 >>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
+=======
+                      widget.label == 'Cross Cutting' ||
+                      widget.label == 'Sewing')
+>>>>>>> cdf6761c (fix: kondisi button create process)
                     _buildMultiMesin()
                   else
                     SelectForm(

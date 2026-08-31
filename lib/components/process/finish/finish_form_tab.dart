@@ -48,6 +48,7 @@ class FinishFormTab extends StatefulWidget {
 <<<<<<< HEAD
   final reworkCategoryOption;
   final onMachineChanged;
+<<<<<<< HEAD
   final handleItemQtyWarning;
   final onAttachmentChanged;
 
@@ -101,6 +102,8 @@ class FinishFormTab extends StatefulWidget {
 =======
   final reworkCategoryOption;
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
   final handleItemQtyWarning;
 
   const FinishFormTab({
@@ -181,6 +184,7 @@ class FinishFormTab extends StatefulWidget {
     this.finishedItemGrb,
     this.isInitializing,
     this.reworkCategoryOption,
+    this.onMachineChanged,
     this.handleItemQtyWarning,
   });
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
@@ -256,9 +260,12 @@ class _FinishFormTabState extends State<FinishFormTab>
 <<<<<<< HEAD
                   reworkCategoryOption: widget.reworkCategoryOption,
                   onMachineChanged: widget.onMachineChanged,
+<<<<<<< HEAD
 =======
                   reworkCategoryOption: widget.reworkCategoryOption,
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
                   handleItemQtyWarning: widget.handleItemQtyWarning,
                   onAttachmentChanged: widget.onAttachmentChanged,
 =======

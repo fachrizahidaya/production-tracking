@@ -55,9 +55,12 @@ class FinishSection extends StatefulWidget {
 <<<<<<< HEAD
   final reworkCategoryOption;
   final onMachineChanged;
+<<<<<<< HEAD
 =======
   final reworkCategoryOption;
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
   final handleItemQtyWarning;
   final onAttachmentChanged;
 =======
@@ -115,12 +118,15 @@ class FinishSection extends StatefulWidget {
 <<<<<<< HEAD
       this.reworkCategoryOption,
       this.onMachineChanged,
+<<<<<<< HEAD
       this.handleItemQtyWarning,
       this.onAttachmentChanged});
 =======
 =======
       this.reworkCategoryOption,
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
       this.handleItemQtyWarning});
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 
@@ -358,11 +364,14 @@ class _FinishSectionState extends State<FinishSection> {
 <<<<<<< HEAD
       reworkCategoryOption: widget.reworkCategoryOption,
       onMachineChanged: widget.onMachineChanged,
+<<<<<<< HEAD
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 =======
       reworkCategoryOption: widget.reworkCategoryOption,
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
       handleItemQtyWarning: widget.handleItemQtyWarning,
     );
   }

@@ -81,6 +81,9 @@ class FormItems extends StatefulWidget {
   final newMachines;
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
   final onMachineChanged;
   final reworkCategoryOption;
 =======
@@ -137,6 +140,9 @@ class FormItems extends StatefulWidget {
       this.newMachines,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
       this.onMachineChanged,
       this.reworkCategoryOption,
 =======
@@ -1655,7 +1661,10 @@ class _FormItemsState extends State<FormItems>
               handleSelectMachine: widget.handleSelectMachine,
               newMachines: widget.newMachines ?? [],
               withAddMachine: false,
+<<<<<<< HEAD
               columns: 2,
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
               onMachineChanged: widget.onMachineChanged,
             ),
           ),

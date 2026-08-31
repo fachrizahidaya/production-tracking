@@ -85,6 +85,14 @@ class _ProcessButtonState extends State<ProcessButton> {
     ].contains(widget.label.toLowerCase());
 >>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
 
+<<<<<<< HEAD
+=======
+    final machines = widget.data?['machines'] ?? widget.form?['machines'] ?? [];
+    final result = widget.isAllMachineDone(machines);
+    final bool isDyeingRework =
+        widget.label == 'Dyeing' && widget.data?['rework'] == true;
+
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
     bool hasDyeingReworkError() {
       if (!isDyeingRework) {
         return false;
@@ -99,6 +107,21 @@ class _ProcessButtonState extends State<ProcessButton> {
           (reworkCategory == 'perbaikan' && reworkType.isEmpty) ||
           (reworkType.contains('perbaikan_warna') && reworkMethod.isEmpty);
     }
+<<<<<<< HEAD
+=======
+
+    bool hasMachineError() {
+      if (!isNeedMachineValidation) {
+        return false;
+      }
+
+      if (isDyeingRework) {
+        return machines.isNotEmpty && !result;
+      }
+
+      return !result;
+    }
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
 
     double parseSafeWeight(dynamic value) {
       if (value == null) return 0;
@@ -182,6 +205,8 @@ class _ProcessButtonState extends State<ProcessButton> {
     final bool isDisabled = hasBasicError ||
         hasWeightItemError ||
         hasQtyItemError ||
+        hasDyeingReworkError() ||
+        hasMachineError() ||
         widget.hasItemQtyWarning == true;
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 

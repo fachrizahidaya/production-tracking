@@ -1676,11 +1676,14 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
 <<<<<<< HEAD
                               reworkCategoryOption: reworkCategoryOption,
                               onMachineChanged: () => setState(() {}),
+<<<<<<< HEAD
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 =======
                               reworkCategoryOption: reworkCategoryOption,
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> a5bfa759 (fix: kondisi button finish process)
                               qtyWarning: _itemWarningValidationMessage,
                               handleItemQtyWarning: (hasWarning) {
                                 if (!mounted) return;

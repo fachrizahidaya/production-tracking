@@ -16,8 +16,11 @@ class DyeingDetail extends StatefulWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> 1fbefda7 (fix: rework dyeing)
   const DyeingDetail({
     super.key,
     required this.id,
@@ -25,6 +28,7 @@ class DyeingDetail extends StatefulWidget {
     this.canDelete,
     this.canUpdate,
   });
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
 =======
@@ -52,6 +56,8 @@ class DyeingDetail extends StatefulWidget {
 =======
       this.canUpdate});
 >>>>>>> b7f652f8 (feat: multi mesin dyeing - long slitting)
+=======
+>>>>>>> 1fbefda7 (fix: rework dyeing)
 
   @override
   State<DyeingDetail> createState() => _DyeingDetailState();

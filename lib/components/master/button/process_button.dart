@@ -71,6 +71,7 @@ class _ProcessButtonState extends State<ProcessButton> {
         (widget.weightWarning != null || widget.qtyWarning != null);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     final bool isDyeingRework =
         widget.label == 'Dyeing' && widget.data?['rework'] == true;
 =======
@@ -89,6 +90,8 @@ class _ProcessButtonState extends State<ProcessButton> {
 =======
     final machines = widget.data?['machines'] ?? widget.form?['machines'] ?? [];
     final result = widget.isAllMachineDone(machines);
+=======
+>>>>>>> a52c5bbe (fix: hilangkan cek status mesin saat selesai)
     final bool isDyeingRework =
         widget.label == 'Dyeing' && widget.data?['rework'] == true;
 
@@ -110,6 +113,7 @@ class _ProcessButtonState extends State<ProcessButton> {
 <<<<<<< HEAD
 =======
 
+<<<<<<< HEAD
     bool hasMachineError() {
       if (!isNeedMachineValidation) {
         return false;
@@ -123,6 +127,8 @@ class _ProcessButtonState extends State<ProcessButton> {
     }
 >>>>>>> a5bfa759 (fix: kondisi button finish process)
 
+=======
+>>>>>>> a52c5bbe (fix: hilangkan cek status mesin saat selesai)
     double parseSafeWeight(dynamic value) {
       if (value == null) return 0;
 
@@ -206,7 +212,6 @@ class _ProcessButtonState extends State<ProcessButton> {
         hasWeightItemError ||
         hasQtyItemError ||
         hasDyeingReworkError() ||
-        hasMachineError() ||
         widget.hasItemQtyWarning == true;
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 

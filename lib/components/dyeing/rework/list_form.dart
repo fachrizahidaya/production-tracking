@@ -26,6 +26,7 @@ class ListForm extends StatefulWidget {
   final handleSubmit;
   final handlePickAttachments;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final onFormChanged;
 
   const ListForm(
@@ -56,6 +57,9 @@ class ListForm extends StatefulWidget {
   });
 >>>>>>> dae95221 (fix: rework)
 =======
+=======
+  final onFormChanged;
+>>>>>>> c3460539 (fix: kondisi button rework)
 
   const ListForm(
       {super.key,
@@ -71,6 +75,7 @@ class ListForm extends StatefulWidget {
       this.isFormIncomplete,
       this.handleSubmit,
       this.handlePickAttachments,
+      this.onFormChanged,
       this.attachments});
 >>>>>>> 4b77f060 (feat: option rework dyeing)
 
@@ -275,9 +280,13 @@ class _ListFormState extends State<ListForm> {
                                     .toList();
                               });
 <<<<<<< HEAD
+<<<<<<< HEAD
                               widget.onFormChanged?.call();
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+                              widget.onFormChanged?.call();
+>>>>>>> c3460539 (fix: kondisi button rework)
                             },
                             child: Icon(
                               Icons.close,
@@ -386,9 +395,13 @@ class _ListFormState extends State<ListForm> {
                                   }
                                 });
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 widget.onFormChanged?.call();
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+                                widget.onFormChanged?.call();
+>>>>>>> c3460539 (fix: kondisi button rework)
                               },
                             ),
                             if (typeValue == 'perbaikan_warna' && isSelected)
@@ -447,9 +460,13 @@ class _ListFormState extends State<ListForm> {
                   );
                 });
 <<<<<<< HEAD
+<<<<<<< HEAD
                 widget.onFormChanged?.call();
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+                widget.onFormChanged?.call();
+>>>>>>> c3460539 (fix: kondisi button rework)
               },
             );
           }).toList(),

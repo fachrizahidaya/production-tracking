@@ -13,9 +13,13 @@ class CreateForm extends StatefulWidget {
   final selectReworkCategory;
   final reworkCategoryOption;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final onFormChanged;
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+  final onFormChanged;
+>>>>>>> c3460539 (fix: kondisi button rework)
   final id;
   final isLoading;
 
@@ -34,6 +38,9 @@ class CreateForm extends StatefulWidget {
       this.selectReworkCategory,
       this.reworkCategoryOption,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> c3460539 (fix: kondisi button rework)
       this.onFormChanged,
       this.id,
       this.isLoading});
@@ -67,10 +74,13 @@ class _CreateFormState extends State<CreateForm> {
     final woId = widget.form?['wo_id'];
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     final machines = widget.form?['machines'] as List? ?? [];
 
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> c3460539 (fix: kondisi button rework)
     final reworkCategory = widget.form?['rework_category'];
 
     final reworkType = widget.form?['rework_type'] as List? ?? [];
@@ -83,9 +93,12 @@ class _CreateFormState extends State<CreateForm> {
 
     return woId == null ||
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         machines.isEmpty ||
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> c3460539 (fix: kondisi button rework)
         reworkCategory == null ||
         (isPerbaikan && reworkType.isEmpty) ||
         (isPerbaikanWarna && reworkMethod.isEmpty);
@@ -95,10 +108,13 @@ class _CreateFormState extends State<CreateForm> {
     final woId = widget.form?['wo_id'];
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     final machines = widget.form?['machines'] as List? ?? [];
 
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> c3460539 (fix: kondisi button rework)
     final reworkCategory = widget.form?['rework_category'];
 
     final reworkType = widget.form?['rework_type'] as List? ?? [];
@@ -114,12 +130,15 @@ class _CreateFormState extends State<CreateForm> {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     if (machines.isEmpty) {
       return 'Minimal pilih satu mesin.';
     }
 
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> c3460539 (fix: kondisi button rework)
     if (reworkCategory == null || reworkCategory.toString().isEmpty) {
       return 'Kategori Rework wajib dipilih.';
     }
@@ -157,6 +176,7 @@ class _CreateFormState extends State<CreateForm> {
       handleSubmit: widget.handleSubmit,
       handlePickAttachments: null,
 <<<<<<< HEAD
+<<<<<<< HEAD
       onFormChanged: widget.onFormChanged,
 =======
       selectWorkOrder: widget.selectWorkOrder,
@@ -164,6 +184,9 @@ class _CreateFormState extends State<CreateForm> {
 >>>>>>> dae95221 (fix: rework)
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+      onFormChanged: widget.onFormChanged,
+>>>>>>> c3460539 (fix: kondisi button rework)
     );
   }
 }

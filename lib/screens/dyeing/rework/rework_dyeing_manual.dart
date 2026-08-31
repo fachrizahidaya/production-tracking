@@ -457,19 +457,25 @@ class _ReworkDyeingManualState extends State<ReworkDyeingManual> {
   @override
   Widget build(BuildContext context) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     final machines = List<Map<String, dynamic>>.from(
       widget.form?['machines'] ?? [],
     );
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> c3460539 (fix: kondisi button rework)
     final reworkCategory = widget.form?['rework_category'];
     final reworkType = widget.form?['rework_type'] as List? ?? [];
     final reworkMethod = widget.form?['rework_method'] as List? ?? [];
     final isSubmitDisabled = widget.form?['wo_id'] == null ||
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         machines.isEmpty ||
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> c3460539 (fix: kondisi button rework)
         reworkCategory == null ||
         (reworkCategory == 'perbaikan' && reworkType.isEmpty) ||
         (reworkType.contains('perbaikan_warna') && reworkMethod.isEmpty);
@@ -503,9 +509,13 @@ class _ReworkDyeingManualState extends State<ReworkDyeingManual> {
                   handleSelectReworkCategory: _selectReworkCategory,
                   reworkCategoryOption: reworkCategoryOption,
 <<<<<<< HEAD
+<<<<<<< HEAD
                   onFormChanged: () => setState(() {}),
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+                  onFormChanged: () => setState(() {}),
+>>>>>>> c3460539 (fix: kondisi button rework)
                 ),
               ),
             ],

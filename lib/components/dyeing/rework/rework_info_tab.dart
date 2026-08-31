@@ -17,9 +17,13 @@ class ReworkInfoTab extends StatefulWidget {
   final handleSelectReworkCategory;
   final reworkCategoryOption;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final onFormChanged;
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+  final onFormChanged;
+>>>>>>> c3460539 (fix: kondisi button rework)
   final isLoading;
 
   const ReworkInfoTab(
@@ -34,9 +38,13 @@ class ReworkInfoTab extends StatefulWidget {
       this.isLoading,
       this.label,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.onFormChanged,
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+      this.onFormChanged,
+>>>>>>> c3460539 (fix: kondisi button rework)
       this.reworkCategoryOption});
 
   @override
@@ -69,9 +77,13 @@ class _ReworkInfoTabState extends State<ReworkInfoTab> {
                 selectReworkCategory: widget.handleSelectReworkCategory,
                 reworkCategoryOption: widget.reworkCategoryOption,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onFormChanged: widget.onFormChanged,
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+                onFormChanged: widget.onFormChanged,
+>>>>>>> c3460539 (fix: kondisi button rework)
                 id: widget.id,
               ),
               if (widget.form?['wo_id'] != null)

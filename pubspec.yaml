@@ -108,6 +108,7 @@ dependencies:
 <<<<<<< HEAD
   dart_jsonwebtoken: ^2.17.0
 <<<<<<< HEAD
+<<<<<<< HEAD
   connectivity_plus: ^6.0.5
   internet_connection_checker_plus: ^3.1.1
   firebase_core: ^4.1.1
@@ -121,6 +122,10 @@ dependencies:
   connectivity_plus: ^6.0.5
   internet_connection_checker_plus: ^3.1.1
 >>>>>>> 7010052c (chore: install package)
+=======
+  connectivity_plus: ^6.0.5
+  internet_connection_checker_plus: ^3.1.1
+>>>>>>> cce9f873 (chore: package)
 
 dev_dependencies:
   flutter_test:

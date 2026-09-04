@@ -1693,11 +1693,17 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
                                 });
                               },
 <<<<<<< HEAD
+<<<<<<< HEAD
                               onAttachmentChanged: () {
                                 _updateAttachmentStatus();
                               },
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+                              onAttachmentChanged: () {
+                                _updateAttachmentStatus();
+                              },
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
                             ),
                       WorkOrderInfoTab(
                         data: data['work_orders'],
@@ -1732,10 +1738,14 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
             label: widget.label,
             hasItemQtyWarning: _hasItemQtyWarning,
 <<<<<<< HEAD
+<<<<<<< HEAD
             hasPackingGradeAStocks: _hasPackingGradeAStocks,
             hasAttachment: _hasAttachment,
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+            hasAttachment: _hasAttachment,
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
           ),
         ),
       ),

@@ -105,7 +105,9 @@ class FinishFormTab extends StatefulWidget {
 =======
 >>>>>>> a5bfa759 (fix: kondisi button finish process)
   final handleItemQtyWarning;
+  final onAttachmentChanged;
 
+<<<<<<< HEAD
   const FinishFormTab({
     super.key,
     this.form,
@@ -188,6 +190,89 @@ class FinishFormTab extends StatefulWidget {
     this.handleItemQtyWarning,
   });
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+  const FinishFormTab(
+      {super.key,
+      this.form,
+      this.formKey,
+      this.handleSelectMachine,
+      this.id,
+      this.isLoading,
+      this.isMaklon,
+      this.maklon,
+      this.withMaklonOrMachine,
+      this.withNoMaklonOrMachine,
+      this.withOnlyMaklon,
+      this.handleChangeInput,
+      this.handleSelectLengthUnit,
+      this.handleSelectUnit,
+      this.handleSelectWidthUnit,
+      this.allAttachments,
+      this.handlePickAttachments,
+      this.handleSelectQtyUnit,
+      this.handleSelectQtyUnitItem,
+      this.handleSelectQtyUnitDyeing,
+      this.handleSelectWo,
+      this.initialLength,
+      this.initialNotes,
+      this.initialQty,
+      this.initialWeight,
+      this.initialWidth,
+      this.isChanged,
+      this.isFormIncomplete,
+      this.isSubmitting,
+      this.itemGradeOption,
+      this.length,
+      this.note,
+      this.processData,
+      this.processId,
+      this.qty,
+      this.qtyItem,
+      this.weight,
+      this.width,
+      this.withItemGrade,
+      this.withQtyAndWeight,
+      this.label,
+      this.forDyeing,
+      this.data,
+      this.forPacking,
+      this.weightDozen,
+      this.gsm,
+      this.totalWeight,
+      this.validateWeight,
+      this.weightWarning,
+      this.qtyWarning,
+      this.validateQty,
+      this.handleRemainingQtyForGrade,
+      this.handleTotalItemQty,
+      this.onGradeChanged,
+      this.dyeingLotNo,
+      this.forHemming,
+      this.forSewing,
+      this.handleSelectFinishedMaterial,
+      this.weightDefect,
+      this.weightGood,
+      this.woData,
+      this.packingQty,
+      this.combing,
+      this.spraying,
+      this.reworkLongHemming,
+      this.itemTypeOption,
+      this.defects,
+      this.defectQty,
+      this.handleUpdateDefect,
+      this.weightGradeA,
+      this.finishedItem,
+      this.grades,
+      this.dyeingQty,
+      this.finishedItemGood,
+      this.finishedItemGrb,
+      this.isInitializing,
+      this.reworkCategoryOption,
+      this.onMachineChanged,
+      this.handleItemQtyWarning,
+      this.onAttachmentChanged});
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   @override
   State<FinishFormTab> createState() => _FinishFormTabState();
@@ -268,9 +353,12 @@ class _FinishFormTabState extends State<FinishFormTab>
 >>>>>>> a5bfa759 (fix: kondisi button finish process)
                   handleItemQtyWarning: widget.handleItemQtyWarning,
                   onAttachmentChanged: widget.onAttachmentChanged,
+<<<<<<< HEAD
 =======
                   handleItemQtyWarning: widget.handleItemQtyWarning,
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
                 ),
               ],
             ),

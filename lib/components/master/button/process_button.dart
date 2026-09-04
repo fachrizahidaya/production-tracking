@@ -24,11 +24,16 @@ class ProcessButton extends StatefulWidget {
   final label;
   final hasItemQtyWarning;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final attachments;
   final hasAttachment;
   final bool hasPackingGradeAStocks;
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+  final attachments;
+  final hasAttachment;
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   const ProcessButton(
       {super.key,
@@ -50,6 +55,7 @@ class ProcessButton extends StatefulWidget {
       this.isAllMachineDone,
       this.label,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.hasItemQtyWarning = false,
       this.attachments,
       this.hasAttachment,
@@ -57,6 +63,11 @@ class ProcessButton extends StatefulWidget {
 =======
       this.hasItemQtyWarning = false});
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+      this.hasItemQtyWarning = false,
+      this.attachments,
+      this.hasAttachment});
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   @override
   State<ProcessButton> createState() => _ProcessButtonState();
@@ -192,6 +203,9 @@ class _ProcessButtonState extends State<ProcessButton> {
             : false;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
     final bool hasPackingAttachmentError = widget.label == 'Packing' &&
         ((widget.attachments == null) ||
             (widget.attachments is! List) ||
@@ -199,6 +213,7 @@ class _ProcessButtonState extends State<ProcessButton> {
                 .where((e) => e['is_add_button'] != true)
                 .isEmpty);
 
+<<<<<<< HEAD
     final bool isDisabled = hasBasicError ||
         hasWeightItemError ||
         hasQtyItemError ||
@@ -208,10 +223,13 @@ class _ProcessButtonState extends State<ProcessButton> {
             widget.hasItemQtyWarning == true &&
             !widget.hasPackingGradeAStocks);
 =======
+=======
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
     final bool isDisabled = hasBasicError ||
         hasWeightItemError ||
         hasQtyItemError ||
         hasDyeingReworkError() ||
+        hasPackingAttachmentError ||
         widget.hasItemQtyWarning == true;
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 

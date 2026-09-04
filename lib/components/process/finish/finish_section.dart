@@ -63,9 +63,12 @@ class FinishSection extends StatefulWidget {
 >>>>>>> a5bfa759 (fix: kondisi button finish process)
   final handleItemQtyWarning;
   final onAttachmentChanged;
+<<<<<<< HEAD
 =======
   final handleItemQtyWarning;
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   const FinishSection(
       {super.key,
@@ -119,6 +122,7 @@ class FinishSection extends StatefulWidget {
       this.reworkCategoryOption,
       this.onMachineChanged,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.handleItemQtyWarning,
       this.onAttachmentChanged});
 =======
@@ -129,6 +133,10 @@ class FinishSection extends StatefulWidget {
 >>>>>>> a5bfa759 (fix: kondisi button finish process)
       this.handleItemQtyWarning});
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+      this.handleItemQtyWarning,
+      this.onAttachmentChanged});
+>>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   @override
   State<FinishSection> createState() => _FinishSectionState();

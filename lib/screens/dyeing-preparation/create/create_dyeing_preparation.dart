@@ -40,7 +40,11 @@ class CreateDyeingPreparation extends StatelessWidget {
 =======
       items: form['items'] ?? [],
       notes: form['notes']?.toString() ?? '',
+<<<<<<< HEAD
 >>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
+=======
+      attachments: form['attachments'],
+>>>>>>> ac275d71 (fix: attachment for dyeing preparation)
     );
 
     final message =

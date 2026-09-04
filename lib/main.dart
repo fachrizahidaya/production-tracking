@@ -64,6 +64,7 @@ import 'package:textile_tracking/screens/packing/index.dart';
 import 'package:textile_tracking/screens/press-tumbler/index.dart';
 import 'package:textile_tracking/screens/printing/index.dart';
 import 'package:textile_tracking/screens/profile/index.dart';
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
 import 'package:textile_tracking/screens/report/bs-anomaly/bs_list.dart';
 import 'package:textile_tracking/screens/report/anomaly/index.dart';
@@ -74,6 +75,9 @@ import 'package:textile_tracking/screens/report/gsm/gsm_list.dart';
 import 'package:textile_tracking/screens/report/gsm-anomaly/gsm_list.dart';
 import 'package:textile_tracking/screens/report/index.dart';
 import 'package:textile_tracking/screens/report/rework/rework_list.dart';
+=======
+import 'package:textile_tracking/screens/report/index.dart';
+>>>>>>> 33145e82 (fix: dashboard)
 import 'package:textile_tracking/screens/sewing/index.dart';
 import 'package:textile_tracking/screens/shearing/list/index.dart';
 import 'package:textile_tracking/screens/shearing/model/shearing.dart';
@@ -249,6 +253,7 @@ class MyApp extends StatelessWidget {
         '/privacy-policy': (context) => PrivacyPolicy(),
         '/terms-conditions': (context) => TermsConditions(),
         '/report-production': (context) => ReportScreen(),
+<<<<<<< HEAD
         '/dyeing-rework-evaluations': (context) => ReworkList(),
         '/bs-evaluations': (context) => BsList(),
         '/bs-anomalies': (context) => BsAnomalyList(),
@@ -257,6 +262,8 @@ class MyApp extends StatelessWidget {
         '/gsm-evaluations': (context) => GsmList(),
         '/gsm-anomalies': (context) => GsmAnomalyList(),
         '/stock-usage-anomalies': (context) => StockUsageList(),
+=======
+>>>>>>> 33145e82 (fix: dashboard)
       },
     );
   }

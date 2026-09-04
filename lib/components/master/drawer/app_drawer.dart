@@ -45,16 +45,21 @@ class _AppDrawerState extends State<AppDrawer> {
     'Printing',
     'Sorting',
     'Packing',
+<<<<<<< HEAD
     'Laporan Produksi',
     'Evaluasi Rework',
     'Evaluasi BS',
     'Evaluasi GSM',
     'Notifikasi'
+=======
+    'Laporan',
+>>>>>>> 33145e82 (fix: dashboard)
   ];
 
   final List<String> hiddenMenus = [
     'SPK',
     'Proses Produksi',
+<<<<<<< HEAD
 <<<<<<< HEAD
     'Produksi',
     'Pesanan',
@@ -73,6 +78,11 @@ class _AppDrawerState extends State<AppDrawer> {
 >>>>>>> a1ea7df4 (feat: warping)
 =======
 >>>>>>> aaa92328 (feat: persiapan dyeing)
+=======
+    'Produksi',
+    'Pesanan',
+    // 'Laporan',
+>>>>>>> 33145e82 (fix: dashboard)
   ];
 
   List<MenuItem> flattenMenus(List<MenuItem> menus) {
@@ -214,6 +224,7 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                 : item.title == 'Persiapan Dyeing'
                                                                                                     ? Icons.format_color_fill_outlined
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                                                                     : item.title == 'Laporan Produksi'
                                                                                                         ? Icons.file_copy_outlined
                                                                                                         : item.title == 'Evaluasi Rework'
@@ -243,6 +254,11 @@ class _AppDrawerState extends State<AppDrawer> {
 =======
                                                                                                     : Icons.menu,
 >>>>>>> aaa92328 (feat: persiapan dyeing)
+=======
+                                                                                                    : item.title == 'Laporan'
+                                                                                                        ? Icons.file_copy_outlined
+                                                                                                        : Icons.menu,
+>>>>>>> 33145e82 (fix: dashboard)
                           ),
                           onTap: () {
                             Navigator.pop(context);

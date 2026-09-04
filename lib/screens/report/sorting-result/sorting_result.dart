@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
@@ -271,5 +272,15 @@ class _SortingResultCompState extends State<SortingResultComp> {
         ),
       ],
     );
+=======
+import 'package:flutter/material.dart';
+
+class SortingResultList extends StatelessWidget {
+  const SortingResultList({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Placeholder();
+>>>>>>> 5e76ff2c (feat: report)
   }
 }

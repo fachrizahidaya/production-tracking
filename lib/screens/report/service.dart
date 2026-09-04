@@ -1,4 +1,5 @@
 import 'dart:convert';
+<<<<<<< HEAD
 import 'dart:io';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -21,6 +22,14 @@ import 'package:textile_tracking/models/report/spk_list.dart';
 import 'package:textile_tracking/models/report/spk_summary.dart';
 import 'package:textile_tracking/models/report/top_bs.dart';
 import 'package:textile_tracking/models/report/wo_list.dart';
+=======
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:textile_tracking/models/report/production_summary.dart';
+import 'package:http/http.dart' as http;
+import 'package:textile_tracking/models/report/sorting_result.dart';
+>>>>>>> 5e76ff2c (feat: report)
 
 class ReportService {
   final String baseUrl = dotenv.env['API_URL'] ?? '';
@@ -41,16 +50,31 @@ class ReportService {
 
     String? token = prefs.getString('access_token');
 
+<<<<<<< HEAD
     final uri = Uri.parse('$baseUrl/report/production/summary').replace(
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
+=======
+    final uri = Uri.parse(
+      '$baseUrl/report/production/summary',
+    ).replace(
+      queryParameters: {
+        'start_date': startDateString,
+        'end_date': endDateString
+>>>>>>> 5e76ff2c (feat: report)
       },
     );
 
     final response = await http.get(
       uri,
+<<<<<<< HEAD
       headers: {'Authorization': 'Bearer $token'},
+=======
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+>>>>>>> 5e76ff2c (feat: report)
     );
 
     if (response.statusCode == 200) {
@@ -58,6 +82,7 @@ class ReportService {
       return ProductionSummary.fromJson(data);
     }
 
+<<<<<<< HEAD
     throw Exception(
       'Failed to load production summary : '
       '${response.statusCode} ${response.body}',
@@ -72,26 +97,55 @@ class ReportService {
     int perPage = 20,
     String? search,
   }) async {
+=======
+    throw Exception('Failed to load production summary : '
+        '${response.statusCode} ${response.body}');
+  }
+
+  Future<SortingResult> getSortingResult(
+      {DateTime? startDate,
+      DateTime? endDate,
+      String? sort,
+      int page = 1,
+      int perPage = 20,
+      String? search}) async {
+>>>>>>> 5e76ff2c (feat: report)
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     String? token = prefs.getString('access_token');
 
+<<<<<<< HEAD
     final uri = Uri.parse('$baseUrl/report/production/sorting-result').replace(
+=======
+    final uri = Uri.parse(
+      '$baseUrl/report/production/sorting-result',
+    ).replace(
+>>>>>>> 5e76ff2c (feat: report)
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
         'sort': sort,
         'page': page.toString(),
         'per_page': perPage.toString(),
+<<<<<<< HEAD
         'search': search,
+=======
+        'search': search
+>>>>>>> 5e76ff2c (feat: report)
       },
     );
 
     final response = await http.get(
       uri,
+<<<<<<< HEAD
       headers: {'Authorization': 'Bearer $token'},
+=======
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+>>>>>>> 5e76ff2c (feat: report)
     );
 
     if (response.statusCode == 200) {
@@ -99,6 +153,7 @@ class ReportService {
       return SortingResult.fromJson(data);
     }
 
+<<<<<<< HEAD
     throw Exception(
       'Failed to load sorting result : '
       '${response.statusCode} ${response.body}',
@@ -1403,5 +1458,9 @@ class ReportService {
           'semiFinishedProduct',
         ])?.toString() ??
         '-';
+=======
+    throw Exception('Failed to load production summary : '
+        '${response.statusCode} ${response.body}');
+>>>>>>> 5e76ff2c (feat: report)
   }
 }

@@ -59,6 +59,7 @@ class DyeingPreparationDetailList extends StatelessWidget {
 =======
   final processName;
   final processNoKey;
+  final List<Widget> Function(BuildContext)? handleBuildAttachment;
 
   const DyeingPreparationDetailList(
       {super.key,
@@ -69,8 +70,13 @@ class DyeingPreparationDetailList extends StatelessWidget {
       required this.onDelete,
       required this.onEdit,
       this.processName,
+<<<<<<< HEAD
       this.processNoKey});
 >>>>>>> f011fd6f (fix: detail persiapan dyeing)
+=======
+      this.processNoKey,
+      this.handleBuildAttachment});
+>>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +98,7 @@ class DyeingPreparationDetailList extends StatelessWidget {
                 _buildOrderGreigeInfo(context, isTablet),
                 if (isTablet)
                   _buildTabletLayout(context, isLargeTablet)
+<<<<<<< HEAD
 =======
                 _buildTopBar(context, isTablet),
 =======
@@ -101,6 +108,8 @@ class DyeingPreparationDetailList extends StatelessWidget {
                 if (isTablet)
                   _buildTabletLayout(isLargeTablet)
 >>>>>>> 4518d0ce (feat: persiapan dyeing detail)
+=======
+>>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
                 else
                   _buildMobileLayout(),
               ],
@@ -376,10 +385,14 @@ class DyeingPreparationDetailList extends StatelessWidget {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   Widget _buildTabletLayout(BuildContext context, bool isLargeTablet) {
 =======
   Widget _buildTabletLayout(bool isLargeTablet) {
 >>>>>>> 4518d0ce (feat: persiapan dyeing detail)
+=======
+  Widget _buildTabletLayout(BuildContext context, bool isLargeTablet) {
+>>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
     return Padding(
       padding: CustomTheme().padding('card-detail'),
       child: Column(
@@ -414,6 +427,9 @@ class DyeingPreparationDetailList extends StatelessWidget {
               ),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
               if ((data['attachments'] as List? ?? []).isNotEmpty)
                 _buildSectionCard(
                   title: 'Lampiran',

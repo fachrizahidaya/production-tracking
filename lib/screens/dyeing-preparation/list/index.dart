@@ -154,6 +154,7 @@ class _DyeingPreparationScreenState extends State<DyeingPreparationScreen> {
     });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     final service =
         Provider.of<DyeingPreparationService>(context, listen: false);
     await service.fetchPreparationList(context, params);
@@ -166,6 +167,13 @@ class _DyeingPreparationScreenState extends State<DyeingPreparationScreen> {
     List<dynamic> loadData =
         Provider.of<DyeingPreparationService>(context, listen: false).items;
 >>>>>>> aaa92328 (feat: persiapan dyeing)
+=======
+    final service =
+        Provider.of<DyeingPreparationService>(context, listen: false);
+    await service.fetchPreparationList(context, params);
+
+    List<dynamic> loadData = service.items;
+>>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 
     if (loadData.isEmpty) {
       setState(() {
@@ -330,10 +338,14 @@ class _DyeingPreparationScreenState extends State<DyeingPreparationScreen> {
                           context,
                           listen: false);
 <<<<<<< HEAD
+<<<<<<< HEAD
                       await service.fetchPreparationList(context, params);
 =======
                       await service.getDataList(context, params);
 >>>>>>> aaa92328 (feat: persiapan dyeing)
+=======
+                      await service.fetchPreparationList(context, params);
+>>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
                       return service.items;
                     },
                     isLoadMore: _isLoadMore,

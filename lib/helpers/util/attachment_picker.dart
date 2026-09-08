@@ -3,7 +3,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'package:image_picker/image_picker.dart';
+=======
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+>>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/screens/env_config.dart';
@@ -22,6 +26,7 @@ class AttachmentPicker extends StatelessWidget {
     required this.onPreviewImage,
   });
 
+<<<<<<< HEAD
   Future<void> _showSourcePicker(BuildContext context) async {
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
@@ -52,13 +57,22 @@ class AttachmentPicker extends StatelessWidget {
   }
 
   String _remoteUrl(String path) {
+=======
+  String _remoteFileUrl(String path) {
+>>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
     if (path.startsWith('http://') || path.startsWith('https://')) {
       return path;
     }
 
+<<<<<<< HEAD
     final baseUrl = EnvConfig.apiUrl;
     if (path.startsWith('/')) return '$baseUrl$path';
     return '$baseUrl/$path';
+=======
+    final baseUrl = dotenv.env['IMAGE_URL'] ?? '';
+
+    return '$baseUrl$path';
+>>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
   }
 
   @override
@@ -133,7 +147,16 @@ class AttachmentPicker extends StatelessWidget {
             } else if (isNew && filePath != null) {
               preview = Image.file(File(filePath), fit: BoxFit.cover);
             } else if (filePath != null) {
+<<<<<<< HEAD
               preview = Image.network(_remoteUrl(filePath), fit: BoxFit.cover);
+=======
+              preview = Image.network(
+                _remoteFileUrl(filePath),
+                fit: BoxFit.cover,
+                errorBuilder: (context, _, __) =>
+                    const Icon(Icons.broken_image, size: 40),
+              );
+>>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
             } else {
               preview = Icon(Icons.insert_drive_file);
             }
@@ -143,11 +166,16 @@ class AttachmentPicker extends StatelessWidget {
               children: [
                 GestureDetector(
                   onTap: () {
-                    if (['png', 'jpg', 'jpeg', 'gif'].contains(extension) &&
+                    if (['png', 'jpg', 'jpeg', 'gif', 'webp']
+                            .contains(extension) &&
                         filePath != null) {
                       onPreviewImage(
                         isNew,
+<<<<<<< HEAD
                         isNew ? filePath : _remoteUrl(filePath),
+=======
+                        isNew ? filePath : _remoteFileUrl(filePath),
+>>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
                       );
                     }
                   },

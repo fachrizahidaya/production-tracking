@@ -55,10 +55,15 @@ class _FinishShearingProcessState extends State<FinishShearingProcess> {
     'weight': null,
     'notes': '',
 <<<<<<< HEAD
+<<<<<<< HEAD
     'machines': [],
     'attachments': [],
 =======
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+    'machines': [],
+    'attachments': [],
+>>>>>>> 0bd1c847 (fix: selesai warping - shearing)
   };
 
   @override

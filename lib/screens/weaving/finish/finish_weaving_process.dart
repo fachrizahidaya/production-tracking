@@ -56,12 +56,18 @@ class _FinishWeavingProcessState extends State<FinishWeavingProcess> {
     'weight': null,
     'waste': null,
 <<<<<<< HEAD
+<<<<<<< HEAD
     'skip_shearing': '',
     'machines': [],
     'attachments': [],
 =======
     'skip_shearing': ''
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+    'skip_shearing': '',
+    'machines': [],
+    'attachments': [],
+>>>>>>> 0bd1c847 (fix: selesai warping - shearing)
   };
 
   @override

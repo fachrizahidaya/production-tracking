@@ -69,8 +69,15 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
 =======
     'beam_qty': null,
     'section': null,
+<<<<<<< HEAD
     'lengths': [],
 >>>>>>> 4b1b6a58 (fix: finish warping)
+=======
+    'length': null,
+    'weight': null,
+    'broken_yarns': [],
+    'machines': [],
+>>>>>>> 0bd1c847 (fix: selesai warping - shearing)
   };
 
   @override

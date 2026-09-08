@@ -52,11 +52,15 @@ class CreateWarping extends StatelessWidget {
       section:
           !isSingle ? num.tryParse(form['section']?.toString() ?? '') : null,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 9fcd8dc9 (fix: mulai warping - shearing)
       machine_ids: (form['machines'] as List?)
           ?.map((e) => int.tryParse(e['value'].toString()))
           .where((e) => e != null)
           .cast<int>()
           .toList(),
+<<<<<<< HEAD
 =======
     final warping = Warping(
 <<<<<<< HEAD
@@ -73,6 +77,8 @@ class CreateWarping extends StatelessWidget {
 >>>>>>> 5d1f483f (fix: warping, sizing)
 =======
 >>>>>>> 3e1f0d77 (fix: create warping)
+=======
+>>>>>>> 9fcd8dc9 (fix: mulai warping - shearing)
     );
 
     final message = await Provider.of<WarpingService>(context, listen: false)

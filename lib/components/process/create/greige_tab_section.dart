@@ -271,6 +271,7 @@ class _GreigeTabSectionState extends State<GreigeTabSection> {
 =======
 >>>>>>> 3e1f0d77 (fix: create warping)
 
+<<<<<<< HEAD
     if (widget.withOnlyMaklon == true) {
       isDisabled = widget.form?['order_greige_id'] == null;
     } else if (widget.withNoMaklonOrMachine == true) {
@@ -286,6 +287,13 @@ class _GreigeTabSectionState extends State<GreigeTabSection> {
               (yarnQty.isEmpty || warpingValue.isEmpty));
     }
 >>>>>>> a1ea7df4 (feat: warping)
+=======
+    isDisabled = widget.form?['order_greige_id'] == null || machines.isEmpty
+        // ||
+        // yarnQty.isEmpty ||
+        // warpingValue.isEmpty
+        ;
+>>>>>>> 9fcd8dc9 (fix: mulai warping - shearing)
 
     return DefaultTabController(
       length: 2,
@@ -327,6 +335,7 @@ class _GreigeTabSectionState extends State<GreigeTabSection> {
                         data: widget.greigeOrderData,
                         processData: widget.processData,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onFormChanged: () => setState(() {}),
 =======
 >>>>>>> a1ea7df4 (feat: warping)
@@ -356,6 +365,9 @@ class _GreigeTabSectionState extends State<GreigeTabSection> {
                       GreigeFormInfoTab(
                         data: widget.greigeOrderData,
                         processData: widget.processData,
+=======
+                        onFormChanged: () => setState(() {}),
+>>>>>>> 9fcd8dc9 (fix: mulai warping - shearing)
                         id: widget.id,
                         isLoading: widget.firstLoading,
                         label: widget.label,

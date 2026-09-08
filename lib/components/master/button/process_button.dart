@@ -229,7 +229,7 @@ class _ProcessButtonState extends State<ProcessButton> {
         hasWeightItemError ||
         hasQtyItemError ||
         hasDyeingReworkError() ||
-        hasPackingAttachmentError ||
+        // hasPackingAttachmentError ||
         widget.hasItemQtyWarning == true;
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 

@@ -1005,10 +1005,14 @@ class _DyeingPreparationFormSectionState
   @override
   Widget build(BuildContext context) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     final isDisabled = widget.form?['wo_id'] == null || !widget.greigeReady;
 =======
     final isDisabled = widget.form?['wo_id'] == null;
 >>>>>>> aaa92328 (feat: persiapan dyeing)
+=======
+    final isDisabled = widget.form?['wo_id'] == null || !widget.greigeReady;
+>>>>>>> 98c728df (fix: button untuk persiapan dyeing)
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,

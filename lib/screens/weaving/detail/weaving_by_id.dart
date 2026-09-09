@@ -115,8 +115,14 @@ class _WeavingDetailScreenState extends State<WeavingDetailScreen> {
   @override
   void initState() {
     super.initState();
+<<<<<<< HEAD
     _fetchDetail();
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchDetail();
+    });
+>>>>>>> c1043dae (fix: edit warping-shearing)
   }
 
   @override

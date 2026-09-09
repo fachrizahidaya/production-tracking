@@ -283,11 +283,30 @@ class _FinishWarpingProcessManualState
 
 =======
   num? _parseBrokenYarnQty(String value) {
-    final parsed = num.tryParse(value.trim().replaceAll(',', '.'));
+    final parsed = num.tryParse(
+      value.trim().replaceAll('.', '').replaceAll(',', '.'),
+    );
     return parsed != null && parsed > 0 ? parsed : null;
   }
 
+<<<<<<< HEAD
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+  num get _totalBrokenYarnQty {
+    num total = 0;
+
+    for (final controller in _brokenYarnQtyControllers) {
+      total += _parseBrokenYarnQty(controller.text) ?? 0;
+    }
+
+    for (final entry in _customBrokenYarns) {
+      total += _parseBrokenYarnQty(entry.qtyController.text) ?? 0;
+    }
+
+    return total;
+  }
+
+>>>>>>> 48d6ced2 (fix: akumulasi jumlah benang di warping)
   void _syncBrokenYarns() {
     final brokenYarns = <Map<String, dynamic>>[];
 
@@ -1052,9 +1071,12 @@ class _FinishWarpingProcessManualState
                                     onMachineChanged: () => setState(() {}),
                                   ),
                                 ),
-                                _buildBeamWeightSection(),
                                 _buildBrokenYarnSection(),
+<<<<<<< HEAD
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+                                _buildBeamWeightSection(),
+>>>>>>> 48d6ced2 (fix: akumulasi jumlah benang di warping)
                                 AttachmentPicker(
                                   attachments: allAttachments,
                                   onAddAttachment: _pickAttachments,
@@ -1467,6 +1489,16 @@ class _CustomBrokenYarnEntry {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  'Jumlah Benang Putus: ${formatNumber(_totalBrokenYarnQty)}',
+                  style: TextStyle(
+                    fontSize: CustomTheme().fontSize('md'),
+                    fontWeight: CustomTheme().fontWeight('semibold'),
+                  ),
+                ),
+              ),
               Wrap(
                 spacing: spacing,
                 runSpacing: 16,
@@ -1483,6 +1515,7 @@ class _CustomBrokenYarnEntry {
                       isSorting: true,
                       handleChange: (_) {
                         _syncBrokenYarns();
+                        setState(() {});
                       },
                     ),
                   ),
@@ -1514,6 +1547,7 @@ class _CustomBrokenYarnEntry {
                         isSorting: true,
                         handleChange: (_) {
                           _syncBrokenYarns();
+                          setState(() {});
                         },
                       ),
                     ),

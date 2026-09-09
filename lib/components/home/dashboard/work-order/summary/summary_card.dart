@@ -14,12 +14,16 @@ class SummaryCard extends StatefulWidget {
   final filter;
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   final bool isGreige;
 =======
   final isMobile;
 >>>>>>> 033236d4 (fix: UI mobile dashboard)
 =======
 >>>>>>> 6ac3cb90 (fix: filter summary)
+=======
+  final bool isGreige;
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
 
   const SummaryCard(
       {super.key,
@@ -27,6 +31,7 @@ class SummaryCard extends StatefulWidget {
       this.onTap,
       this.isSelected = false,
       this.showProgress,
+<<<<<<< HEAD
 <<<<<<< HEAD
       this.filter,
 <<<<<<< HEAD
@@ -37,6 +42,10 @@ class SummaryCard extends StatefulWidget {
 =======
       this.filter});
 >>>>>>> 6ac3cb90 (fix: filter summary)
+=======
+      this.filter,
+      this.isGreige = false});
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
 
   @override
   State<SummaryCard> createState() => _SummaryCardState();
@@ -59,6 +68,25 @@ class _SummaryCardState extends State<SummaryCard>
     );
   }
 
+<<<<<<< HEAD
+=======
+  void _showWorkOrdersByStatusDialog({
+    required String title,
+    required List<dynamic> woList,
+  }) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return CardDialog(
+          title: title,
+          woList: woList,
+          isGreige: widget.isGreige,
+        );
+      },
+    );
+  }
+
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
   @override
   void dispose() {
     _animationController.dispose();

@@ -484,6 +484,7 @@ class _DashboardState extends State<Dashboard> {
       await callback();
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     } catch (e) {
       if (mounted) {
         debugPrint('Dashboard request failed: $e');
@@ -498,6 +499,10 @@ class _DashboardState extends State<Dashboard> {
       debugPrint(e.toString());
       debugPrintStack(stackTrace: s);
 >>>>>>> 2a570ac7 (fix: dashboard)
+=======
+    } catch (e) {
+      throw (e.toString());
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
     }
   }
 
@@ -533,13 +538,16 @@ class _DashboardState extends State<Dashboard> {
       });
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     } catch (e) {
 =======
 =======
 >>>>>>> 2b8d7653 (fix: user name di appbar)
     } catch (e, s) {
+=======
+    } catch (e) {
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
       debugPrint('Machine Error: $e');
-      debugPrintStack(stackTrace: s);
 
 <<<<<<< HEAD
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
@@ -579,6 +587,9 @@ class _DashboardState extends State<Dashboard> {
       summaryList = [];
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
       greigeSummaryList = [];
     });
 
@@ -605,16 +616,24 @@ class _DashboardState extends State<Dashboard> {
       final service =
           Provider.of<WorkOrderSummaryService>(context, listen: false);
 
+<<<<<<< HEAD
       await service.getDataList(context, summaryParams);
 <<<<<<< HEAD
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
 =======
 >>>>>>> 2a570ac7 (fix: dashboard)
+=======
+      await Future.wait([
+        service.getDataList(context, summaryParams),
+        service.getPreDataList(context, summaryParams),
+      ]);
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
 
       if (!mounted) return;
 
       setState(() {
         summaryList = service.dataList;
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         greigeSummaryList = service.preDataList;
@@ -623,10 +642,12 @@ class _DashboardState extends State<Dashboard> {
 =======
 =======
 >>>>>>> 2a570ac7 (fix: dashboard)
+=======
+        greigeSummaryList = service.preDataList;
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
       });
-    } catch (e, s) {
+    } catch (e) {
       debugPrint('Summary Error: $e');
-      debugPrintStack(stackTrace: s);
 
 <<<<<<< HEAD
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
@@ -638,11 +659,15 @@ class _DashboardState extends State<Dashboard> {
         summaryList = [];
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         greigeSummaryList = [];
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
 =======
 >>>>>>> 2a570ac7 (fix: dashboard)
+=======
+        greigeSummaryList = [];
+>>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
       });
     } finally {
       if (!mounted) return;
@@ -1017,6 +1042,7 @@ class _DashboardState extends State<Dashboard> {
                     WorkOrderStats(data: statsList, isFetching: isStatsLoading),
                     WorkOrderSummary(
                       data: summaryList,
+                      greigeData: greigeSummaryList,
                       handleRefetch: _handleFetchSummary,
                       isFetching: isSummaryLoading,
                       filterWidget: SummaryFilter(

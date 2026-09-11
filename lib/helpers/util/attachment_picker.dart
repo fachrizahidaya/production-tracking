@@ -4,10 +4,14 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:image_picker/image_picker.dart';
 =======
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 >>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
+=======
+import 'package:image_picker/image_picker.dart';
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/screens/env_config.dart';
@@ -27,6 +31,9 @@ class AttachmentPicker extends StatelessWidget {
   });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
   Future<void> _showSourcePicker(BuildContext context) async {
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
@@ -53,6 +60,7 @@ class AttachmentPicker extends StatelessWidget {
 
     if (source != null) {
       await onAddAttachment(source);
+<<<<<<< HEAD
     }
   }
 
@@ -73,6 +81,9 @@ class AttachmentPicker extends StatelessWidget {
 
     return '$baseUrl$path';
 >>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
+=======
+    }
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
   }
 
   @override
@@ -148,6 +159,7 @@ class AttachmentPicker extends StatelessWidget {
               preview = Image.file(File(filePath), fit: BoxFit.cover);
             } else if (filePath != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
               preview = Image.network(_remoteUrl(filePath), fit: BoxFit.cover);
 =======
               preview = Image.network(
@@ -157,6 +169,9 @@ class AttachmentPicker extends StatelessWidget {
                     const Icon(Icons.broken_image, size: 40),
               );
 >>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
+=======
+              preview = Image.network(filePath, fit: BoxFit.cover);
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
             } else {
               preview = Icon(Icons.insert_drive_file);
             }
@@ -166,9 +181,9 @@ class AttachmentPicker extends StatelessWidget {
               children: [
                 GestureDetector(
                   onTap: () {
-                    if (['png', 'jpg', 'jpeg', 'gif', 'webp']
-                            .contains(extension) &&
+                    if (['png', 'jpg', 'jpeg', 'gif'].contains(extension) &&
                         filePath != null) {
+<<<<<<< HEAD
                       onPreviewImage(
                         isNew,
 <<<<<<< HEAD
@@ -177,6 +192,9 @@ class AttachmentPicker extends StatelessWidget {
                         isNew ? filePath : _remoteFileUrl(filePath),
 >>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
                       );
+=======
+                      onPreviewImage(isNew, filePath);
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
                     }
                   },
                   child: Container(

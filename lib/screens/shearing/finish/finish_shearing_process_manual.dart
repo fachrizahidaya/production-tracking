@@ -370,6 +370,7 @@ class _FinishShearingProcessManualState
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   Future<void> _pickAttachments(ImageSource source) async {
     try {
       final image = await ImagePicker().pickImage(source: source);
@@ -378,6 +379,11 @@ class _FinishShearingProcessManualState
     try {
       final image = await ImagePicker().pickImage(source: ImageSource.camera);
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+  Future<void> _pickAttachments(ImageSource source) async {
+    try {
+      final image = await ImagePicker().pickImage(source: source);
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
       if (image == null) return;
 
       final compressedFile = await compressImage(image.path);

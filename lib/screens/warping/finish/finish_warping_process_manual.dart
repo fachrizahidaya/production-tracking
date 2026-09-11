@@ -740,19 +740,27 @@ class _FinishWarpingProcessManualState
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   Future<void> _pickAttachments(ImageSource source) async {
 =======
   Future<void> _pickAttachments() async {
 >>>>>>> 60fd7c04 (fix: selesai warping-shearing)
+=======
+  Future<void> _pickAttachments(ImageSource source) async {
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
     try {
       final picker = ImagePicker();
 
       final XFile? image = await picker.pickImage(
 <<<<<<< HEAD
+<<<<<<< HEAD
         source: source,
 =======
         source: ImageSource.camera,
 >>>>>>> 60fd7c04 (fix: selesai warping-shearing)
+=======
+        source: source,
+>>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
       );
 
       if (image == null) return;

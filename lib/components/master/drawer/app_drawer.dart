@@ -82,7 +82,13 @@ class _AppDrawerState extends State<AppDrawer> {
     'Produksi',
     'Pesanan',
     // 'Laporan',
+<<<<<<< HEAD
 >>>>>>> 33145e82 (fix: dashboard)
+=======
+    'Order Greige',
+    'Anomali Data',
+    'Desain'
+>>>>>>> 8a92a73f (fix: hidden in drawer)
   ];
 
   List<MenuItem> flattenMenus(List<MenuItem> menus) {

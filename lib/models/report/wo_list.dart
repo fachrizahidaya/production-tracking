@@ -32,7 +32,10 @@ class WoList {
 }
 
 class WoListItem {
+<<<<<<< HEAD
   final workOrderId;
+=======
+>>>>>>> a594be33 (feat: report)
   final woNo;
   final spkNo;
   final date;
@@ -49,8 +52,12 @@ class WoListItem {
   final sortingGrades;
 
   WoListItem(
+<<<<<<< HEAD
       {this.workOrderId,
       this.date,
+=======
+      {this.date,
+>>>>>>> a594be33 (feat: report)
       this.gradeAWeight,
       this.gsm,
       this.materialCode,
@@ -67,7 +74,10 @@ class WoListItem {
 
   factory WoListItem.fromJson(Map<String, dynamic> json) {
     return WoListItem(
+<<<<<<< HEAD
         workOrderId: json['wo_id'] ?? '',
+=======
+>>>>>>> a594be33 (feat: report)
         date: json['wo_date'] ?? '',
         gradeAWeight: json['weight_grade_a'] ?? 0,
         gsm: json['total_gsm'] ?? 0,

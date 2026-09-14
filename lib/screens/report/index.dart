@@ -33,15 +33,21 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/production_summary.dart';
 import 'package:textile_tracking/models/report/production_trend.dart';
+import 'package:textile_tracking/models/report/rework_comparison.dart';
 import 'package:textile_tracking/models/report/sorting_result.dart';
+import 'package:textile_tracking/models/report/spk_list.dart';
 import 'package:textile_tracking/models/report/spk_summary.dart';
 import 'package:textile_tracking/models/report/top_bs.dart';
+import 'package:textile_tracking/models/report/wo_list.dart';
 import 'package:textile_tracking/screens/report/service.dart';
+<<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 5e76ff2c (feat: report)
 =======
 import 'package:textile_tracking/screens/report/sorting-result/sorting_result.dart';
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+>>>>>>> a594be33 (feat: report)
 
 class ReportScreen extends StatefulWidget {
   const ReportScreen({super.key});
@@ -168,11 +174,18 @@ class _ReportScreenState extends State<ReportScreen> {
   TopBs? topBs;
   SpkSummary? spkSummary;
   ProductionTrend? productionTrend;
+  ReworkComparison? reworkComparison;
+  WoList? woList;
+  SpkList? spkList;
   bool isLoading = false;
   final ScrollController _sortingScrollController = ScrollController();
   final ScrollController _topBsScrollController = ScrollController();
   final TextEditingController _sortingSearchController =
       TextEditingController();
+  final ScrollController _woScrollController = ScrollController();
+  final ScrollController _spkScrollController = ScrollController();
+  final TextEditingController _woSearchController = TextEditingController();
+  final TextEditingController _spkSearchController = TextEditingController();
 
   final DateTime now = DateTime.now();
 
@@ -203,20 +216,60 @@ class _ReportScreenState extends State<ReportScreen> {
     1,
   );
   late DateTime productionTrendEndDate = DateTime(now.year, now.month, now.day);
+  late DateTime reworkComparisonStartDate = DateTime(
+    now.year,
+    now.month,
+    1,
+  );
+  late DateTime reworkComparisonEndDate =
+      DateTime(now.year, now.month, now.day);
+  late DateTime woListStartDate = DateTime(
+    now.year,
+    now.month,
+    1,
+  );
+  late DateTime woListEndDate = DateTime(now.year, now.month, now.day);
+  late DateTime spkListStartDate = DateTime(
+    now.year,
+    now.month,
+    1,
+  );
+  late DateTime spkListEndDate = DateTime(now.year, now.month, now.day);
   Timer? _sortingSearchDebounce;
+  Timer? _woSearchDebounce;
+  Timer? _spkSearchDebounce;
 
   final List<SortingResultItem> _sortingItems = [];
   final List<TopBsItem> _topBsItems = [];
+  final List<ReworkComparisonItem> _reworkComparisonItems = [];
+  final List<WoListItem> _woItems = [];
+  final List<SpkListItem> _spkItems = [];
 
   int _sortingPage = 1;
   bool _sortingLoading = false;
   bool _sortingLoadingMore = false;
-  bool _topBsLoading = false;
-  bool productionTrendLoading = false;
   bool _sortingHasMore = false;
   String sortingSort = 'wo_date';
   String sortingSearch = '';
+<<<<<<< HEAD
 >>>>>>> 5e76ff2c (feat: report)
+=======
+  bool _topBsLoading = false;
+  bool productionTrendLoading = false;
+  bool _reworkComparisonLoading = false;
+  int _woPage = 1;
+  bool _woLoading = false;
+  bool _woLoadingMore = false;
+  bool _woHasMore = false;
+  String woSort = 'wo_date';
+  String woSearch = '';
+  int _spkPage = 1;
+  bool _spkLoading = false;
+  bool _spkLoadingMore = false;
+  bool _spkHasMore = false;
+  String spkSort = 'wo_date';
+  String spkSearch = '';
+>>>>>>> a594be33 (feat: report)
 
   num productionTrendGradeA = 0;
   num productionTrendGradeB = 0;
@@ -231,6 +284,9 @@ class _ReportScreenState extends State<ReportScreen> {
     sortingEndDate = endDate;
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a594be33 (feat: report)
     woListStartDate = startDate;
     woListEndDate = endDate;
 
@@ -265,11 +321,16 @@ class _ReportScreenState extends State<ReportScreen> {
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
     _sortingScrollController.addListener(_onSortingScroll);
     _topBsScrollController.addListener(_onTopBsScroll);
+    _woScrollController.addListener(_onWoScroll);
+    _spkScrollController.addListener(_onSpkScroll);
     _loadProductionSummary();
     _loadSortingResult();
     _loadTopBs();
     _loadSpkSummary();
     _loadProductionTrend();
+    _loadReworkComparison();
+    _loadWoList();
+    _loadSpkList();
   }
 
   void _onSortingScroll() {
@@ -285,6 +346,26 @@ class _ReportScreenState extends State<ReportScreen> {
 
   void _onTopBsScroll() {
     if (!_sortingScrollController.hasClients) return;
+  }
+
+  void _onWoScroll() {
+    if (!_woScrollController.hasClients) return;
+
+    final position = _woScrollController.position;
+
+    if (position.pixels >= position.maxScrollExtent - 100) {
+      _loadMoreWoList();
+    }
+  }
+
+  void _onSpkScroll() {
+    if (!_spkScrollController.hasClients) return;
+
+    final position = _spkScrollController.position;
+
+    if (position.pixels >= position.maxScrollExtent - 100) {
+      _loadMoreSpkList();
+    }
   }
 
   void _onSortingSearchChanged(String value) {
@@ -306,6 +387,7 @@ class _ReportScreenState extends State<ReportScreen> {
     );
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
   void _onWoSearchChanged(String value) {
@@ -348,14 +430,44 @@ class _ReportScreenState extends State<ReportScreen> {
 =======
   void _clearSortingSearch() async {
     _sortingSearchDebounce?.cancel();
+=======
+  void _onWoSearchChanged(String value) {
+    _woSearchDebounce?.cancel();
+>>>>>>> a594be33 (feat: report)
 
-    _sortingSearchController.clear();
+    _woSearchDebounce = Timer(
+      const Duration(milliseconds: 500),
+      () async {
+        final search = value.trim();
 
-    setState(() {
-      sortingSearch = '';
-    });
+        if (search == woSearch) {
+          return;
+        }
 
-    await _loadSortingResult();
+        woSearch = search;
+
+        await _loadWoList();
+      },
+    );
+  }
+
+  void _onSpkSearchChanged(String value) {
+    _spkSearchDebounce?.cancel();
+
+    _spkSearchDebounce = Timer(
+      const Duration(milliseconds: 500),
+      () async {
+        final search = value.trim();
+
+        if (search == spkSearch) {
+          return;
+        }
+
+        spkSearch = search;
+
+        await _loadSpkList();
+      },
+    );
   }
 
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
@@ -406,6 +518,102 @@ class _ReportScreenState extends State<ReportScreen> {
       );
     }
 >>>>>>> 5e76ff2c (feat: report)
+  }
+
+  Future<void> _loadMoreWoList() async {
+    if (_woLoading || _woLoadingMore || !_woHasMore) {
+      return;
+    }
+
+    setState(() {
+      _woLoadingMore = true;
+    });
+
+    try {
+      final nextPage = _woPage + 1;
+
+      final result = await _reportService.getWoList(
+          startDate: woListStartDate,
+          endDate: woListEndDate,
+          page: nextPage,
+          perPage: 20,
+          sort: woSort,
+          search: woSearch);
+
+      if (!mounted) return;
+
+      setState(() {
+        _woItems.addAll(result.data);
+
+        _woPage = result.currentPage;
+
+        _woHasMore = result.currentPage < result.lastPage;
+
+        _woLoadingMore = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _woLoadingMore = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Gagal mengambil data berikutnya: $e',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _loadMoreSpkList() async {
+    if (_spkLoading || _spkLoadingMore || !_spkHasMore) {
+      return;
+    }
+
+    setState(() {
+      _spkLoadingMore = true;
+    });
+
+    try {
+      final nextPage = _spkPage + 1;
+
+      final result = await _reportService.getSpkList(
+          startDate: spkSummaryStartDate,
+          endDate: spkSummaryEndDate,
+          page: nextPage,
+          perPage: 20,
+          sort: spkSort,
+          search: spkSearch);
+
+      if (!mounted) return;
+
+      setState(() {
+        _spkItems.addAll(result.data);
+
+        _spkPage = result.currentPage;
+
+        _spkHasMore = result.currentPage < result.lastPage;
+
+        _spkLoadingMore = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _spkLoadingMore = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Gagal mengambil data berikutnya: $e',
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> _loadProductionSummary() async {
@@ -602,6 +810,9 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a594be33 (feat: report)
   Future<void> _loadReworkComparison() async {
     if (_reworkComparisonLoading) return;
 
@@ -641,7 +852,12 @@ class _ReportScreenState extends State<ReportScreen> {
 
     setState(() {
       _woLoading = true;
+<<<<<<< HEAD
 
+=======
+      _woPage = 1;
+      _woHasMore = true;
+>>>>>>> a594be33 (feat: report)
       _woItems.clear();
     });
 
@@ -650,7 +866,11 @@ class _ReportScreenState extends State<ReportScreen> {
           startDate: woListStartDate,
           endDate: woListEndDate,
           page: 1,
+<<<<<<< HEAD
           perPage: 10,
+=======
+          perPage: 20,
+>>>>>>> a594be33 (feat: report)
           sort: woSort,
           search: woSearch);
 
@@ -659,7 +879,12 @@ class _ReportScreenState extends State<ReportScreen> {
       setState(() {
         woList = result;
         _woItems.addAll(result.data);
+<<<<<<< HEAD
 
+=======
+        _woPage = result.currentPage;
+        _woHasMore = result.currentPage < result.lastPage;
+>>>>>>> a594be33 (feat: report)
         _woLoading = false;
       });
     } catch (e) {
@@ -679,7 +904,12 @@ class _ReportScreenState extends State<ReportScreen> {
 
     setState(() {
       _spkLoading = true;
+<<<<<<< HEAD
 
+=======
+      _spkPage = 1;
+      _spkHasMore = true;
+>>>>>>> a594be33 (feat: report)
       _spkItems.clear();
     });
 
@@ -688,7 +918,11 @@ class _ReportScreenState extends State<ReportScreen> {
           startDate: spkSummaryStartDate,
           endDate: spkSummaryEndDate,
           page: 1,
+<<<<<<< HEAD
           perPage: 10,
+=======
+          perPage: 20,
+>>>>>>> a594be33 (feat: report)
           search: spkSearch);
 
       if (!mounted) return;
@@ -696,7 +930,12 @@ class _ReportScreenState extends State<ReportScreen> {
       setState(() {
         spkList = result;
         _spkItems.addAll(result.data);
+<<<<<<< HEAD
 
+=======
+        _spkPage = result.currentPage;
+        _spkHasMore = result.currentPage < result.lastPage;
+>>>>>>> a594be33 (feat: report)
         _spkLoading = false;
       });
     } catch (e) {
@@ -711,10 +950,13 @@ class _ReportScreenState extends State<ReportScreen> {
     }
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 5e76ff2c (feat: report)
 =======
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+>>>>>>> a594be33 (feat: report)
   Future<void> _showSortingFilter() async {
     DateTime? tempStartDate = sortingStartDate ?? startDate;
     DateTime? tempEndDate = sortingEndDate ?? endDate;
@@ -951,6 +1193,9 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a594be33 (feat: report)
   Future<void> _showWoFilter() async {
     DateTime? tempStartDate = woListStartDate ?? startDate;
     DateTime? tempEndDate = woListEndDate ?? endDate;
@@ -1123,6 +1368,7 @@ class _ReportScreenState extends State<ReportScreen> {
     await _loadWoList();
   }
 
+<<<<<<< HEAD
   void _showReportWidgetSettings() {
     const widgets = {
       // 'sortingDetail': 'Ringkasan Produksi',
@@ -1186,10 +1432,13 @@ class _ReportScreenState extends State<ReportScreen> {
 
 =======
 >>>>>>> 5e76ff2c (feat: report)
+=======
+>>>>>>> a594be33 (feat: report)
   @override
   void dispose() {
     super.dispose();
     _sortingScrollController.dispose();
+<<<<<<< HEAD
 <<<<<<< HEAD
     _woScrollController.dispose();
     _spkScrollController.dispose();
@@ -1200,9 +1449,20 @@ class _ReportScreenState extends State<ReportScreen> {
     _woSearchDebounce?.cancel();
     _spkSearchDebounce?.cancel();
 =======
+=======
+    _woScrollController.dispose();
+    _spkScrollController.dispose();
+>>>>>>> a594be33 (feat: report)
     _sortingSearchController.dispose();
+    _woSearchController.dispose();
+    _spkSearchController.dispose();
     _sortingSearchDebounce?.cancel();
+<<<<<<< HEAD
 >>>>>>> 5e76ff2c (feat: report)
+=======
+    _woSearchDebounce?.cancel();
+    _spkSearchDebounce?.cancel();
+>>>>>>> a594be33 (feat: report)
   }
 
   @override
@@ -1237,27 +1497,21 @@ class _ReportScreenState extends State<ReportScreen> {
             if (_reportWidgets['normalRework'] == true) _buildNormalAndRework(),
 =======
             _buildSortingDetail(),
-//             SortingResultComp(
-// formatNumber: formatNumber,
-// items: _sortingItems,
-// loading: ,
-// loadingMore: ,
-// onClearSearch: ,
-// onSearchChaged: ,
-// scrollController: ,
-// search: ,
-// searchController: ,
-// showFilter: ,
-            // ),
             _buildSortingResult(),
 <<<<<<< HEAD
             _buildTopBS()
 >>>>>>> 5e76ff2c (feat: report)
 =======
             _buildTopBS(),
+            _buildWoList(),
             _buildSpkSummary(),
+<<<<<<< HEAD
             _buildProductionTrend()
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+            _buildProductionTrend(),
+            _buildNormalAndRework(),
+>>>>>>> a594be33 (feat: report)
           ],
         ),
       )),
@@ -1285,14 +1539,20 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a594be33 (feat: report)
   String _getDateRangeReworkComparisonText() {
     return '${_formatDate(reworkComparisonStartDate)} - ${_formatDate(reworkComparisonEndDate)}';
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 5e76ff2c (feat: report)
 =======
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+>>>>>>> a594be33 (feat: report)
   String _formatDate(DateTime date) {
     const months = [
       'Jan',
@@ -1354,25 +1614,6 @@ class _ReportScreenState extends State<ReportScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Row(
-              //   children: [
-              //     Expanded(
-              //       child: InkWell(
-              //         onTap: () async {},
-              //         child: Container(
-              //           decoration: CustomTheme().cardTheme(),
-              //           child: Padding(
-              //             padding: EdgeInsets.all(12),
-              //             child: Text('Cari...'),
-              //           ),
-              //         ),
-              //       ),
-              //     )
-              //   ],
-              // ),
-              // SizedBox(
-              //   height: 8,
-              // ),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1409,24 +1650,6 @@ class _ReportScreenState extends State<ReportScreen> {
                   SizedBox(
                     width: 8,
                   ),
-                  // Expanded(
-                  //   child: InkWell(
-                  //     onTap: () async {},
-                  //     child: Container(
-                  //       decoration: CustomTheme().cardTheme(),
-                  //       child: Padding(
-                  //         padding: EdgeInsets.all(12),
-                  //         child: Icon(
-                  //           Icons.tune_outlined,
-                  //           size: 18,
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
-                  // SizedBox(
-                  //   width: 8,
-                  // ),
                   Expanded(
                     child: InkWell(
                       onTap: () async {},
@@ -2092,7 +2315,9 @@ class _ReportScreenState extends State<ReportScreen> {
                   height: 8,
                 ),
                 SizedBox(
-                  height: 500,
+                  height: _sortingLoading || _sortingItems.isEmpty
+                      ? 120
+                      : (_sortingItems.length.clamp(1, 3).toDouble() * 106) + 6,
                   child: _sortingLoading
                       ? Center(
                           child: CircularProgressIndicator(),
@@ -2184,62 +2409,6 @@ class _ReportScreenState extends State<ReportScreen> {
                 'Selisih',
                 item.diff,
               ),
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //   children: [
-              //     Column(
-              //       crossAxisAlignment: CrossAxisAlignment.start,
-              //       children: [
-              //         Text('Total Qty'),
-              //         Row(
-              //           children: [
-              //             Text(formatNumber(item.totalQty)),
-              //             SizedBox(
-              //               width: 2,
-              //             ),
-              //             Text('PCS'),
-              //           ],
-              //         ),
-              //       ],
-              //     ),
-              //     SizedBox(
-              //       width: 12,
-              //     ),
-              //     Column(
-              //       crossAxisAlignment: CrossAxisAlignment.start,
-              //       children: [
-              //         Text('Qty WO'),
-              //         Row(
-              //           children: [
-              //             Text(formatNumber(item.woQty)),
-              //             SizedBox(
-              //               width: 2,
-              //             ),
-              //             Text('PCS'),
-              //           ],
-              //         ),
-              //       ],
-              //     ),
-              //     SizedBox(
-              //       width: 12,
-              //     ),
-              //     Column(
-              //       crossAxisAlignment: CrossAxisAlignment.start,
-              //       children: [
-              //         Text('Selisih'),
-              //         Row(
-              //           children: [
-              //             Text(formatNumber(item.diff)),
-              //             SizedBox(
-              //               width: 2,
-              //             ),
-              //             Text('PCS'),
-              //           ],
-              //         ),
-              //       ],
-              //     ),
-              //   ],
-              // ),
             ],
           ),
         ),
@@ -2478,6 +2647,221 @@ class _ReportScreenState extends State<ReportScreen> {
     );
   }
 
+  Widget _buildWoListCard(WoListItem item) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(0, 0, 0, 12),
+      child: Container(
+        decoration: CustomTheme().cardTheme(),
+        child: Padding(
+          padding: EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    item.woNo,
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 6,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Tanggal'),
+                  Row(
+                    children: [
+                      Text(
+                        _formatDate(DateTime.parse(item.date)),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 6,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Status'),
+                  Row(
+                    children: [
+                      Text(
+                        (item.status),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 6,
+              ),
+              _buildSortingRow(
+                'Qty WO',
+                item.woQty,
+              ),
+              SizedBox(height: 6),
+              _buildSortingRow(
+                'Total Sortir',
+                item.sortingQty,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Total Packing',
+                item.packingQty,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Berat 1 Lusin',
+                item.weightPerDozen,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Gramasi',
+                item.gsm,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Berat Grade A',
+                item.gradeAWeight,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Total Berat',
+                item.weight,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSpkListCard(SpkListItem item) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(0, 0, 0, 12),
+      child: Container(
+        decoration: CustomTheme().cardTheme(),
+        child: Padding(
+          padding: EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    item.spkNo,
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 6,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Tanggal'),
+                  Row(
+                    children: [
+                      Text(
+                        _formatDate(DateTime.parse(item.date)),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 6,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Status'),
+                  Row(
+                    children: [
+                      Text(
+                        (item.status),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 6,
+              ),
+              _buildSortingRow(
+                'Qty WO',
+                item.woQty,
+              ),
+              SizedBox(height: 6),
+              _buildSortingRow(
+                'Total Sortir',
+                item.sortingQty,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Total Packing',
+                item.packingQty,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Berat 1 Lusin',
+                item.dozenWeight,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Berat Grade A',
+                item.gradeAWeight,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              _buildSortingRow(
+                'Total Berat',
+                item.weight,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildSortingRow(
     String title,
     num value,
@@ -2558,7 +2942,9 @@ class _ReportScreenState extends State<ReportScreen> {
                   height: 8,
                 ),
                 SizedBox(
-                  height: 500,
+                  height: _topBsLoading || _topBsItems.isEmpty
+                      ? 120
+                      : (_topBsItems.length.clamp(1, 3).toDouble() * 106) + 6,
                   child: _topBsLoading
                       ? Center(
                           child: CircularProgressIndicator(),
@@ -2623,7 +3009,10 @@ class _ReportScreenState extends State<ReportScreen> {
                             spkSummaryEndDate = picked.end;
                           });
 
-                          await _loadSpkSummary();
+                          await Future.wait([
+                            _loadSpkSummary(),
+                            _loadSpkList(),
+                          ]);
                         }
                       },
                       child: Container(
@@ -2863,6 +3252,7 @@ class _ReportScreenState extends State<ReportScreen> {
             ],
           ),
         ),
+        _buildSpkList(),
       ],
     );
   }
@@ -3070,23 +3460,23 @@ class _ReportScreenState extends State<ReportScreen> {
                             firstDate: new DateTime(2019),
                             lastDate: new DateTime(2045),
                             initialDateRange: DateTimeRange(
-                                start: productionTrendStartDate,
-                                end: productionTrendEndDate));
+                                start: reworkComparisonStartDate,
+                                end: reworkComparisonEndDate));
 
                         if (picked != null) {
                           setState(() {
-                            productionTrendStartDate = picked.start;
-                            productionTrendEndDate = picked.end;
+                            reworkComparisonStartDate = picked.start;
+                            reworkComparisonEndDate = picked.end;
                           });
 
-                          await _loadProductionTrend();
+                          await _loadReworkComparison();
                         }
                       },
                       child: Container(
                         decoration: CustomTheme().cardTheme(),
                         child: Padding(
                           padding: EdgeInsets.all(12),
-                          child: Text(_getDateRangeProductionTrendText()),
+                          child: Text(_getDateRangeReworkComparisonText()),
                         ),
                       ),
                     ),
@@ -3111,7 +3501,7 @@ class _ReportScreenState extends State<ReportScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Hasil Sortir per Grade',
+                              'WO Normal & Rework',
                               style: TextStyle(
                                   fontSize: 18, fontWeight: FontWeight.bold),
                             ),
@@ -3195,6 +3585,198 @@ class _ReportScreenState extends State<ReportScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildWoList() {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Container(
+          decoration: CustomTheme().cardTheme(),
+          child: Padding(
+            padding: EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Work Order',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(
+                  height: 8,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                        flex: 5,
+                        child: Container(
+                          decoration: CustomTheme().cardTheme(),
+                          child: TextField(
+                              controller: _woSearchController,
+                              textInputAction: TextInputAction.search,
+                              decoration: InputDecoration(
+                                hintText: 'Cari...',
+                                prefixIcon: Icon(Icons.search),
+                                suffixIcon: _woSearchController.text.isNotEmpty
+                                    ? IconButton(
+                                        onPressed: () async {
+                                          _woSearchController.clear();
+                                          setState(() {
+                                            woSearch = '';
+                                          });
+                                          await _loadWoList();
+                                        },
+                                        icon: Icon(Icons.close))
+                                    : null,
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.all(12),
+                              ),
+                              onChanged: _onWoSearchChanged),
+                        )),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Expanded(
+                      child: InkWell(
+                        onTap: _showWoFilter,
+                        child: Container(
+                          decoration: CustomTheme().cardTheme(),
+                          child: Padding(
+                            padding: EdgeInsets.all(12),
+                            child: Icon(
+                              Icons.tune_outlined,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 8,
+                ),
+                SizedBox(
+                  height: 500,
+                  child: _woLoading
+                      ? Center(
+                          child: CircularProgressIndicator(),
+                        )
+                      : _woItems.isEmpty
+                          ? NoData()
+                          : ListView.builder(
+                              controller: _woScrollController,
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount:
+                                  _woItems.length + (_woLoadingMore ? 1 : 0),
+                              padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
+                              itemBuilder: (context, index) {
+                                if (index >= _woItems.length) {
+                                  return const Padding(
+                                    padding: EdgeInsets.all(16),
+                                    child: Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                                  );
+                                }
+
+                                final item = _woItems[index];
+
+                                return _buildWoListCard(item);
+                              },
+                            ),
+                )
+              ],
+            ),
+          )),
+    );
+  }
+
+  Widget _buildSpkList() {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 6, 16, 8),
+      child: Container(
+          decoration: CustomTheme().cardTheme(),
+          child: Padding(
+            padding: EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'SPK',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(
+                  height: 8,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                        flex: 5,
+                        child: Container(
+                          decoration: CustomTheme().cardTheme(),
+                          child: TextField(
+                              controller: _spkSearchController,
+                              textInputAction: TextInputAction.search,
+                              decoration: InputDecoration(
+                                hintText: 'Cari...',
+                                prefixIcon: Icon(Icons.search),
+                                suffixIcon: _spkSearchController.text.isNotEmpty
+                                    ? IconButton(
+                                        onPressed: () async {
+                                          _spkSearchController.clear();
+                                          setState(() {
+                                            spkSearch = '';
+                                          });
+                                          await _loadSpkList();
+                                        },
+                                        icon: Icon(Icons.close))
+                                    : null,
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.all(12),
+                              ),
+                              onChanged: _onSpkSearchChanged),
+                        )),
+                  ],
+                ),
+                SizedBox(
+                  height: 8,
+                ),
+                SizedBox(
+                  height: 500,
+                  child: _spkLoading
+                      ? Center(
+                          child: CircularProgressIndicator(),
+                        )
+                      : _spkItems.isEmpty
+                          ? NoData()
+                          : ListView.builder(
+                              controller: _spkScrollController,
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount:
+                                  _spkItems.length + (_spkLoadingMore ? 1 : 0),
+                              padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
+                              itemBuilder: (context, index) {
+                                if (index >= _spkItems.length) {
+                                  return const Padding(
+                                    padding: EdgeInsets.all(16),
+                                    child: Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                                  );
+                                }
+
+                                final item = _spkItems[index];
+
+                                return _buildSpkListCard(item);
+                              },
+                            ),
+                )
+              ],
+            ),
+          )),
     );
   }
 }

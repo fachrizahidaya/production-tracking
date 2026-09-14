@@ -42,12 +42,19 @@ import 'package:textile_tracking/models/report/wo_list.dart';
 import 'package:textile_tracking/screens/report/service.dart';
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 5e76ff2c (feat: report)
 =======
 import 'package:textile_tracking/screens/report/sorting-result/sorting_result.dart';
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
 =======
 >>>>>>> a594be33 (feat: report)
+=======
+import 'package:textile_tracking/screens/report/sorting-result/sorting_result.dart';
+import 'package:textile_tracking/screens/report/spk-summary/spk_summary.dart';
+import 'package:textile_tracking/screens/report/top-bs/top_bs.dart';
+import 'package:textile_tracking/screens/report/wo-list/wo_list.dart';
+>>>>>>> b4e72c28 (fix: laporan)
 
 class ReportScreen extends StatefulWidget {
   const ReportScreen({super.key});
@@ -2216,10 +2223,14 @@ class _ReportScreenState extends State<ReportScreen> {
 
   Widget _buildSortingResult() {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b4e72c28 (fix: laporan)
     return SortingResultComp(
       formatNumber: formatNumber,
       items: _sortingItems,
       loading: _sortingLoading,
+<<<<<<< HEAD
       searchController: _sortingSearchController,
       scrollController: _sortingScrollController,
       showFilter: _showSortingFilter,
@@ -2237,6 +2248,12 @@ class _ReportScreenState extends State<ReportScreen> {
           ),
         );
       },
+=======
+      loadingMore: _sortingLoadingMore,
+      searchController: _sortingSearchController,
+      scrollController: _sortingScrollController,
+      showFilter: _showSortingFilter,
+>>>>>>> b4e72c28 (fix: laporan)
       onSearchChaged: _onSortingSearchChanged,
       onClearSearch: () async {
         _sortingSearchController.clear();
@@ -2245,6 +2262,7 @@ class _ReportScreenState extends State<ReportScreen> {
         });
         await _loadSortingResult();
       },
+<<<<<<< HEAD
 =======
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -2755,6 +2773,8 @@ class _ReportScreenState extends State<ReportScreen> {
           ),
         ),
       ),
+=======
+>>>>>>> b4e72c28 (fix: laporan)
     );
   }
 
@@ -2816,13 +2836,13 @@ class _ReportScreenState extends State<ReportScreen> {
                 ],
               ),
               SizedBox(
-                height: 6,
+                height: 8,
               ),
               _buildSortingRow(
                 'Qty WO',
                 item.woQty,
               ),
-              SizedBox(height: 6),
+              SizedBox(height: 8),
               _buildSortingRow(
                 'Total Sortir',
                 item.sortingQty,
@@ -2888,95 +2908,33 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Widget _buildTopBS() {
-    return Padding(
-        padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-        child: Container(
-          decoration: CustomTheme().cardTheme(),
-          child: Padding(
-            padding: EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('WO / Lot BS Tertinggi',
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                SizedBox(
-                  height: 8,
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      flex: 5,
-                      child: InkWell(
-                        onTap: () async {
-                          final picked = await showDateRangePicker(
-                              context: context,
-                              firstDate: new DateTime(2019),
-                              lastDate: new DateTime(2045),
-                              initialDateRange: DateTimeRange(
-                                  start: topBsStartDate, end: topBsEndDate));
-
-                          if (picked != null) {
-                            setState(() {
-                              topBsStartDate = picked.start;
-                              topBsEndDate = picked.end;
-                            });
-
-                            await _loadTopBs();
-                          }
-                        },
-                        child: Container(
-                          decoration: CustomTheme().cardTheme(),
-                          child: Padding(
-                            padding: EdgeInsets.all(12),
-                            child: Text(_getDateRangeTopBsText()),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 8,
-                ),
-                SizedBox(
-                  height: _topBsLoading || _topBsItems.isEmpty
-                      ? 120
-                      : (_topBsItems.length.clamp(1, 3).toDouble() * 106) + 6,
-                  child: _topBsLoading
-                      ? Center(
-                          child: CircularProgressIndicator(),
-                        )
-                      : _topBsItems.isEmpty
-                          ? NoData()
-                          : ListView.builder(
-                              controller: _topBsScrollController,
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount: _topBsItems.length,
-                              padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
-                              itemBuilder: (context, index) {
-                                if (index >= _topBsItems.length) {
-                                  return const Padding(
-                                    padding: EdgeInsets.all(16),
-                                    child: Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
-                                  );
-                                }
-
-                                final item = _topBsItems[index];
-
-                                return _buildTopBsCard(item);
-                              },
-                            ),
-                )
-              ],
-            ),
+    return TopBsComp(
+      items: _topBsItems,
+      loading: _topBsLoading,
+      scrollController: _topBsScrollController,
+      dateRangeText: _getDateRangeTopBsText(),
+      formatNumber: formatNumber,
+      onSelectDateRange: () async {
+        final picked = await showDateRangePicker(
+          context: context,
+          firstDate: DateTime(2019),
+          lastDate: DateTime(2045),
+          initialDateRange: DateTimeRange(
+            start: topBsStartDate,
+            end: topBsEndDate,
           ),
-        ));
+        );
+
+        if (picked != null) {
+          setState(() {
+            topBsStartDate = picked.start;
+            topBsEndDate = picked.end;
+          });
+
+          await _loadTopBs();
+        }
+      },
+    );
   }
 
   Widget _buildSpkSummary() {
@@ -3589,107 +3547,23 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Widget _buildWoList() {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-      child: Container(
-          decoration: CustomTheme().cardTheme(),
-          child: Padding(
-            padding: EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Work Order',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(
-                  height: 8,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        flex: 5,
-                        child: Container(
-                          decoration: CustomTheme().cardTheme(),
-                          child: TextField(
-                              controller: _woSearchController,
-                              textInputAction: TextInputAction.search,
-                              decoration: InputDecoration(
-                                hintText: 'Cari...',
-                                prefixIcon: Icon(Icons.search),
-                                suffixIcon: _woSearchController.text.isNotEmpty
-                                    ? IconButton(
-                                        onPressed: () async {
-                                          _woSearchController.clear();
-                                          setState(() {
-                                            woSearch = '';
-                                          });
-                                          await _loadWoList();
-                                        },
-                                        icon: Icon(Icons.close))
-                                    : null,
-                                border: InputBorder.none,
-                                contentPadding: EdgeInsets.all(12),
-                              ),
-                              onChanged: _onWoSearchChanged),
-                        )),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: _showWoFilter,
-                        child: Container(
-                          decoration: CustomTheme().cardTheme(),
-                          child: Padding(
-                            padding: EdgeInsets.all(12),
-                            child: Icon(
-                              Icons.tune_outlined,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 8,
-                ),
-                SizedBox(
-                  height: 500,
-                  child: _woLoading
-                      ? Center(
-                          child: CircularProgressIndicator(),
-                        )
-                      : _woItems.isEmpty
-                          ? NoData()
-                          : ListView.builder(
-                              controller: _woScrollController,
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount:
-                                  _woItems.length + (_woLoadingMore ? 1 : 0),
-                              padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
-                              itemBuilder: (context, index) {
-                                if (index >= _woItems.length) {
-                                  return const Padding(
-                                    padding: EdgeInsets.all(16),
-                                    child: Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
-                                  );
-                                }
-
-                                final item = _woItems[index];
-
-                                return _buildWoListCard(item);
-                              },
-                            ),
-                )
-              ],
-            ),
-          )),
+    return WoListComp(
+      items: _woItems,
+      loading: _woLoading,
+      loadingMore: _woLoadingMore,
+      searchController: _woSearchController,
+      scrollController: _woScrollController,
+      onSearchChanged: _onWoSearchChanged,
+      showFilter: _showWoFilter,
+      formatDate: _formatDate,
+      formatNumber: formatNumber,
+      onClearSearch: () async {
+        _woSearchController.clear();
+        setState(() {
+          woSearch = '';
+        });
+        await _loadWoList();
+      },
     );
   }
 
@@ -3744,7 +3618,9 @@ class _ReportScreenState extends State<ReportScreen> {
                   height: 8,
                 ),
                 SizedBox(
-                  height: 500,
+                  height: _spkLoading || _spkItems.isEmpty
+                      ? 120
+                      : (_spkItems.length.clamp(1, 3).toDouble() * 106) + 6,
                   child: _spkLoading
                       ? Center(
                           child: CircularProgressIndicator(),

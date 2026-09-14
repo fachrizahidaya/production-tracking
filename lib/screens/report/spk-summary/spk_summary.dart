@@ -18,6 +18,7 @@ class SpkSummaryComp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Container(
@@ -59,6 +60,42 @@ class SpkSummaryComp extends StatelessWidget {
           ],
         ),
       ),
+=======
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 5,
+                child: InkWell(
+                  onTap: onSelectDateRange,
+                  child: Container(
+                    decoration: CustomTheme().cardTheme(),
+                    padding: const EdgeInsets.all(12),
+                    child: Text(dateRangeText),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTotalSpkCard(),
+              const SizedBox(height: 12),
+              _buildTotalQuantityCard(),
+              const SizedBox(height: 12),
+              _buildStatusCard(),
+            ],
+          ),
+        ),
+      ],
+>>>>>>> b4e72c28 (fix: laporan)
     );
   }
 
@@ -109,7 +146,10 @@ class SpkSummaryComp extends StatelessWidget {
 
   Widget _buildTotalQuantityCard() {
     return Container(
+<<<<<<< HEAD
       width: double.infinity,
+=======
+>>>>>>> b4e72c28 (fix: laporan)
       decoration: CustomTheme().cardTheme(),
       padding: const EdgeInsets.all(12),
       child: Column(

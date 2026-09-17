@@ -166,6 +166,9 @@ class _CreateFormState extends State<CreateForm> {
       id: widget.id,
       form: widget.form,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 60891fcb (fix: rework dyeing)
       data: widget.data,
       selectWorkOrder: widget.selectWorkOrder,
       selectMachine: widget.selectMachine,

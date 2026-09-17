@@ -115,6 +115,7 @@ class _ListFormState extends State<ListForm> {
 <<<<<<< HEAD
               ].separatedBy(CustomTheme().hGap('xl'))),
           if (widget.form?['wo_id'] != null) _buildSemiFinishedProducts(),
+<<<<<<< HEAD
           if (widget.form?['wo_id'] != null)
             TemplateCard(
                 title: 'Mesin',
@@ -132,6 +133,8 @@ class _ListFormState extends State<ListForm> {
 >>>>>>> 492187ba (fix: rework dyeing)
               ].separatedBy(CustomTheme().hGap('xl'))),
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> 60891fcb (fix: rework dyeing)
           if (widget.form?['wo_id'] != null)
             TemplateCard(
                 title: 'Mesin',
@@ -149,6 +152,9 @@ class _ListFormState extends State<ListForm> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 60891fcb (fix: rework dyeing)
   Widget _buildSemiFinishedProducts() {
     final products = List<Map<String, dynamic>>.from(
       widget.data?['semifinished_products'] ?? [],
@@ -239,8 +245,11 @@ class _ListFormState extends State<ListForm> {
     );
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 4b77f060 (feat: option rework dyeing)
+=======
+>>>>>>> 60891fcb (fix: rework dyeing)
   Widget _buildMultiMesin() {
     final machines = widget.form['machines'] as List? ?? [];
 

@@ -980,12 +980,17 @@ class _SortingSectionState extends State<SortingSection> {
       return 'Total hasil sortir ${totalSorting < referenceQty ? 'kurang' : 'lebih'} '
           '${differencePercent.abs().toStringAsFixed(2)}% '
 <<<<<<< HEAD
+<<<<<<< HEAD
           '(Batas: ${formatNumber(lowerLimit)} – '
           '${formatNumber(upperLimit)})';
 =======
           '(Batas: ${lowerLimit.toStringAsFixed(0)} – '
           '${upperLimit.toStringAsFixed(0)})';
 >>>>>>> a72125bb (fix: warning qty sorting)
+=======
+          '(Batas: ${formatNumber(lowerLimit)} – '
+          '${formatNumber(upperLimit)})';
+>>>>>>> e2334212 (fix: finish proses)
     }
 
     return null;
@@ -1130,8 +1135,6 @@ class _SortingSectionState extends State<SortingSection> {
 */
           _buildGlobalSummary(),
           SizedBox(height: 16),
-          _buildSortingWarning(),
-          SizedBox(height: 16),
           Container(
             height: 50,
             decoration: BoxDecoration(
@@ -1200,6 +1203,7 @@ class _SortingSectionState extends State<SortingSection> {
       ),
       child: Column(
         children: [
+<<<<<<< HEAD
           if (qtyWarning != null) ...[
             _buildQtyWarning(qtyWarning),
             const SizedBox(height: 16),
@@ -1209,6 +1213,10 @@ class _SortingSectionState extends State<SortingSection> {
             child: Column(
               children: [
                 /*
+=======
+          if (qtyWarning != null) _buildQtyWarning(qtyWarning),
+          /*
+>>>>>>> e2334212 (fix: finish proses)
       |--------------------------------------------------------------------------
       | GRADES
       |--------------------------------------------------------------------------
@@ -2306,6 +2314,7 @@ class _SortingSectionState extends State<SortingSection> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   Widget _buildQtyWarning(String warning) {
 =======
   Widget _buildQtyWarning() {
@@ -2371,6 +2380,9 @@ class _SortingSectionState extends State<SortingSection> {
     }
 
 >>>>>>> a72125bb (fix: warning qty sorting)
+=======
+  Widget _buildQtyWarning(String warning) {
+>>>>>>> e2334212 (fix: finish proses)
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),

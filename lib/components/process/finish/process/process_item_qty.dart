@@ -145,12 +145,17 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
       return 'Qty ${inputQty < referenceQty ? 'kurang' : 'lebih'} '
           '${differencePercent.abs().toStringAsFixed(2)}% '
 <<<<<<< HEAD
+<<<<<<< HEAD
           '(Batas: ${formatNumber(lowerLimit)} – '
           '${formatNumber(upperLimit)})';
 =======
           '(Batas: ${lowerLimit.toStringAsFixed(0)} – '
           '${upperLimit.toStringAsFixed(0)})';
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+          '(Batas: ${formatNumber(lowerLimit)} – '
+          '${formatNumber(upperLimit)})';
+>>>>>>> e2334212 (fix: finish proses)
     }
 
     return null;

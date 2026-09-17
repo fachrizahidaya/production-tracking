@@ -57,6 +57,7 @@ class _WoInfoTabState extends State<WoInfoTab> {
                 data: widget.data,
                 withSpk: true,
               ),
+<<<<<<< HEAD
               if (widget.data['packing_grade_a_stocks'] is List &&
                   (widget.data['packing_grade_a_stocks'] as List).isNotEmpty)
                 _buildPackingGradeAStockSection(
@@ -65,6 +66,8 @@ class _WoInfoTabState extends State<WoInfoTab> {
                       .map((stock) => Map<String, dynamic>.from(stock))
                       .toList(),
                 ),
+=======
+>>>>>>> 6e817694 (fix: detail proses untuk ganti warna)
               if (itemChanges.isNotEmpty)
                 TemplateCard(
                   title: 'Ganti Material',
@@ -80,6 +83,7 @@ class _WoInfoTabState extends State<WoInfoTab> {
     );
   }
 
+<<<<<<< HEAD
   Widget _buildPackingGradeAStockSection(
     List<Map<String, dynamic>> stocks,
   ) {
@@ -323,6 +327,8 @@ class _WoInfoTabState extends State<WoInfoTab> {
     );
   }
 
+=======
+>>>>>>> 6e817694 (fix: detail proses untuk ganti warna)
   Widget _buildMaterialChanges(
     List<Map<String, dynamic>> itemChanges,
     bool isTablet,

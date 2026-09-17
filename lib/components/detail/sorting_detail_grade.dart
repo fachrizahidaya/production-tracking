@@ -139,6 +139,15 @@ class SortingDetailGradeList extends StatelessWidget {
     }
 
     final items = groupedItems.values.toList();
+    final hasBsType = items.any(
+      (item) => (item['grades'] as List).any(
+        (grade) =>
+            grade['code'] == 'BS' &&
+            (grade['defects'] as List?)?.isNotEmpty == true,
+      ),
+    );
+    const minHeight = 650.0;
+    const maxHeight = 800.0;
 
     /// semua grade ada tapi items kosong
     if (items.isEmpty) {
@@ -198,6 +207,20 @@ class SortingDetailGradeList extends StatelessWidget {
                         ],
                       ),
                     ),
+<<<<<<< HEAD
+=======
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
+            height: hasBsType ? maxHeight : minHeight,
+            child: TabBarView(
+              children: [
+                for (final item in items)
+                  _buildItemCard(
+                    item,
+>>>>>>> e379a12c (fix: detail process)
                   ),
                   _buildItemCard(item),
                 ].separatedBy(CustomTheme().vGap('xl')),

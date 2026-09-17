@@ -2157,6 +2157,7 @@ Catatan WO
                         text: 'Item ${index + 1}',
 >>>>>>> 12b70b7f (fix: mulai weaving)
                       ),
+<<<<<<< HEAD
                     ),
                   ),
                   buildItem(item),
@@ -2165,6 +2166,31 @@ Catatan WO
             },
           );
         },
+=======
+                    );
+                  },
+                ).toList(),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: isPacking
+                ? 250
+                : widget.label == 'Long Hemming'
+                    ? 250
+                    : isQtyProcess
+                        ? 200
+                        : 150,
+            child: TabBarView(
+              children: items.map((item) {
+                return buildItem(item);
+              }).toList(),
+            ),
+          ),
+        ].separatedBy(
+          CustomTheme().vGap('lg'),
+        ),
+>>>>>>> e379a12c (fix: detail process)
       ),
     );
   }

@@ -46,6 +46,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final name;
   final bool isLoading;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 0a64a43f (fix: dashboard)
   final bool isDashboardSettingsLoading;
   final VoidCallback? onDashboardSettings;
   final VoidCallback? onReportSettings;
@@ -109,6 +112,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 =======
       this.handleFinish,
       this.isLoading = false,
+      this.isDashboardSettingsLoading = false,
       this.onDashboardSettings,
       this.onReportSettings,
       this.showNameWithAvatar = false});
@@ -139,6 +143,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       actions: [
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (isWithNotification)
           _buildNotificationButton(
             tooltip: notificationTooltip,
@@ -153,6 +158,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             count: anomalyNotificationCount,
             onPressed: onAnomalyNotifications,
           ),
+=======
+>>>>>>> 0a64a43f (fix: dashboard)
         if (isDashboardSettingsLoading)
           const Padding(
             padding: EdgeInsets.all(14),
@@ -163,9 +170,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           )
         else if (onDashboardSettings != null)
+<<<<<<< HEAD
 =======
         if (onDashboardSettings != null)
 >>>>>>> da735e0d (feat: widget controller)
+=======
+>>>>>>> 0a64a43f (fix: dashboard)
           IconButton(
             tooltip: 'Atur widget dashboard',
             onPressed: onDashboardSettings,

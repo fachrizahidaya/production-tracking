@@ -26,6 +26,7 @@ import 'package:textile_tracking/screens/auth/user_menu.dart';
 
 class Dashboard extends StatefulWidget {
 <<<<<<< HEAD
+<<<<<<< HEAD
   final bool isMobile;
   final Future<void> Function()? onRefreshReworkNotifications;
 
@@ -44,6 +45,17 @@ class Dashboard extends StatefulWidget {
     this.showActiveMachine = true,
     this.showWorkOrderProcess = true,
 >>>>>>> da735e0d (feat: widget controller)
+=======
+  final bool showProcessSummary;
+  final bool showMachineStatus;
+  final bool showWorkOrderList;
+
+  const Dashboard({
+    super.key,
+    this.showProcessSummary = true,
+    this.showMachineStatus = true,
+    this.showWorkOrderList = true,
+>>>>>>> 0a64a43f (fix: dashboard)
   });
 
   @override
@@ -1078,7 +1090,7 @@ class _DashboardState extends State<Dashboard> {
                   sliver: SliverList(
                       delegate: SliverChildListDelegate([
                     WorkOrderStats(data: statsList, isFetching: isStatsLoading),
-                    if (widget.showWorkOrderSummary)
+                    if (widget.showProcessSummary)
                       WorkOrderSummary(
                         data: summaryList,
                         greigeData: greigeSummaryList,
@@ -1091,6 +1103,7 @@ class _DashboardState extends State<Dashboard> {
                           params: summaryParams,
                         ),
                       ),
+<<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> b69eb184 (fix: UI dashboard)
 =======
@@ -1177,6 +1190,9 @@ class _DashboardState extends State<Dashboard> {
 =======
                     if (widget.showActiveMachine && !shouldHideActiveMachine)
 >>>>>>> da735e0d (feat: widget controller)
+=======
+                    if (widget.showMachineStatus && !shouldHideActiveMachine)
+>>>>>>> 0a64a43f (fix: dashboard)
                       ActiveMachine(
                         data: machineList,
                         available: machineList['available'],
@@ -1185,7 +1201,7 @@ class _DashboardState extends State<Dashboard> {
                         isFetching: isMachineLoading,
                         processNames: menuProcessNames,
                       ),
-                    if (widget.showWorkOrderProcess)
+                    if (widget.showWorkOrderList)
                       WorkOrderProcessScreen(
                         data: _dataList,
                         search: _search,

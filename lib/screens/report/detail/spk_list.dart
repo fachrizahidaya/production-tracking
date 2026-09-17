@@ -7,7 +7,10 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/spk_list.dart';
 import 'package:textile_tracking/screens/report/service.dart';
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/spk/%5Bspk_id%5D.dart';
+=======
+>>>>>>> 2daf84ff (feat: spk)
 
 class SpkListDetailScreen extends StatefulWidget {
   final DateTime startDate;
@@ -311,6 +314,7 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                         ),
                       ),
                     ),
+<<<<<<< HEAD
                     // const SizedBox(height: 20),
                     // const Text(
                     //   'Urutkan Berdasarkan',
@@ -374,6 +378,71 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                     //     ],
                     //   ),
                     // ),
+=======
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Urutkan Berdasarkan',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Colors.grey.shade300,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Column(
+                        children: [
+                          RadioListTile<String>(
+                            value: 'wo_date',
+                            groupValue: tempSort,
+                            title: const Text(
+                              'Tanggal WO',
+                            ),
+                            subtitle: const Text(
+                              'Urutan default',
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                            ),
+                            onChanged: (value) {
+                              if (value == null) return;
+
+                              setModalState(() {
+                                tempSort = value;
+                              });
+                            },
+                          ),
+                          const Divider(
+                            height: 1,
+                          ),
+                          RadioListTile<String>(
+                            value: 'diff_qty_abs',
+                            groupValue: tempSort,
+                            title: const Text(
+                              'Minus Qty Terbanyak',
+                            ),
+                            subtitle: const Text(
+                              'Selisih qty terbesar terlebih dahulu',
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                            ),
+                            onChanged: (value) {
+                              if (value == null) return;
+
+                              setModalState(() {
+                                tempSort = value;
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+>>>>>>> 2daf84ff (feat: spk)
                     const SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
@@ -425,6 +494,7 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
       ),
       backgroundColor: Color(0xFFf9fafc),
       body: SafeArea(
+<<<<<<< HEAD
           child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -432,6 +502,14 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
             color: Colors.white,
             padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Row(
+=======
+          child: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+>>>>>>> 2daf84ff (feat: spk)
               children: [
                 Expanded(
                   flex: 5,
@@ -470,15 +548,22 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                   child: InkWell(
                     onTap: _showFilter,
                     child: Container(
+<<<<<<< HEAD
                       height: 51,
                       decoration: CustomTheme().cardTheme(),
                       padding: EdgeInsets.all(12),
                       child: Icon(Icons.tune_outlined, size: 18),
+=======
+                      decoration: CustomTheme().cardTheme(),
+                      padding: const EdgeInsets.all(12),
+                      child: const Icon(Icons.tune_outlined, size: 18),
+>>>>>>> 2daf84ff (feat: spk)
                     ),
                   ),
                 ),
               ],
             ),
+<<<<<<< HEAD
           ),
           Expanded(
             child: _loading
@@ -494,6 +579,21 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                           physics: AlwaysScrollableScrollPhysics(),
                           itemCount: _items.length + (_loadingMore ? 1 : 0),
                           padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+=======
+            const SizedBox(height: 8),
+            Expanded(
+              child: _loading
+                  ? const Center(
+                      child: CircularProgressIndicator(),
+                    )
+                  : _items.isEmpty
+                      ? NoData()
+                      : ListView.builder(
+                          controller: _scrollController,
+                          physics: AlwaysScrollableScrollPhysics(),
+                          itemCount: _items.length + (_loadingMore ? 1 : 0),
+                          padding: EdgeInsets.fromLTRB(0, 6, 0, 0),
+>>>>>>> 2daf84ff (feat: spk)
                           itemBuilder: (context, index) {
                             if (index >= _items.length) {
                               return const Padding(
@@ -504,6 +604,7 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                               );
                             }
 
+<<<<<<< HEAD
                             return _buildSpkListCard(_items[index],
                                 isFirst: index == 0);
                           },
@@ -511,10 +612,19 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                       ),
           )
         ],
+=======
+                            return _buildSpkListCard(_items[index]);
+                          },
+                        ),
+            )
+          ],
+        ),
+>>>>>>> 2daf84ff (feat: spk)
       )),
     );
   }
 
+<<<<<<< HEAD
   Widget _buildSpkListCard(SpkListItem item, {isFirst = false}) {
     final spkId = item.spkId?.toString() ?? '';
 
@@ -630,11 +740,77 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
               ),
             ),
           ),
+=======
+  Widget _buildSpkListCard(SpkListItem item) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Container(
+        decoration: CustomTheme().cardTheme(),
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    item.spkNo,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                _buildStatusBadge(item.status),
+              ],
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Tanggal',
+              widget.formatDate(DateTime.parse(item.date)),
+              'Qty WO',
+              widget.formatNumber(item.woQty),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Total Sortir',
+              widget.formatNumber(item.sortingQty),
+              'Total Packing',
+              widget.formatNumber(item.packingQty),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Grade A',
+              widget.formatNumber(item.gradeA),
+              'Grade B',
+              widget.formatNumber(item.gradeB),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Grade BS',
+              widget.formatNumber(item.gradeBs),
+              'Berat 1 Lusin',
+              widget.formatNumber(item.dozenWeight),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Berat Grade A',
+              widget.formatNumber(item.gradeAWeight),
+              'Total Berat',
+              widget.formatNumber(item.weight),
+            ),
+            // const SizedBox(height: 14),
+            // _buildTotalWeight(item.weight),
+          ],
+>>>>>>> 2daf84ff (feat: spk)
         ),
       ),
     );
   }
 
+<<<<<<< HEAD
   double _getGradePercentage(dynamic gradeQty, dynamic totalSorting) {
     final grade = double.tryParse(gradeQty?.toString() ?? '') ?? 0;
     final total = double.tryParse(totalSorting?.toString() ?? '') ?? 0;
@@ -685,10 +861,25 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
             ],
           ),
         ),
+=======
+  Widget _buildInfoPair(
+    String firstLabel,
+    dynamic firstValue,
+    String secondLabel,
+    dynamic secondValue,
+  ) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: _buildInfo(firstLabel, firstValue)),
+        const SizedBox(width: 16),
+        Expanded(child: _buildInfo(secondLabel, secondValue)),
+>>>>>>> 2daf84ff (feat: spk)
       ],
     );
   }
 
+<<<<<<< HEAD
   Widget _buildPercentageBadge(double percentage) {
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -707,6 +898,22 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
           color: Colors.blue,
         ),
       ),
+=======
+  Widget _buildInfo(String label, dynamic value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value.toString(),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        ),
+      ],
+>>>>>>> 2daf84ff (feat: spk)
     );
   }
 

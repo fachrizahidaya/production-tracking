@@ -334,6 +334,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
   void _onWoScroll() {
     if (!_woScrollController.hasClients) return;
+<<<<<<< HEAD
   }
 
   void _onSpkScroll() {
@@ -386,16 +387,14 @@ class _ReportScreenState extends State<ReportScreen> {
     if (position.pixels >= position.maxScrollExtent - 100) {
       _loadMoreWoList();
     }
+=======
+>>>>>>> 2daf84ff (feat: spk)
   }
 
   void _onSpkScroll() {
     if (!_spkScrollController.hasClients) return;
 
     final position = _spkScrollController.position;
-
-    if (position.pixels >= position.maxScrollExtent - 100) {
-      _loadMoreSpkList();
-    }
   }
 
   void _onSortingSearchChanged(String value) {
@@ -481,6 +480,7 @@ class _ReportScreenState extends State<ReportScreen> {
     );
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   void _onSpkSearchChanged(String value) {
     _spkSearchDebounce?.cancel();
@@ -649,6 +649,8 @@ class _ReportScreenState extends State<ReportScreen> {
     }
   }
 
+=======
+>>>>>>> 2daf84ff (feat: spk)
   Future<void> _loadProductionSummary() async {
     setState(() {
       isLoading = true;
@@ -960,11 +962,15 @@ class _ReportScreenState extends State<ReportScreen> {
     setState(() {
       _spkLoading = true;
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
       _spkPage = 1;
       _spkHasMore = true;
 >>>>>>> a594be33 (feat: report)
+=======
+
+>>>>>>> 2daf84ff (feat: spk)
       _spkItems.clear();
     });
 
@@ -974,10 +980,14 @@ class _ReportScreenState extends State<ReportScreen> {
           endDate: spkSummaryEndDate,
           page: 1,
 <<<<<<< HEAD
+<<<<<<< HEAD
           perPage: 10,
 =======
           perPage: 20,
 >>>>>>> a594be33 (feat: report)
+=======
+          perPage: 10,
+>>>>>>> 2daf84ff (feat: spk)
           search: spkSearch);
 
       if (!mounted) return;
@@ -986,11 +996,15 @@ class _ReportScreenState extends State<ReportScreen> {
         spkList = result;
         _spkItems.addAll(result.data);
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
         _spkPage = result.currentPage;
         _spkHasMore = result.currentPage < result.lastPage;
 >>>>>>> a594be33 (feat: report)
+=======
+
+>>>>>>> 2daf84ff (feat: spk)
         _spkLoading = false;
       });
     } catch (e) {

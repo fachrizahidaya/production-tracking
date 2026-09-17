@@ -34,8 +34,12 @@ class WoListComp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 250.0 : 280.0;
+=======
+    const double listHeight = 280;
+>>>>>>> 2daf84ff (feat: spk)
 
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 8),

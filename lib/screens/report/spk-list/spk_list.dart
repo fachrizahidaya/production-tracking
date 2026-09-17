@@ -30,8 +30,12 @@ class SpkListComp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 320.0 : 350.0;
+=======
+    const double listHeight = 380;
+>>>>>>> 2daf84ff (feat: spk)
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -90,11 +94,16 @@ class SpkListComp extends StatelessWidget {
             SizedBox(
               height: loading || items.isEmpty ? 120 : listHeight,
               child: loading
+<<<<<<< HEAD
                   ? const Center(
+=======
+                  ? Center(
+>>>>>>> 2daf84ff (feat: spk)
                       child: CircularProgressIndicator(),
                     )
                   : items.isEmpty
                       ? NoData()
+<<<<<<< HEAD
                       : LayoutBuilder(
                           builder: (context, constraints) {
                             final cardWidth =
@@ -135,6 +144,19 @@ class SpkListComp extends StatelessWidget {
                                 },
                               ),
                             );
+=======
+                      : ListView.builder(
+                          controller: scrollController,
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          itemCount: items.length + (loadingMore ? 1 : 0),
+                          padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context, index) {
+                            return SizedBox(
+                                width: 280,
+                                child: _buildSpkListCard(items[index],
+                                    isLast: index == items.length - 1));
+>>>>>>> 2daf84ff (feat: spk)
                           },
                         ),
             ),
@@ -145,6 +167,7 @@ class SpkListComp extends StatelessWidget {
     );
   }
 
+<<<<<<< HEAD
   Widget _buildSpkListCard(
     SpkListItem item, {
     required bool isTablet,
@@ -152,6 +175,11 @@ class SpkListComp extends StatelessWidget {
   }) {
     return Padding(
       padding: EdgeInsets.fromLTRB(12, 0, isLast ? 16 : 0, 12),
+=======
+  Widget _buildSpkListCard(SpkListItem item, {isLast = false}) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(12, 0, isLast ? 12 : 0, 12),
+>>>>>>> 2daf84ff (feat: spk)
       child: Container(
         decoration: CustomTheme().cardTheme(),
         padding: EdgeInsets.all(12),
@@ -176,6 +204,7 @@ class SpkListComp extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
+<<<<<<< HEAD
             ..._buildInfoRows(
               [
                 MapEntry(
@@ -205,6 +234,41 @@ class SpkListComp extends StatelessWidget {
                 MapEntry('Total Berat', '${formatNumber(item.weight)} KG'),
               ],
               isTablet ? 3 : 2,
+=======
+            _buildInfoPair(
+              'Tanggal',
+              formatDate(DateTime.parse(item.date)),
+              'Qty WO',
+              formatNumber(item.woQty),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Total Sortir',
+              formatNumber(item.sortingQty),
+              'Total Packing',
+              formatNumber(item.packingQty),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Grade A',
+              formatNumber(item.gradeA),
+              'Grade B',
+              formatNumber(item.gradeB),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Grade BS',
+              formatNumber(item.gradeBs),
+              'Berat 1 Lusin',
+              formatNumber(item.dozenWeight),
+            ),
+            const SizedBox(height: 14),
+            _buildInfoPair(
+              'Berat Grade A',
+              formatNumber(item.gradeAWeight),
+              'Total Berat',
+              formatNumber(item.weight),
+>>>>>>> 2daf84ff (feat: spk)
             ),
           ],
         ),
@@ -212,6 +276,7 @@ class SpkListComp extends StatelessWidget {
     );
   }
 
+<<<<<<< HEAD
   List<Widget> _buildInfoRows(
     List<MapEntry<String, String>> items,
     int columnCount,
@@ -243,6 +308,22 @@ class SpkListComp extends StatelessWidget {
     }
 
     return rows;
+=======
+  Widget _buildInfoPair(
+    String firstLabel,
+    dynamic firstValue,
+    String secondLabel,
+    dynamic secondValue,
+  ) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: _buildInfo(firstLabel, firstValue)),
+        const SizedBox(width: 16),
+        Expanded(child: _buildInfo(secondLabel, secondValue)),
+      ],
+    );
+>>>>>>> 2daf84ff (feat: spk)
   }
 
   Widget _buildInfo(String label, dynamic value) {

@@ -7,7 +7,10 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/sorting_result.dart';
 import 'package:textile_tracking/screens/report/service.dart';
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/work-order/%5Bwork_order_id%5D.dart';
+=======
+>>>>>>> 951ed051 (feat:)
 
 class SortingResultDetailScreen extends StatefulWidget {
   final DateTime startDate;
@@ -424,6 +427,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
       ),
       backgroundColor: const Color(0xFFf9fafc),
       body: SafeArea(
+<<<<<<< HEAD
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -431,6 +435,14 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
               color: Colors.white,
               padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Row(
+=======
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+>>>>>>> 951ed051 (feat:)
                 children: [
                   Expanded(
                     flex: 5,
@@ -471,9 +483,14 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                     child: InkWell(
                       onTap: _showFilter,
                       child: Container(
+<<<<<<< HEAD
                         height: 51,
                         decoration: CustomTheme().cardTheme(),
                         child: Padding(
+=======
+                        decoration: CustomTheme().cardTheme(),
+                        child: const Padding(
+>>>>>>> 951ed051 (feat:)
                           padding: EdgeInsets.all(12),
                           child: Icon(
                             Icons.tune_outlined,
@@ -485,6 +502,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                   ),
                 ],
               ),
+<<<<<<< HEAD
             ),
             Expanded(
               child: _loading
@@ -500,6 +518,23 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                             physics: const AlwaysScrollableScrollPhysics(),
                             itemCount: _items.length + (_loadingMore ? 1 : 0),
                             padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+=======
+              const SizedBox(
+                height: 8,
+              ),
+              Expanded(
+                child: _loading
+                    ? const Center(
+                        child: CircularProgressIndicator(),
+                      )
+                    : _items.isEmpty
+                        ? const NoData()
+                        : ListView.builder(
+                            controller: _scrollController,
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            itemCount: _items.length + (_loadingMore ? 1 : 0),
+                            padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
+>>>>>>> 951ed051 (feat:)
                             itemBuilder: (context, index) {
                               if (index >= _items.length) {
                                 return const Padding(
@@ -510,11 +545,91 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                                 );
                               }
 
+<<<<<<< HEAD
                               return _buildSortingResultCard(_items[index],
                                   isFirst: index == 0);
                             },
                           ),
                         ),
+=======
+                              return _buildSortingResultCard(_items[index]);
+                            },
+                          ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSortingResultCard(SortingResultItem item) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Container(
+        decoration: CustomTheme().cardTheme(),
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              item.woNo,
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _buildSortingInfo(
+                    'Grade A',
+                    widget.formatNumber(item.gradeA),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _buildSortingInfo(
+                    'Grade B',
+                    widget.formatNumber(item.gradeB),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _buildSortingInfo(
+                    'Grade BS',
+                    widget.formatNumber(item.gradeBS),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _buildSortingInfo(
+                    'Total Qty',
+                    widget.formatNumber(item.totalQty),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _buildSortingInfo(
+                    'Qty WO',
+                    widget.formatNumber(item.woQty),
+                  ),
+                ),
+                Expanded(
+                  child: _buildSortingInfo(
+                    'Selisih',
+                    widget.formatNumber(item.diff),
+                  ),
+                ),
+              ],
+>>>>>>> 951ed051 (feat:)
             ),
           ],
         ),
@@ -522,6 +637,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
     );
   }
 
+<<<<<<< HEAD
   Widget _buildSortingResultCard(SortingResultItem item, {isFirst = false}) {
     final workOrderId = item.workOrderId?.toString() ?? '';
 
@@ -658,11 +774,34 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                 _buildPercentageBadge(percentage),
               ],
             ],
+=======
+  Widget _buildSortingInfo(
+    String label,
+    dynamic value,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.grey.shade600,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value.toString(),
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+>>>>>>> 951ed051 (feat:)
           ),
         ),
       ],
     );
   }
+<<<<<<< HEAD
 
   Widget _buildPercentageBadge(double percentage) {
     return Container(
@@ -684,4 +823,6 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
       ),
     );
   }
+=======
+>>>>>>> 951ed051 (feat:)
 }

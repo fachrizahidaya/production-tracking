@@ -42,6 +42,7 @@ class SortingDetailComp extends StatelessWidget {
                       ),
                     ),
                   ),
+<<<<<<< HEAD
                   // const SizedBox(width: 8),
                   // Expanded(
                   //   child: InkWell(
@@ -53,6 +54,19 @@ class SortingDetailComp extends StatelessWidget {
                   //     ),
                   //   ),
                   // ),
+=======
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: InkWell(
+                      onTap: onDownload,
+                      child: Container(
+                        decoration: CustomTheme().cardTheme(),
+                        padding: const EdgeInsets.all(12),
+                        child: const Icon(Icons.download_outlined, size: 18),
+                      ),
+                    ),
+                  ),
+>>>>>>> 951ed051 (feat:)
                 ],
               ),
             ),
@@ -71,14 +85,22 @@ class SortingDetailComp extends StatelessWidget {
                         _buildInlineValue(data?.totalDoneWO, 'selesai'),
                       ],
                     ),
+<<<<<<< HEAD
                     showChevron: false,
+=======
+                    showChevron: true,
+>>>>>>> 951ed051 (feat:)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(
                     title: 'WO / Lot Aktif',
                     value: data?.totalActiveWO,
                     subtitle: const Text('Sedang diproses'),
+<<<<<<< HEAD
                     showChevron: false,
+=======
+                    showChevron: true,
+>>>>>>> 951ed051 (feat:)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(
@@ -102,15 +124,24 @@ class SortingDetailComp extends StatelessWidget {
                         ),
                       ],
                     ),
+<<<<<<< HEAD
                     showChevron: false,
+=======
+                    showChevron: true,
+>>>>>>> 951ed051 (feat:)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(
                     title: 'WO / Lot Aktif',
                     value: data?.reworkCount,
                     valueColor: Colors.red,
+<<<<<<< HEAD
                     subtitle: const Text('Dari total WO / Lot'),
                     showChevron: false,
+=======
+                    subtitle: const Text('Dari total Wo / Lot'),
+                    showChevron: true,
+>>>>>>> 951ed051 (feat:)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(

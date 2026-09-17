@@ -49,10 +49,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isDashboardSettingsLoading;
   final VoidCallback? onDashboardSettings;
   final VoidCallback? onReportSettings;
+<<<<<<< HEAD
   final VoidCallback? onEdit;
 =======
   final VoidCallback? onDashboardSettings;
 >>>>>>> da735e0d (feat: widget controller)
+=======
+>>>>>>> 951ed051 (feat:)
 
   const CustomAppBar(
       {super.key,
@@ -107,6 +110,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.handleFinish,
       this.isLoading = false,
       this.onDashboardSettings,
+      this.onReportSettings,
       this.showNameWithAvatar = false});
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
 =======
@@ -168,12 +172,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             icon: const Icon(Icons.dashboard_customize_outlined),
           ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 951ed051 (feat:)
         if (onReportSettings != null)
           IconButton(
             tooltip: 'Atur widget laporan',
             onPressed: onReportSettings,
             icon: const Icon(Icons.dashboard_customize_outlined),
           ),
+<<<<<<< HEAD
         if (onEdit != null)
           IconButton(
             tooltip: 'Edit',
@@ -182,6 +190,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
 =======
 >>>>>>> da735e0d (feat: widget controller)
+=======
+>>>>>>> 951ed051 (feat:)
         if (isWithAccount)
           PopupMenuButton<String>(
             icon: Row(

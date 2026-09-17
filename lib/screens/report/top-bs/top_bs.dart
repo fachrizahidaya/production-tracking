@@ -24,6 +24,7 @@ class TopBsComp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 130.0 : 150.0;
 
@@ -46,22 +47,34 @@ class TopBsComp extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(12, 0, 12, 0),
               child: Row(
 =======
+=======
+    const double listHeight = 120;
+
+>>>>>>> 951ed051 (feat:)
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
       child: Container(
         decoration: CustomTheme().cardTheme(),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(12, 12, 12, 0),
+              child: Text(
                 'WO / Lot BS Tertinggi',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
+<<<<<<< HEAD
               const SizedBox(height: 8),
               Row(
 >>>>>>> b4e72c28 (fix: laporan)
+=======
+            ),
+            SizedBox(height: 8),
+            Padding(
+              padding: EdgeInsets.fromLTRB(12, 0, 12, 0),
+              child: Row(
+>>>>>>> 951ed051 (feat:)
                 children: [
                   Expanded(
                     flex: 5,
@@ -77,6 +90,9 @@ class TopBsComp extends StatelessWidget {
                 ],
               ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 951ed051 (feat:)
             ),
             const SizedBox(height: 8),
             SizedBox(
@@ -101,6 +117,7 @@ class TopBsComp extends StatelessWidget {
             ),
             const SizedBox(height: 4),
           ],
+<<<<<<< HEAD
 =======
               const SizedBox(height: 8),
               SizedBox(
@@ -124,11 +141,14 @@ class TopBsComp extends StatelessWidget {
             ],
           ),
 >>>>>>> b4e72c28 (fix: laporan)
+=======
+>>>>>>> 951ed051 (feat:)
         ),
       ),
     );
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   Widget _buildTopBsCard(TopBsItem item, {bool isLast = false}) {
     return Padding(
@@ -138,12 +158,19 @@ class TopBsComp extends StatelessWidget {
         padding: EdgeInsets.all(12),
 =======
   Widget _buildTopBsCard(TopBsItem item) {
+=======
+  Widget _buildTopBsCard(TopBsItem item, {bool isLast = false}) {
+>>>>>>> 951ed051 (feat:)
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.fromLTRB(12, 0, isLast ? 12 : 0, 12),
       child: Container(
         decoration: CustomTheme().cardTheme(),
+<<<<<<< HEAD
         padding: const EdgeInsets.all(12),
 >>>>>>> b4e72c28 (fix: laporan)
+=======
+        padding: EdgeInsets.all(12),
+>>>>>>> 951ed051 (feat:)
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

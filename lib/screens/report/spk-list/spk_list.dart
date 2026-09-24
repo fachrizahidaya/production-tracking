@@ -31,11 +31,15 @@ class SpkListComp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 320.0 : 350.0;
 =======
     const double listHeight = 380;
 >>>>>>> 2daf84ff (feat: spk)
+=======
+    const double listHeight = 350;
+>>>>>>> 344414d5 (fix: report)
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -178,8 +182,12 @@ class SpkListComp extends StatelessWidget {
 =======
   Widget _buildSpkListCard(SpkListItem item, {isLast = false}) {
     return Padding(
+<<<<<<< HEAD
       padding: EdgeInsets.fromLTRB(12, 0, isLast ? 12 : 0, 12),
 >>>>>>> 2daf84ff (feat: spk)
+=======
+      padding: EdgeInsets.fromLTRB(12, 0, isLast ? 16 : 0, 12),
+>>>>>>> 344414d5 (fix: report)
       child: Container(
         decoration: CustomTheme().cardTheme(),
         padding: EdgeInsets.all(12),

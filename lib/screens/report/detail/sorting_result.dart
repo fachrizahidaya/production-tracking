@@ -428,6 +428,9 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
       backgroundColor: const Color(0xFFf9fafc),
       body: SafeArea(
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 344414d5 (fix: report)
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -435,6 +438,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
               color: Colors.white,
               padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Row(
+<<<<<<< HEAD
 =======
         child: Padding(
           padding: EdgeInsets.all(16),
@@ -443,6 +447,8 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
             children: [
               Row(
 >>>>>>> 951ed051 (feat:)
+=======
+>>>>>>> 344414d5 (fix: report)
                 children: [
                   Expanded(
                     flex: 5,
@@ -484,6 +490,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                       onTap: _showFilter,
                       child: Container(
 <<<<<<< HEAD
+<<<<<<< HEAD
                         height: 51,
                         decoration: CustomTheme().cardTheme(),
                         child: Padding(
@@ -491,6 +498,11 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                         decoration: CustomTheme().cardTheme(),
                         child: const Padding(
 >>>>>>> 951ed051 (feat:)
+=======
+                        height: 51,
+                        decoration: CustomTheme().cardTheme(),
+                        child: Padding(
+>>>>>>> 344414d5 (fix: report)
                           padding: EdgeInsets.all(12),
                           child: Icon(
                             Icons.tune_outlined,
@@ -503,6 +515,9 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                 ],
               ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 344414d5 (fix: report)
             ),
             Expanded(
               child: _loading
@@ -514,6 +529,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                       : Padding(
                           padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
                           child: ListView.builder(
+<<<<<<< HEAD
                             controller: _scrollController,
                             physics: const AlwaysScrollableScrollPhysics(),
                             itemCount: _items.length + (_loadingMore ? 1 : 0),
@@ -535,6 +551,12 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                             itemCount: _items.length + (_loadingMore ? 1 : 0),
                             padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
 >>>>>>> 951ed051 (feat:)
+=======
+                            controller: _scrollController,
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            itemCount: _items.length + (_loadingMore ? 1 : 0),
+                            padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+>>>>>>> 344414d5 (fix: report)
                             itemBuilder: (context, index) {
                               if (index >= _items.length) {
                                 return const Padding(
@@ -546,6 +568,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                               }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                               return _buildSortingResultCard(_items[index],
                                   isFirst: index == 0);
                             },
@@ -553,19 +576,23 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                         ),
 =======
                               return _buildSortingResultCard(_items[index]);
+=======
+                              return _buildSortingResultCard(_items[index],
+                                  isFirst: index == 0);
+>>>>>>> 344414d5 (fix: report)
                             },
                           ),
-              ),
-            ],
-          ),
+                        ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildSortingResultCard(SortingResultItem item) {
+  Widget _buildSortingResultCard(SortingResultItem item, {isFirst = false}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.fromLTRB(0, isFirst ? 12 : 0, 0, 12),
       child: Container(
         decoration: CustomTheme().cardTheme(),
         padding: const EdgeInsets.all(12),
@@ -580,31 +607,13 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _buildSortingInfo(
-                    'Grade A',
-                    widget.formatNumber(item.gradeA),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildSortingInfo(
-                    'Grade B',
-                    widget.formatNumber(item.gradeB),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildSortingInfo(
-                    'Grade BS',
-                    widget.formatNumber(item.gradeBS),
-                  ),
-                ),
-              ],
+            _buildSortingInfo(
+              'Grade A',
+              widget.formatNumber(item.gradeA),
+              unit: 'PCS',
+              percentage: _getGradePercentage(item.gradeA, item.totalQty),
             ),
+<<<<<<< HEAD
             const SizedBox(height: 14),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -630,6 +639,39 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
                 ),
               ],
 >>>>>>> 951ed051 (feat:)
+=======
+            const SizedBox(height: 12),
+            _buildSortingInfo(
+              'Grade B',
+              widget.formatNumber(item.gradeB),
+              unit: 'PCS',
+              percentage: _getGradePercentage(item.gradeB, item.totalQty),
+            ),
+            const SizedBox(height: 12),
+            _buildSortingInfo(
+              'Grade BS',
+              widget.formatNumber(item.gradeBS),
+              unit: 'PCS',
+              percentage: _getGradePercentage(item.gradeBS, item.totalQty),
+            ),
+            const SizedBox(height: 12),
+            _buildSortingInfo(
+              'Total Qty',
+              widget.formatNumber(item.totalQty),
+              unit: 'PCS',
+            ),
+            const SizedBox(height: 12),
+            _buildSortingInfo(
+              'Qty WO',
+              widget.formatNumber(item.woQty),
+              unit: 'PCS',
+            ),
+            const SizedBox(height: 12),
+            _buildSortingInfo(
+              'Selisih',
+              widget.formatNumber(item.diff),
+              unit: 'PCS',
+>>>>>>> 344414d5 (fix: report)
             ),
           ],
         ),
@@ -637,6 +679,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
     );
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   Widget _buildSortingResultCard(SortingResultItem item, {isFirst = false}) {
     final workOrderId = item.workOrderId?.toString() ?? '';
@@ -726,6 +769,8 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
     );
   }
 
+=======
+>>>>>>> 344414d5 (fix: report)
   double _getGradePercentage(dynamic gradeQty, dynamic totalQty) {
     final grade = double.tryParse(gradeQty?.toString() ?? '') ?? 0;
     final total = double.tryParse(totalQty?.toString() ?? '') ?? 0;
@@ -735,6 +780,7 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
     return grade / total * 100;
   }
 
+<<<<<<< HEAD
   Widget _buildSortingInfo(
     String label,
     String value, {
@@ -775,20 +821,28 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
               ],
             ],
 =======
+=======
+>>>>>>> 344414d5 (fix: report)
   Widget _buildSortingInfo(
     String label,
-    dynamic value,
-  ) {
-    return Column(
+    String value, {
+    String? unit,
+    double? percentage,
+  }) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey.shade600,
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey.shade600,
+            ),
           ),
         ),
+<<<<<<< HEAD
         const SizedBox(height: 4),
         Text(
           value.toString(),
@@ -796,12 +850,37 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
             fontSize: 14,
             fontWeight: FontWeight.w600,
 >>>>>>> 951ed051 (feat:)
+=======
+        const SizedBox(width: 16),
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Flexible(
+                child: Text(
+                  unit == null ? value : '$value $unit',
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              if (percentage != null) ...[
+                const SizedBox(width: 8),
+                _buildPercentageBadge(percentage),
+              ],
+            ],
+>>>>>>> 344414d5 (fix: report)
           ),
         ),
       ],
     );
   }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 344414d5 (fix: report)
 
   Widget _buildPercentageBadge(double percentage) {
     return Container(
@@ -823,6 +902,9 @@ class _SortingResultDetailScreenState extends State<SortingResultDetailScreen> {
       ),
     );
   }
+<<<<<<< HEAD
 =======
 >>>>>>> 951ed051 (feat:)
+=======
+>>>>>>> 344414d5 (fix: report)
 }

@@ -81,9 +81,13 @@
 			buildActionMask = 2147483647;
 			files = (
 <<<<<<< HEAD
+<<<<<<< HEAD
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
 =======
 >>>>>>> 93a99ac9 (chore: ios)
+=======
+				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
+>>>>>>> 7005ae51 (chore: for iOS)
 				09F5357FD9E348129068D101 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -217,12 +221,15 @@
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 <<<<<<< HEAD
+<<<<<<< HEAD
 				B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */,
 				1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */,
 =======
 				1DD1FA939E4E846AB735AF66 /* [CP] Embed Pods Frameworks */,
 				FC8DD28A70D3E52D14136F56 /* [CP] Copy Pods Resources */,
 >>>>>>> 93a99ac9 (chore: ios)
+=======
+>>>>>>> 7005ae51 (chore: for iOS)
 			);
 			buildRules = (
 			);
@@ -302,6 +309,7 @@
 
 /* Begin PBXShellScriptBuildPhase section */
 <<<<<<< HEAD
+<<<<<<< HEAD
 		1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */ = {
 =======
 		1DD1FA939E4E846AB735AF66 /* [CP] Embed Pods Frameworks */ = {
@@ -334,6 +342,8 @@
 >>>>>>> 93a99ac9 (chore: ios)
 			showEnvVarsInLog = 0;
 		};
+=======
+>>>>>>> 7005ae51 (chore: for iOS)
 		2D602E86E0E22BDD068B4E92 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -430,6 +440,7 @@
 			showEnvVarsInLog = 0;
 		};
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 		FC8DD28A70D3E52D14136F56 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -449,6 +460,8 @@
 			showEnvVarsInLog = 0;
 		};
 >>>>>>> 93a99ac9 (chore: ios)
+=======
+>>>>>>> 7005ae51 (chore: for iOS)
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */

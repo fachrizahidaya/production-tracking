@@ -79,6 +79,9 @@ packages:
       url: "https://pub.dev"
     source: hosted
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7005ae51 (chore: for iOS)
     version: "1.19.1"
   connectivity_plus:
     dependency: "direct main"
@@ -193,6 +196,7 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.12"
+<<<<<<< HEAD
   device_info_plus:
     dependency: "direct main"
     description:
@@ -209,6 +213,8 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "7.0.3"
+=======
+>>>>>>> 7005ae51 (chore: for iOS)
   dio:
     dependency: "direct main"
     description:
@@ -653,6 +659,7 @@ packages:
       name: internet_connection_checker_plus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       sha256: "43edc904d8b8a9f5a2f871e9317a352ca005641b2f158a8b22732447c9f3994e"
       url: "https://pub.dev"
     source: hosted
@@ -670,6 +677,12 @@ packages:
 >>>>>>> 3416d8b7 (chore: package)
 =======
 >>>>>>> aca0ce86 (chore: package)
+=======
+      sha256: "43edc904d8b8a9f5a2f871e9317a352ca005641b2f158a8b22732447c9f3994e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.2"
+>>>>>>> 7005ae51 (chore: for iOS)
   intl:
     dependency: transitive
     description:
@@ -678,10 +691,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
 <<<<<<< HEAD
+<<<<<<< HEAD
     version: "0.20.3"
 =======
     version: "0.19.0"
 >>>>>>> 25f3ec52 (fix: create)
+=======
+    version: "0.20.3"
+>>>>>>> 7005ae51 (chore: for iOS)
   js:
     dependency: transitive
     description:
@@ -1098,6 +1115,7 @@ packages:
     dependency: transitive
     description:
       name: test_api
+<<<<<<< HEAD
       sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
       url: "https://pub.dev"
     source: hosted
@@ -1110,6 +1128,12 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.10.1"
+=======
+      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.7.12"
+>>>>>>> 7005ae51 (chore: for iOS)
   typed_data:
     dependency: transitive
     description:
@@ -1198,6 +1222,7 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.3"
+<<<<<<< HEAD
   video_compress:
     dependency: "direct main"
     description:
@@ -1246,6 +1271,8 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.0"
+=======
+>>>>>>> 7005ae51 (chore: for iOS)
   vm_service:
     dependency: transitive
     description:
@@ -1327,5 +1354,10 @@ packages:
     source: hosted
     version: "6.5.0"
 sdks:
+<<<<<<< HEAD
   dart: ">=3.13.0 <4.0.0"
   flutter: ">=3.47.0"
+=======
+  dart: ">=3.11.0-0 <4.0.0"
+  flutter: ">=3.29.0"
+>>>>>>> 7005ae51 (chore: for iOS)

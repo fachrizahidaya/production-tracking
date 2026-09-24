@@ -1,4 +1,5 @@
 PODS:
+<<<<<<< HEAD
   - connectivity_plus (0.0.1):
     - Flutter
 <<<<<<< HEAD
@@ -416,5 +417,20 @@ PODFILE CHECKSUM: 58b125b5f6de7018b2b93756a0bc153cca0552c3
 
 PODFILE CHECKSUM: 1057d7c44bf0ab9d1ed8a78d57b4ebda5272e992
 >>>>>>> 93a99ac9 (chore: ios)
+=======
+  - Flutter (1.0.0)
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+
+SPEC CHECKSUMS:
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+
+PODFILE CHECKSUM: 58b125b5f6de7018b2b93756a0bc153cca0552c3
+>>>>>>> 7005ae51 (chore: for iOS)
 
 COCOAPODS: 1.16.2

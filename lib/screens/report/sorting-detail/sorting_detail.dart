@@ -86,10 +86,14 @@ class SortingDetailComp extends StatelessWidget {
                       ],
                     ),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     showChevron: false,
 =======
                     showChevron: true,
 >>>>>>> 951ed051 (feat:)
+=======
+                    showChevron: false,
+>>>>>>> 08f228c3 (fix: report)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(
@@ -97,10 +101,14 @@ class SortingDetailComp extends StatelessWidget {
                     value: data?.totalActiveWO,
                     subtitle: const Text('Sedang diproses'),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     showChevron: false,
 =======
                     showChevron: true,
 >>>>>>> 951ed051 (feat:)
+=======
+                    showChevron: false,
+>>>>>>> 08f228c3 (fix: report)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(
@@ -125,10 +133,14 @@ class SortingDetailComp extends StatelessWidget {
                       ],
                     ),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     showChevron: false,
 =======
                     showChevron: true,
 >>>>>>> 951ed051 (feat:)
+=======
+                    showChevron: false,
+>>>>>>> 08f228c3 (fix: report)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(
@@ -136,12 +148,17 @@ class SortingDetailComp extends StatelessWidget {
                     value: data?.reworkCount,
                     valueColor: Colors.red,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     subtitle: const Text('Dari total WO / Lot'),
                     showChevron: false,
 =======
                     subtitle: const Text('Dari total Wo / Lot'),
                     showChevron: true,
 >>>>>>> 951ed051 (feat:)
+=======
+                    subtitle: const Text('Dari total WO / Lot'),
+                    showChevron: false,
+>>>>>>> 08f228c3 (fix: report)
                   ),
                   const SizedBox(height: 12),
                   _buildSummaryCard(

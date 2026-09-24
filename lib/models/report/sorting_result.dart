@@ -33,9 +33,13 @@ class SortingResult {
 
 class SortingResultItem {
 <<<<<<< HEAD
+<<<<<<< HEAD
   final workOrderId;
 =======
 >>>>>>> 5e76ff2c (feat: report)
+=======
+  final workOrderId;
+>>>>>>> 08f228c3 (fix: report)
   final woNo;
   final gradeA;
   final gradeB;
@@ -46,11 +50,16 @@ class SortingResultItem {
 
   SortingResultItem(
 <<<<<<< HEAD
+<<<<<<< HEAD
       {this.workOrderId,
       this.woNo,
 =======
       {this.woNo,
 >>>>>>> 5e76ff2c (feat: report)
+=======
+      {this.workOrderId,
+      this.woNo,
+>>>>>>> 08f228c3 (fix: report)
       this.gradeA,
       this.gradeB,
       this.gradeBS,
@@ -61,9 +70,13 @@ class SortingResultItem {
   factory SortingResultItem.fromJson(Map<String, dynamic> json) {
     return SortingResultItem(
 <<<<<<< HEAD
+<<<<<<< HEAD
         workOrderId: json['wo_id'] ?? '',
 =======
 >>>>>>> 5e76ff2c (feat: report)
+=======
+        workOrderId: json['wo_id'] ?? '',
+>>>>>>> 08f228c3 (fix: report)
         woNo: json['wo_no'] ?? '',
         gradeA: json['grade_a'] ?? 0,
         gradeB: json['grade_b'] ?? '',

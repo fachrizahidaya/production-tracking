@@ -432,10 +432,14 @@ class _ReworkListState extends State<ReworkList> {
     return Scaffold(
       appBar: CustomAppBar(
 <<<<<<< HEAD
+<<<<<<< HEAD
         title: 'Evaluasi Rework',
 =======
         title: 'Rework',
 >>>>>>> 4b50efcb (feat: rework report)
+=======
+        title: 'Report Rework',
+>>>>>>> 8de49694 (fix: hide unnecessary)
         onReturn: () => Navigator.pop(context),
       ),
       backgroundColor: const Color(0xFFf9fafc),

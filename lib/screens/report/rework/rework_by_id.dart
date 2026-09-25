@@ -186,11 +186,15 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
     return Scaffold(
       appBar: CustomAppBar(
 <<<<<<< HEAD
+<<<<<<< HEAD
         title: 'Detail Evaluasi Rework',
         onReturn: () => Navigator.pop(context),
         onEdit: _isCompleted ? _openEditScreen : null,
 =======
         title: 'Detail Rework',
+=======
+        title: 'Evaluasi Rework',
+>>>>>>> 8de49694 (fix: hide unnecessary)
         onReturn: () => Navigator.pop(context),
 >>>>>>> 4b50efcb (feat: rework report)
       ),

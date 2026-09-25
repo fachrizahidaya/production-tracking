@@ -53,12 +53,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onDashboardSettings;
   final VoidCallback? onReportSettings;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final VoidCallback? onEdit;
 =======
   final VoidCallback? onDashboardSettings;
 >>>>>>> da735e0d (feat: widget controller)
 =======
 >>>>>>> 951ed051 (feat:)
+=======
+  final VoidCallback? onEdit;
+>>>>>>> 2c7d9bab (fix: rework)
 
   const CustomAppBar(
       {super.key,
@@ -115,6 +119,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.isDashboardSettingsLoading = false,
       this.onDashboardSettings,
       this.onReportSettings,
+      this.onEdit,
       this.showNameWithAvatar = false});
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
 =======
@@ -192,16 +197,22 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             icon: const Icon(Icons.dashboard_customize_outlined),
           ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2c7d9bab (fix: rework)
         if (onEdit != null)
           IconButton(
             tooltip: 'Edit',
             onPressed: onEdit,
             icon: const Icon(Icons.edit_outlined),
           ),
+<<<<<<< HEAD
 =======
 >>>>>>> da735e0d (feat: widget controller)
 =======
 >>>>>>> 951ed051 (feat:)
+=======
+>>>>>>> 2c7d9bab (fix: rework)
         if (isWithAccount)
           PopupMenuButton<String>(
             icon: Row(

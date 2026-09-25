@@ -46,6 +46,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'Sorting',
     'Packing',
 <<<<<<< HEAD
+<<<<<<< HEAD
     'Laporan Produksi',
     'Evaluasi Rework',
     'Evaluasi BS',
@@ -54,6 +55,10 @@ class _AppDrawerState extends State<AppDrawer> {
 =======
     'Laporan',
 >>>>>>> 33145e82 (fix: dashboard)
+=======
+    'Laporan Produksi',
+    'Evaluasi Rework',
+>>>>>>> 2c7d9bab (fix: rework)
   ];
 
   final List<String> hiddenMenus = [
@@ -87,8 +92,13 @@ class _AppDrawerState extends State<AppDrawer> {
 =======
     'Order Greige',
     'Anomali Data',
+<<<<<<< HEAD
     'Desain'
 >>>>>>> 8a92a73f (fix: hidden in drawer)
+=======
+    'Desain',
+    'Notifikasi'
+>>>>>>> 2c7d9bab (fix: rework)
   ];
 
   List<MenuItem> flattenMenus(List<MenuItem> menus) {
@@ -231,6 +241,7 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                     ? Icons.format_color_fill_outlined
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                                                                     : item.title == 'Laporan Produksi'
                                                                                                         ? Icons.file_copy_outlined
                                                                                                         : item.title == 'Evaluasi Rework'
@@ -265,6 +276,13 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                         ? Icons.file_copy_outlined
                                                                                                         : Icons.menu,
 >>>>>>> 33145e82 (fix: dashboard)
+=======
+                                                                                                    : item.title == 'Laporan Produksi'
+                                                                                                        ? Icons.file_copy_outlined
+                                                                                                        : item.title == 'Evaluasi Rework'
+                                                                                                            ? Icons.restart_alt_outlined
+                                                                                                            : Icons.menu,
+>>>>>>> 2c7d9bab (fix: rework)
                           ),
                           onTap: () {
                             Navigator.pop(context);

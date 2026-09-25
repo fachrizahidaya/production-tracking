@@ -1570,6 +1570,7 @@ class _ReportScreenState extends State<ReportScreen> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 951ed051 (feat:)
 =======
@@ -1672,6 +1673,8 @@ class _ReportScreenState extends State<ReportScreen> {
             //   ),
             // ),
 >>>>>>> 8de49694 (fix: hide unnecessary)
+=======
+>>>>>>> 2c7d9bab (fix: rework)
             if (_reportWidgets['sortingDetail'] == true) _buildSortingDetail(),
             if (_reportWidgets['sortingResult'] == true) _buildSortingResult(),
             if (_reportWidgets['topBs'] == true) _buildTopBS(),

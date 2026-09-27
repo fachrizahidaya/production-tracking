@@ -58,12 +58,18 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b2ecef9c (feat: fcm notification)
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
 	</array>
+<<<<<<< HEAD
 =======
 >>>>>>> 7005ae51 (chore: for iOS)
+=======
+>>>>>>> b2ecef9c (feat: fcm notification)
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

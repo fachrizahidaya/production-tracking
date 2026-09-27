@@ -577,6 +577,7 @@ class _DashboardState extends State<Dashboard> {
 <<<<<<< HEAD
 <<<<<<< HEAD
     } catch (e) {
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 2b8d7653 (fix: user name di appbar)
@@ -590,6 +591,8 @@ class _DashboardState extends State<Dashboard> {
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
 =======
 >>>>>>> 2b8d7653 (fix: user name di appbar)
+=======
+>>>>>>> b2ecef9c (feat: fcm notification)
       if (!mounted) return;
 
       setState(() {
@@ -679,6 +682,7 @@ class _DashboardState extends State<Dashboard> {
         greigeSummaryList = service.preDataList;
       });
     } catch (e) {
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 2a570ac7 (fix: dashboard)
@@ -693,6 +697,8 @@ class _DashboardState extends State<Dashboard> {
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
 =======
 >>>>>>> 2a570ac7 (fix: dashboard)
+=======
+>>>>>>> b2ecef9c (feat: fcm notification)
       if (!mounted) return;
 
       setState(() {

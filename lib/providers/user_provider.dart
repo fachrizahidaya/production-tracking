@@ -61,7 +61,11 @@ class UserProvider with ChangeNotifier {
   }
 
   Future<void> handleLogout() async {
+<<<<<<< HEAD
     FcmService.instance.clearPendingNavigation();
+=======
+    await FcmService.instance.unregisterCurrentDevice();
+>>>>>>> b2ecef9c (feat: fcm notification)
     _user = null;
     _token = null;
 

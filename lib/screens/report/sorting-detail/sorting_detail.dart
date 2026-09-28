@@ -43,6 +43,9 @@ class SortingDetailComp extends StatelessWidget {
                     ),
                   ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 987fb185 (fix: report)
                   // const SizedBox(width: 8),
                   // Expanded(
                   //   child: InkWell(
@@ -54,6 +57,7 @@ class SortingDetailComp extends StatelessWidget {
                   //     ),
                   //   ),
                   // ),
+<<<<<<< HEAD
 =======
                   const SizedBox(width: 8),
                   Expanded(
@@ -67,6 +71,8 @@ class SortingDetailComp extends StatelessWidget {
                     ),
                   ),
 >>>>>>> 951ed051 (feat:)
+=======
+>>>>>>> 987fb185 (fix: report)
                 ],
               ),
             ),

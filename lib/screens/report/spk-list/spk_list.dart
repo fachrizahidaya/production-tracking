@@ -99,14 +99,19 @@ class SpkListComp extends StatelessWidget {
               height: loading || items.isEmpty ? 120 : listHeight,
               child: loading
 <<<<<<< HEAD
+<<<<<<< HEAD
                   ? const Center(
 =======
                   ? Center(
 >>>>>>> 2daf84ff (feat: spk)
+=======
+                  ? const Center(
+>>>>>>> 987fb185 (fix: report)
                       child: CircularProgressIndicator(),
                     )
                   : items.isEmpty
                       ? NoData()
+<<<<<<< HEAD
 <<<<<<< HEAD
                       : LayoutBuilder(
                           builder: (context, constraints) {
@@ -117,6 +122,13 @@ class SpkListComp extends StatelessWidget {
                                       isTablet ? 520.0 : 300.0,
                                     )
                                     .toDouble();
+=======
+                      : LayoutBuilder(
+                          builder: (context, constraints) {
+                            final cardWidth = (constraints.maxWidth * 0.8)
+                                .clamp(260.0, 300.0)
+                                .toDouble();
+>>>>>>> 987fb185 (fix: report)
 
                             return ScrollConfiguration(
                               behavior: ScrollConfiguration.of(context)
@@ -141,13 +153,17 @@ class SpkListComp extends StatelessWidget {
                                     width: cardWidth,
                                     child: _buildSpkListCard(
                                       items[index],
+<<<<<<< HEAD
                                       isTablet: isTablet,
+=======
+>>>>>>> 987fb185 (fix: report)
                                       isLast: index == items.length - 1,
                                     ),
                                   );
                                 },
                               ),
                             );
+<<<<<<< HEAD
 =======
                       : ListView.builder(
                           controller: scrollController,
@@ -161,6 +177,8 @@ class SpkListComp extends StatelessWidget {
                                 child: _buildSpkListCard(items[index],
                                     isLast: index == items.length - 1));
 >>>>>>> 2daf84ff (feat: spk)
+=======
+>>>>>>> 987fb185 (fix: report)
                           },
                         ),
             ),

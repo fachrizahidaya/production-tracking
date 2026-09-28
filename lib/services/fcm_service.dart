@@ -30,10 +30,14 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 class FcmService with WidgetsBindingObserver {
 =======
 class FcmService {
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+class FcmService with WidgetsBindingObserver {
+>>>>>>> 28dbbb0a (fix: firebase messaging)
   static final FcmService instance = FcmService._();
   FcmService._();
 
@@ -65,10 +69,15 @@ class FcmService {
       _messaging.onTokenRefresh.listen((_) => registerForCurrentUser());
       _initialized = true;
 <<<<<<< HEAD
+<<<<<<< HEAD
       WidgetsBinding.instance.addObserver(this);
       await clearNotifications();
 =======
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+      WidgetsBinding.instance.addObserver(this);
+      await clearNotifications();
+>>>>>>> 28dbbb0a (fix: firebase messaging)
     } catch (error) {
       // Firebase configuration is supplied per environment. Keep the app usable
       // on builds that do not yet contain the native Firebase config files.
@@ -77,6 +86,9 @@ class FcmService {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 28dbbb0a (fix: firebase messaging)
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
@@ -89,6 +101,7 @@ class FcmService {
     await _localNotifications.cancelAll();
   }
 
+<<<<<<< HEAD
   Future<void> _initializeLocalNotifications() async {
     const androidSettings = AndroidInitializationSettings(
       'ic_stat_notification',
@@ -97,6 +110,8 @@ class FcmService {
     await _localNotifications.initialize(
       const InitializationSettings(android: androidSettings, iOS: iosSettings),
 =======
+=======
+>>>>>>> 28dbbb0a (fix: firebase messaging)
   Future<void> _initializeLocalNotifications() async {
     const androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -194,8 +209,6 @@ class FcmService {
     if (accessToken == null || accessToken.isEmpty) return;
 
     final token = await _messaging.getToken();
-    print('token: $token');
-    debugPrint('FCM token received: ${token == null ? 'null' : 'available'}');
     if (token == null || token.isEmpty) return;
 
     final deviceId = await _getDeviceId();
@@ -213,7 +226,6 @@ class FcmService {
         'device_id': deviceId,
       }),
     );
-    debugPrint('FCM registration response: ${response.statusCode}');
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
       await prefs.setString('fcm_token', token);

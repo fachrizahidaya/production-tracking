@@ -154,12 +154,15 @@ class _ReworkDetailLoadingScreenState extends State<ReworkDetailLoadingScreen> {
       final data = await _reportService.getReworkDetail(widget.id);
       if (!mounted) return;
 
-      await Navigator.pushReplacement<bool, bool>(
+      final updated = await Navigator.push<bool>(
         context,
         MaterialPageRoute(
           builder: (context) => ReworkDetailScreen(data: data),
         ),
       );
+
+      if (!mounted) return;
+      Navigator.pop(context, updated == true);
     } catch (error) {
       if (!mounted) return;
       setState(() => _error = error);
@@ -1564,6 +1567,9 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
   Widget _buildStatusBadge(String status) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> f3950f34 (fix: rework)
     final backgroundColor = _getStatusColor(status);
 
     return Container(
@@ -1573,6 +1579,7 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
       ),
       decoration: BoxDecoration(
         color: backgroundColor,
+<<<<<<< HEAD
 =======
     final color =
         status.toLowerCase() == 'selesai' ? Colors.green : Colors.orange;
@@ -1592,6 +1599,8 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
 =======
         color: color.withOpacity(0.1),
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+>>>>>>> f3950f34 (fix: rework)
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
@@ -1600,10 +1609,14 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
           fontSize: 12,
           fontWeight: FontWeight.w600,
 <<<<<<< HEAD
+<<<<<<< HEAD
           color: _getStatusTextColor(status),
 =======
           color: color,
 >>>>>>> 4b50efcb (feat: rework report)
+=======
+          color: _getStatusTextColor(status),
+>>>>>>> f3950f34 (fix: rework)
         ),
       ),
     );
@@ -1649,18 +1662,26 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
     switch (status.toLowerCase()) {
       case 'selesai':
       case 'completed':
+<<<<<<< HEAD
         return Colors.green;
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+        return const Color(0xFFEBFDF4);
+>>>>>>> f3950f34 (fix: rework)
       case 'diproses':
       case 'in_progress':
         return Colors.orange;
       case 'menunggu':
       case 'waiting':
 <<<<<<< HEAD
+<<<<<<< HEAD
         return const Color(0xFFFFFBEA);
 =======
         return Colors.blue;
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+        return const Color(0xFFFFFBEA);
+>>>>>>> f3950f34 (fix: rework)
       case 'dilewati':
       case 'skipped':
         return Colors.grey;
@@ -1669,6 +1690,7 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
     }
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   Color _getStatusTextColor(String status) {
     switch (status.toLowerCase()) {
@@ -1680,13 +1702,26 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
       case 'menunggu':
       case 'waiting':
         return const Color(0xFF955B34);
+=======
+  Color _getStatusTextColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'selesai':
+      case 'completed':
+        return const Color(0xFF15803D);
+      case 'menunggu':
+      case 'waiting':
+        return const Color(0xFFA16207);
+>>>>>>> f3950f34 (fix: rework)
       default:
         return _getStatusColor(status);
     }
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+>>>>>>> f3950f34 (fix: rework)
   String _formatDateTime(String value) {
     final date = DateTime.tryParse(value);
     if (date == null) return value;

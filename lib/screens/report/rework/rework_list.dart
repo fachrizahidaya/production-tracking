@@ -782,6 +782,7 @@ class _ReworkListState extends State<ReworkList> {
               ),
               const SizedBox(width: 8),
 <<<<<<< HEAD
+<<<<<<< HEAD
               _buildStatusTab(
                 label: 'Direview',
                 status: 'Direview',
@@ -839,6 +840,10 @@ class _ReworkListState extends State<ReworkList> {
                         ],
 =======
 =======
+=======
+              _buildStatusTab(label: 'Selesai', status: 'Selesai'),
+              const SizedBox(width: 8),
+>>>>>>> f3950f34 (fix: rework)
               _buildStatusTab(label: 'Semua', status: 'all'),
             ],
           ),
@@ -1733,6 +1738,8 @@ class _ReworkListState extends State<ReworkList> {
   }
 
   Widget _buildStatusBadge(String status) {
+    final backgroundColor = _getStatusColor(status);
+
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 10,
@@ -1740,11 +1747,15 @@ class _ReworkListState extends State<ReworkList> {
       ),
       decoration: BoxDecoration(
 <<<<<<< HEAD
+<<<<<<< HEAD
         color: color.withValues(alpha: 0.1),
 >>>>>>> 4b50efcb (feat: rework report)
 =======
         color: _getStatusColor(status).withOpacity(0.1),
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+        color: backgroundColor,
+>>>>>>> f3950f34 (fix: rework)
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
@@ -1754,6 +1765,7 @@ class _ReworkListState extends State<ReworkList> {
           fontWeight: FontWeight.w600,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           color: _getStatusBadgeTextColor(status),
 =======
           color: color,
@@ -1761,6 +1773,9 @@ class _ReworkListState extends State<ReworkList> {
 =======
           color: _getStatusColor(status),
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+          color: _getStatusTextColor(status),
+>>>>>>> f3950f34 (fix: rework)
         ),
       ),
     );
@@ -1831,14 +1846,18 @@ class _ReworkListState extends State<ReworkList> {
     switch (status.toLowerCase()) {
       case 'selesai':
       case 'completed':
-        return Colors.green;
+        return const Color(0xFFEBFDF4);
       case 'menunggu':
       case 'waiting':
+<<<<<<< HEAD
 <<<<<<< HEAD
         return Colors.blue;
 >>>>>>> 2c7d9bab (fix: rework)
 =======
         return Colors.orange;
+=======
+        return const Color(0xFFFFFBEA);
+>>>>>>> f3950f34 (fix: rework)
 
 >>>>>>> fc0817df (fix: rework)
       case 'dilewati':
@@ -1849,8 +1868,24 @@ class _ReworkListState extends State<ReworkList> {
     }
   }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 4b50efcb (feat: rework report)
 =======
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+
+  Color _getStatusTextColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'selesai':
+      case 'completed':
+        return const Color(0xFF15803D);
+      case 'menunggu':
+      case 'waiting':
+        return const Color(0xFFA16207);
+      default:
+        return _getStatusColor(status);
+    }
+  }
+>>>>>>> f3950f34 (fix: rework)
 }

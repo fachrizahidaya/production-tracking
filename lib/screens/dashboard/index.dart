@@ -28,11 +28,15 @@ class Dashboard extends StatefulWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   final bool isMobile;
+=======
+>>>>>>> a9d26d44 (fix: responsive UI to mobile)
   final Future<void> Function()? onRefreshReworkNotifications;
 
   const Dashboard({
     super.key,
+<<<<<<< HEAD
     required this.isMobile,
     this.onRefreshReworkNotifications,
 =======
@@ -61,6 +65,10 @@ class Dashboard extends StatefulWidget {
 =======
   const Dashboard({super.key});
 >>>>>>> 28a510f2 (fix: widget dashboard)
+=======
+    this.onRefreshReworkNotifications,
+  });
+>>>>>>> a9d26d44 (fix: responsive UI to mobile)
 
   @override
   State<Dashboard> createState() => _DashboardState();

@@ -32,9 +32,12 @@ class _AuthCheckState extends State<AuthCheck> {
       if (token != null) {
         FcmService.instance.registerForCurrentUser();
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         FcmService.instance.flushPendingNavigation();
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+>>>>>>> f984673e (fix: handle firebase notification)
       }
     }
   }

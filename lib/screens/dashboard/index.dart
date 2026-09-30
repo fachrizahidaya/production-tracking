@@ -722,8 +722,14 @@ class _DashboardState extends State<Dashboard> {
 >>>>>>> 2a570ac7 (fix: dashboard)
 =======
     } catch (e) {
+<<<<<<< HEAD
       throw (e.toString());
 >>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
+=======
+      if (mounted) {
+        debugPrint('Dashboard request failed: $e');
+      }
+>>>>>>> fad5f863 (fix: notification dan evaluasi rework)
     }
   }
 

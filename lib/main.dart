@@ -200,6 +200,7 @@ class MyApp extends StatelessWidget {
       initialRoute: '/',
       onGenerateRoute: (settings) {
         final name = settings.name ?? '';
+<<<<<<< HEAD
         final reworkMatch = RegExp(
           r'^/dyeing-rework-evaluations/([^/]+)(?:/edit)?/?$',
         ).firstMatch(name);
@@ -214,6 +215,17 @@ class MyApp extends StatelessWidget {
             settings: settings,
             // Let AuthCheck establish Login or Dashboard first. FCM's
             // getInitialMessage then opens the detail only after auth.
+=======
+        final match = RegExp(
+          r'^/dyeing-rework-evaluations/([^/]+)(?:/edit)?/?$',
+        ).firstMatch(name);
+        if (match != null) {
+          return MaterialPageRoute(
+            settings: settings,
+            // Let AuthCheck establish the dashboard first. FCM's
+            // getInitialMessage then opens the detail with a valid stack:
+            // Dashboard -> ReworkList -> Detail.
+>>>>>>> fad5f863 (fix: notification dan evaluasi rework)
             builder: (_) => const AuthCheck(),
           );
         }

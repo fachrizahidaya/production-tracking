@@ -65,7 +65,11 @@ class UserProvider with ChangeNotifier {
     FcmService.instance.clearPendingNavigation();
 =======
     await FcmService.instance.unregisterCurrentDevice();
+<<<<<<< HEAD
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+    FcmService.instance.clearPendingNavigation();
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
     _user = null;
     _token = null;
 

@@ -15,8 +15,12 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/report/bs/bs_by_id.dart';
 import 'package:textile_tracking/screens/report/gsm/gsm_by_id.dart';
+=======
+import 'package:textile_tracking/screens/report/bs/bs_by_id.dart';
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
 import 'package:textile_tracking/screens/report/rework/rework_by_id.dart';
 =======
 import 'package:textile_tracking/screens/report/rework/rework_notification.dart';
@@ -346,19 +350,28 @@ class FcmService with WidgetsBindingObserver {
   void flushPendingNavigation() => _flushPendingNavigation();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
   void clearPendingNavigation() {
     _pendingNavigation = null;
   }
 
   Future<void> _flushPendingNavigation() async {
+<<<<<<< HEAD
 =======
   void _flushPendingNavigation() {
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
     final navigation = _pendingNavigation;
     final navigator = appNavigatorKey.currentState;
     if (navigation == null || navigator == null) return;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
     final prefs = await SharedPreferences.getInstance();
     final accessToken = prefs.getString('access_token');
     // Keep pending while logged out so Login/AuthCheck can flush after auth.
@@ -368,6 +381,7 @@ class FcmService with WidgetsBindingObserver {
 
     _pendingNavigation = null;
 
+<<<<<<< HEAD
     final route = navigation['route'] as String?;
     final type = navigation['type'] as String?;
     final id = navigation['id'] as String?;
@@ -442,14 +456,23 @@ class FcmService with WidgetsBindingObserver {
       );
     }
 =======
+=======
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
     final route = navigation['route'] as String?;
     final type = navigation['type'] as String?;
     final id = navigation['id'] as String?;
-    // Rework notifications always open the detail screen using the ID from
+    // Rework/BS notifications always open the detail screen using the ID from
     // message.data, regardless of the route string sent by the backend.
     if (type == 'dyeing_rework_evaluation' && id != null) {
       navigator.push(MaterialPageRoute(
         builder: (_) => ReworkDetailLoadingScreen(
+          id: id,
+          returnToList: true,
+        ),
+      ));
+    } else if (type == 'bs_evaluation' && id != null) {
+      navigator.push(MaterialPageRoute(
+        builder: (_) => BsDetailLoadingScreen(
           id: id,
           returnToList: true,
         ),
@@ -468,11 +491,27 @@ class FcmService with WidgetsBindingObserver {
       } else {
         navigator.pushNamed('/dyeing-rework-evaluations');
       }
+    } else if (route != null && route.startsWith('/bs-evaluations/')) {
+      final segments = route.split('/');
+      final routeId = segments.length > 2 ? segments[2] : null;
+      if (routeId != null && routeId.isNotEmpty) {
+        navigator.push(MaterialPageRoute(
+          builder: (_) => BsDetailLoadingScreen(
+            id: routeId,
+            returnToList: true,
+          ),
+        ));
+      } else {
+        navigator.pushNamed('/bs-evaluations');
+      }
     } else {
       navigator.pushNamed(route ?? '/notification',
           arguments: {'id': id, 'type': type});
     }
+<<<<<<< HEAD
     _pendingNavigation = null;
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
   }
 }

@@ -69,6 +69,7 @@ import 'package:textile_tracking/screens/press-tumbler/index.dart';
 import 'package:textile_tracking/screens/printing/index.dart';
 import 'package:textile_tracking/screens/profile/index.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
 import 'package:textile_tracking/screens/report/bs-anomaly/bs_list.dart';
 import 'package:textile_tracking/screens/report/anomaly/index.dart';
@@ -77,6 +78,9 @@ import 'package:textile_tracking/screens/work-order/index.dart';
 import 'package:textile_tracking/screens/report/process-anomaly/process_list.dart';
 import 'package:textile_tracking/screens/report/gsm/gsm_list.dart';
 import 'package:textile_tracking/screens/report/gsm-anomaly/gsm_list.dart';
+=======
+import 'package:textile_tracking/screens/report/bs/bs_list.dart';
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
 import 'package:textile_tracking/screens/report/index.dart';
 import 'package:textile_tracking/screens/report/rework/rework_list.dart';
 <<<<<<< HEAD
@@ -201,6 +205,7 @@ class MyApp extends StatelessWidget {
       onGenerateRoute: (settings) {
         final name = settings.name ?? '';
 <<<<<<< HEAD
+<<<<<<< HEAD
         final reworkMatch = RegExp(
           r'^/dyeing-rework-evaluations/([^/]+)(?:/edit)?/?$',
         ).firstMatch(name);
@@ -217,15 +222,26 @@ class MyApp extends StatelessWidget {
             // getInitialMessage then opens the detail only after auth.
 =======
         final match = RegExp(
+=======
+        final reworkMatch = RegExp(
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
           r'^/dyeing-rework-evaluations/([^/]+)(?:/edit)?/?$',
         ).firstMatch(name);
-        if (match != null) {
+        final bsMatch = RegExp(
+          r'^/bs-evaluations/([^/]+)(?:/edit)?/?$',
+        ).firstMatch(name);
+        if (reworkMatch != null || bsMatch != null) {
           return MaterialPageRoute(
             settings: settings,
+<<<<<<< HEAD
             // Let AuthCheck establish the dashboard first. FCM's
             // getInitialMessage then opens the detail with a valid stack:
             // Dashboard -> ReworkList -> Detail.
 >>>>>>> fad5f863 (fix: notification dan evaluasi rework)
+=======
+            // Let AuthCheck establish Login or Dashboard first. FCM's
+            // getInitialMessage then opens the detail only after auth.
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
             builder: (_) => const AuthCheck(),
           );
         }
@@ -280,6 +296,7 @@ class MyApp extends StatelessWidget {
 <<<<<<< HEAD
         '/dyeing-rework-evaluations': (context) => ReworkList(),
         '/bs-evaluations': (context) => BsList(),
+<<<<<<< HEAD
         '/bs-anomalies': (context) => BsAnomalyList(),
         '/anomalies': (context) => AnomalyScreen(),
         '/process-anomalies': (context) => ProcessAnomalyList(),
@@ -291,6 +308,8 @@ class MyApp extends StatelessWidget {
 =======
         '/dyeing-rework-evaluations': (context) => ReworkList(),
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
       },
     );
   }

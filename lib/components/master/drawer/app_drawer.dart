@@ -50,6 +50,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'Laporan Produksi',
     'Evaluasi Rework',
     'Evaluasi BS',
+<<<<<<< HEAD
     'Evaluasi GSM',
     'Notifikasi'
 =======
@@ -59,6 +60,8 @@ class _AppDrawerState extends State<AppDrawer> {
     'Laporan Produksi',
     'Evaluasi Rework',
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
   ];
 
   final List<String> hiddenMenus = [
@@ -281,8 +284,14 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                         ? Icons.file_copy_outlined
                                                                                                         : item.title == 'Evaluasi Rework'
                                                                                                             ? Icons.restart_alt_outlined
+<<<<<<< HEAD
                                                                                                             : Icons.menu,
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+                                                                                                            : item.title == 'Evaluasi BS'
+                                                                                                                ? Icons.production_quantity_limits_outlined
+                                                                                                                : Icons.menu,
+>>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
                           ),
                           onTap: () {
                             Navigator.pop(context);

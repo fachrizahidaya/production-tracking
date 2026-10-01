@@ -259,18 +259,26 @@ class _ReworkEditScreenState extends State<ReworkEditScreen> {
       await showAlertDialog(
         context: context,
         title: 'Gagal Menyimpan',
+<<<<<<< HEAD
         message: e.toString(),
 >>>>>>> da88af24 (fix: flow submit form evaluasi rework)
+=======
+        message: _errorMessage(e),
+>>>>>>> 53bbc04a (fix: bs, gsm, rework)
       );
     }
   }
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 53bbc04a (fix: bs, gsm, rework)
   String _errorMessage(Object error) {
     return error.toString().replaceFirst(RegExp(r'^Exception:\s*'), '');
   }
 
+<<<<<<< HEAD
   bool get _canSave {
     return _selectedReasons.isNotEmpty &&
         _preventivePlanController.text.trim().length >= 8;
@@ -289,6 +297,8 @@ class _ReworkEditScreenState extends State<ReworkEditScreen> {
 =======
 >>>>>>> 2c7d9bab (fix: rework)
 =======
+=======
+>>>>>>> 53bbc04a (fix: bs, gsm, rework)
   bool get _canSave {
     return _selectedReasons.isNotEmpty &&
         _actionPlanController.text.trim().isNotEmpty &&

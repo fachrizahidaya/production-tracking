@@ -43,6 +43,7 @@ class _SortingResultCompState extends State<SortingResultComp> {
   Widget build(BuildContext context) {
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 210.0 : 200.0;
+<<<<<<< HEAD
 
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -324,6 +325,8 @@ class _SortingResultCompState extends State<SortingResultComp> {
 =======
 =======
     const double listHeight = 180;
+=======
+>>>>>>> eafae816 (fix: responsive size for report)
 
 >>>>>>> 951ed051 (feat:)
     return Padding(
@@ -422,8 +425,12 @@ class _SortingResultCompState extends State<SortingResultComp> {
                             builder: (context, constraints) {
                               // Keep the next card partially visible so the
                               // horizontal scrolling behavior is discoverable.
-                              final cardWidth = (constraints.maxWidth * 0.8)
-                                  .clamp(260.0, 300.0)
+                              final cardWidth = (constraints.maxWidth *
+                                      (isTablet ? 0.65 : 0.8))
+                                  .clamp(
+                                    isTablet ? 440.0 : 260.0,
+                                    isTablet ? 520.0 : 300.0,
+                                  )
                                   .toDouble();
 
                               return ListView.builder(

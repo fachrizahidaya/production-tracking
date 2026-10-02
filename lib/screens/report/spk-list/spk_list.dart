@@ -32,6 +32,7 @@ class SpkListComp extends StatelessWidget {
   Widget build(BuildContext context) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 320.0 : 350.0;
 =======
@@ -40,6 +41,10 @@ class SpkListComp extends StatelessWidget {
 =======
     const double listHeight = 350;
 >>>>>>> 344414d5 (fix: report)
+=======
+    final isTablet = MediaQuery.sizeOf(context).width >= 600;
+    final listHeight = isTablet ? 320.0 : 350.0;
+>>>>>>> eafae816 (fix: responsive size for report)
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -125,10 +130,20 @@ class SpkListComp extends StatelessWidget {
 =======
                       : LayoutBuilder(
                           builder: (context, constraints) {
+<<<<<<< HEAD
                             final cardWidth = (constraints.maxWidth * 0.8)
                                 .clamp(260.0, 300.0)
                                 .toDouble();
 >>>>>>> 987fb185 (fix: report)
+=======
+                            final cardWidth =
+                                (constraints.maxWidth * (isTablet ? 0.65 : 0.8))
+                                    .clamp(
+                                      isTablet ? 440.0 : 260.0,
+                                      isTablet ? 520.0 : 300.0,
+                                    )
+                                    .toDouble();
+>>>>>>> eafae816 (fix: responsive size for report)
 
                             return ScrollConfiguration(
                               behavior: ScrollConfiguration.of(context)
@@ -154,9 +169,13 @@ class SpkListComp extends StatelessWidget {
                                     child: _buildSpkListCard(
                                       items[index],
 <<<<<<< HEAD
+<<<<<<< HEAD
                                       isTablet: isTablet,
 =======
 >>>>>>> 987fb185 (fix: report)
+=======
+                                      isTablet: isTablet,
+>>>>>>> eafae816 (fix: responsive size for report)
                                       isLast: index == items.length - 1,
                                     ),
                                   );
@@ -190,6 +209,9 @@ class SpkListComp extends StatelessWidget {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> eafae816 (fix: responsive size for report)
   Widget _buildSpkListCard(
     SpkListItem item, {
     required bool isTablet,
@@ -231,6 +253,9 @@ class SpkListComp extends StatelessWidget {
             ),
             const SizedBox(height: 14),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> eafae816 (fix: responsive size for report)
             ..._buildInfoRows(
               [
                 MapEntry(
@@ -260,6 +285,7 @@ class SpkListComp extends StatelessWidget {
                 MapEntry('Total Berat', '${formatNumber(item.weight)} KG'),
               ],
               isTablet ? 3 : 2,
+<<<<<<< HEAD
 =======
             _buildInfoPair(
               'Tanggal',
@@ -299,6 +325,8 @@ class SpkListComp extends StatelessWidget {
 =======
               '${formatNumber(item.weight)} KG',
 >>>>>>> 08f228c3 (fix: report)
+=======
+>>>>>>> eafae816 (fix: responsive size for report)
             ),
           ],
         ),
@@ -306,6 +334,7 @@ class SpkListComp extends StatelessWidget {
     );
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   List<Widget> _buildInfoRows(
     List<MapEntry<String, String>> items,
@@ -354,6 +383,39 @@ class SpkListComp extends StatelessWidget {
       ],
     );
 >>>>>>> 2daf84ff (feat: spk)
+=======
+  List<Widget> _buildInfoRows(
+    List<MapEntry<String, String>> items,
+    int columnCount,
+  ) {
+    final rows = <Widget>[];
+
+    for (var start = 0; start < items.length; start += columnCount) {
+      if (rows.isNotEmpty) {
+        rows.add(const SizedBox(height: 14));
+      }
+
+      rows.add(
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: List.generate(columnCount * 2 - 1, (position) {
+            if (position.isOdd) {
+              return const SizedBox(width: 16);
+            }
+
+            final index = start + (position ~/ 2);
+            return Expanded(
+              child: index < items.length
+                  ? _buildInfo(items[index].key, items[index].value)
+                  : const SizedBox.shrink(),
+            );
+          }),
+        ),
+      );
+    }
+
+    return rows;
+>>>>>>> eafae816 (fix: responsive size for report)
   }
 
   Widget _buildInfo(String label, dynamic value) {

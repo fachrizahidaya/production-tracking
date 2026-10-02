@@ -71,6 +71,7 @@ import 'package:textile_tracking/screens/profile/index.dart';
 <<<<<<< HEAD
 <<<<<<< HEAD
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/report/bs-anomaly/bs_list.dart';
 import 'package:textile_tracking/screens/report/anomaly/index.dart';
 import 'package:textile_tracking/screens/report/stock-usage-anomaly/stock_usage_list.dart';
@@ -81,6 +82,9 @@ import 'package:textile_tracking/screens/report/gsm-anomaly/gsm_list.dart';
 =======
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
 >>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
+=======
+import 'package:textile_tracking/screens/report/gsm/gsm_list.dart';
+>>>>>>> 07c9d402 (fix: notification all evaluasi)
 import 'package:textile_tracking/screens/report/index.dart';
 import 'package:textile_tracking/screens/report/rework/rework_list.dart';
 <<<<<<< HEAD
@@ -216,6 +220,7 @@ class MyApp extends StatelessWidget {
           r'^/gsm-evaluations/([^/]+)(?:/edit)?/?$',
         ).firstMatch(name);
         if (reworkMatch != null || bsMatch != null || gsmMatch != null) {
+<<<<<<< HEAD
           return MaterialPageRoute(
             settings: settings,
             // Let AuthCheck establish Login or Dashboard first. FCM's
@@ -231,6 +236,8 @@ class MyApp extends StatelessWidget {
           r'^/bs-evaluations/([^/]+)(?:/edit)?/?$',
         ).firstMatch(name);
         if (reworkMatch != null || bsMatch != null) {
+=======
+>>>>>>> 07c9d402 (fix: notification all evaluasi)
           return MaterialPageRoute(
             settings: settings,
 <<<<<<< HEAD
@@ -297,6 +304,7 @@ class MyApp extends StatelessWidget {
         '/dyeing-rework-evaluations': (context) => ReworkList(),
         '/bs-evaluations': (context) => BsList(),
 <<<<<<< HEAD
+<<<<<<< HEAD
         '/bs-anomalies': (context) => BsAnomalyList(),
         '/anomalies': (context) => AnomalyScreen(),
         '/process-anomalies': (context) => ProcessAnomalyList(),
@@ -310,6 +318,9 @@ class MyApp extends StatelessWidget {
 >>>>>>> 2c7d9bab (fix: rework)
 =======
 >>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
+=======
+        '/gsm-evaluations': (context) => GsmList(),
+>>>>>>> 07c9d402 (fix: notification all evaluasi)
       },
     );
   }

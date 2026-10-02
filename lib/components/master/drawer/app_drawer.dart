@@ -51,6 +51,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'Evaluasi Rework',
     'Evaluasi BS',
 <<<<<<< HEAD
+<<<<<<< HEAD
     'Evaluasi GSM',
     'Notifikasi'
 =======
@@ -62,6 +63,9 @@ class _AppDrawerState extends State<AppDrawer> {
 >>>>>>> 2c7d9bab (fix: rework)
 =======
 >>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
+=======
+    'Evaluasi GSM',
+>>>>>>> 07c9d402 (fix: notification all evaluasi)
   ];
 
   final List<String> hiddenMenus = [
@@ -253,6 +257,7 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                                 ? Icons.production_quantity_limits_outlined
                                                                                                                 : item.title == 'Evaluasi GSM'
                                                                                                                     ? Icons.inventory_outlined
+<<<<<<< HEAD
                                                                                                                     : item.title == 'Notifikasi'
                                                                                                                         ? Icons.notifications_outlined
                                                                                                                         : item.title == 'Work Order'
@@ -292,6 +297,9 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                                 ? Icons.production_quantity_limits_outlined
                                                                                                                 : Icons.menu,
 >>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
+=======
+                                                                                                                    : Icons.menu,
+>>>>>>> 07c9d402 (fix: notification all evaluasi)
                           ),
                           onTap: () {
                             Navigator.pop(context);

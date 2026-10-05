@@ -68,6 +68,7 @@ class ReportService {
     String? token = prefs.getString('access_token');
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     final uri = Uri.parse('$baseUrl/report/production/summary').replace(
       queryParameters: {
         'start_date': startDateString,
@@ -80,11 +81,18 @@ class ReportService {
         'start_date': startDateString,
         'end_date': endDateString
 >>>>>>> 5e76ff2c (feat: report)
+=======
+    final uri = Uri.parse('$baseUrl/report/production/summary').replace(
+      queryParameters: {
+        'start_date': startDateString,
+        'end_date': endDateString,
+>>>>>>> fe1ad3ee (fix: service)
       },
     );
 
     final response = await http.get(
       uri,
+<<<<<<< HEAD
 <<<<<<< HEAD
       headers: {'Authorization': 'Bearer $token'},
 =======
@@ -92,6 +100,9 @@ class ReportService {
         'Authorization': 'Bearer $token',
       },
 >>>>>>> 5e76ff2c (feat: report)
+=======
+      headers: {'Authorization': 'Bearer $token'},
+>>>>>>> fe1ad3ee (fix: service)
     );
 
     if (response.statusCode == 200) {
@@ -100,10 +111,14 @@ class ReportService {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fe1ad3ee (fix: service)
     throw Exception(
       'Failed to load production summary : '
       '${response.statusCode} ${response.body}',
     );
+<<<<<<< HEAD
   }
 
   Future<SortingResult> getSortingResult({
@@ -127,6 +142,18 @@ class ReportService {
       int perPage = 20,
       String? search}) async {
 >>>>>>> 5e76ff2c (feat: report)
+=======
+  }
+
+  Future<SortingResult> getSortingResult({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+  }) async {
+>>>>>>> fe1ad3ee (fix: service)
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -134,12 +161,16 @@ class ReportService {
     String? token = prefs.getString('access_token');
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     final uri = Uri.parse('$baseUrl/report/production/sorting-result').replace(
 =======
     final uri = Uri.parse(
       '$baseUrl/report/production/sorting-result',
     ).replace(
 >>>>>>> 5e76ff2c (feat: report)
+=======
+    final uri = Uri.parse('$baseUrl/report/production/sorting-result').replace(
+>>>>>>> fe1ad3ee (fix: service)
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
@@ -147,15 +178,20 @@ class ReportService {
         'page': page.toString(),
         'per_page': perPage.toString(),
 <<<<<<< HEAD
+<<<<<<< HEAD
         'search': search,
 =======
         'search': search
 >>>>>>> 5e76ff2c (feat: report)
+=======
+        'search': search,
+>>>>>>> fe1ad3ee (fix: service)
       },
     );
 
     final response = await http.get(
       uri,
+<<<<<<< HEAD
 <<<<<<< HEAD
       headers: {'Authorization': 'Bearer $token'},
 =======
@@ -163,6 +199,9 @@ class ReportService {
         'Authorization': 'Bearer $token',
       },
 >>>>>>> 5e76ff2c (feat: report)
+=======
+      headers: {'Authorization': 'Bearer $token'},
+>>>>>>> fe1ad3ee (fix: service)
     );
 
     if (response.statusCode == 200) {
@@ -172,10 +211,14 @@ class ReportService {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fe1ad3ee (fix: service)
     throw Exception(
       'Failed to load sorting result : '
       '${response.statusCode} ${response.body}',
     );
+<<<<<<< HEAD
   }
 
   Future<TopBs> getTopBs({
@@ -199,6 +242,18 @@ class ReportService {
       int perPage = 20,
       String? search}) async {
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+  }
+
+  Future<TopBs> getTopBs({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+  }) async {
+>>>>>>> fe1ad3ee (fix: service)
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -206,12 +261,16 @@ class ReportService {
     String? token = prefs.getString('access_token');
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     final uri = Uri.parse('$baseUrl/report/production/top-bs-wo').replace(
 =======
     final uri = Uri.parse(
       '$baseUrl/report/production/top-bs-wo',
     ).replace(
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+    final uri = Uri.parse('$baseUrl/report/production/top-bs-wo').replace(
+>>>>>>> fe1ad3ee (fix: service)
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
@@ -221,12 +280,16 @@ class ReportService {
     final response = await http.get(
       uri,
 <<<<<<< HEAD
+<<<<<<< HEAD
       headers: {'Authorization': 'Bearer $token'},
 =======
       headers: {
         'Authorization': 'Bearer $token',
       },
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+      headers: {'Authorization': 'Bearer $token'},
+>>>>>>> fe1ad3ee (fix: service)
     );
 
     if (response.statusCode == 200) {
@@ -235,14 +298,20 @@ class ReportService {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fe1ad3ee (fix: service)
     throw Exception(
       'Failed to load top BS : '
       '${response.statusCode} ${response.body}',
     );
+<<<<<<< HEAD
 =======
     throw Exception('Failed to load top BS : '
         '${response.statusCode} ${response.body}');
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+>>>>>>> fe1ad3ee (fix: service)
   }
 
   Future<SpkSummary> getSpkSummary({
@@ -256,6 +325,7 @@ class ReportService {
     String? token = prefs.getString('access_token');
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     final uri = Uri.parse('$baseUrl/report/production/spk-summary').replace(
       queryParameters: {
         'start_date': startDateString,
@@ -268,11 +338,18 @@ class ReportService {
         'start_date': startDateString,
         'end_date': endDateString
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+    final uri = Uri.parse('$baseUrl/report/production/spk-summary').replace(
+      queryParameters: {
+        'start_date': startDateString,
+        'end_date': endDateString,
+>>>>>>> fe1ad3ee (fix: service)
       },
     );
 
     final response = await http.get(
       uri,
+<<<<<<< HEAD
 <<<<<<< HEAD
       headers: {'Authorization': 'Bearer $token'},
 =======
@@ -280,6 +357,9 @@ class ReportService {
         'Authorization': 'Bearer $token',
       },
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+      headers: {'Authorization': 'Bearer $token'},
+>>>>>>> fe1ad3ee (fix: service)
     );
 
     if (response.statusCode == 200) {
@@ -288,10 +368,14 @@ class ReportService {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fe1ad3ee (fix: service)
     throw Exception(
       'Failed to load spk summary : '
       '${response.statusCode} ${response.body}',
     );
+<<<<<<< HEAD
   }
 
   Future<ProductionTrend> getProductionTrend({
@@ -315,12 +399,25 @@ class ReportService {
       int perPage = 20,
       String? search}) async {
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+  }
+
+  Future<ProductionTrend> getProductionTrend({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+  }) async {
+>>>>>>> fe1ad3ee (fix: service)
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     String? token = prefs.getString('access_token');
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     final uri =
         Uri.parse('$baseUrl/report/production/production-trend').replace(
@@ -329,6 +426,10 @@ class ReportService {
       '$baseUrl/report/production/production-trend',
     ).replace(
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+    final uri =
+        Uri.parse('$baseUrl/report/production/production-trend').replace(
+>>>>>>> fe1ad3ee (fix: service)
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
@@ -338,12 +439,16 @@ class ReportService {
     final response = await http.get(
       uri,
 <<<<<<< HEAD
+<<<<<<< HEAD
       headers: {'Authorization': 'Bearer $token'},
 =======
       headers: {
         'Authorization': 'Bearer $token',
       },
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
+=======
+      headers: {'Authorization': 'Bearer $token'},
+>>>>>>> fe1ad3ee (fix: service)
     );
 
     if (response.statusCode == 200) {
@@ -352,10 +457,14 @@ class ReportService {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> fe1ad3ee (fix: service)
     throw Exception(
       'Failed to load production trend : '
       '${response.statusCode} ${response.body}',
     );
+<<<<<<< HEAD
   }
 
   Future<ReworkComparison> getReworkComparison({
@@ -1555,24 +1664,26 @@ class ReportService {
 >>>>>>> 54eafee8 (feat: top bs, sorting per grade)
         '${response.statusCode} ${response.body}');
 >>>>>>> 5e76ff2c (feat: report)
+=======
+>>>>>>> fe1ad3ee (fix: service)
   }
 
-  Future<ReworkComparison> getReworkComparison(
-      {DateTime? startDate,
-      DateTime? endDate,
-      String? sort,
-      int page = 1,
-      int perPage = 20,
-      String? search}) async {
+  Future<ReworkComparison> getReworkComparison({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+  }) async {
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     String? token = prefs.getString('access_token');
 
-    final uri = Uri.parse(
-      '$baseUrl/report/production/rework-comparison',
-    ).replace(
+    final uri =
+        Uri.parse('$baseUrl/report/production/rework-comparison').replace(
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
@@ -1581,9 +1692,7 @@ class ReportService {
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -1591,41 +1700,40 @@ class ReportService {
       return ReworkComparison.fromJson(data);
     }
 
-    throw Exception('Failed to load rework comparison : '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load rework comparison : '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
-  Future<WoList> getWoList(
-      {DateTime? startDate,
-      DateTime? endDate,
-      String? sort,
-      int page = 1,
-      int perPage = 20,
-      String? search}) async {
+  Future<WoList> getWoList({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+  }) async {
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     String? token = prefs.getString('access_token');
 
-    final uri = Uri.parse(
-      '$baseUrl/report/production/list',
-    ).replace(
+    final uri = Uri.parse('$baseUrl/report/production/list').replace(
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
         'sort': sort,
         'page': page.toString(),
         'per_page': perPage.toString(),
-        'search': search
+        'search': search,
       },
     );
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -1633,41 +1741,40 @@ class ReportService {
       return WoList.fromJson(data);
     }
 
-    throw Exception('Failed to load sorting result : '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load sorting result : '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
-  Future<SpkList> getSpkList(
-      {DateTime? startDate,
-      DateTime? endDate,
-      String? sort,
-      int page = 1,
-      int perPage = 20,
-      String? search}) async {
+  Future<SpkList> getSpkList({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+  }) async {
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     String? token = prefs.getString('access_token');
 
-    final uri = Uri.parse(
-      '$baseUrl/report/production/spk-list',
-    ).replace(
+    final uri = Uri.parse('$baseUrl/report/production/spk-list').replace(
       queryParameters: {
         'start_date': startDateString,
         'end_date': endDateString,
         'sort': sort,
         'page': page.toString(),
         'per_page': perPage.toString(),
-        'search': search
+        'search': search,
       },
     );
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -1675,18 +1782,21 @@ class ReportService {
       return SpkList.fromJson(data);
     }
 
-    throw Exception('Failed to load sorting result : '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load sorting result : '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
-  Future<ReworkList> getReworkList(
-      {DateTime? startDate,
-      DateTime? endDate,
-      String? sort,
-      int page = 1,
-      int perPage = 20,
-      String? search,
-      String? status}) async {
+  Future<ReworkList> getReworkList({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+    String? status,
+  }) async {
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -1705,15 +1815,12 @@ class ReportService {
       queryParameters['status'] = status;
     }
 
-    final uri = Uri.parse('$baseUrl/dyeing-rework-evaluations').replace(
-      queryParameters: queryParameters,
-    );
+    final uri = Uri.parse('$baseUrl/dyeing-rework-evaluations')
+        .replace(queryParameters: queryParameters);
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -1721,8 +1828,10 @@ class ReportService {
       return ReworkList.fromJson(data);
     }
 
-    throw Exception('Failed to load sorting result : '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load sorting result : '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
   Future<int> getReworkPendingCount() async {
@@ -1737,9 +1846,7 @@ class ReportService {
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -1760,15 +1867,13 @@ class ReportService {
           ) ??
           pending + completed;
 
-      return {
-        'pending': pending,
-        'completed': completed,
-        'all': total,
-      };
+      return {'pending': pending, 'completed': completed, 'all': total};
     }
 
-    throw Exception('Failed to load rework summary: '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load rework summary: '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
   Future<Map<String, dynamic>> getReworkDetail(dynamic id) async {
@@ -1786,8 +1891,10 @@ class ReportService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to load rework detail: '
-          '${response.statusCode} ${response.body}');
+      throw Exception(
+        'Failed to load rework detail: '
+        '${response.statusCode} ${response.body}',
+      );
     }
 
     final decoded = jsonDecode(response.body);
@@ -1820,12 +1927,10 @@ class ReportService {
       'qty': _first(data, ['qty', 'quantity']) ??
           _first(dyeing, ['qty', 'quantity']) ??
           '-',
-      'semiFinishedProduct': _first(data, [
-            'semi_finished_product',
-            'semiFinishedProduct',
-          ]) ??
-          _first(dyeing, ['semi_finished_product', 'name']) ??
-          '-',
+      'semiFinishedProduct':
+          _first(data, ['semi_finished_product', 'semiFinishedProduct']) ??
+              _first(dyeing, ['semi_finished_product', 'name']) ??
+              '-',
       'category': _formatReworkCategories(categories),
       'submittedBy': _formatSubmittedBy(data['submitted_by']),
       'reasons': _formatReasons(data['reasons'] ?? data['reason']),
@@ -1862,10 +1967,9 @@ class ReportService {
     );
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception(_apiErrorMessage(
-        response.body,
-        'Gagal memperbarui evaluasi rework',
-      ));
+      throw Exception(
+        _apiErrorMessage(response.body, 'Gagal memperbarui evaluasi rework'),
+      );
     }
   }
 
@@ -1890,8 +1994,10 @@ class ReportService {
     );
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception('Failed to update rework reasons: '
-          '${response.statusCode} ${response.body}');
+      throw Exception(
+        'Failed to update rework reasons: '
+        '${response.statusCode} ${response.body}',
+      );
     }
   }
 
@@ -1905,8 +2011,10 @@ class ReportService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to load rework reason options: '
-          '${response.statusCode} ${response.body}');
+      throw Exception(
+        'Failed to load rework reason options: '
+        '${response.statusCode} ${response.body}',
+      );
     }
 
     final decoded = jsonDecode(response.body);
@@ -1915,11 +2023,13 @@ class ReportService {
 
     return items
         .whereType<Map>()
-        .map((item) => {
-              'value': item['value']?.toString() ?? '',
-              'label':
-                  item['label']?.toString() ?? item['value']?.toString() ?? '',
-            })
+        .map(
+          (item) => {
+            'value': item['value']?.toString() ?? '',
+            'label':
+                item['label']?.toString() ?? item['value']?.toString() ?? '',
+          },
+        )
         .where((item) => item['value']!.toString().isNotEmpty)
         .toList();
   }
@@ -1941,8 +2051,10 @@ class ReportService {
     );
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception('Failed to create rework reason option: '
-          '${response.statusCode} ${response.body}');
+      throw Exception(
+        'Failed to create rework reason option: '
+        '${response.statusCode} ${response.body}',
+      );
     }
 
     final decoded = jsonDecode(response.body);
@@ -1955,14 +2067,15 @@ class ReportService {
     };
   }
 
-  Future<BsList> getBsList(
-      {DateTime? startDate,
-      DateTime? endDate,
-      String? sort,
-      int page = 1,
-      int perPage = 20,
-      String? search,
-      String? status}) async {
+  Future<BsList> getBsList({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+    String? status,
+  }) async {
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -1981,15 +2094,12 @@ class ReportService {
       queryParameters['status'] = status;
     }
 
-    final uri = Uri.parse('$baseUrl/bs-evaluations').replace(
-      queryParameters: queryParameters,
-    );
+    final uri = Uri.parse('$baseUrl/bs-evaluations')
+        .replace(queryParameters: queryParameters);
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -1997,8 +2107,10 @@ class ReportService {
       return BsList.fromJson(data);
     }
 
-    throw Exception('Failed to load BS list : '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load BS list : '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
   Future<Map<String, int>> getBsStatusCounts() async {
@@ -2008,9 +2120,7 @@ class ReportService {
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -2031,15 +2141,13 @@ class ReportService {
           ) ??
           pending + completed;
 
-      return {
-        'pending': pending,
-        'completed': completed,
-        'all': total,
-      };
+      return {'pending': pending, 'completed': completed, 'all': total};
     }
 
-    throw Exception('Failed to load BS summary: '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load BS summary: '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
   Future<Map<String, dynamic>> getBsDetail(dynamic id) async {
@@ -2057,8 +2165,10 @@ class ReportService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to load BS detail: '
-          '${response.statusCode} ${response.body}');
+      throw Exception(
+        'Failed to load BS detail: '
+        '${response.statusCode} ${response.body}',
+      );
     }
 
     final decoded = jsonDecode(response.body);
@@ -2125,21 +2235,21 @@ class ReportService {
     );
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception(_apiErrorMessage(
-        response.body,
-        'Gagal memperbarui evaluasi BS',
-      ));
+      throw Exception(
+        _apiErrorMessage(response.body, 'Gagal memperbarui evaluasi BS'),
+      );
     }
   }
 
-  Future<GsmList> getGsmList(
-      {DateTime? startDate,
-      DateTime? endDate,
-      String? sort,
-      int page = 1,
-      int perPage = 20,
-      String? search,
-      String? status}) async {
+  Future<GsmList> getGsmList({
+    DateTime? startDate,
+    DateTime? endDate,
+    String? sort,
+    int page = 1,
+    int perPage = 20,
+    String? search,
+    String? status,
+  }) async {
     final startDateString = _formatDate(startDate!);
     final endDateString = _formatDate(endDate!);
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -2158,15 +2268,12 @@ class ReportService {
       queryParameters['status'] = status;
     }
 
-    final uri = Uri.parse('$baseUrl/gsm-evaluations').replace(
-      queryParameters: queryParameters,
-    );
+    final uri = Uri.parse('$baseUrl/gsm-evaluations')
+        .replace(queryParameters: queryParameters);
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -2174,8 +2281,10 @@ class ReportService {
       return GsmList.fromJson(data);
     }
 
-    throw Exception('Failed to load GSM list : '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load GSM list : '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
   Future<Map<String, int>> getGsmStatusCounts() async {
@@ -2185,9 +2294,7 @@ class ReportService {
 
     final response = await http.get(
       uri,
-      headers: {
-        'Authorization': 'Bearer $token',
-      },
+      headers: {'Authorization': 'Bearer $token'},
     );
 
     if (response.statusCode == 200) {
@@ -2208,15 +2315,13 @@ class ReportService {
           ) ??
           pending + completed;
 
-      return {
-        'pending': pending,
-        'completed': completed,
-        'all': total,
-      };
+      return {'pending': pending, 'completed': completed, 'all': total};
     }
 
-    throw Exception('Failed to load GSM summary: '
-        '${response.statusCode} ${response.body}');
+    throw Exception(
+      'Failed to load GSM summary: '
+      '${response.statusCode} ${response.body}',
+    );
   }
 
   Future<Map<String, dynamic>> getGsmDetail(dynamic id) async {
@@ -2234,8 +2339,10 @@ class ReportService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to load GSM detail: '
-          '${response.statusCode} ${response.body}');
+      throw Exception(
+        'Failed to load GSM detail: '
+        '${response.statusCode} ${response.body}',
+      );
     }
 
     final decoded = jsonDecode(response.body);
@@ -2313,10 +2420,9 @@ class ReportService {
     );
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception(_apiErrorMessage(
-        response.body,
-        'Gagal memperbarui evaluasi GSM',
-      ));
+      throw Exception(
+        _apiErrorMessage(response.body, 'Gagal memperbarui evaluasi GSM'),
+      );
     }
   }
 
@@ -2347,11 +2453,7 @@ class ReportService {
     if (value is! List || value.isEmpty) return value?.toString() ?? '-';
 
     final categories = value.whereType<Map>().toList();
-    final repairTypes = {
-      'perbaikan_warna',
-      'perbaikan_noda',
-      'pelemas_ulang',
-    };
+    final repairTypes = {'perbaikan_warna', 'perbaikan_noda', 'pelemas_ulang'};
     final isRepair = categories.isNotEmpty &&
         categories.every(
           (item) => repairTypes.contains(item['type']?.toString()),
@@ -2374,7 +2476,8 @@ class ReportService {
           : <String>[];
 
       lines.add(
-          methodLabels.isEmpty ? label : '$label: ${methodLabels.join(', ')}');
+        methodLabels.isEmpty ? label : '$label: ${methodLabels.join(', ')}',
+      );
     }
 
     return lines.isEmpty ? '-' : lines.join('\n');

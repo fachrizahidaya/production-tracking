@@ -102,6 +102,7 @@ class _HomeState extends State<Home> {
     final loggedInUser = Provider.of<UserProvider>(context, listen: false).user;
     super.initState();
 <<<<<<< HEAD
+<<<<<<< HEAD
     _tokenFuture = SharedPreferences.getInstance().then(
       (prefs) => prefs.getString('access_token'),
     );
@@ -109,6 +110,11 @@ class _HomeState extends State<Home> {
     _tokenFuture = SharedPreferences.getInstance()
         .then((prefs) => prefs.getString('access_token'));
 >>>>>>> da735e0d (feat: widget controller)
+=======
+    _tokenFuture = SharedPreferences.getInstance().then(
+      (prefs) => prefs.getString('access_token'),
+    );
+>>>>>>> 2dccfd51 (fix: home, dashboard)
 
     setState(() {
       user = loggedInUser?.username ?? '';
@@ -184,14 +190,8 @@ class _HomeState extends State<Home> {
       userMenu.menus,
       'Evaluasi Rework',
     );
-    final canViewBsEvaluation = _hasMobileMenu(
-      userMenu.menus,
-      'Evaluasi BS',
-    );
-    final canViewGsmEvaluation = _hasMobileMenu(
-      userMenu.menus,
-      'Evaluasi GSM',
-    );
+    final canViewBsEvaluation = _hasMobileMenu(userMenu.menus, 'Evaluasi BS');
+    final canViewGsmEvaluation = _hasMobileMenu(userMenu.menus, 'Evaluasi GSM');
 
     if (!mounted) return;
 
@@ -909,10 +909,7 @@ class _HomeState extends State<Home> {
                 padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
                 child: Text(
                   'Pilih Evaluasi',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
               ),
               if (_canViewReworkEvaluation)
@@ -985,6 +982,7 @@ class _HomeState extends State<Home> {
         final deviceData = await FcmService.instance.getCurrentDeviceData();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         final res = await http.post(
           Uri.parse(url),
           headers: {
@@ -998,19 +996,32 @@ class _HomeState extends State<Home> {
         final res = await http.post(Uri.parse(url),
             headers: {'Authorization': 'Bearer $token'}, body: null);
 >>>>>>> aadf90bc (fix: evaluasi rework)
+=======
+        final res = await http.post(
+          Uri.parse(url),
+          headers: {'Authorization': 'Bearer $token'},
+          body: null,
+        );
+>>>>>>> 2dccfd51 (fix: home, dashboard)
 
         if (res.statusCode == 200) {
           await FcmService.instance.clearCurrentDeviceData();
           if (context.mounted) {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2dccfd51 (fix: home, dashboard)
             await Provider.of<UserProvider>(
               context,
               listen: false,
             ).handleLogout();
+<<<<<<< HEAD
 =======
             await Provider.of<UserProvider>(context, listen: false)
                 .handleLogout();
 >>>>>>> aadf90bc (fix: evaluasi rework)
+=======
+>>>>>>> 2dccfd51 (fix: home, dashboard)
 
             await Future.delayed(Duration(milliseconds: 200));
             Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
@@ -1068,6 +1079,9 @@ class _HomeState extends State<Home> {
 
       final filteredData = menuData
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2dccfd51 (fix: home, dashboard)
           .where(
             (menu) =>
                 menu['name'] != 'SPK & Work Order' &&
@@ -1082,6 +1096,7 @@ class _HomeState extends State<Home> {
                 menu['name'] != 'User Management' &&
                 menu['name'] != 'Persiapan Dyeing',
           )
+<<<<<<< HEAD
 =======
           .where((menu) =>
               menu['name'] != 'SPK & Work Order' &&
@@ -1096,6 +1111,8 @@ class _HomeState extends State<Home> {
               menu['name'] != 'User Management' &&
               menu['name'] != 'Persiapan Dyeing')
 >>>>>>> a1ea7df4 (feat: warping)
+=======
+>>>>>>> 2dccfd51 (fix: home, dashboard)
           .toList();
 
       return filteredData
@@ -1115,6 +1132,9 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return FutureBuilder<String?>(
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2dccfd51 (fix: home, dashboard)
       future: _tokenFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
@@ -1123,6 +1143,7 @@ class _HomeState extends State<Home> {
         if (snapshot.hasError || !snapshot.hasData) {
           return Center(child: Text('Error fetch token'));
         }
+<<<<<<< HEAD
 =======
         future: _tokenFuture,
         builder: (context, snapshot) {
@@ -1210,6 +1231,38 @@ class _HomeState extends State<Home> {
                   isMobile: isMobile,
                   onRefreshReworkNotifications: _refreshEvaluationNotifications,
                 ),
+=======
+
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) {
+            if (!didPop) {
+              SystemNavigator.pop();
+            }
+          },
+          child: Scaffold(
+            appBar: CustomAppBar(
+              title: 'TexTrack',
+              isWithNotification: _hasEvaluationAccess,
+              notificationCount: _evaluationNotificationCount,
+              notificationTooltip: _singleEvaluationTooltip,
+              onNotifications: _onEvaluationNotificationsTap,
+              handleLogout: () => _handleLogout(context),
+              isWithAccount: true,
+              user: user,
+              name: name,
+              showAvatar: MediaQuery.sizeOf(context).shortestSide >= 600,
+              showNameWithAvatar:
+                  MediaQuery.sizeOf(context).shortestSide >= 600,
+            ),
+            drawer: AppDrawer(
+              handleLogout: () => _handleLogout(context),
+              handleFetchMenu: () => _handleFetchMenu(),
+            ),
+            body: SafeArea(
+              child: Dashboard(
+                onRefreshReworkNotifications: _refreshEvaluationNotifications,
+>>>>>>> 2dccfd51 (fix: home, dashboard)
               ),
 =======
           return Scaffold(
@@ -1268,9 +1321,16 @@ class _HomeState extends State<Home> {
 >>>>>>> fad5f863 (fix: notification dan evaluasi rework)
               ),
             ),
+<<<<<<< HEAD
           );
         });
 >>>>>>> da735e0d (feat: widget controller)
+=======
+          ),
+        );
+      },
+    );
+>>>>>>> 2dccfd51 (fix: home, dashboard)
   }
 }
 

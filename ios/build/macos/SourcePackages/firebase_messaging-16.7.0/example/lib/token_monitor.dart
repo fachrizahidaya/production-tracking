@@ -25,6 +25,10 @@ class _TokenMonitor extends State<TokenMonitor> {
   late Stream<String> _tokenStream;
 
   void setToken(String? token) {
+<<<<<<< HEAD
+=======
+    print('FCM Token: $token');
+>>>>>>> 72e9e090 (chore: package)
     setState(() {
       _token = token;
     });

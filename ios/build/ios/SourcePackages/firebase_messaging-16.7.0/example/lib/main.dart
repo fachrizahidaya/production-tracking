@@ -51,6 +51,10 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   showFlutterNotification(message);
   // If you're going to use other Firebase services in the background, such as Firestore,
   // make sure you call `initializeApp` before using other Firebase services.
+<<<<<<< HEAD
+=======
+  print('Handling a background message ${message.messageId}');
+>>>>>>> 72e9e090 (chore: package)
 }
 
 /// Create a [AndroidNotificationChannel] for heads up notifications
@@ -92,6 +96,10 @@ Future<void> setupFlutterNotifications() async {
 }
 
 void showFlutterNotification(RemoteMessage message) {
+<<<<<<< HEAD
+=======
+  print('foreground message received: ${message.messageId}');
+>>>>>>> 72e9e090 (chore: package)
   RemoteNotification? notification = message.notification;
   AndroidNotification? android = message.notification?.android;
   if (notification != null && android != null && !kIsWeb) {
@@ -193,6 +201,10 @@ class _Application extends State<Application> {
     FirebaseMessaging.onMessage.listen(showFlutterNotification);
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+<<<<<<< HEAD
+=======
+      print('A new onMessageOpenedApp event was published!');
+>>>>>>> 72e9e090 (chore: package)
       Navigator.pushNamed(
         context,
         '/message',
@@ -215,6 +227,10 @@ class _Application extends State<Application> {
         },
         body: constructFCMPayload(_token),
       );
+<<<<<<< HEAD
+=======
+      print('FCM request for device sent!');
+>>>>>>> 72e9e090 (chore: package)
     } catch (e) {
       print(e);
     }
@@ -248,7 +264,13 @@ class _Application extends State<Application> {
         {
           if (defaultTargetPlatform == TargetPlatform.iOS ||
               defaultTargetPlatform == TargetPlatform.macOS) {
+<<<<<<< HEAD
             String? token = await FirebaseMessaging.instance.getAPNSToken();
+=======
+            print('FlutterFire Messaging Example: Getting APNs token...');
+            String? token = await FirebaseMessaging.instance.getAPNSToken();
+            print('FlutterFire Messaging Example: Got APNs token: $token');
+>>>>>>> 72e9e090 (chore: package)
           } else {
             print(
               'FlutterFire Messaging Example: Getting an APNs token is only supported on iOS and macOS platforms.',

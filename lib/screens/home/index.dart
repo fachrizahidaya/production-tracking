@@ -19,9 +19,12 @@ import 'package:http/http.dart' as http;
 import 'package:textile_tracking/helpers/layout/app_layout.dart';
 import 'package:textile_tracking/screens/dashboard/index.dart';
 import 'package:textile_tracking/services/fcm_service.dart';
+<<<<<<< HEAD
 =======
 import 'package:textile_tracking/screens/dashboard/index.dart';
 >>>>>>> 28a510f2 (fix: widget dashboard)
+=======
+>>>>>>> 8eae8326 (fix: logout)
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -999,8 +1002,12 @@ class _HomeState extends State<Home> {
 =======
         final res = await http.post(
           Uri.parse(url),
-          headers: {'Authorization': 'Bearer $token'},
-          body: null,
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: jsonEncode(deviceData),
         );
 >>>>>>> 2dccfd51 (fix: home, dashboard)
 

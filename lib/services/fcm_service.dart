@@ -127,7 +127,7 @@ class FcmService with WidgetsBindingObserver {
 >>>>>>> 28dbbb0a (fix: firebase messaging)
   Future<void> _initializeLocalNotifications() async {
     const androidSettings = AndroidInitializationSettings(
-      '@mipmap/ic_launcher',
+      'ic_stat_notification',
     );
     const iosSettings = DarwinInitializationSettings();
     await _localNotifications.initialize(
@@ -195,10 +195,14 @@ class FcmService with WidgetsBindingObserver {
           importance: Importance.high,
           priority: Priority.high,
 <<<<<<< HEAD
+<<<<<<< HEAD
           icon: 'ic_stat_notification',
 =======
           icon: '@mipmap/ic_launcher',
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+          icon: 'ic_stat_notification',
+>>>>>>> 8eae8326 (fix: logout)
         ),
         iOS: DarwinNotificationDetails(
           presentAlert: true,
@@ -259,16 +263,12 @@ class FcmService with WidgetsBindingObserver {
     }
   }
 
-  Future<void> unregisterCurrentDevice() async {
+  Future<Map<String, String?>> getCurrentDeviceData() async {
     final prefs = await SharedPreferences.getInstance();
-    final accessToken = prefs.getString('access_token');
-    String? token = prefs.getString('fcm_token');
-    if (token == null && _initialized) {
-      token = await _messaging.getToken();
-    }
+    final token = prefs.getString('fcm_token');
     final deviceId = prefs.getString('fcm_device_id') ?? await _getDeviceId();
-    if (accessToken == null || accessToken.isEmpty || token == null) return;
 
+<<<<<<< HEAD
     try {
       await http.delete(
 >>>>>>> b2ecef9c (feat: fcm notification)
@@ -303,6 +303,8 @@ class FcmService with WidgetsBindingObserver {
     final token = prefs.getString('fcm_token');
     final deviceId = await _getDeviceId();
 
+=======
+>>>>>>> 8eae8326 (fix: logout)
     return {'token': token, 'device_id': deviceId};
   }
 
@@ -310,6 +312,7 @@ class FcmService with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('fcm_token');
     await prefs.remove('fcm_device_id');
+<<<<<<< HEAD
   }
 
   /// Stable across uninstall/reinstall (not SharedPreferences).
@@ -335,6 +338,8 @@ class FcmService with WidgetsBindingObserver {
       await prefs.remove('fcm_token');
       await prefs.remove('fcm_device_id');
     }
+=======
+>>>>>>> 8eae8326 (fix: logout)
   }
 
   Future<String> _getDeviceId() async {

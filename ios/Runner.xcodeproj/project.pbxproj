@@ -646,9 +646,13 @@
 					"@executable_path/Frameworks",
 				);
 <<<<<<< HEAD
+<<<<<<< HEAD
 				MARKETING_VERSION = 2.4.0;
 =======
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+				MARKETING_VERSION = 2.4.0;
+>>>>>>> a5809869 (chore: ios)
 				PRODUCT_BUNDLE_IDENTIFIER = com.kss.textiletracking;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -866,9 +870,13 @@
 					"@executable_path/Frameworks",
 				);
 <<<<<<< HEAD
+<<<<<<< HEAD
 				MARKETING_VERSION = 2.4.0;
 =======
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+				MARKETING_VERSION = 2.4.0;
+>>>>>>> a5809869 (chore: ios)
 				PRODUCT_BUNDLE_IDENTIFIER = com.kss.textiletracking;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -919,9 +927,13 @@
 					"@executable_path/Frameworks",
 				);
 <<<<<<< HEAD
+<<<<<<< HEAD
 				MARKETING_VERSION = 2.4.0;
 =======
 >>>>>>> b2ecef9c (feat: fcm notification)
+=======
+				MARKETING_VERSION = 2.4.0;
+>>>>>>> a5809869 (chore: ios)
 				PRODUCT_BUNDLE_IDENTIFIER = com.kss.textiletracking;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

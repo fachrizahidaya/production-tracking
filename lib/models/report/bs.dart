@@ -42,6 +42,9 @@ class BsListItem {
   final sorting;
   final qtyBs;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d256f82f (fix: UI evaluasi)
   final bsRate;
   final material;
   final item;
@@ -65,6 +68,9 @@ class BsListItem {
       this.sorting,
       this.qtyBs,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d256f82f (fix: UI evaluasi)
       this.bsRate,
       this.material,
       this.item,
@@ -104,12 +110,16 @@ class BsListItem {
             sorting['qty_bs'] ??
             '',
 <<<<<<< HEAD
+<<<<<<< HEAD
         bsRate: json['bs_rate'] ?? sorting['bs_rate'] ?? '',
         material: json['material'] ?? json['semi_finished_product'] ?? '',
         item: woItem ?? json['item'] ?? {},
         topMaterialCode: json['top_material_code'] ?? '',
         topMaterialName: json['top_material_name'] ?? '',
 =======
+=======
+        bsRate: json['bs_rate'] ?? sorting['bs_rate'] ?? '',
+>>>>>>> d256f82f (fix: UI evaluasi)
         material: json['material'] ??
             json['semi_finished_product'] ??
             '',

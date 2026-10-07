@@ -565,10 +565,14 @@ class _GsmListState extends State<GsmList> {
                             children: [
                               Text(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 'Tanggal Packing',
 =======
                                 'Tanggal GSM',
 >>>>>>> d256f82f (fix: UI evaluasi)
+=======
+                                'Tanggal',
+>>>>>>> 66a3186c (fix: edit ui tanggal)
                                 style: TextStyle(
                                   color: Colors.grey.shade600,
                                   fontSize: 12,

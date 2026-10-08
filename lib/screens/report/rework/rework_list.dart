@@ -984,7 +984,13 @@ class _ReworkListState extends State<ReworkList> {
       child: InkWell(
         onTap: () => _openReworkDetail(item),
         child: Container(
-          decoration: CustomTheme().cardTheme(),
+          decoration: CustomTheme().cardTheme().copyWith(
+                color: _getStatusColor(status),
+                border: Border.all(
+                  color: _getStatusBadgeColor(status).withOpacity(0.35),
+                  width: 1,
+                ),
+              ),
           clipBehavior: Clip.antiAlias,
 <<<<<<< HEAD
           child: Padding(
@@ -1090,10 +1096,13 @@ class _ReworkListState extends State<ReworkList> {
                     //   _categories(item),
                     //   maxLines: 1,
                     // ),
-                    if (!_isWaitingStatus(status)) ...[
-                      const SizedBox(height: 12),
-                      _buildLabelValue('Diisi oleh:', _submittedBy(item)),
-                    ],
+                    const SizedBox(height: 12),
+                    _buildSubmittedByItem(
+                      name: _isWaitingStatus(status) ? '-' : _submittedBy(item),
+                      time: _isWaitingStatus(status)
+                          ? null
+                          : _formatDateTime(item.endDate),
+                    ),
                     const SizedBox(height: 12),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -1298,6 +1307,7 @@ class _ReworkListState extends State<ReworkList> {
   Widget _buildReferenceLine(ReworkListItem item) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+<<<<<<< HEAD
       children: [
         _buildReferenceItem(
           icon: Icons.replay_outlined,
@@ -1468,6 +1478,8 @@ class _ReworkListState extends State<ReworkList> {
 =======
   Widget _buildReferenceLine(ReworkListItem item) {
     return Column(
+=======
+>>>>>>> 991dab53 (fix: evaluasi)
       children: [
         _buildReferenceItem(
           icon: Icons.replay_outlined,
@@ -1481,6 +1493,50 @@ class _ReworkListState extends State<ReworkList> {
           label: 'Referensi Dyeing',
           value: _reworkReferenceNo(item),
         ),
+        const SizedBox(height: 12),
+        _buildMaterialItem(item),
+      ],
+    );
+  }
+
+  Widget _buildMaterialItem(ReworkListItem item) {
+    final code = _itemCode(item);
+    final name = _itemName(item);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Material',
+          style: TextStyle(
+            color: Colors.grey.shade600,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          code,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: Color(0xFF3E3F49),
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        if (name != '-') ...[
+          const SizedBox(height: 2),
+          Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.grey.shade600,
+              fontSize: 13,
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -1530,7 +1586,52 @@ class _ReworkListState extends State<ReworkList> {
     );
   }
 
+<<<<<<< HEAD
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+  Widget _buildSubmittedByItem({
+    required String name,
+    String? time,
+  }) {
+    final hasTime = time != null && time.trim().isNotEmpty && time != '-';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Diisi oleh',
+          style: TextStyle(
+            color: Colors.grey.shade600,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: Color(0xFF3E3F49),
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        if (hasTime) ...[
+          const SizedBox(height: 2),
+          Text(
+            time,
+            style: TextStyle(
+              color: Colors.grey.shade600,
+              fontSize: 13,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+>>>>>>> 991dab53 (fix: evaluasi)
   Widget _buildLabelValue(
     String label,
     String value, {
@@ -1745,6 +1846,10 @@ class _ReworkListState extends State<ReworkList> {
   String _dyeingNo(ReworkListItem item) =>
       _display(_map(item.dyeing)['dyeing_no'] ?? _map(item.dyeing)['no']);
 
+  String _itemCode(ReworkListItem item) => _display(_map(item.item)['code']);
+
+  String _itemName(ReworkListItem item) => _display(_map(item.item)['name']);
+
   String _reworkReferenceNo(ReworkListItem item) {
     final reference = _map(item.reworkReference).isNotEmpty
         ? _map(item.reworkReference)
@@ -1871,14 +1976,13 @@ class _ReworkListState extends State<ReworkList> {
   }
 
   Widget _buildStatusBadge(String status) {
-    final backgroundColor = _getStatusColor(status);
-
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 10,
         vertical: 5,
       ),
       decoration: BoxDecoration(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         color: color.withValues(alpha: 0.1),
@@ -1889,6 +1993,9 @@ class _ReworkListState extends State<ReworkList> {
 =======
         color: backgroundColor,
 >>>>>>> f3950f34 (fix: rework)
+=======
+        color: _getStatusBadgeColor(status),
+>>>>>>> 991dab53 (fix: evaluasi)
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
@@ -1896,6 +2003,7 @@ class _ReworkListState extends State<ReworkList> {
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1909,6 +2017,9 @@ class _ReworkListState extends State<ReworkList> {
 =======
           color: _getStatusTextColor(status),
 >>>>>>> f3950f34 (fix: rework)
+=======
+          color: _getStatusBadgeTextColor(status),
+>>>>>>> 991dab53 (fix: evaluasi)
         ),
       ),
     );
@@ -1952,9 +2063,35 @@ class _ReworkListState extends State<ReworkList> {
         return const Color(0xFFFFFBEA);
 =======
 
+  Color _getStatusBadgeColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'direview':
+      case 'reviewed':
+      case 'selesai':
+      case 'completed':
+        return CustomTheme().colors('primary');
+      case 'menunggu':
+      case 'waiting':
+        return const Color(0xFFFFD54F);
+      default:
+        return Colors.grey.shade600;
+    }
+  }
+
+  Color _getStatusBadgeTextColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'menunggu':
+      case 'waiting':
+      default:
+        return Colors.white;
+    }
+  }
+
   Color _getStatusColor(String status) {
     switch (status.toLowerCase()) {
       case 'direview':
+      case 'reviewed':
+      case 'selesai':
       case 'completed':
         return const Color(0xFFF2F7FF);
       case 'menunggu':
@@ -1967,9 +2104,12 @@ class _ReworkListState extends State<ReworkList> {
         return Colors.orange;
 =======
         return const Color(0xFFFFFBEA);
+<<<<<<< HEAD
 >>>>>>> f3950f34 (fix: rework)
 
 >>>>>>> fc0817df (fix: rework)
+=======
+>>>>>>> 991dab53 (fix: evaluasi)
       case 'dilewati':
       case 'skipped':
         return Colors.grey;
@@ -1977,6 +2117,7 @@ class _ReworkListState extends State<ReworkList> {
         return Colors.grey;
     }
   }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -1998,4 +2139,6 @@ class _ReworkListState extends State<ReworkList> {
     }
   }
 >>>>>>> f3950f34 (fix: rework)
+=======
+>>>>>>> 991dab53 (fix: evaluasi)
 }

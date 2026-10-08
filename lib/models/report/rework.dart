@@ -44,9 +44,13 @@ class ReworkListItem {
   final reworkReference;
   final reworkCategories;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final item;
 =======
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+  final item;
+>>>>>>> 991dab53 (fix: evaluasi)
   final startDate;
   final endDate;
 
@@ -63,9 +67,13 @@ class ReworkListItem {
       this.reworkReference,
       this.reworkCategories,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.item,
 =======
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+      this.item,
+>>>>>>> 991dab53 (fix: evaluasi)
       this.endDate,
       this.startDate});
 
@@ -99,9 +107,13 @@ class ReworkListItem {
             json['dyeing']?['rework_categories'] ??
             [],
 <<<<<<< HEAD
+<<<<<<< HEAD
         item: woItem ?? json['item'] ?? json['dyeing']?['item'] ?? {},
 =======
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+        item: json['item'] ?? json['dyeing']?['item'] ?? {},
+>>>>>>> 991dab53 (fix: evaluasi)
         status: json['status'] ?? '',
         submitted: json['submitted_by'] ?? {});
   }

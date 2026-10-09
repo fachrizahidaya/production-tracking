@@ -170,8 +170,12 @@ class _FormItemsState extends State<FormItems>
   final Map<int, TextEditingController> _gsmControllers = {};
   final Map<int, TextEditingController> _weightGradeAControllers = {};
   final Map<int, TextEditingController> _totalWeightControllers = {};
+<<<<<<< HEAD
   final Map<String, String?> _packingQtyWarnings = {};
   final List<String> _itemOrder = [];
+=======
+  final Map<dynamic, String?> _packingQtyWarnings = {};
+>>>>>>> f5da8b07 (fix: warning selesai packing)
 
   @override
   bool get wantKeepAlive => true;
@@ -796,14 +800,22 @@ class _FormItemsState extends State<FormItems>
 
     for (final item in safeItems) {
       final warning = _validatePackingQty(item);
+<<<<<<< HEAD
       _packingQtyWarnings[_itemKey(item)] = warning;
+=======
+      _packingQtyWarnings[item['id']] = warning;
+>>>>>>> f5da8b07 (fix: warning selesai packing)
 
       if (warning != null) {
         hasWarning = true;
       }
     }
 
+<<<<<<< HEAD
     widget.handleItemQtyWarning?.call(hasWarning && !hasPackingGradeAStocks);
+=======
+    widget.handleItemQtyWarning?.call(hasWarning);
+>>>>>>> f5da8b07 (fix: warning selesai packing)
   }
 
   Widget _buildPackingQtyWarning(String warning) {
@@ -2024,6 +2036,7 @@ class _FormItemsState extends State<FormItems>
                           ],
                         ),
                       ),
+<<<<<<< HEAD
                       Builder(
                         builder: (context) {
                           final tabController =
@@ -2038,6 +2051,13 @@ class _FormItemsState extends State<FormItems>
                               final item = items[tabController.index];
                               final itemId = item['id'];
                               final itemKey = _itemKey(item);
+=======
+                      SizedBox(
+                        height: 520,
+                        child: TabBarView(
+                          children: (safeItems).map<Widget>((item) {
+                            final itemId = item['id'];
+>>>>>>> f5da8b07 (fix: warning selesai packing)
 
                               _packingQtyControllers.putIfAbsent(
                                 itemId,
@@ -2363,6 +2383,7 @@ class _FormItemsState extends State<FormItems>
                                         CustomTheme().hGap('xl'),
                                       ),
                                     ),
+<<<<<<< HEAD
                                     PackingGradeASourceSection(
                                       key: ValueKey(
                                         'packing-grade-a-${widget.form['wo_id']}-$itemId',
@@ -2410,6 +2431,70 @@ class _FormItemsState extends State<FormItems>
                                     ),
                                   ].separatedBy(
                                     CustomTheme().vGap('xl'),
+=======
+                                  ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: PackingNumberForm(
+                                              label: 'Total Packing (PCS)',
+                                              controller:
+                                                  _packingQtyControllers[
+                                                      itemId]!,
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  item['qty'] = value;
+
+                                                  calculateBeratA(item);
+                                                  calculateTotalBerat(
+                                                    item,
+                                                    widget.processData,
+                                                  );
+
+                                                  _validateAllPackingQty();
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: PackingNumberForm(
+                                              label: 'Berat per Lusin (KG)',
+                                              controller:
+                                                  _weightPerDozenControllers[
+                                                      itemId]!,
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  item['weight_per_dozen'] =
+                                                      value;
+
+                                                  calculateGsm(item);
+                                                  calculateBeratA(item);
+                                                  calculateTotalBerat(
+                                                    item,
+                                                    widget.processData,
+                                                  );
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                        ].separatedBy(
+                                          CustomTheme().hGap('xl'),
+                                        ),
+                                      ),
+                                      if (_packingQtyWarnings[itemId] != null)
+                                        Padding(
+                                          padding:
+                                              const EdgeInsets.only(top: 8),
+                                          child: _buildPackingQtyWarning(
+                                            _packingQtyWarnings[itemId]!,
+                                          ),
+                                        ),
+                                    ],
+>>>>>>> f5da8b07 (fix: warning selesai packing)
                                   ),
                                 ),
                               );

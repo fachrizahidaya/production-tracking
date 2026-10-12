@@ -27,6 +27,9 @@ packages:
     source: hosted
     version: "1.0.0"
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ea3363be (chore: update version)
   android_id:
     dependency: "direct main"
     description:
@@ -35,8 +38,11 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.4.1"
+<<<<<<< HEAD
 =======
 >>>>>>> 25f3ec52 (fix: create)
+=======
+>>>>>>> ea3363be (chore: update version)
   args:
     dependency: transitive
     description:

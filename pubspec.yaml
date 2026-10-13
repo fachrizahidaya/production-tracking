@@ -28,6 +28,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 version: 2.5.1+146
 =======
 version: 1.2.2+105
@@ -65,6 +66,9 @@ version: 1.2.1+116
 =======
 version: 2.4.0+126
 >>>>>>> 3a7d5d7b (chore: update version)
+=======
+version: 2.4.0+127
+>>>>>>> cbca4e3e (chore: update version)
 
 environment:
   sdk: ^3.6.0

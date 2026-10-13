@@ -976,8 +976,6 @@ class _ReworkListState extends State<ReworkList> {
 >>>>>>> fc0817df (fix: rework)
   Widget _buildReworkListCard(ReworkListItem item, {bool isFirst = false}) {
     final status = _display(item.status);
-    final completed = _isCompleted(status);
-    final date = completed ? item.endDate : item.startDate;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(0, isFirst ? 12 : 0, 0, 12),

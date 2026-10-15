@@ -40,6 +40,9 @@ class CardHeader extends StatelessWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
     return Row(
       children: [
         Expanded(
@@ -48,6 +51,7 @@ class CardHeader extends StatelessWidget {
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 16,
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 10986a0c (fix: UI mobile dashboard)
@@ -129,11 +133,14 @@ class CardHeader extends StatelessWidget {
               color: statusColor.withOpacity(0.2),
               width: 1,
 >>>>>>> 033236d4 (fix: UI mobile dashboard)
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
         ),
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (!isMobile) ...[
 =======
@@ -246,6 +253,9 @@ class CardHeader extends StatelessWidget {
             color: color,
           ),
 >>>>>>> 033236d4 (fix: UI mobile dashboard)
+=======
+        if (!isMobile) ...[
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
           Text(
             formatNumber(total),
             style: TextStyle(

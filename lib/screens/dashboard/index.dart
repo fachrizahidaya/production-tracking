@@ -29,6 +29,7 @@ class Dashboard extends StatefulWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   final bool isMobile;
 =======
 >>>>>>> a9d26d44 (fix: responsive UI to mobile)
@@ -73,6 +74,16 @@ class Dashboard extends StatefulWidget {
 =======
   const Dashboard({super.key, this.onRefreshReworkNotifications});
 >>>>>>> 2dccfd51 (fix: home, dashboard)
+=======
+  final bool isMobile;
+  final Future<void> Function()? onRefreshReworkNotifications;
+
+  const Dashboard({
+    super.key,
+    required this.isMobile,
+    this.onRefreshReworkNotifications,
+  });
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
 
   @override
   State<Dashboard> createState() => _DashboardState();
@@ -130,6 +141,9 @@ class _DashboardState extends State<Dashboard> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
   bool get _isMobile => widget.isMobile;
 
   void _applyMobileProcessParams() {
@@ -155,6 +169,7 @@ class _DashboardState extends State<Dashboard> {
         'status': params['status']!,
     };
   }
+<<<<<<< HEAD
 =======
   bool get isMobile => MediaQuery.of(context).size.width < 600;
 
@@ -185,6 +200,9 @@ class _DashboardState extends State<Dashboard> {
 >>>>>>> e61620ef (fix: UI mobile dashboard)
 =======
 >>>>>>> 63302594 (fix: UI dashboard)
+=======
+
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
   @override
   void initState() {
     super.initState();
@@ -206,6 +224,9 @@ class _DashboardState extends State<Dashboard> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
       if (!mounted) return;
 
       setState(() {
@@ -423,6 +444,21 @@ class _DashboardState extends State<Dashboard> {
 >>>>>>> 2b8d7653 (fix: user name di appbar)
   }
 
+  @override
+  void didUpdateWidget(covariant Dashboard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isMobile == widget.isMobile) return;
+
+    setState(() {
+      if (_isMobile) {
+        _applyMobileProcessParams();
+      } else {
+        _applyTabletProcessParams();
+      }
+    });
+    _loadMore();
+  }
+
   Future<Map<String, String>> _getAuthHeaders() async {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('access_token');
@@ -541,7 +577,7 @@ class _DashboardState extends State<Dashboard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
                     'Widget Dashboard',
                     style: TextStyle(
@@ -661,6 +697,9 @@ class _DashboardState extends State<Dashboard> {
   bool _checkIsFiltered() {
     return params.keys.any(
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
       (key) {
         if (key == 'page' || key == 'search' || key == 'per_page') {
           return false;
@@ -670,9 +709,12 @@ class _DashboardState extends State<Dashboard> {
         }
         return params[key]!.isNotEmpty;
       },
+<<<<<<< HEAD
 =======
       (key) => key != 'page' && key != 'search' && params[key]!.isNotEmpty,
 >>>>>>> 2dccfd51 (fix: home, dashboard)
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
     );
   }
 
@@ -1014,6 +1056,7 @@ class _DashboardState extends State<Dashboard> {
     if (!mounted) return;
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (_isLoadMore) return;
 =======
 =======
@@ -1041,6 +1084,23 @@ class _DashboardState extends State<Dashboard> {
 
     setState(() {
       _isLoadMore = true;
+=======
+    if (_isLoadMore) return;
+
+    final isReset = params['page'] == '0';
+    if (!isReset && !_hasMore) return;
+
+    if (_isMobile) {
+      params['per_page'] = '10';
+    } else {
+      params.remove('per_page');
+      params.remove('start_date');
+      params.remove('end_date');
+    }
+
+    setState(() {
+      _isLoadMore = true;
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
       if (isReset) {
         _dataList.clear();
         _firstLoading = true;
@@ -1087,6 +1147,7 @@ class _DashboardState extends State<Dashboard> {
         _dataList.addAll(loadData);
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         _hasMore = _isMobile ? loadData.length >= 10 : loadData.isNotEmpty;
 =======
         _hasMore = loadData.isNotEmpty;
@@ -1094,11 +1155,15 @@ class _DashboardState extends State<Dashboard> {
 =======
         _hasMore = loadData.isNotEmpty;
 >>>>>>> 2a570ac7 (fix: dashboard)
+=======
+        _hasMore = _isMobile ? loadData.length >= 10 : loadData.isNotEmpty;
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         if (isReset) {
@@ -1110,6 +1175,11 @@ class _DashboardState extends State<Dashboard> {
 =======
         _dataList.clear();
 >>>>>>> 2a570ac7 (fix: dashboard)
+=======
+        if (isReset) {
+          _dataList.clear();
+        }
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
         _hasMore = false;
       });
     } finally {
@@ -1126,6 +1196,9 @@ class _DashboardState extends State<Dashboard> {
     if (!mounted) return;
     setState(() {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
       if (_isMobile) {
         params['search'] = _search;
         params['page'] = '0';
@@ -1133,9 +1206,12 @@ class _DashboardState extends State<Dashboard> {
       } else {
         params = {'search': _search, 'page': '0'};
       }
+<<<<<<< HEAD
 =======
       params = {'search': _search, 'page': '0'};
 >>>>>>> 2dccfd51 (fix: home, dashboard)
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
     });
     _loadMore();
   }
@@ -1163,6 +1239,7 @@ class _DashboardState extends State<Dashboard> {
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
                 SliverPadding(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1327,6 +1404,9 @@ class _DashboardState extends State<Dashboard> {
 =======
                   padding: CustomTheme().padding('content'),
 >>>>>>> 63302594 (fix: UI dashboard)
+=======
+                  padding: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 0),
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
                   sliver: SliverList(
                     delegate: SliverChildListDelegate(
                       [
@@ -1334,6 +1414,7 @@ class _DashboardState extends State<Dashboard> {
                         WorkOrderStats(
                           data: statsList,
                           isFetching: isStatsLoading,
+                          isMobile: _isMobile,
                         ),
 <<<<<<< HEAD
                       ),
@@ -1370,6 +1451,13 @@ class _DashboardState extends State<Dashboard> {
                             greigeData: greigeSummaryList,
                             handleRefetch: _handleFetchSummary,
                             isFetching: isSummaryLoading,
+                            isMobile: _isMobile,
+                            dariTanggal: summaryParams['start_date'] ??
+                                dariTanggalSummary,
+                            sampaiTanggal: summaryParams['end_date'] ??
+                                sampaiTanggalSummary,
+                            onDateRangeSelected:
+                                _isMobile ? _handleSummaryDateRange : null,
                             filterWidget: SummaryFilter(
                               dariTanggal: dariTanggalSummary,
                               sampaiTanggal: sampaiTanggalSummary,
@@ -1485,6 +1573,7 @@ class _DashboardState extends State<Dashboard> {
                   ].separatedBy(CustomTheme().vGap('2xl')))),
 =======
                             processNames: menuProcessNames,
+                            isMobile: _isMobile,
                           ),
                         if (_dashboardWidgets['wo_list'] ?? false)
                           WorkOrderProcessScreen(
@@ -1496,9 +1585,12 @@ class _DashboardState extends State<Dashboard> {
                             handleLoadMore: _loadMore,
                             handleRefetch: _refetch,
                             isLoadMore: _isLoadMore,
+                            isMobile: _isMobile,
                             filterWidget: ProcessFilter(
                               params: params,
                               onHandleFilter: _handleProcessFilter,
+                              onDateRangeSelected:
+                                  _isMobile ? _handleProcessDateRange : null,
                             ),
                             handleFetchData: (params) async {
                               final service =
@@ -1527,6 +1619,9 @@ class _DashboardState extends State<Dashboard> {
 
   Widget _buildDashboardSettingsButton() {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: InkWell(
@@ -1542,6 +1637,7 @@ class _DashboardState extends State<Dashboard> {
                   'Widget Dashboard',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
+<<<<<<< HEAD
               ),
               _isDashboardWidgetsLoading
                   ? SizedBox(
@@ -1576,6 +1672,18 @@ class _DashboardState extends State<Dashboard> {
                 : const Icon(Icons.dashboard_customize_outlined),
           ],
 >>>>>>> 28a510f2 (fix: widget dashboard)
+=======
+              ),
+              _isDashboardWidgetsLoading
+                  ? SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Icon(Icons.dashboard_customize_outlined),
+            ],
+          ),
+>>>>>>> ecdad3e9 (fix: dashboard mobile)
         ),
       ),
     );

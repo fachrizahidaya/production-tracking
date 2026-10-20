@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 20aa0b10 (feat: Lampiran untuk evaluasi)
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
@@ -18,10 +21,13 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 >>>>>>> 991dab53 (fix: evaluasi)
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_image_dialog.dart';
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
 =======
 import 'package:textile_tracking/components/master/theme.dart';
 >>>>>>> 85966dfd (fix: detail evaluasi)
+=======
+>>>>>>> 20aa0b10 (feat: Lampiran untuk evaluasi)
 import 'package:textile_tracking/screens/report/rework/rework_edit.dart';
 import 'package:textile_tracking/screens/report/rework/rework_list.dart';
 import 'package:textile_tracking/screens/report/service.dart';
@@ -431,9 +437,13 @@ class _ReworkDetailScreenState extends State<ReworkDetailScreen> {
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+<<<<<<< HEAD
                 child: EvaluationAttachmentGallery(
                   attachments: widget.data['attachments'],
                 ),
+=======
+                child: _buildAttachmentCard(),
+>>>>>>> 20aa0b10 (feat: Lampiran untuk evaluasi)
               ),
             ],
           ),

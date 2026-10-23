@@ -393,6 +393,7 @@ class _FinishWarpingProcessManualState
       if (warpingType != null) {
         widget.form?['warping_type'] = warpingType;
       }
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
@@ -423,6 +424,8 @@ class _FinishWarpingProcessManualState
 >>>>>>> 4b1b6a58 (fix: finish warping)
 =======
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+>>>>>>> 79249c56 (fix:)
     });
   }
 
@@ -516,7 +519,10 @@ class _FinishWarpingProcessManualState
           data['machines'] ?? [],
         );
         widget.form?['machine_id'] = data['machine']?['id'];
-        widget.form?['warping_type'] = data['warping_type'];
+        widget.form?['warping_type'] = _readWarpingType(data) ??
+            _readWarpingType(data['order_greige']) ??
+            _readWarpingType(woData) ??
+            _readWarpingType(widget.form?['warping_type']);
         widget.form?['yarn_qty'] = data['yarn_qty'];
         widget.form?['beam_qty'] = data['beam_qty'];
         widget.form?['section'] = data['section'];
@@ -565,6 +571,9 @@ class _FinishWarpingProcessManualState
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 79249c56 (fix:)
   dynamic _readWarpingType(dynamic source, [int depth = 0]) {
     if (source == null) return null;
 
@@ -604,8 +613,11 @@ class _FinishWarpingProcessManualState
         .join(' ');
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+>>>>>>> 79249c56 (fix:)
   void _selectWorkOrder() {
     showSelectDialog(
       context: context,
@@ -613,9 +625,13 @@ class _FinishWarpingProcessManualState
       isFetching: _isFetchingWorkOrder,
       option: workOrderOption,
 <<<<<<< HEAD
+<<<<<<< HEAD
       badgeKey: 'warping_type',
 =======
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+      badgeKey: 'warping_type',
+>>>>>>> 79249c56 (fix:)
       selected: widget.form?['wo_id']?.toString() ?? '',
       handleChangeValue: (selected) async {
         final woId = selected['value']?.toString();
@@ -625,9 +641,13 @@ class _FinishWarpingProcessManualState
           widget.form?['order_greige_id'] = woId;
           widget.form?['no_og'] = selected['label']?.toString() ?? '';
 <<<<<<< HEAD
+<<<<<<< HEAD
           widget.form?['warping_type'] = _readWarpingType(selected);
 =======
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+          widget.form?['warping_type'] = _readWarpingType(selected);
+>>>>>>> 79249c56 (fix:)
           widget.form?['process_id'] = selectedProcessId;
           processId = selectedProcessId;
           processData = {};
@@ -1039,6 +1059,7 @@ class _FinishWarpingProcessManualState
                                           ?.toString() ??
                                       '',
 <<<<<<< HEAD
+<<<<<<< HEAD
                                   badge: _formatWarpingType(
                                     _readWarpingType(
                                             widget.form?['warping_type']) ??
@@ -1047,6 +1068,13 @@ class _FinishWarpingProcessManualState
                                   ),
 =======
 >>>>>>> 5d1f483f (fix: warping, sizing)
+=======
+                                  badge: _formatWarpingType(
+                                    _readWarpingType(widget.form?['warping_type']) ??
+                                        _readWarpingType(woData) ??
+                                        _readWarpingType(processData),
+                                  ),
+>>>>>>> 79249c56 (fix:)
                                   required: true,
                                 ),
                               ),
@@ -1065,8 +1093,11 @@ class _FinishWarpingProcessManualState
                                     newMachines: <Map<String, dynamic>>[],
                                     withAddMachine: false,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     columns: 2,
                                     compactDisplay: true,
+=======
+>>>>>>> 79249c56 (fix:)
                                     wrapCrossAxisAlignment:
                                         WrapCrossAlignment.start,
                                     onMachineChanged: () => setState(() {}),

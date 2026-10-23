@@ -35,9 +35,13 @@ class CreateShearingProcessManual extends StatelessWidget {
       fetchGreigeOrder: (service) => service.fetchShearingOptions(),
       getGreigeOrderOptions: (service) => service.dataListOption,
 <<<<<<< HEAD
+<<<<<<< HEAD
       optionBadgeKey: 'warping_type',
 =======
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+      optionBadgeKey: 'warping_type',
+>>>>>>> 79249c56 (fix:)
       fetchMachine: (service) => service.fetchOptionsShearing(),
       getMachineOptions: (service) => service.dataListOption,
     );

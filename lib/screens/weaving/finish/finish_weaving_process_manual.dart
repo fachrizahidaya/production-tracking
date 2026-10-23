@@ -175,6 +175,9 @@ class _FinishWeavingProcessManualState
     setState(() {
       woData = _greigeOrderService.dataView;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 79249c56 (fix:)
       final warpingType = _readWarpingType(woData);
       if (warpingType != null) {
         widget.form?['warping_type'] = warpingType;
@@ -221,11 +224,14 @@ class _FinishWeavingProcessManualState
         .join(' ');
   }
 
+<<<<<<< HEAD
 =======
     });
   }
 
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+>>>>>>> 79249c56 (fix:)
   Future<void> _getProcessView(dynamic id) async {
     setState(() => _firstLoading = true);
 
@@ -247,6 +253,7 @@ class _FinishWeavingProcessManualState
         widget.form?['warping_type'] = _readWarpingType(processData) ??
             _readWarpingType(woData) ??
             _readWarpingType(widget.form?['warping_type']);
+<<<<<<< HEAD
 =======
       setState(() {
         processData = _weavingService.dataView['data'];
@@ -265,6 +272,8 @@ class _FinishWeavingProcessManualState
         );
         widget.form?['machine_id'] = processData['machine']?['id'];
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+>>>>>>> 79249c56 (fix:)
         widget.form?['skip_shearing'] = processData['skip_shearing'];
         widget.form?['qty'] = processData['qty'];
         widget.form?['weight'] = processData['weight'];
@@ -307,9 +316,13 @@ class _FinishWeavingProcessManualState
       isFetching: _isFetchingWorkOrder,
       option: workOrderOption,
 <<<<<<< HEAD
+<<<<<<< HEAD
       badgeKey: 'warping_type',
 =======
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+      badgeKey: 'warping_type',
+>>>>>>> 79249c56 (fix:)
       selected: widget.form?['wo_id']?.toString() ?? '',
       handleChangeValue: (selected) async {
         final woId = selected['value']?.toString();
@@ -319,9 +332,13 @@ class _FinishWeavingProcessManualState
           widget.form?['order_greige_id'] = woId;
           widget.form?['no_og'] = selected['label']?.toString() ?? '';
 <<<<<<< HEAD
+<<<<<<< HEAD
           widget.form?['warping_type'] = _readWarpingType(selected);
 =======
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+          widget.form?['warping_type'] = _readWarpingType(selected);
+>>>>>>> 79249c56 (fix:)
           widget.form?['process_id'] = selectedProcessId;
           processId = selectedProcessId;
           processData = {};
@@ -619,14 +636,20 @@ class _FinishWeavingProcessManualState
                                           ?.toString() ??
                                       '',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 79249c56 (fix:)
                                   badge: _formatWarpingType(
                                     _readWarpingType(
                                             widget.form?['warping_type']) ??
                                         _readWarpingType(woData) ??
                                         _readWarpingType(processData),
                                   ),
+<<<<<<< HEAD
 =======
 >>>>>>> 95d1a035 (fix: weaving, shearing)
+=======
+>>>>>>> 79249c56 (fix:)
                                   required: true,
                                 ),
                               ),

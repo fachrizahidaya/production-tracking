@@ -17,11 +17,15 @@ class MachineEditSection extends StatefulWidget {
   final withAddMachine;
   final onMachineChanged;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final WrapCrossAlignment wrapCrossAxisAlignment;
   final int columns;
   final bool compactDisplay;
 =======
 >>>>>>> 19332abb (fix: machine)
+=======
+  final WrapCrossAlignment wrapCrossAxisAlignment;
+>>>>>>> 8d5918f0 (fix: posisis mesin)
 
   const MachineEditSection(
       {super.key,
@@ -32,6 +36,7 @@ class MachineEditSection extends StatefulWidget {
       this.newMachines,
       this.withAddMachine = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
       this.onMachineChanged,
       this.wrapCrossAxisAlignment = WrapCrossAlignment.center,
       this.columns = 4,
@@ -39,6 +44,10 @@ class MachineEditSection extends StatefulWidget {
 =======
       this.onMachineChanged});
 >>>>>>> 19332abb (fix: machine)
+=======
+      this.onMachineChanged,
+      this.wrapCrossAxisAlignment = WrapCrossAlignment.center});
+>>>>>>> 8d5918f0 (fix: posisis mesin)
 
   @override
   State<MachineEditSection> createState() => _MachineEditSectionState();

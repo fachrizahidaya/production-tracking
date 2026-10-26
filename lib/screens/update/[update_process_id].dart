@@ -585,6 +585,7 @@ class _UpdateProcessState extends State<UpdateProcess>
       final gradeItems = grade['items'] ?? [];
 
 <<<<<<< HEAD
+<<<<<<< HEAD
       for (final gradeItem in gradeItems) {
         if (gradeItem is! Map) continue;
         if (gradeItem['wo_item_id'] != woItemId) continue;
@@ -599,6 +600,11 @@ class _UpdateProcessState extends State<UpdateProcess>
       if (matched != null) {
         final qty = parseInput(matched['qty']);
 >>>>>>> 12b70b7f (fix: mulai weaving)
+=======
+      for (final gradeItem in gradeItems) {
+        if (gradeItem is! Map) continue;
+        if (gradeItem['wo_item_id'] != woItemId) continue;
+>>>>>>> dd7ae319 (fix: sortir)
 
         if (gradeCode == 'A') {
           gradeA += _gradeAQty(gradeItem);
@@ -908,14 +914,20 @@ class _UpdateProcessState extends State<UpdateProcess>
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> dd7ae319 (fix: sortir)
   double _gradeAQty(Map gradeItem) {
     return parseInput(gradeItem['qty']) +
         parseInput(gradeItem['qty_in']) -
         parseInput(gradeItem['qty_out']);
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
+=======
+>>>>>>> dd7ae319 (fix: sortir)
   double get totalGradeASorting {
     final grades = widget.data?['sorting']?['grades'] ?? [];
 
@@ -1749,6 +1761,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                             ),
                                           ),
                                         ),
+<<<<<<< HEAD
                                         Builder(
                                           builder: (context) {
                                             final tabController =
@@ -1772,6 +1785,62 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                 final gradeAAdditionalQty =
                                                     getPackingGradeAAdditionalQty(
                                                         item);
+=======
+                                        Container(
+                                          width: double.infinity,
+                                          padding: EdgeInsets.all(12),
+                                          decoration: BoxDecoration(
+                                            color: Colors.blue.shade50,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            border: Border.all(
+                                              color: Colors.blue.shade100,
+                                            ),
+                                          ),
+                                          child: Wrap(
+                                            spacing: 12,
+                                            runSpacing: 12,
+                                            children: [
+                                              _buildSummaryItem(
+                                                'Total Grade A Sortir',
+                                                formatNumber(
+                                                    totalGradeASorting),
+                                              ),
+                                              _buildSummaryItem(
+                                                'Total Keseluruhan Sortir',
+                                                formatNumber(totalAllSorting),
+                                              ),
+                                              _buildSummaryItem(
+                                                'Total Packing',
+                                                formatNumber(totalPackingInput),
+                                              ),
+                                              _buildSummaryItem(
+                                                'Total Berat Grade A',
+                                                formatId(totalWeightGradeAAll),
+                                              ),
+                                              _buildSummaryItem(
+                                                'Total Berat Keseluruhan',
+                                                formatId(totalWeightAll),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 500,
+                                          child: TabBarView(
+                                            children:
+                                                (widget.data['items'] ?? [])
+                                                    .map<Widget>((item) {
+                                              final itemId = item['id'];
+                                              final sortingQty =
+                                                  getSortingGradeQty(
+                                                      item, widget.data);
+                                              final totalPerbaikan =
+                                                  getTotalPerbaikanPerItem(
+                                                item,
+                                                widget.data,
+                                              );
+>>>>>>> dd7ae319 (fix: sortir)
 
                                                 return Container(
                                                   padding: EdgeInsets.all(12),
@@ -2302,12 +2371,17 @@ class _UpdateProcessState extends State<UpdateProcess>
                             child: FormButton(
                           label: 'Simpan',
 <<<<<<< HEAD
+<<<<<<< HEAD
                           isDisabled: (widget.label == 'Sorting' ||
                                   widget.label == 'Packing') &&
 =======
                           isDisabled: widget.label == 'Sorting' &&
 >>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
                               _gradeASourceInvalid,
+=======
+                          isDisabled:
+                              widget.label == 'Sorting' && _gradeASourceInvalid,
+>>>>>>> dd7ae319 (fix: sortir)
                           onPressed: () {
                             _handleSubmit(context);
                           },

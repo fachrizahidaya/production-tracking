@@ -969,6 +969,7 @@ class _FormItemsState extends State<FormItems>
     return [];
   }
 
+<<<<<<< HEAD
   String _itemKey(Map<String, dynamic> item) {
     final id = item['id'];
     if (id != null) return 'id:$id';
@@ -976,6 +977,8 @@ class _FormItemsState extends State<FormItems>
     return 'wo:${item['wo_item_id']}|item:${item['item_id']}';
   }
 
+=======
+>>>>>>> dd7ae319 (fix: sortir)
   double _gradeAQty(Map gradeItem) {
     return parseInput(gradeItem['qty']) +
         parseInput(gradeItem['qty_in']) -

@@ -661,10 +661,15 @@ class _FinishShearingProcessManualState
                                     newMachines: <Map<String, dynamic>>[],
                                     withAddMachine: false,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     columns: 2,
                                     compactDisplay: true,
 =======
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+                                    columns: 2,
+                                    compactDisplay: true,
+>>>>>>> 44076413 (fix: warping - shearing)
                                     onMachineChanged: () => setState(() {}),
                                   ),
                                 ),

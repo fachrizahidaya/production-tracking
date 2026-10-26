@@ -1094,10 +1094,15 @@ class _FinishWarpingProcessManualState
                                     withAddMachine: false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     columns: 2,
                                     compactDisplay: true,
 =======
 >>>>>>> 79249c56 (fix:)
+=======
+                                    columns: 2,
+                                    compactDisplay: true,
+>>>>>>> 44076413 (fix: warping - shearing)
                                     wrapCrossAxisAlignment:
                                         WrapCrossAlignment.start,
                                     onMachineChanged: () => setState(() {}),

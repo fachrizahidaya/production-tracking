@@ -701,6 +701,7 @@ Ringkasan Sorting
   Widget _buildSummaryItem(
     String title,
 <<<<<<< HEAD
+<<<<<<< HEAD
     dynamic value, {
     String valuePrefix = '',
     Color? valueColor,
@@ -713,6 +714,12 @@ Ringkasan Sorting
   }
   ) {
 >>>>>>> dd7ae319 (fix: sortir)
+=======
+    dynamic value, {
+    String valuePrefix = '',
+    Color? valueColor,
+  }) {
+>>>>>>> 80d4e6a7 (fix: detail packing)
     return Expanded(
       child: Container(
         padding: EdgeInsets.all(12),
@@ -1617,10 +1624,14 @@ Catatan WO
           ) ??
           0;
 
+<<<<<<< HEAD
       final gradeAAdditionalQty = _packingGradeASourceRows(item).fold<double>(
         0,
         (total, usage) => total + parseSafe(usage['qty']),
       );
+=======
+
+>>>>>>> 80d4e6a7 (fix: detail packing)
 
       final weight = double.tryParse(
             item['weight_grade_a']?.toString() ?? '0',
@@ -2093,6 +2104,9 @@ Catatan WO
     return DefaultTabController(
       length: items.length,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 80d4e6a7 (fix: detail packing)
       child: Builder(
         builder: (context) {
           final tabController = DefaultTabController.of(context);
@@ -2124,6 +2138,7 @@ Catatan WO
                           for (int index = 0; index < items.length; index++)
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8),
+<<<<<<< HEAD
                               child: Tab(
                                 text: (items[index]['code'] ??
                                         items[index]['semifinished_product']
@@ -2167,6 +2182,12 @@ Catatan WO
 >>>>>>> 12b70b7f (fix: mulai weaving)
                       ),
 <<<<<<< HEAD
+=======
+                              child: Tab(text: 'Item ${index + 1}'),
+                            ),
+                        ],
+                      ),
+>>>>>>> 80d4e6a7 (fix: detail packing)
                     ),
                   ),
                   buildItem(item),
@@ -2175,6 +2196,7 @@ Catatan WO
             },
           );
         },
+<<<<<<< HEAD
 =======
                     );
                   },
@@ -2200,6 +2222,8 @@ Catatan WO
           CustomTheme().vGap('lg'),
         ),
 >>>>>>> e379a12c (fix: detail process)
+=======
+>>>>>>> 80d4e6a7 (fix: detail packing)
       ),
     );
   }

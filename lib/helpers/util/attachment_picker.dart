@@ -65,13 +65,17 @@ class AttachmentPicker extends StatelessWidget {
   }
 
   String _remoteUrl(String path) {
+<<<<<<< HEAD
 =======
   String _remoteFileUrl(String path) {
 >>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
+=======
+>>>>>>> 1c91d08f (fix: show gambar attachment)
     if (path.startsWith('http://') || path.startsWith('https://')) {
       return path;
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     final baseUrl = EnvConfig.apiUrl;
     if (path.startsWith('/')) return '$baseUrl$path';
@@ -84,6 +88,11 @@ class AttachmentPicker extends StatelessWidget {
 =======
     }
 >>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
+=======
+    final baseUrl = EnvConfig.apiUrl;
+    if (path.startsWith('/')) return '$baseUrl$path';
+    return '$baseUrl/$path';
+>>>>>>> 1c91d08f (fix: show gambar attachment)
   }
 
   @override
@@ -160,6 +169,7 @@ class AttachmentPicker extends StatelessWidget {
             } else if (filePath != null) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
               preview = Image.network(_remoteUrl(filePath), fit: BoxFit.cover);
 =======
               preview = Image.network(
@@ -172,6 +182,9 @@ class AttachmentPicker extends StatelessWidget {
 =======
               preview = Image.network(filePath, fit: BoxFit.cover);
 >>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
+=======
+              preview = Image.network(_remoteUrl(filePath), fit: BoxFit.cover);
+>>>>>>> 1c91d08f (fix: show gambar attachment)
             } else {
               preview = Icon(Icons.insert_drive_file);
             }
@@ -184,6 +197,7 @@ class AttachmentPicker extends StatelessWidget {
                     if (['png', 'jpg', 'jpeg', 'gif'].contains(extension) &&
                         filePath != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                       onPreviewImage(
                         isNew,
 <<<<<<< HEAD
@@ -195,6 +209,12 @@ class AttachmentPicker extends StatelessWidget {
 =======
                       onPreviewImage(isNew, filePath);
 >>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
+=======
+                      onPreviewImage(
+                        isNew,
+                        isNew ? filePath : _remoteUrl(filePath),
+                      );
+>>>>>>> 1c91d08f (fix: show gambar attachment)
                     }
                   },
                   child: Container(

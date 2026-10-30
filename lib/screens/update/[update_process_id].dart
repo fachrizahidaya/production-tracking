@@ -33,12 +33,16 @@ import 'package:textile_tracking/screens/update/process/machine.dart';
 import 'package:textile_tracking/screens/update/process/sorting.dart';
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/update/process/packing_grade_a_source.dart';
 =======
 import 'package:textile_tracking/screens/update/process/warping.dart';
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
 =======
 >>>>>>> 6f05bd35 (merge to fase 2  (#27))
+=======
+import 'package:textile_tracking/screens/update/process/packing_grade_a_source.dart';
+>>>>>>> 1ae4f78e (fix: stok di packing)
 
 class UpdateProcess extends StatefulWidget {
   final id;
@@ -1698,6 +1702,44 @@ class _UpdateProcessState extends State<UpdateProcess>
                                   ),
                                 if (isReworkDyeing) _buildDyeingReworkForm(),
                                 if (widget.label == 'Packing')
+                                  Container(
+                                    width: double.infinity,
+                                    padding: EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                      color: Colors.blue.shade50,
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: Colors.blue.shade100,
+                                      ),
+                                    ),
+                                    child: Wrap(
+                                      spacing: 12,
+                                      runSpacing: 12,
+                                      children: [
+                                        _buildSummaryItem(
+                                          'Total Grade A Sortir',
+                                          formatNumber(totalGradeASorting),
+                                        ),
+                                        _buildSummaryItem(
+                                          'Total Keseluruhan Sortir',
+                                          formatNumber(totalAllSorting),
+                                        ),
+                                        _buildSummaryItem(
+                                          'Total Packing',
+                                          formatNumber(totalPackingInput),
+                                        ),
+                                        _buildSummaryItem(
+                                          'Total Berat Grade A',
+                                          formatId(totalWeightGradeAAll),
+                                        ),
+                                        _buildSummaryItem(
+                                          'Total Berat Keseluruhan',
+                                          formatId(totalWeightAll),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                if (widget.label == 'Packing')
                                   DefaultTabController(
                                     length: (widget.form['items'] ?? []).length,
                                     child: Column(
@@ -1761,6 +1803,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                             ),
                                           ),
                                         ),
+<<<<<<< HEAD
 <<<<<<< HEAD
                                         Builder(
                                           builder: (context) {
@@ -1831,6 +1874,17 @@ class _UpdateProcessState extends State<UpdateProcess>
                                             children:
                                                 (widget.data['items'] ?? [])
                                                     .map<Widget>((item) {
+=======
+                                        Builder(
+                                          builder: (context) {
+                                            final tabController =
+                                                DefaultTabController.of(context);
+                                            return AnimatedBuilder(
+                                              animation: tabController,
+                                              builder: (context, _) {
+                                                final item =
+                                                    (widget.data['items'] ?? [])[tabController.index];
+>>>>>>> 1ae4f78e (fix: stok di packing)
                                               final itemId = item['id'];
                                               final sortingQty =
                                                   getSortingGradeQty(
@@ -1842,6 +1896,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                               );
 >>>>>>> dd7ae319 (fix: sortir)
 
+<<<<<<< HEAD
                                                 return Container(
                                                   padding: EdgeInsets.all(12),
                                                   decoration: BoxDecoration(
@@ -1920,6 +1975,36 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                               ),
                                                             ],
                                                           ),
+=======
+                                              return Container(
+                                                padding: EdgeInsets.all(12),
+                                                decoration: BoxDecoration(
+                                                  // color: Colors.grey[100],
+
+                                                  border: Border.all(
+                                                      color:
+                                                          Colors.grey.shade300),
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                ),
+                                                child: TemplateCard(
+                                                  title: 'Material',
+                                                  icon: Icons
+                                                      .inventory_2_outlined,
+                                                  child: Column(
+                                                    children: [
+                                                      Container(
+                                                        width: double.infinity,
+                                                        padding:
+                                                            EdgeInsets.all(12),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Colors
+                                                              .grey.shade50,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+>>>>>>> 1ae4f78e (fix: stok di packing)
                                                         ),
                                                         Container(
                                                           width:
@@ -2311,9 +2396,128 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                         CustomTheme()
                                                             .vGap('xl'),
                                                       ),
+<<<<<<< HEAD
                                                     ),
                                                   ),
                                                 );
+=======
+                                                      Row(
+                                                        children: [
+                                                          Expanded(
+                                                            child: TextForm(
+                                                              label:
+                                                                  'Gramasi (GSM)',
+                                                              isDisabled: true,
+                                                              controller:
+                                                                  _gsmControllers[
+                                                                      itemId],
+                                                              handleChange:
+                                                                  (value) {
+                                                                setState(() {});
+                                                              },
+                                                            ),
+                                                          ),
+                                                          Expanded(
+                                                            child: TextForm(
+                                                              label:
+                                                                  'Berat Grade A (KG)',
+                                                              isDisabled: true,
+                                                              controller:
+                                                                  _weightGradeAControllers[
+                                                                      itemId],
+                                                            ),
+                                                          ),
+                                                          Expanded(
+                                                            child: TextForm(
+                                                              label:
+                                                                  'Total Berat (KG)',
+                                                              isDisabled: true,
+                                                              controller:
+                                                                  _totalWeightControllers[
+                                                                      itemId],
+                                                            ),
+                                                          ),
+                                                        ].separatedBy(
+                                                          CustomTheme()
+                                                              .hGap('xl'),
+                                                        ),
+                                                      ),
+                                                      PackingGradeASourceSection(
+                                                        initialUsages: (item[
+                                                                    'grade_a_stock_usages']
+                                                                is List)
+                                                            ? (item['grade_a_stock_usages']
+                                                                    as List)
+                                                                .whereType<
+                                                                    Map>()
+                                                                .map((row) => Map<
+                                                                        String,
+                                                                        dynamic>.from(
+                                                                    row))
+                                                                .toList()
+                                                            : const [],
+                                                        itemId: item[
+                                                                'semifinished_product_id'] ??
+                                                            item['item_id'],
+                                                        excludeWoId: widget
+                                                            .data['wo_id'],
+                                                        packingId:
+                                                            widget.data['id'],
+                                                        onRowsChanged: (rows) {
+                                                          item['grade_a_stock_usages'] =
+                                                              rows;
+                                                          final formItems =
+                                                              widget.form[
+                                                                  'items'];
+                                                          if (formItems
+                                                              is List) {
+                                                            final formItem = formItems
+                                                                .whereType<
+                                                                    Map>()
+                                                                .cast<
+                                                                    Map<String,
+                                                                        dynamic>>()
+                                                                .firstWhere(
+                                                                  (value) =>
+                                                                      value['id']
+                                                                          ?.toString() ==
+                                                                      item['id']
+                                                                          ?.toString(),
+                                                                  orElse: () =>
+                                                                      <String,
+                                                                          dynamic>{},
+                                                                );
+                                                            if (formItem
+                                                                .isNotEmpty) {
+                                                              formItem[
+                                                                      'grade_a_stock_usages'] =
+                                                                  rows;
+                                                            }
+                                                          }
+                                                          widget
+                                                              .handleChangeInput(
+                                                                  'items',
+                                                                  widget.form[
+                                                                      'items']);
+                                                        },
+                                                        onExceededChanged:
+                                                            (invalid) {
+                                                          if (_gradeASourceInvalid ==
+                                                              invalid) {
+                                                            return;
+                                                          }
+                                                          setState(() =>
+                                                              _gradeASourceInvalid =
+                                                                  invalid);
+                                                        },
+                                                      ),
+                                                    ].separatedBy(
+                                                      CustomTheme().vGap('xl'),
+                                                    ),
+                                                  ),
+                                                ),
+                                              );
+>>>>>>> 1ae4f78e (fix: stok di packing)
                                               },
                                             );
                                           },
@@ -2380,8 +2584,14 @@ class _UpdateProcessState extends State<UpdateProcess>
                               _gradeASourceInvalid,
 =======
                           isDisabled:
+<<<<<<< HEAD
                               widget.label == 'Sorting' && _gradeASourceInvalid,
 >>>>>>> dd7ae319 (fix: sortir)
+=======
+                              (widget.label == 'Sorting' ||
+                                  widget.label == 'Packing') &&
+                              _gradeASourceInvalid,
+>>>>>>> 1ae4f78e (fix: stok di packing)
                           onPressed: () {
                             _handleSubmit(context);
                           },

@@ -497,6 +497,7 @@ class _FormItemsState extends State<FormItems>
     );
   }
 
+<<<<<<< HEAD
   List<Map<String, dynamic>> _packingGradeAStocksForItem(
     Map<String, dynamic> item,
   ) {
@@ -626,6 +627,8 @@ class _FormItemsState extends State<FormItems>
     );
   }
 
+=======
+>>>>>>> 93396702 (fix: keterangan ambil stok)
   void calculateLongHemmingWeight() {
     final items = List<Map<String, dynamic>>.from(widget.form['items'] ?? []);
 
@@ -2116,10 +2119,15 @@ class _FormItemsState extends State<FormItems>
                                 widget.processData,
                               );
 <<<<<<< HEAD
+<<<<<<< HEAD
                               final gradeAAdditionalQty =
                                   getPackingGradeAAdditionalQty(item);
 =======
 >>>>>>> 1ae4f78e (fix: stok di packing)
+=======
+                              final gradeAAdditionalQty =
+                                  getPackingGradeAAdditionalQty(item);
+>>>>>>> 93396702 (fix: keterangan ambil stok)
 
                               final packingId = widget.processData?['id'] ??
                                   widget.data?['id'] ??
@@ -2576,26 +2584,43 @@ class _FormItemsState extends State<FormItems>
                                           CrossAxisAlignment.start,
                                       children: [
                                         Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Expanded(
-                                              child: PackingNumberForm(
-                                                label: 'Total Packing (PCS)',
-                                                controller:
-                                                    _packingQtyControllers[
-                                                        itemId]!,
-                                                onChanged: (value) {
-                                                  setState(() {
-                                                    item['qty'] = value;
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  PackingNumberForm(
+                                                    label:
+                                                        'Total Packing (PCS)',
+                                                    controller:
+                                                        _packingQtyControllers[
+                                                            itemId]!,
+                                                    onChanged: (value) {
+                                                      setState(() {
+                                                        item['qty'] = value;
 
-                                                    calculateBeratA(item);
-                                                    calculateTotalBerat(
-                                                      item,
-                                                      widget.processData,
-                                                    );
+                                                        calculateBeratA(item);
+                                                        calculateTotalBerat(
+                                                          item,
+                                                          widget.processData,
+                                                        );
 
-                                                    _validateAllPackingQty();
-                                                  });
-                                                },
+                                                        _validateAllPackingQty();
+                                                      });
+                                                    },
+                                                  ),
+                                                  const SizedBox(height: 6),
+                                                  Text(
+                                                    'Tambahan Grade A +${formatNumber(gradeAAdditionalQty)} PCS',
+                                                    style: TextStyle(
+                                                      color: Colors.grey[600],
+                                                      fontSize: 12,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
                                             Expanded(
@@ -2668,9 +2693,9 @@ class _FormItemsState extends State<FormItems>
                                       ),
                                     ),
                                     PackingGradeASourceSection(
-                                    key: ValueKey(
-                                      'packing-grade-a-${widget.form['wo_id']}-$itemId',
-                                    ),
+                                      key: ValueKey(
+                                        'packing-grade-a-${widget.form['wo_id']}-$itemId',
+                                      ),
                                       initialUsages:
                                           (item['grade_a_stock_usages'] is List)
                                               ? (item['grade_a_stock_usages']
@@ -2709,8 +2734,8 @@ class _FormItemsState extends State<FormItems>
                                           widget.form['items'],
                                         );
                                       },
-                                    onExceededChanged:
-                                        widget.handleItemQtyWarning,
+                                      onExceededChanged:
+                                          widget.handleItemQtyWarning,
                                     ),
                                   ].separatedBy(
                                     CustomTheme().vGap('xl'),

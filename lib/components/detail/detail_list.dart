@@ -1625,13 +1625,19 @@ Catatan WO
           0;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 93396702 (fix: keterangan ambil stok)
       final gradeAAdditionalQty = _packingGradeASourceRows(item).fold<double>(
         0,
         (total, usage) => total + parseSafe(usage['qty']),
       );
+<<<<<<< HEAD
 =======
 
 >>>>>>> 80d4e6a7 (fix: detail packing)
+=======
+>>>>>>> 93396702 (fix: keterangan ambil stok)
 
       final weight = double.tryParse(
             item['weight_grade_a']?.toString() ?? '0',

@@ -671,6 +671,7 @@ class _UpdateProcessState extends State<UpdateProcess>
     );
   }
 
+<<<<<<< HEAD
   List<Map<String, dynamic>> _packingGradeAStocksForItem(
     Map<String, dynamic> item,
   ) {
@@ -822,6 +823,8 @@ class _UpdateProcessState extends State<UpdateProcess>
     _findPackingFormItem(item)?[key] = value;
   }
 
+=======
+>>>>>>> 93396702 (fix: keterangan ambil stok)
   void calculateLongHemmingWeight() {
     final items = List<Map<String, dynamic>>.from(widget.form['items'] ?? []);
 
@@ -1840,6 +1843,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                 final gradeAAdditionalQty =
                                                     getPackingGradeAAdditionalQty(
                                                         item);
+<<<<<<< HEAD
 =======
                                         Container(
                                           width: double.infinity,
@@ -1909,6 +1913,8 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                 widget.data,
                                               );
 >>>>>>> dd7ae319 (fix: sortir)
+=======
+>>>>>>> 93396702 (fix: keterangan ambil stok)
 
 <<<<<<< HEAD
 =======
@@ -2333,21 +2339,30 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                 ],
 =======
                                                         Row(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
                                                           children: [
                                                             Expanded(
-                                                              child:
+                                                              child: Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                children: [
                                                                   PackingNumberForm(
-                                                                label:
-                                                                    'Total Packing (PCS)',
-                                                                controller:
-                                                                    _packingQtyControllers[
-                                                                        itemId]!,
-                                                                onChanged:
-                                                                    (value) {
-                                                                  setState(() {
-                                                                    item['qty'] =
-                                                                        value;
+                                                                    label:
+                                                                        'Total Packing (PCS)',
+                                                                    controller:
+                                                                        _packingQtyControllers[
+                                                                            itemId]!,
+                                                                    onChanged:
+                                                                        (value) {
+                                                                      setState(
+                                                                          () {
+                                                                        item['qty'] =
+                                                                            value;
 
+<<<<<<< HEAD
                                                                     calculateBeratA(
                                                                         item);
                                                                     calculateTotalBerat(
@@ -2358,6 +2373,33 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                   });
                                                                 },
 >>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
+=======
+                                                                        calculateBeratA(
+                                                                            item);
+                                                                        calculateTotalBerat(
+                                                                          item,
+                                                                          widget
+                                                                              .data,
+                                                                        );
+                                                                      });
+                                                                    },
+                                                                  ),
+                                                                  const SizedBox(
+                                                                      height:
+                                                                          6),
+                                                                  Text(
+                                                                    'Grade A Tambahan +${formatNumber(gradeAAdditionalQty)} PCS',
+                                                                    style:
+                                                                        TextStyle(
+                                                                      color: Colors
+                                                                              .grey[
+                                                                          600],
+                                                                      fontSize:
+                                                                          12,
+                                                                    ),
+                                                                  ),
+                                                                ],
+>>>>>>> 93396702 (fix: keterangan ambil stok)
                                                               ),
                                                             ),
                                                             Expanded(

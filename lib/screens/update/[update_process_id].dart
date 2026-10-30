@@ -1152,6 +1152,9 @@ class _UpdateProcessState extends State<UpdateProcess>
             widget.form['wo_id'] = widget.data['wo_id'];
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
             try {
               await widget.handleUpdate(widget.data['id'].toString());
             } catch (e) {
@@ -1163,9 +1166,12 @@ class _UpdateProcessState extends State<UpdateProcess>
                 );
               }
             }
+<<<<<<< HEAD
 =======
             await widget.handleUpdate(widget.data['id'].toString());
 >>>>>>> 993ef462 (fix: card navigate to update (#16))
+=======
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
           } finally {
             widget.isSubmitting.value = false;
           }
@@ -1178,6 +1184,9 @@ class _UpdateProcessState extends State<UpdateProcess>
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
   String _getErrorMessage(Object error) {
     final message = error.toString();
     return message.startsWith('Exception: ')
@@ -1185,8 +1194,11 @@ class _UpdateProcessState extends State<UpdateProcess>
         : message;
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 492187ba (fix: rework dyeing)
+=======
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
   Map<String, dynamic>? get _selectedDyeingReworkCategory {
     final categoryValue = widget.form?['rework_category']?.toString();
 
@@ -1878,10 +1890,12 @@ class _UpdateProcessState extends State<UpdateProcess>
                                         Builder(
                                           builder: (context) {
                                             final tabController =
-                                                DefaultTabController.of(context);
+                                                DefaultTabController.of(
+                                                    context);
                                             return AnimatedBuilder(
                                               animation: tabController,
                                               builder: (context, _) {
+<<<<<<< HEAD
                                                 final item =
                                                     (widget.data['items'] ?? [])[tabController.index];
 >>>>>>> 1ae4f78e (fix: stok di packing)
@@ -1897,10 +1911,26 @@ class _UpdateProcessState extends State<UpdateProcess>
 >>>>>>> dd7ae319 (fix: sortir)
 
 <<<<<<< HEAD
+=======
+                                                final item = (widget
+                                                        .data['items'] ??
+                                                    [])[tabController.index];
+                                                final itemId = item['id'];
+                                                final sortingQty =
+                                                    getSortingGradeQty(
+                                                        item, widget.data);
+                                                final totalPerbaikan =
+                                                    getTotalPerbaikanPerItem(
+                                                  item,
+                                                  widget.data,
+                                                );
+
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
                                                 return Container(
                                                   padding: EdgeInsets.all(12),
                                                   decoration: BoxDecoration(
                                                     // color: Colors.grey[100],
+<<<<<<< HEAD
 
                                                     border: Border.all(
                                                         color: Colors
@@ -2005,6 +2035,82 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                               BorderRadius
                                                                   .circular(8),
 >>>>>>> 1ae4f78e (fix: stok di packing)
+=======
+
+                                                    border: Border.all(
+                                                        color: Colors
+                                                            .grey.shade300),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                  ),
+                                                  child: TemplateCard(
+                                                    title: 'Material',
+                                                    icon: Icons
+                                                        .inventory_2_outlined,
+                                                    child: Column(
+                                                      children: [
+                                                        Container(
+                                                          width:
+                                                              double.infinity,
+                                                          padding:
+                                                              EdgeInsets.all(
+                                                                  12),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Colors
+                                                                .grey.shade50,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        8),
+                                                          ),
+                                                          child: Row(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
+                                                            children: [
+                                                              Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                children: [
+                                                                  Text(
+                                                                    item['finished_product']
+                                                                            ?[
+                                                                            'code'] ??
+                                                                        '-',
+                                                                    style:
+                                                                        TextStyle(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .bold,
+                                                                    ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          4),
+                                                                  Text(
+                                                                    item['finished_product']
+                                                                            ?[
+                                                                            'name'] ??
+                                                                        '-',
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              CustomBadge(
+                                                                status:
+                                                                    'Rework',
+                                                                title: getSpkNo(
+                                                                    item),
+                                                                rework: true,
+                                                              ),
+                                                            ],
+                                                          ),
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
                                                         ),
                                                         Container(
                                                           width:
@@ -2155,6 +2261,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                             ],
                                                           ),
                                                         ),
+<<<<<<< HEAD
                                                         _buildPackingGradeAStockUsage(
                                                           item,
                                                         ),
@@ -2224,6 +2331,33 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                     ),
                                                                   ),
                                                                 ],
+=======
+                                                        Row(
+                                                          children: [
+                                                            Expanded(
+                                                              child:
+                                                                  PackingNumberForm(
+                                                                label:
+                                                                    'Total Packing (PCS)',
+                                                                controller:
+                                                                    _packingQtyControllers[
+                                                                        itemId]!,
+                                                                onChanged:
+                                                                    (value) {
+                                                                  setState(() {
+                                                                    item['qty'] =
+                                                                        value;
+
+                                                                    calculateBeratA(
+                                                                        item);
+                                                                    calculateTotalBerat(
+                                                                      item,
+                                                                      widget
+                                                                          .data,
+                                                                    );
+                                                                  });
+                                                                },
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
                                                               ),
                                                             ),
                                                             Expanded(
@@ -2239,11 +2373,14 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                   setState(() {
                                                                     item['weight_per_dozen'] =
                                                                         value;
+<<<<<<< HEAD
                                                                     _updatePackingFormItem(
                                                                       item,
                                                                       'weight_per_dozen',
                                                                       value,
                                                                     );
+=======
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
 
                                                                     calculateGsm(
                                                                         item);
@@ -2254,6 +2391,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                       widget
                                                                           .data,
                                                                     );
+<<<<<<< HEAD
 
                                                                     final formItem =
                                                                         _findPackingFormItem(
@@ -2270,6 +2408,8 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                             .data,
                                                                       );
                                                                     }
+=======
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
                                                                   });
                                                                 },
                                                               ),
@@ -2375,6 +2515,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                         'grade_a_stock_usages'] =
                                                                     rows;
                                                               }
+<<<<<<< HEAD
                                                             }
                                                             widget.handleChangeInput(
                                                                 'items',
@@ -2492,32 +2633,38 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                               formItem[
                                                                       'grade_a_stock_usages'] =
                                                                   rows;
+=======
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
                                                             }
-                                                          }
-                                                          widget
-                                                              .handleChangeInput(
-                                                                  'items',
-                                                                  widget.form[
-                                                                      'items']);
-                                                        },
-                                                        onExceededChanged:
-                                                            (invalid) {
-                                                          if (_gradeASourceInvalid ==
-                                                              invalid) {
-                                                            return;
-                                                          }
-                                                          setState(() =>
-                                                              _gradeASourceInvalid =
-                                                                  invalid);
-                                                        },
+                                                            widget.handleChangeInput(
+                                                                'items',
+                                                                widget.form[
+                                                                    'items']);
+                                                          },
+                                                          onExceededChanged:
+                                                              (invalid) {
+                                                            if (_gradeASourceInvalid ==
+                                                                invalid) {
+                                                              return;
+                                                            }
+                                                            setState(() =>
+                                                                _gradeASourceInvalid =
+                                                                    invalid);
+                                                          },
+                                                        ),
+                                                      ].separatedBy(
+                                                        CustomTheme()
+                                                            .vGap('xl'),
                                                       ),
-                                                    ].separatedBy(
-                                                      CustomTheme().vGap('xl'),
                                                     ),
                                                   ),
+<<<<<<< HEAD
                                                 ),
                                               );
 >>>>>>> 1ae4f78e (fix: stok di packing)
+=======
+                                                );
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
                                               },
                                             );
                                           },
@@ -2576,6 +2723,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                           label: 'Simpan',
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                           isDisabled: (widget.label == 'Sorting' ||
                                   widget.label == 'Packing') &&
 =======
@@ -2589,6 +2737,9 @@ class _UpdateProcessState extends State<UpdateProcess>
 >>>>>>> dd7ae319 (fix: sortir)
 =======
                               (widget.label == 'Sorting' ||
+=======
+                          isDisabled: (widget.label == 'Sorting' ||
+>>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
                                   widget.label == 'Packing') &&
                               _gradeASourceInvalid,
 >>>>>>> 1ae4f78e (fix: stok di packing)

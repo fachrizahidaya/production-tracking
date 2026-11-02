@@ -1992,10 +1992,16 @@ class _FormItemsState extends State<FormItems>
                                   child: Tab(
                                     text: (safeItems[index]['code'] ??
                                             safeItems[index]
+<<<<<<< HEAD
                                                     ['semifinished_product']
                                                 ?['code'] ??
                                             safeItems[index]['finished_product']
                                                 ?['code'] ??
+=======
+                                                ['semifinished_product']?['code'] ??
+                                            safeItems[index]
+                                                ['finished_product']?['code'] ??
+>>>>>>> 315dbb9f (fix: material di tab)
                                             safeItems[index]['item_code'] ??
                                             'Item ${index + 1}')
                                         .toString(),

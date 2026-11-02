@@ -195,6 +195,7 @@ class SortingDetailGradeList extends StatelessWidget {
                               ),
                               child: Tab(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 text: (items[index]['code'] ??
                                         items[index]['semifinished_product']
                                             ?['code'] ??
@@ -205,6 +206,15 @@ class SortingDetailGradeList extends StatelessWidget {
 =======
                                 text: 'Item ${index + 1}',
 >>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
+=======
+                                text: (items[index]['code'] ??
+                                        items[index]['semifinished_product']?
+                                            ['code'] ??
+                                        items[index]['finished_product']?
+                                            ['code'] ??
+                                        'Item ${index + 1}')
+                                    .toString(),
+>>>>>>> 315dbb9f (fix: material di tab)
                               ),
                             ),
                         ],

@@ -1797,6 +1797,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                     ),
                                                     child: Tab(
                                                       text: ((widget.data['items']
+<<<<<<< HEAD
                                                                       [index]
                                                                   ['code'] ??
                                                               widget.data['items']
@@ -1810,6 +1811,17 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                               widget.data['items']
                                                                       [index][
                                                                   'item_code'] ??
+=======
+                                                                  [index]['code'] ??
+                                                              widget.data['items']
+                                                                  [index]['semifinished_product']?
+                                                                      ['code'] ??
+                                                              widget.data['items']
+                                                                  [index]['finished_product']?
+                                                                      ['code'] ??
+                                                              widget.data['items']
+                                                                  [index]['item_code'] ??
+>>>>>>> 315dbb9f (fix: material di tab)
                                                               'Item ${index + 1}')
                                                           .toString()),
                                                     ),

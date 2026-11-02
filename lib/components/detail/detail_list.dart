@@ -2145,6 +2145,7 @@ Catatan WO
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8),
 <<<<<<< HEAD
+<<<<<<< HEAD
                               child: Tab(
                                 text: (items[index]['code'] ??
                                         items[index]['semifinished_product']
@@ -2190,6 +2191,17 @@ Catatan WO
 <<<<<<< HEAD
 =======
                               child: Tab(text: 'Item ${index + 1}'),
+=======
+                              child: Tab(
+                                text: (items[index]['code'] ??
+                                        items[index]['semifinished_product']?
+                                            ['code'] ??
+                                        items[index]['finished_product']?
+                                            ['code'] ??
+                                        'Item ${index + 1}')
+                                    .toString(),
+                              ),
+>>>>>>> 315dbb9f (fix: material di tab)
                             ),
                         ],
                       ),

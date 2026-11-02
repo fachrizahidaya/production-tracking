@@ -830,6 +830,7 @@ class _SortingEditSectionState extends State<SortingEditSection> {
                                     ),
                                     child: Tab(
                                       text: (items[i]['code'] ??
+<<<<<<< HEAD
                                               items[i]['semifinished_product']
                                                   ?['code'] ??
                                               items[i]['finished_product']
@@ -885,6 +886,15 @@ class _SortingEditSectionState extends State<SortingEditSection> {
                                     ),
                                     child: Tab(
                                       text: 'Item ${i + 1}',
+=======
+                                              items[i]['semifinished_product']?
+                                                  ['code'] ??
+                                              items[i]['finished_product']?
+                                                  ['code'] ??
+                                              items[i]['item_code'] ??
+                                              'Item ${i + 1}')
+                                          .toString(),
+>>>>>>> 315dbb9f (fix: material di tab)
                                     ),
                                   ),
                               ],

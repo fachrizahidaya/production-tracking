@@ -59,8 +59,11 @@ class _WoInfoTabState extends State<WoInfoTab> {
               ),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 9fc149a3 (fix: stock packing)
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
               if (widget.data['packing_grade_a_stocks'] is List &&
                   (widget.data['packing_grade_a_stocks'] as List).isNotEmpty)
                 _buildPackingGradeAStockSection(
@@ -70,10 +73,13 @@ class _WoInfoTabState extends State<WoInfoTab> {
                       .toList(),
                 ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 6e817694 (fix: detail proses untuk ganti warna)
 =======
 >>>>>>> 9fc149a3 (fix: stock packing)
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
               if (itemChanges.isNotEmpty)
                 TemplateCard(
                   title: 'Ganti Material',
@@ -91,8 +97,11 @@ class _WoInfoTabState extends State<WoInfoTab> {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 9fc149a3 (fix: stock packing)
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
   Widget _buildPackingGradeAStockSection(
     List<Map<String, dynamic>> stocks,
   ) {
@@ -208,10 +217,14 @@ class _WoInfoTabState extends State<WoInfoTab> {
                         Expanded(
                           child: _buildStockValue(
 <<<<<<< HEAD
+<<<<<<< HEAD
                             'Stok Disimpan',
 =======
                             'Stok sisa disimpan',
 >>>>>>> 9fc149a3 (fix: stock packing)
+=======
+                            'Stok sisa disimpan',
+>>>>>>> 143fc05c (long hemming - packing (#36))
                             stock['stock_qty'],
                             stock['unit_code'],
                           ),
@@ -219,10 +232,14 @@ class _WoInfoTabState extends State<WoInfoTab> {
                         Expanded(
                           child: _buildStockValue(
 <<<<<<< HEAD
+<<<<<<< HEAD
                             'Stok diambil',
 =======
                             'Sudah digunakan',
 >>>>>>> 9fc149a3 (fix: stock packing)
+=======
+                            'Sudah digunakan',
+>>>>>>> 143fc05c (long hemming - packing (#36))
                             stock['used_qty'],
                             stock['unit_code'],
                           ),
@@ -345,10 +362,13 @@ class _WoInfoTabState extends State<WoInfoTab> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 6e817694 (fix: detail proses untuk ganti warna)
 =======
 >>>>>>> 9fc149a3 (fix: stock packing)
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
   Widget _buildMaterialChanges(
     List<Map<String, dynamic>> itemChanges,
     bool isTablet,

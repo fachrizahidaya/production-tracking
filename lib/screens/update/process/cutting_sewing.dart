@@ -272,8 +272,11 @@ class _CuttingSewingQtySectionState extends State<CuttingSewingQtySection> {
                   final index = entry.key;
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 315dbb9f (fix: material di tab)
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
                   final item = entry.value;
                   final itemCode = item['code'] ??
                       item['semifinished_product']?['code'] ??
@@ -281,10 +284,13 @@ class _CuttingSewingQtySectionState extends State<CuttingSewingQtySection> {
                       item['item_code'] ??
                       'Item ${index + 1}';
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> bb29b60b (fix: clear warning)
 =======
 >>>>>>> 315dbb9f (fix: material di tab)
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
 
                   return Padding(
                     padding: const EdgeInsets.symmetric(

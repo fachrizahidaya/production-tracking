@@ -831,10 +831,17 @@ class _SortingEditSectionState extends State<SortingEditSection> {
                                     child: Tab(
                                       text: (items[i]['code'] ??
 <<<<<<< HEAD
+<<<<<<< HEAD
                                               items[i]['semifinished_product']
                                                   ?['code'] ??
                                               items[i]['finished_product']
                                                   ?['code'] ??
+=======
+                                              items[i]['semifinished_product']?
+                                                  ['code'] ??
+                                              items[i]['finished_product']?
+                                                  ['code'] ??
+>>>>>>> 143fc05c (long hemming - packing (#36))
                                               items[i]['item_code'] ??
                                               'Item ${i + 1}')
                                           .toString(),

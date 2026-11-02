@@ -39,6 +39,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 version: 2.5.1+146
 =======
 version: 1.2.2+105
@@ -109,6 +110,9 @@ version: 2.4.1+136
 =======
 version: 2.4.1+137
 >>>>>>> be218d0c (chore: update version)
+=======
+version: 2.4.1+136
+>>>>>>> 143fc05c (long hemming - packing (#36))
 
 environment:
   sdk: ^3.6.0

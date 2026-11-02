@@ -1191,6 +1191,7 @@ class _SortingSectionState extends State<SortingSection> {
                                     child: Tab(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                       text: (items[i]['code'] ??
                                               items[i]['semifinished_product']
                                                   ?['code'] ??
@@ -1203,6 +1204,8 @@ class _SortingSectionState extends State<SortingSection> {
                                       text: 'Item ${i + 1}',
 >>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
 =======
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
                                       text: (items[i]['code'] ??
                                               items[i]['semifinished_product']?
                                                   ['code'] ??
@@ -1211,7 +1214,10 @@ class _SortingSectionState extends State<SortingSection> {
                                               items[i]['item_code'] ??
                                               'Item ${i + 1}')
                                           .toString(),
+<<<<<<< HEAD
 >>>>>>> 315dbb9f (fix: material di tab)
+=======
+>>>>>>> 143fc05c (long hemming - packing (#36))
                                     ),
                                   ),
                               ],

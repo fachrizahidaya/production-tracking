@@ -2013,6 +2013,7 @@ class _FormItemsState extends State<FormItems>
                                     text: (safeItems[index]['code'] ??
                                             safeItems[index]
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                     ['semifinished_product']
                                                 ?['code'] ??
                                             safeItems[index]['finished_product']
@@ -2022,6 +2023,11 @@ class _FormItemsState extends State<FormItems>
                                             safeItems[index]
                                                 ['finished_product']?['code'] ??
 >>>>>>> 315dbb9f (fix: material di tab)
+=======
+                                                ['semifinished_product']?['code'] ??
+                                            safeItems[index]
+                                                ['finished_product']?['code'] ??
+>>>>>>> 143fc05c (long hemming - packing (#36))
                                             safeItems[index]['item_code'] ??
                                             'Item ${index + 1}')
                                         .toString(),

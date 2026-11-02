@@ -58,6 +58,9 @@ class _WoInfoTabState extends State<WoInfoTab> {
                 withSpk: true,
               ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 9fc149a3 (fix: stock packing)
               if (widget.data['packing_grade_a_stocks'] is List &&
                   (widget.data['packing_grade_a_stocks'] as List).isNotEmpty)
                 _buildPackingGradeAStockSection(
@@ -66,8 +69,11 @@ class _WoInfoTabState extends State<WoInfoTab> {
                       .map((stock) => Map<String, dynamic>.from(stock))
                       .toList(),
                 ),
+<<<<<<< HEAD
 =======
 >>>>>>> 6e817694 (fix: detail proses untuk ganti warna)
+=======
+>>>>>>> 9fc149a3 (fix: stock packing)
               if (itemChanges.isNotEmpty)
                 TemplateCard(
                   title: 'Ganti Material',
@@ -84,6 +90,9 @@ class _WoInfoTabState extends State<WoInfoTab> {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 9fc149a3 (fix: stock packing)
   Widget _buildPackingGradeAStockSection(
     List<Map<String, dynamic>> stocks,
   ) {
@@ -198,14 +207,22 @@ class _WoInfoTabState extends State<WoInfoTab> {
                       children: [
                         Expanded(
                           child: _buildStockValue(
+<<<<<<< HEAD
                             'Stok Disimpan',
+=======
+                            'Stok sisa disimpan',
+>>>>>>> 9fc149a3 (fix: stock packing)
                             stock['stock_qty'],
                             stock['unit_code'],
                           ),
                         ),
                         Expanded(
                           child: _buildStockValue(
+<<<<<<< HEAD
                             'Stok diambil',
+=======
+                            'Sudah digunakan',
+>>>>>>> 9fc149a3 (fix: stock packing)
                             stock['used_qty'],
                             stock['unit_code'],
                           ),
@@ -327,8 +344,11 @@ class _WoInfoTabState extends State<WoInfoTab> {
     );
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 6e817694 (fix: detail proses untuk ganti warna)
+=======
+>>>>>>> 9fc149a3 (fix: stock packing)
   Widget _buildMaterialChanges(
     List<Map<String, dynamic>> itemChanges,
     bool isTablet,

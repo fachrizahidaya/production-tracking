@@ -27,11 +27,14 @@ class _TokenMonitor extends State<TokenMonitor> {
   void setToken(String? token) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     print('FCM Token: $token');
 >>>>>>> 72e9e090 (chore: package)
 =======
 >>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
+=======
+>>>>>>> d25c7e0f (Feat/fase 2 (#37))
     setState(() {
       _token = token;
     });

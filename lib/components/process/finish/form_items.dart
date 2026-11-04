@@ -179,10 +179,14 @@ class _FormItemsState extends State<FormItems>
 =======
   final Map<dynamic, String?> _packingQtyWarnings = {};
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> f5da8b07 (fix: warning selesai packing)
 =======
   final List<String> _itemOrder = [];
 >>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
+=======
+  final List<String> _itemOrder = [];
+>>>>>>> d25c7e0f (Feat/fase 2 (#37))
 
   @override
   bool get wantKeepAlive => true;
@@ -968,6 +972,7 @@ class _FormItemsState extends State<FormItems>
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> cae2ded8 (fix: sortir)
       final workOrderItems = widget.processData['work_orders']?['items'];
@@ -1015,6 +1020,11 @@ class _FormItemsState extends State<FormItems>
               .compareTo(orderIndex[_itemKey(b)] ?? orderIndex.length);
         },
 >>>>>>> cae2ded8 (fix: sortir)
+=======
+      items.sort(
+        (a, b) => (orderIndex[_itemKey(a)] ?? orderIndex.length)
+            .compareTo(orderIndex[_itemKey(b)] ?? orderIndex.length),
+>>>>>>> d25c7e0f (Feat/fase 2 (#37))
       );
 
       return items;
@@ -1025,8 +1035,11 @@ class _FormItemsState extends State<FormItems>
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
+=======
+>>>>>>> d25c7e0f (Feat/fase 2 (#37))
   String _itemKey(Map<String, dynamic> item) {
     final id = item['id'];
     if (id != null) return 'id:$id';
@@ -1035,10 +1048,13 @@ class _FormItemsState extends State<FormItems>
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> dd7ae319 (fix: sortir)
 =======
 >>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
+=======
+>>>>>>> d25c7e0f (Feat/fase 2 (#37))
   double _gradeAQty(Map gradeItem) {
     return parseInput(gradeItem['qty']) +
         parseInput(gradeItem['qty_in']) -
@@ -1738,12 +1754,16 @@ class _FormItemsState extends State<FormItems>
               withAddMachine: false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
               columns: 2,
 =======
 >>>>>>> a5bfa759 (fix: kondisi button finish process)
 =======
               columns: 2,
 >>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
+=======
+              columns: 2,
+>>>>>>> d25c7e0f (Feat/fase 2 (#37))
               onMachineChanged: widget.onMachineChanged,
             ),
           ),

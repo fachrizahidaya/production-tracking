@@ -20,6 +20,7 @@ Future<void> main() => integrationDriver(
           // ignore: avoid_print
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         }
         // ignore: avoid_print
 
@@ -35,6 +36,11 @@ Future<void> main() => integrationDriver(
         // ignore: avoid_print
 
 >>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
+=======
+        }
+        // ignore: avoid_print
+
+>>>>>>> d25c7e0f (Feat/fase 2 (#37))
         if (results.isEmpty) {
           // ignore: avoid_print
           print('[E] No tests reported by the app - treating as '

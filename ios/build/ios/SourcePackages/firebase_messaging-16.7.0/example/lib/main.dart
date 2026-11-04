@@ -52,9 +52,12 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // If you're going to use other Firebase services in the background, such as Firestore,
   // make sure you call `initializeApp` before using other Firebase services.
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   print('Handling a background message ${message.messageId}');
 >>>>>>> 72e9e090 (chore: package)
+=======
+>>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
 }
 
 /// Create a [AndroidNotificationChannel] for heads up notifications
@@ -97,9 +100,12 @@ Future<void> setupFlutterNotifications() async {
 
 void showFlutterNotification(RemoteMessage message) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   print('foreground message received: ${message.messageId}');
 >>>>>>> 72e9e090 (chore: package)
+=======
+>>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
   RemoteNotification? notification = message.notification;
   AndroidNotification? android = message.notification?.android;
   if (notification != null && android != null && !kIsWeb) {
@@ -202,9 +208,12 @@ class _Application extends State<Application> {
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       print('A new onMessageOpenedApp event was published!');
 >>>>>>> 72e9e090 (chore: package)
+=======
+>>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
       Navigator.pushNamed(
         context,
         '/message',
@@ -228,9 +237,12 @@ class _Application extends State<Application> {
         body: constructFCMPayload(_token),
       );
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       print('FCM request for device sent!');
 >>>>>>> 72e9e090 (chore: package)
+=======
+>>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
     } catch (e) {
       print(e);
     }
@@ -265,12 +277,16 @@ class _Application extends State<Application> {
           if (defaultTargetPlatform == TargetPlatform.iOS ||
               defaultTargetPlatform == TargetPlatform.macOS) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             String? token = await FirebaseMessaging.instance.getAPNSToken();
 =======
             print('FlutterFire Messaging Example: Getting APNs token...');
             String? token = await FirebaseMessaging.instance.getAPNSToken();
             print('FlutterFire Messaging Example: Got APNs token: $token');
 >>>>>>> 72e9e090 (chore: package)
+=======
+            String? token = await FirebaseMessaging.instance.getAPNSToken();
+>>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
           } else {
             print(
               'FlutterFire Messaging Example: Getting an APNs token is only supported on iOS and macOS platforms.',

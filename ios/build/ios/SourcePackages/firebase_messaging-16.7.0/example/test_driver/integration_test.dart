@@ -19,6 +19,7 @@ Future<void> main() => integrationDriver(
           ok ? passed++ : failed++;
           // ignore: avoid_print
 <<<<<<< HEAD
+<<<<<<< HEAD
         }
         // ignore: avoid_print
 =======
@@ -27,6 +28,10 @@ Future<void> main() => integrationDriver(
         // ignore: avoid_print
         print('Web e2e summary: $passed passed, $failed failed, '
 >>>>>>> 72e9e090 (chore: package)
+=======
+        }
+        // ignore: avoid_print
+>>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
             '${results.length} total');
         if (results.isEmpty) {
           // ignore: avoid_print

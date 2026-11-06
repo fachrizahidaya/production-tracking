@@ -662,7 +662,12 @@ class _SortingEditSectionState extends State<SortingEditSection> {
       final matchingKey = groupedItems.keys.cast<dynamic>().firstWhere(
         (key) {
           final item = groupedItems[key]!;
+<<<<<<< HEAD
           return item['wo_item_id']?.toString() == woItem['id']?.toString();
+=======
+          return item['wo_item_id']?.toString() ==
+              woItem['id']?.toString();
+>>>>>>> cae2ded8 (fix: sortir)
         },
         orElse: () => null,
       );

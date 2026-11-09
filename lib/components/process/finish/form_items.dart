@@ -171,6 +171,9 @@ class _FormItemsState extends State<FormItems>
   final Map<int, TextEditingController> _weightGradeAControllers = {};
   final Map<int, TextEditingController> _totalWeightControllers = {};
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> aa81da0a (fix: packing form)
   final Map<String, String?> _packingQtyWarnings = {};
   final List<String> _itemOrder = [];
 =======
@@ -808,10 +811,14 @@ class _FormItemsState extends State<FormItems>
     for (final item in safeItems) {
       final warning = _validatePackingQty(item);
 <<<<<<< HEAD
+<<<<<<< HEAD
       _packingQtyWarnings[_itemKey(item)] = warning;
 =======
       _packingQtyWarnings[item['id']] = warning;
 >>>>>>> f5da8b07 (fix: warning selesai packing)
+=======
+      _packingQtyWarnings[_itemKey(item)] = warning;
+>>>>>>> aa81da0a (fix: packing form)
 
       if (warning != null) {
         hasWarning = true;
@@ -2105,11 +2112,15 @@ class _FormItemsState extends State<FormItems>
                             animation: tabController,
                             builder: (context, _) {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> aa81da0a (fix: packing form)
                               // Use the same list instance that is stored in
                               // widget.form. Calling safeItems() here creates
                               // fresh map copies, so editing those copies does
                               // not update the value used by validation.
                               final item = items[tabController.index];
+<<<<<<< HEAD
                               final itemId = item['id'];
                               final itemKey = _itemKey(item);
 =======
@@ -2123,6 +2134,10 @@ class _FormItemsState extends State<FormItems>
                               final item = safeItems[tabController.index];
                               final itemId = item['id'];
 >>>>>>> 1ae4f78e (fix: stok di packing)
+=======
+                              final itemId = item['id'];
+                              final itemKey = _itemKey(item);
+>>>>>>> aa81da0a (fix: packing form)
 
                               _packingQtyControllers.putIfAbsent(
                                 itemId,
@@ -2416,6 +2431,7 @@ class _FormItemsState extends State<FormItems>
                                             CustomTheme().hGap('xl'),
                                           ),
                                         ),
+<<<<<<< HEAD
                                         if (_packingQtyWarnings[itemKey] !=
                                             null)
                                           Padding(
@@ -2704,11 +2720,14 @@ class _FormItemsState extends State<FormItems>
 >>>>>>> f5da8b07 (fix: warning selesai packing)
 =======
                                         if (_packingQtyWarnings[itemId] != null)
+=======
+                                        if (_packingQtyWarnings[itemKey] != null)
+>>>>>>> aa81da0a (fix: packing form)
                                           Padding(
                                             padding:
                                                 const EdgeInsets.only(top: 8),
                                             child: _buildPackingQtyWarning(
-                                              _packingQtyWarnings[itemId]!,
+                                              _packingQtyWarnings[itemKey]!,
                                             ),
                                           ),
                                       ],

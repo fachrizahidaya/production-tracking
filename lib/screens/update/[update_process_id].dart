@@ -672,6 +672,7 @@ class _UpdateProcessState extends State<UpdateProcess>
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   List<Map<String, dynamic>> _packingGradeAStocksForItem(
     Map<String, dynamic> item,
   ) {
@@ -793,6 +794,8 @@ class _UpdateProcessState extends State<UpdateProcess>
     );
   }
 
+=======
+>>>>>>> aa81da0a (fix: packing form)
   Map<String, dynamic>? _findPackingFormItem(
     Map<String, dynamic> item,
   ) {
@@ -802,8 +805,13 @@ class _UpdateProcessState extends State<UpdateProcess>
     for (final raw in formItems) {
       if (raw is! Map) continue;
 
+<<<<<<< HEAD
       final sameId =
           item['id'] != null && raw['id']?.toString() == item['id']?.toString();
+=======
+      final sameId = item['id'] != null &&
+          raw['id']?.toString() == item['id']?.toString();
+>>>>>>> aa81da0a (fix: packing form)
       final sameWoItem = item['wo_item_id'] != null &&
           raw['wo_item_id']?.toString() == item['wo_item_id']?.toString();
 
@@ -823,8 +831,11 @@ class _UpdateProcessState extends State<UpdateProcess>
     _findPackingFormItem(item)?[key] = value;
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 93396702 (fix: keterangan ambil stok)
+=======
+>>>>>>> aa81da0a (fix: packing form)
   void calculateLongHemmingWeight() {
     final items = List<Map<String, dynamic>>.from(widget.form['items'] ?? []);
 
@@ -2379,6 +2390,11 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                           () {
                                                                         item['qty'] =
                                                                             value;
+                                                                        _updatePackingFormItem(
+                                                                          item,
+                                                                          'qty',
+                                                                          value,
+                                                                        );
 
 <<<<<<< HEAD
                                                                     calculateBeratA(
@@ -2399,6 +2415,18 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                           widget
                                                                               .data,
                                                                         );
+
+                                                                        final formItem =
+                                                                            _findPackingFormItem(item);
+                                                                        if (formItem !=
+                                                                            null) {
+                                                                          calculateBeratA(
+                                                                              formItem);
+                                                                          calculateTotalBerat(
+                                                                            formItem,
+                                                                            widget.data,
+                                                                          );
+                                                                        }
                                                                       });
                                                                     },
                                                                   ),
@@ -2434,6 +2462,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                     item['weight_per_dozen'] =
                                                                         value;
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                                     _updatePackingFormItem(
                                                                       item,
                                                                       'weight_per_dozen',
@@ -2441,6 +2470,13 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                     );
 =======
 >>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
+=======
+                                                                      _updatePackingFormItem(
+                                                                        item,
+                                                                        'weight_per_dozen',
+                                                                        value,
+                                                                      );
+>>>>>>> aa81da0a (fix: packing form)
 
                                                                     calculateGsm(
                                                                         item);
@@ -2452,10 +2488,16 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                           .data,
                                                                     );
 <<<<<<< HEAD
+<<<<<<< HEAD
 
                                                                     final formItem =
                                                                         _findPackingFormItem(
                                                                             item);
+=======
+
+                                                                    final formItem =
+                                                                        _findPackingFormItem(item);
+>>>>>>> aa81da0a (fix: packing form)
                                                                     if (formItem !=
                                                                         null) {
                                                                       calculateGsm(
@@ -2464,12 +2506,18 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                           formItem);
                                                                       calculateTotalBerat(
                                                                         formItem,
+<<<<<<< HEAD
                                                                         widget
                                                                             .data,
                                                                       );
                                                                     }
 =======
 >>>>>>> d197c3cd (fix: alert jika ada ubah qty packing)
+=======
+                                                                        widget.data,
+                                                                      );
+                                                                    }
+>>>>>>> aa81da0a (fix: packing form)
                                                                   });
                                                                 },
                                                               ),

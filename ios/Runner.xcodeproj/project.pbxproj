@@ -233,6 +233,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 				B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */,
 				1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */,
 =======
@@ -251,6 +252,10 @@
 >>>>>>> 66c7a591 (fix: ios)
 =======
 >>>>>>> 72e9e090 (chore: package)
+=======
+				B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */,
+				1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */,
+>>>>>>> 2c0241f2 (fix: warping - shearing)
 			);
 			buildRules = (
 			);
@@ -294,7 +299,7 @@
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
-				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */,
+				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */,
 			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
@@ -333,6 +338,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 		1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */ = {
 =======
 		1DD1FA939E4E846AB735AF66 /* [CP] Embed Pods Frameworks */ = {
@@ -340,11 +346,15 @@
 =======
 		257F34A0924835A73A2BE20C /* [CP] Copy Pods Resources */ = {
 >>>>>>> 66c7a591 (fix: ios)
+=======
+		1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */ = {
+>>>>>>> 2c0241f2 (fix: warping - shearing)
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -353,10 +363,15 @@
 			);
 			inputPaths = (
 			);
+=======
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+>>>>>>> 2c0241f2 (fix: warping - shearing)
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
+<<<<<<< HEAD
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -384,6 +399,13 @@
 >>>>>>> 66c7a591 (fix: ios)
 =======
 >>>>>>> 72e9e090 (chore: package)
+=======
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+>>>>>>> 2c0241f2 (fix: warping - shearing)
 		2D602E86E0E22BDD068B4E92 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -438,6 +460,9 @@
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
 		};
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2c0241f2 (fix: warping - shearing)
 		B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -455,8 +480,11 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+<<<<<<< HEAD
 =======
 >>>>>>> 93a99ac9 (chore: ios)
+=======
+>>>>>>> 2c0241f2 (fix: warping - shearing)
 		C6FCCFD1DF889CF4F98FC62B /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -979,7 +1007,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */ = {
+		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage;
 		};

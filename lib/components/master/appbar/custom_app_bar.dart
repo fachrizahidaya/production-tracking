@@ -26,6 +26,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final int notificationCount;
   final VoidCallback? onNotifications;
   final String notificationTooltip;
+  final bool isWithAnomalyNotification;
+  final int anomalyNotificationCount;
+  final VoidCallback? onAnomalyNotifications;
+  final String anomalyNotificationTooltip;
   final bool isWithAccount;
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -88,6 +92,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.anomalyNotificationCount = 0,
       this.onAnomalyNotifications,
       this.anomalyNotificationTooltip = 'Notifikasi',
+<<<<<<< HEAD
 =======
 >>>>>>> d8439a42 (fix: refactor code)
 =======
@@ -108,6 +113,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.onNotifications,
       this.notificationTooltip = 'Evaluasi',
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
+=======
+>>>>>>> d94a57a8 (feat:)
       this.isWithAccount = false,
       this.showAvatar = true,
       this.tab,
@@ -188,6 +195,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             count: anomalyNotificationCount,
             onPressed: onAnomalyNotifications,
           ),
+<<<<<<< HEAD
 =======
 >>>>>>> 0a64a43f (fix: dashboard)
 =======
@@ -199,6 +207,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             onPressed: onNotifications,
           ),
 >>>>>>> a9d26d44 (fix: responsive UI to mobile)
+=======
+>>>>>>> d94a57a8 (feat:)
         if (isDashboardSettingsLoading)
           const Padding(
             padding: EdgeInsets.all(14),

@@ -18,9 +18,13 @@ class _AppDrawerState extends State<AppDrawer> {
   List<String> menuOrder = [
     'Dashboard',
 <<<<<<< HEAD
+<<<<<<< HEAD
     'Work Order',
 =======
 >>>>>>> a1ea7df4 (feat: warping)
+=======
+    'Work Order',
+>>>>>>> d94a57a8 (feat:)
     'Warping',
     'Sizing',
     'Weaving',
@@ -54,6 +58,7 @@ class _AppDrawerState extends State<AppDrawer> {
 <<<<<<< HEAD
     'Evaluasi GSM',
     'Notifikasi'
+<<<<<<< HEAD
 =======
     'Laporan',
 >>>>>>> 33145e82 (fix: dashboard)
@@ -66,6 +71,8 @@ class _AppDrawerState extends State<AppDrawer> {
 =======
     'Evaluasi GSM',
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
+=======
+>>>>>>> d94a57a8 (feat:)
   ];
 
   final List<String> hiddenMenus = [
@@ -79,6 +86,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'Order Greige',
     'Anomali Data',
     'Desain',
+<<<<<<< HEAD
     'PSBR',
     'SPK Greige',
     'Persiapan Warping',
@@ -106,6 +114,8 @@ class _AppDrawerState extends State<AppDrawer> {
     'Desain',
     'Notifikasi'
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+>>>>>>> d94a57a8 (feat:)
   ];
 
   List<MenuItem> flattenMenus(List<MenuItem> menus) {
@@ -258,6 +268,7 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                                 : item.title == 'Evaluasi GSM'
                                                                                                                     ? Icons.inventory_outlined
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                                                                                     : item.title == 'Notifikasi'
                                                                                                                         ? Icons.notifications_outlined
                                                                                                                         : item.title == 'Work Order'
@@ -298,6 +309,10 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                                 : Icons.menu,
 >>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
 =======
+=======
+                                                                                                                : item.title == 'Notifikasi'
+                                                                                                                    ? Icons.notifications_outlined
+>>>>>>> d94a57a8 (feat:)
                                                                                                                     : Icons.menu,
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
                           ),
@@ -306,11 +321,15 @@ class _AppDrawerState extends State<AppDrawer> {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d94a57a8 (feat:)
                             final route = item.title == 'Notifikasi'
                                 ? '/anomalies'
                                 : item.route;
                             if (route != null) {
                               Navigator.pushNamed(context, route);
+<<<<<<< HEAD
 =======
                             if (item.title == 'Warping') {
                               Navigator.push(
@@ -354,6 +373,8 @@ class _AppDrawerState extends State<AppDrawer> {
                             if (item.route != null) {
                               Navigator.pushNamed(context, item.route!);
 >>>>>>> 7fd183df (feat: create and finish warping, weaving)
+=======
+>>>>>>> d94a57a8 (feat:)
                             }
                           },
                         );

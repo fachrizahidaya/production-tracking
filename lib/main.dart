@@ -72,19 +72,27 @@ import 'package:textile_tracking/screens/profile/index.dart';
 <<<<<<< HEAD
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:textile_tracking/screens/report/bs-anomaly/bs_list.dart';
 import 'package:textile_tracking/screens/report/anomaly/index.dart';
 import 'package:textile_tracking/screens/report/stock-usage-anomaly/stock_usage_list.dart';
+=======
+import 'package:textile_tracking/screens/report/bs-anomaly/bs_list.dart';
+import 'package:textile_tracking/screens/report/anomaly/index.dart';
+>>>>>>> d94a57a8 (feat:)
 import 'package:textile_tracking/screens/work-order/index.dart';
 import 'package:textile_tracking/screens/report/process-anomaly/process_list.dart';
 import 'package:textile_tracking/screens/report/gsm/gsm_list.dart';
 import 'package:textile_tracking/screens/report/gsm-anomaly/gsm_list.dart';
+<<<<<<< HEAD
 =======
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
 >>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
 =======
 import 'package:textile_tracking/screens/report/gsm/gsm_list.dart';
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
+=======
+>>>>>>> d94a57a8 (feat:)
 import 'package:textile_tracking/screens/report/index.dart';
 import 'package:textile_tracking/screens/report/rework/rework_list.dart';
 <<<<<<< HEAD
@@ -305,11 +313,15 @@ class MyApp extends StatelessWidget {
         '/bs-evaluations': (context) => BsList(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d94a57a8 (feat:)
         '/bs-anomalies': (context) => BsAnomalyList(),
         '/anomalies': (context) => AnomalyScreen(),
         '/process-anomalies': (context) => ProcessAnomalyList(),
         '/gsm-evaluations': (context) => GsmList(),
         '/gsm-anomalies': (context) => GsmAnomalyList(),
+<<<<<<< HEAD
         '/stock-usage-anomalies': (context) => StockUsageList(),
 =======
 >>>>>>> 33145e82 (fix: dashboard)
@@ -321,6 +333,8 @@ class MyApp extends StatelessWidget {
 =======
         '/gsm-evaluations': (context) => GsmList(),
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
+=======
+>>>>>>> d94a57a8 (feat:)
       },
     );
   }

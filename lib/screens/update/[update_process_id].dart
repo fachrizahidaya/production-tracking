@@ -673,6 +673,9 @@ class _UpdateProcessState extends State<UpdateProcess>
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
   List<Map<String, dynamic>> _packingGradeAStocksForItem(
     Map<String, dynamic> item,
   ) {
@@ -730,7 +733,12 @@ class _UpdateProcessState extends State<UpdateProcess>
           if (rawUsage is Map) {
             usages.add({
               'qty': rawUsage['qty'],
+<<<<<<< HEAD
               'wo_no': rawUsage['to_work_order']?['wo_no'] ?? rawUsage['wo_no'],
+=======
+              'wo_no': rawUsage['to_work_order']?['wo_no'] ??
+                  rawUsage['wo_no'],
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
               'packing_no': rawUsage['to_packing']?['packing_no'] ??
                   rawUsage['packing_no'],
               'source_packing_no': stock['from_packing']?['packing_no'],
@@ -794,8 +802,11 @@ class _UpdateProcessState extends State<UpdateProcess>
     );
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> aa81da0a (fix: packing form)
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
   Map<String, dynamic>? _findPackingFormItem(
     Map<String, dynamic> item,
   ) {
@@ -2297,6 +2308,9 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                           ),
                                                         ),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
                                                         _buildPackingGradeAStockUsage(
                                                           item,
                                                         ),

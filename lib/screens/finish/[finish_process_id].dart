@@ -151,6 +151,9 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
   bool _hasItemQtyWarning = false;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
   bool get _hasPackingGradeAStocks {
     final stocks = woData['packing_grade_a_stocks'] ??
         data['packing_grade_a_stocks'] ??
@@ -158,8 +161,11 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     return widget.label == 'Packing' && stocks is List && stocks.isNotEmpty;
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
   @override
   void initState() {
     super.initState();
@@ -1739,6 +1745,9 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
             hasItemQtyWarning: _hasItemQtyWarning,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
             hasPackingGradeAStocks: _hasPackingGradeAStocks,
             hasAttachment: _hasAttachment,
 =======

@@ -218,6 +218,7 @@ class _WoInfoTabState extends State<WoInfoTab> {
                           child: _buildStockValue(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             'Stok Disimpan',
 =======
                             'Stok sisa disimpan',
@@ -225,12 +226,16 @@ class _WoInfoTabState extends State<WoInfoTab> {
 =======
                             'Stok sisa disimpan',
 >>>>>>> 143fc05c (long hemming - packing (#36))
+=======
+                            'Stok Disimpan',
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
                             stock['stock_qty'],
                             stock['unit_code'],
                           ),
                         ),
                         Expanded(
                           child: _buildStockValue(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                             'Stok diambil',
@@ -240,6 +245,9 @@ class _WoInfoTabState extends State<WoInfoTab> {
 =======
                             'Sudah digunakan',
 >>>>>>> 143fc05c (long hemming - packing (#36))
+=======
+                            'Stok diambil',
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
                             stock['used_qty'],
                             stock['unit_code'],
                           ),

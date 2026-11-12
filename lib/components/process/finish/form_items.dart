@@ -505,6 +505,9 @@ class _FormItemsState extends State<FormItems>
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
   List<Map<String, dynamic>> _packingGradeAStocksForItem(
     Map<String, dynamic> item,
   ) {
@@ -570,7 +573,12 @@ class _FormItemsState extends State<FormItems>
           if (rawUsage is Map) {
             usages.add({
               'qty': rawUsage['qty'],
+<<<<<<< HEAD
               'wo_no': rawUsage['to_work_order']?['wo_no'] ?? rawUsage['wo_no'],
+=======
+              'wo_no': rawUsage['to_work_order']?['wo_no'] ??
+                  rawUsage['wo_no'],
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
               'packing_no': rawUsage['to_packing']?['packing_no'] ??
                   rawUsage['packing_no'],
               'source_packing_no': stock['from_packing']?['packing_no'],
@@ -634,8 +642,11 @@ class _FormItemsState extends State<FormItems>
     );
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 93396702 (fix: keterangan ambil stok)
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
   void calculateLongHemmingWeight() {
     final items = List<Map<String, dynamic>>.from(widget.form['items'] ?? []);
 
@@ -826,10 +837,14 @@ class _FormItemsState extends State<FormItems>
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     widget.handleItemQtyWarning?.call(hasWarning && !hasPackingGradeAStocks);
 =======
     widget.handleItemQtyWarning?.call(hasWarning);
 >>>>>>> f5da8b07 (fix: warning selesai packing)
+=======
+    widget.handleItemQtyWarning?.call(hasWarning && !hasPackingGradeAStocks);
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
   }
 
   Widget _buildPackingQtyWarning(String warning) {

@@ -28,12 +28,15 @@ class ProcessButton extends StatefulWidget {
   final attachments;
   final hasAttachment;
   final bool hasPackingGradeAStocks;
+<<<<<<< HEAD
 =======
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 =======
   final attachments;
   final hasAttachment;
 >>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
+=======
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
 
   const ProcessButton(
       {super.key,
@@ -66,8 +69,13 @@ class ProcessButton extends StatefulWidget {
 =======
       this.hasItemQtyWarning = false,
       this.attachments,
+<<<<<<< HEAD
       this.hasAttachment});
 >>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
+=======
+      this.hasAttachment,
+      this.hasPackingGradeAStocks = false});
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
 
   @override
   State<ProcessButton> createState() => _ProcessButtonState();
@@ -230,8 +238,13 @@ class _ProcessButtonState extends State<ProcessButton> {
         hasQtyItemError ||
         hasDyeingReworkError() ||
         // hasPackingAttachmentError ||
+<<<<<<< HEAD
         widget.hasItemQtyWarning == true;
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
+=======
+        (widget.hasItemQtyWarning == true &&
+            !widget.hasPackingGradeAStocks);
+>>>>>>> b69cbd78 (fix: finish packing ambil stok)
 
     return SafeArea(
       child: Padding(

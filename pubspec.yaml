@@ -43,6 +43,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 version: 2.5.1+146
 =======
 version: 1.2.2+105
@@ -125,6 +126,9 @@ version: 2.4.1+139
 =======
 version: 2.4.1+140
 >>>>>>> aa81da0a (fix: packing form)
+=======
+version: 2.4.1+141
+>>>>>>> 83b02a46 (chore: update app version)
 
 environment:
   sdk: ^3.6.0

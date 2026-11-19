@@ -86,7 +86,12 @@ class _ProcessButtonState extends State<ProcessButton> {
   Widget build(BuildContext context) {
     final bool ignoresWarnings =
         widget.label == 'Sorting' || widget.label == 'Packing';
+<<<<<<< HEAD
     final bool hasBasicError = !ignoresWarnings &&
+=======
+    final bool hasBasicError =
+        !ignoresWarnings &&
+>>>>>>> 0bf6ae33 (fix: lepas warning sortir dan packing)
         (widget.weightWarning != null || widget.qtyWarning != null);
 
 <<<<<<< HEAD
@@ -229,6 +234,7 @@ class _ProcessButtonState extends State<ProcessButton> {
         // hasPackingAttachmentError ||
         (!ignoresWarnings &&
             widget.hasItemQtyWarning == true &&
+<<<<<<< HEAD
             !widget.hasPackingGradeAStocks);
 =======
 =======
@@ -243,6 +249,8 @@ class _ProcessButtonState extends State<ProcessButton> {
 >>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
 =======
         (widget.hasItemQtyWarning == true &&
+=======
+>>>>>>> 0bf6ae33 (fix: lepas warning sortir dan packing)
             !widget.hasPackingGradeAStocks);
 >>>>>>> b69cbd78 (fix: finish packing ambil stok)
 

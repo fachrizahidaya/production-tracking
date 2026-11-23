@@ -20,6 +20,7 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/evaluation_draft.dart';
 import 'package:textile_tracking/screens/report/service.dart';
 import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
+<<<<<<< HEAD
 
 ButtonStyle _primarySheetButtonStyle() => ElevatedButton.styleFrom(
       backgroundColor: const Color(0xFF4561DB),
@@ -50,6 +51,8 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/evaluation_draft.dart';
 import 'package:textile_tracking/screens/report/service.dart';
 >>>>>>> 2c7d9bab (fix: rework)
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
 
 ButtonStyle _primarySheetButtonStyle() => ElevatedButton.styleFrom(
       backgroundColor: const Color(0xFF4561DB),
@@ -140,6 +143,9 @@ class _ReworkEditScreenState extends State<ReworkEditScreen> {
     }
     _preventivePlanController.text = _textValue(widget.data['preventivePlan']);
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
     _attachments = parseEvaluationAttachments(widget.data['attachments']);
     _visibleStep = _stepFromValues();
     _preventivePlanController.addListener(_persistDraft);
@@ -259,7 +265,7 @@ class _ReworkEditScreenState extends State<ReworkEditScreen> {
         _attachments = parsed;
 =======
       if (draft.containsKey('attachments')) {
-        final parsed = _parseAttachments(draft['attachments']);
+        final parsed = parseEvaluationAttachments(draft['attachments']);
         _attachments = parsed;
 <<<<<<< HEAD
         _attachmentsDirty = !_sameAttachments(
@@ -1299,7 +1305,13 @@ class _ReworkEditScreenState extends State<ReworkEditScreen> {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                  child: _buildAttachmentCard(),
+                  child: EvaluationAttachmentEditor(
+                    attachments: _attachments,
+                    onChanged: (attachments) {
+                      setState(() => _attachments = attachments);
+                      _persistDraft();
+                    },
+                  ),
                 ),
               ],
               if (_visibleStep < 2) ...[

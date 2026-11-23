@@ -1,8 +1,12 @@
 import 'dart:io';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'dart:math' as math;
 =======
 >>>>>>> 20aa0b10 (feat: Lampiran untuk evaluasi)
+=======
+import 'dart:math' as math;
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
 
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -113,16 +117,22 @@ bool evaluationAttachmentIsVideo(Map<String, dynamic> item) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
 String? _formatAttachmentSize(dynamic value) {
   final bytes = value is num ? value.toDouble() : double.tryParse('$value');
   if (bytes == null || bytes < 0) return null;
   return '${(bytes / (1024 * 1024)).toStringAsFixed(2)} MB';
 }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 20aa0b10 (feat: Lampiran untuk evaluasi)
 =======
 >>>>>>> 095c5e1f (feat: attachment video di evaluasi)
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
 class EvaluationAttachmentEditor extends StatefulWidget {
   final List<Map<String, dynamic>> attachments;
   final ValueChanged<List<Map<String, dynamic>>> onChanged;
@@ -367,14 +377,20 @@ class _EvaluationAttachmentEditorState
       final compressedBytes = await compressed.length();
       String toMb(int bytes) => (bytes / (1024 * 1024)).toStringAsFixed(2);
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
       debugPrint(
         '[BS Attachment] Video dipilih: ${video.path} | '
         'ukuran asli: $originalBytes bytes (${toMb(originalBytes)} MB) | '
         'ukuran setelah kompresi: $compressedBytes bytes '
         '(${toMb(compressedBytes)} MB)',
       );
+<<<<<<< HEAD
 =======
 >>>>>>> 095c5e1f (feat: attachment video di evaluasi)
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
 
       if (compressedBytes > 20 * 1024 * 1024) {
         throw Exception('Ukuran video maksimal 20MB setelah dikompres.');
@@ -871,6 +887,13 @@ class _EvaluationAttachmentEditorState
                                 _attachmentPreview(widget.attachments[index]),
                           ),
                           Positioned(
+                            left: 6,
+                            bottom: 6,
+                            child: _AttachmentSizeLabel(
+                              item: widget.attachments[index],
+                            ),
+                          ),
+                          Positioned(
                             right: 6,
                             bottom: 6,
                             child: GestureDetector(
@@ -1014,6 +1037,7 @@ class EvaluationAttachmentGallery extends StatelessWidget {
                                     ? const ColoredBox(
                                         color: Colors.grey,
                                         child: Icon(
+<<<<<<< HEAD
                                           Icons.broken_image_outlined,
                                         ),
                                       )
@@ -1068,6 +1092,24 @@ class EvaluationAttachmentGallery extends StatelessWidget {
                                           Icons.broken_image_outlined,
                                         )),
 >>>>>>> 095c5e1f (feat: attachment video di evaluasi)
+=======
+                                          Icons.broken_image_outlined,
+                                        ),
+                                      )
+                                    : Image.network(url,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            const Icon(
+                                              Icons.broken_image_outlined,
+                                            )),
+                            Positioned(
+                              left: 6,
+                              bottom: 6,
+                              child: _AttachmentSizeLabel(item: item),
+                            ),
+                          ],
+                        ),
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
                       ),
                     );
                   },
@@ -1107,6 +1149,9 @@ class EvaluationAttachmentGallery extends StatelessWidget {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
 class _AttachmentSizeLabel extends StatefulWidget {
   final Map<String, dynamic> item;
 
@@ -1163,8 +1208,11 @@ class _AttachmentSizeLabelState extends State<_AttachmentSizeLabel> {
   }
 }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 095c5e1f (feat: attachment video di evaluasi)
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
 class _VideoThumbnail extends StatefulWidget {
   final Map<String, dynamic> item;
   final BoxFit fit;
@@ -1337,6 +1385,9 @@ class _AttachmentViewerState extends State<_AttachmentViewer> {
     final position = controller.value.position;
     final duration = controller.value.duration;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: LayoutBuilder(
@@ -1378,6 +1429,7 @@ class _AttachmentViewerState extends State<_AttachmentViewer> {
                           },
                         ),
                       ],
+<<<<<<< HEAD
                     ),
                   ),
                   Padding(
@@ -1443,41 +1495,43 @@ class _AttachmentViewerState extends State<_AttachmentViewer> {
                             ? controller.pause()
                             : controller.play();
                       },
+=======
+>>>>>>> 24b9f8a6 (fix: rework dan gsm attachment)
                     ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: VideoProgressIndicator(
-                  controller,
-                  allowScrubbing: true,
-                  colors: const VideoProgressColors(
-                    playedColor: Colors.white,
-                    bufferedColor: Colors.white54,
-                    backgroundColor: Colors.white24,
                   ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      _formatDuration(position),
-                      style: const TextStyle(color: Colors.white),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: VideoProgressIndicator(
+                      controller,
+                      allowScrubbing: true,
+                      colors: const VideoProgressColors(
+                        playedColor: Colors.white,
+                        bufferedColor: Colors.white54,
+                        backgroundColor: Colors.white24,
+                      ),
                     ),
-                    Text(
-                      _formatDuration(duration),
-                      style: const TextStyle(color: Colors.white),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          _formatDuration(position),
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                        Text(
+                          _formatDuration(duration),
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

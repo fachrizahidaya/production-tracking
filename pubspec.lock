@@ -1270,6 +1270,9 @@ packages:
 <<<<<<< HEAD
     version: "2.4.3"
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 095c5e1f (feat: attachment video di evaluasi)
   video_compress:
     dependency: "direct main"
     description:
@@ -1318,6 +1321,7 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.0"
+<<<<<<< HEAD
 =======
 >>>>>>> 7005ae51 (chore: for iOS)
 =======
@@ -1326,6 +1330,8 @@ packages:
 =======
     version: "2.4.3"
 >>>>>>> efcf07b1 (chore: update version)
+=======
+>>>>>>> 095c5e1f (feat: attachment video di evaluasi)
   vm_service:
     dependency: transitive
     description:
@@ -1408,9 +1414,14 @@ packages:
     version: "6.5.0"
 sdks:
 <<<<<<< HEAD
+<<<<<<< HEAD
   dart: ">=3.13.0 <4.0.0"
   flutter: ">=3.47.0"
 =======
   dart: ">=3.11.0-0 <4.0.0"
   flutter: ">=3.29.0"
 >>>>>>> 7005ae51 (chore: for iOS)
+=======
+  dart: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
+>>>>>>> 095c5e1f (feat: attachment video di evaluasi)

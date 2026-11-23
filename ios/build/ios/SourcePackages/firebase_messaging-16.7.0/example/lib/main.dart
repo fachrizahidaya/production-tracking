@@ -232,11 +232,6 @@ class _Application extends State<Application> {
   }
 
   Future<void> sendPushMessage() async {
-    if (_token == null) {
-      print('Unable to send FCM message, no token exists.');
-      return;
-    }
-
     try {
       await http.post(
         Uri.parse('https://api.rnfirebase.io/messaging/send'),
@@ -264,24 +259,12 @@ class _Application extends State<Application> {
     switch (value) {
       case 'subscribe':
         {
-          print(
-            'FlutterFire Messaging Example: Subscribing to topic "fcm_test".',
-          );
           await FirebaseMessaging.instance.subscribeToTopic('fcm_test');
-          print(
-            'FlutterFire Messaging Example: Subscribing to topic "fcm_test" successful.',
-          );
         }
         break;
       case 'unsubscribe':
         {
-          print(
-            'FlutterFire Messaging Example: Unsubscribing from topic "fcm_test".',
-          );
           await FirebaseMessaging.instance.unsubscribeFromTopic('fcm_test');
-          print(
-            'FlutterFire Messaging Example: Unsubscribing from topic "fcm_test" successful.',
-          );
         }
         break;
       case 'get_apns_token':
@@ -292,6 +275,7 @@ class _Application extends State<Application> {
 <<<<<<< HEAD
 <<<<<<< HEAD
             String? token = await FirebaseMessaging.instance.getAPNSToken();
+<<<<<<< HEAD
 =======
             print('FlutterFire Messaging Example: Getting APNs token...');
             String? token = await FirebaseMessaging.instance.getAPNSToken();
@@ -307,6 +291,8 @@ class _Application extends State<Application> {
             print(
               'FlutterFire Messaging Example: Getting an APNs token is only supported on iOS and macOS platforms.',
             );
+=======
+>>>>>>> 095c5e1f (feat: attachment video di evaluasi)
           }
         }
         break;

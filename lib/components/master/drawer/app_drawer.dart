@@ -87,10 +87,14 @@ class _AppDrawerState extends State<AppDrawer> {
     'Anomali Data',
     'Desain',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 17b404cc (feat: anomali stok)
     'PSBR',
     'SPK Greige',
     'Persiapan Warping',
     'Informasi',
+<<<<<<< HEAD
 =======
     'Laporan',
 <<<<<<< HEAD
@@ -116,6 +120,8 @@ class _AppDrawerState extends State<AppDrawer> {
 >>>>>>> 2c7d9bab (fix: rework)
 =======
 >>>>>>> d94a57a8 (feat:)
+=======
+>>>>>>> 17b404cc (feat: anomali stok)
   ];
 
   List<MenuItem> flattenMenus(List<MenuItem> menus) {
@@ -269,11 +275,15 @@ class _AppDrawerState extends State<AppDrawer> {
                                                                                                                     ? Icons.inventory_outlined
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 17b404cc (feat: anomali stok)
                                                                                                                     : item.title == 'Notifikasi'
                                                                                                                         ? Icons.notifications_outlined
                                                                                                                         : item.title == 'Work Order'
                                                                                                                             ? Icons.article
                                                                                                                             : Icons.menu,
+<<<<<<< HEAD
 =======
                                                                                     ? Icons.straighten_outlined
 =======
@@ -315,6 +325,8 @@ class _AppDrawerState extends State<AppDrawer> {
 >>>>>>> d94a57a8 (feat:)
                                                                                                                     : Icons.menu,
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
+=======
+>>>>>>> 17b404cc (feat: anomali stok)
                           ),
                           onTap: () {
                             Navigator.pop(context);

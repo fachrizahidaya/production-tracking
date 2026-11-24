@@ -85,6 +85,7 @@ import 'package:textile_tracking/screens/report/process-anomaly/process_list.dar
 import 'package:textile_tracking/screens/report/gsm/gsm_list.dart';
 import 'package:textile_tracking/screens/report/gsm-anomaly/gsm_list.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
 >>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
@@ -93,6 +94,9 @@ import 'package:textile_tracking/screens/report/gsm/gsm_list.dart';
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
 =======
 >>>>>>> d94a57a8 (feat:)
+=======
+import 'package:textile_tracking/screens/report/stock-usage-anomaly/stock_usage_list.dart';
+>>>>>>> 17b404cc (feat: anomali stok)
 import 'package:textile_tracking/screens/report/index.dart';
 import 'package:textile_tracking/screens/report/rework/rework_list.dart';
 <<<<<<< HEAD
@@ -322,6 +326,7 @@ class MyApp extends StatelessWidget {
         '/gsm-evaluations': (context) => GsmList(),
         '/gsm-anomalies': (context) => GsmAnomalyList(),
 <<<<<<< HEAD
+<<<<<<< HEAD
         '/stock-usage-anomalies': (context) => StockUsageList(),
 =======
 >>>>>>> 33145e82 (fix: dashboard)
@@ -335,6 +340,9 @@ class MyApp extends StatelessWidget {
 >>>>>>> 07c9d402 (fix: notification all evaluasi)
 =======
 >>>>>>> d94a57a8 (feat:)
+=======
+        '/stock-usage-anomalies': (context) => StockUsageList(),
+>>>>>>> 17b404cc (feat: anomali stok)
       },
     );
   }

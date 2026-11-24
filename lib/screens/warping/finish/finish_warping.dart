@@ -66,10 +66,13 @@ class _FinishWarpingState extends State<FinishWarping> {
     'weight': null,
     'waste': null,
     'gempor': null,
+<<<<<<< HEAD
 =======
     'length': null,
     'weight': null,
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+>>>>>>> 30a69171 (fix: waste dan gempor warping)
     'broken_yarns': [],
     'machines': [],
     'attachments': []
@@ -158,6 +161,7 @@ class _FinishWarpingState extends State<FinishWarping> {
           weight: num.tryParse(form['weight']?.toString() ?? '0') ?? 0,
           waste: num.tryParse(form['waste']?.toString() ?? ''),
           gempor: num.tryParse(form['gempor']?.toString() ?? ''),
+<<<<<<< HEAD
 =======
         forDyeing: false,
         withItemGrade: false,
@@ -206,6 +210,8 @@ class _FinishWarpingState extends State<FinishWarping> {
           attachments: form['attachments'],
           weight: num.tryParse(form['weight']?.toString() ?? '0') ?? 0,
 >>>>>>> 0bd1c847 (fix: selesai warping - shearing)
+=======
+>>>>>>> 30a69171 (fix: waste dan gempor warping)
         );
 
         final message =

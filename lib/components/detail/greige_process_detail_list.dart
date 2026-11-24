@@ -1598,6 +1598,7 @@ class GreigeProcessDetailList extends StatelessWidget {
 =======
     final orderGreige = _mapValue(data['order_greige']);
     final design = _mapValue(orderGreige['design']);
+    final warpingPreparation = _mapValue(orderGreige['warping_preparation']);
     final yarnItems = _listValue(orderGreige['yarn_items']);
 >>>>>>> 442a2641 (fix: detail di order greige)
 
@@ -1617,7 +1618,9 @@ class GreigeProcessDetailList extends StatelessWidget {
 >>>>>>> 230afad3 (feat: greige order detail)
 =======
     final warpingTypeLabel = _formatWarpingType(
-      design['warping_type'] ?? orderGreige['warping_type'],
+      warpingPreparation['warping_type'] ??
+          design['warping_type'] ??
+          orderGreige['warping_type'],
     );
 
 >>>>>>> 79249c56 (fix:)
@@ -1670,7 +1673,11 @@ class GreigeProcessDetailList extends StatelessWidget {
                   ),
                 _buildInfoLine(
                   'Lot Benang',
-                  _formatYarnLot(design['yarn_lot']),
+                  _formatYarnLot(
+                    warpingPreparation['yarn_lot'] ??
+                        orderGreige['yarn_lot'] ??
+                        design['yarn_lot'],
+                  ),
                 ),
 >>>>>>> 79249c56 (fix:)
               ],
@@ -1694,6 +1701,7 @@ class GreigeProcessDetailList extends StatelessWidget {
 =======
     final orderGreige = _mapValue(data['order_greige']);
     final design = _mapValue(orderGreige['design']);
+    final warpingPreparation = _mapValue(orderGreige['warping_preparation']);
     final loomBeams = _listValue(orderGreige['loom_beams']);
 >>>>>>> 442a2641 (fix: detail di order greige)
 
@@ -1728,6 +1736,7 @@ class GreigeProcessDetailList extends StatelessWidget {
                     _display(warpingPreparation['beam_ab'] ??
                         orderGreige['beam_ab'] ??
                         design['beam_ab'])),
+<<<<<<< HEAD
                 // _buildInfoLine('Berat', _withUnit(item['weight'], 'KG')),
                 // _buildInfoLine('Majun', _withUnit(item['majun'], 'KG')),
                 // _buildInfoLine('Gempor', _withUnit(item['gempor'], 'CNS')),
@@ -1747,6 +1756,8 @@ class GreigeProcessDetailList extends StatelessWidget {
 >>>>>>> 230afad3 (feat: greige order detail)
 =======
                 _buildInfoLine('Beam A/B', _display(design['beam_ab'])),
+=======
+>>>>>>> 30a69171 (fix: waste dan gempor warping)
                 // _buildInfoLine('Berat', _withUnit(item['weight'], 'KG')),
                 // _buildInfoLine('Majun', _withUnit(item['majun'], 'KG')),
                 // _buildInfoLine('Gempor', _withUnit(item['gempor'], 'CNS')),
@@ -1943,6 +1954,7 @@ class GreigeProcessDetailList extends StatelessWidget {
   List<Map<String, dynamic>> _resultRows() {
     if (processName == 'Warping') {
 <<<<<<< HEAD
+<<<<<<< HEAD
       final orderGreige = _mapValue(data['order_greige']);
       final warpingPreparation = _mapValue(orderGreige['warping_preparation']);
 
@@ -1958,10 +1970,17 @@ class GreigeProcessDetailList extends StatelessWidget {
           'label': 'Jumlah Panjang',
           'value': _withUnit(data['length'], ''),
 =======
+=======
+      final orderGreige = _mapValue(data['order_greige']);
+      final warpingPreparation = _mapValue(orderGreige['warping_preparation']);
+
+>>>>>>> 30a69171 (fix: waste dan gempor warping)
       return [
         {
           'label': 'Jenis Warping',
-          'value': _formatType(data['order_greige']['warping_type']),
+          'value': _formatType(
+            warpingPreparation['warping_type'] ?? orderGreige['warping_type'],
+          ),
           'icon': Icons.category_outlined
         },
         {
@@ -1995,6 +2014,9 @@ class GreigeProcessDetailList extends StatelessWidget {
           'icon': Icons.layers_outlined
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 30a69171 (fix: waste dan gempor warping)
         {
           'label': 'Waste',
           'value': _withUnit(data['waste'], 'KG'),
@@ -2005,10 +2027,13 @@ class GreigeProcessDetailList extends StatelessWidget {
           'value': _withUnit(data['gempor'], 'KG'),
           'icon': Icons.layers_outlined
         },
+<<<<<<< HEAD
 =======
 >>>>>>> 230afad3 (feat: greige order detail)
 =======
 >>>>>>> 3a53d20f (fix: detail warping - shearing)
+=======
+>>>>>>> 30a69171 (fix: waste dan gempor warping)
       ];
     }
 

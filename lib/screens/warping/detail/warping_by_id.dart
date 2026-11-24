@@ -162,6 +162,9 @@ class _WarpingDetailScreenState extends State<WarpingDetailScreen> {
 
         final response = _greigeOrderService.dataView;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 30a69171 (fix: waste dan gempor warping)
         final fetchedOrderGreige = response['data'] is Map<String, dynamic>
             ? Map<String, dynamic>.from(response['data'])
             : Map<String, dynamic>.from(response);

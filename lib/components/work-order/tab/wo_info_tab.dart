@@ -22,7 +22,7 @@ class _WoInfoTabState extends State<WoInfoTab> {
   @override
   Widget build(BuildContext context) {
     if (widget.isLoading) {
-      return Center(
+      return const Center(
         child: CircularProgressIndicator(),
       );
     }

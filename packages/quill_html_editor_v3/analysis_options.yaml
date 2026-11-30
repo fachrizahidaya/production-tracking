@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+=======
+analyzer:
+  exclude:
+    - build/**
+>>>>>>> 4a8d8c7b (chore: update agp)
 include: package:flutter_lints/flutter.yaml
 
 # Additional information about this file can be found at

@@ -31,16 +31,80 @@ class LoginForm extends StatefulWidget {
 class _LoginFormState extends State<LoginForm> {
   @override
   Widget build(BuildContext context) {
-    final isMobile = widget.isMobile;
-    final isSmallMobile = widget.isSmallMobile;
+    if (widget.isMobile) {
+      return _buildMobileForm();
+    }
 
-    final horizontalPadding = isMobile ? 24.0 : 40.0;
+    return _buildDesktopForm();
+  }
 
-    final logoSize = isMobile ? (isSmallMobile ? 70.0 : 80.0) : 100.0;
+  Widget _buildMobileForm() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Selamat Datang',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w700,
+            color: Colors.black,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Login dengan akun Anda.',
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.grey.shade600,
+          ),
+        ),
+        const SizedBox(height: 28),
+        CustomForm(
+          label: 'Username',
+          hintText: 'Masukkan username',
+          controller: widget.username,
+        ),
+        const SizedBox(height: 16),
+        CustomForm(
+          label: 'Password',
+          hintText: 'Masukkan password',
+          controller: widget.password,
+          isPassword: true,
+        ),
+        const SizedBox(height: 28),
+        SizedBox(
+          width: double.infinity,
+          child: FormButton(
+            label: 'Login',
+            onPressed: widget.handlePress,
+            isDisabled: widget.isDisabled,
+            isLoading: widget.isLoading,
+            backgroundColor: widget.isDisabled
+                ? Colors.grey.shade400
+                : CustomTheme().buttonColor('primary'),
+            customHeight: 50.0,
+            fontSize: 16.0,
+          ),
+        ),
+        const SizedBox(height: 20),
+        Center(
+          child: Text(
+            'Version ${dotenv.env['APP_VERSION'] ?? '-'}',
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey.shade500,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
-    final titleSize = isMobile ? 18.0 : 20.0;
-
-    final formSpacing = isMobile ? 16.0 : 20.0;
+  Widget _buildDesktopForm() {
+    final horizontalPadding = 40.0;
+    final logoSize = 100.0;
+    final titleSize = 20.0;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(
@@ -50,16 +114,13 @@ class _LoginFormState extends State<LoginForm> {
         width: double.infinity,
         padding: EdgeInsets.symmetric(
           horizontal: horizontalPadding,
-          vertical: isMobile ? 28 : 32,
+          vertical: 32,
         ),
         decoration: CustomTheme().containerCardDecoration(),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // =========================
-            // LOGO + TITLE
-            // =========================
             Column(
               children: [
                 Image.asset(
@@ -68,9 +129,7 @@ class _LoginFormState extends State<LoginForm> {
                   width: logoSize,
                   fit: BoxFit.contain,
                 ),
-                SizedBox(
-                  height: isMobile ? 16 : 20,
-                ),
+                const SizedBox(height: 20),
                 Text(
                   'Textile Automation Tracking',
                   textAlign: TextAlign.center,
@@ -82,14 +141,7 @@ class _LoginFormState extends State<LoginForm> {
                 ),
               ],
             ),
-
-            SizedBox(
-              height: isMobile ? 32 : 40,
-            ),
-
-            // =========================
-            // FORM
-            // =========================
+            const SizedBox(height: 40),
             Column(
               children: [
                 CustomForm(
@@ -101,9 +153,7 @@ class _LoginFormState extends State<LoginForm> {
                   controller: widget.password,
                   isPassword: true,
                 ),
-                SizedBox(
-                  height: isMobile ? 4 : 8,
-                ),
+                const SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
                   child: FormButton(
@@ -112,25 +162,18 @@ class _LoginFormState extends State<LoginForm> {
                     isDisabled: widget.isDisabled,
                     isLoading: widget.isLoading,
                     backgroundColor: CustomTheme().buttonColor('primary'),
-                    customHeight: isMobile ? 50.0 : 56.0,
-                    fontSize: isMobile ? 16.0 : 18.0,
+                    customHeight: 56.0,
+                    fontSize: 18.0,
                   ),
                 ),
               ].separatedBy(CustomTheme().vGap('xl')),
             ),
-
-            SizedBox(
-              height: isMobile ? 32 : 40,
-            ),
-
-            // =========================
-            // VERSION
-            // =========================
+            const SizedBox(height: 40),
             Text(
               'Version ${dotenv.env['APP_VERSION'] ?? '-'}',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: isMobile ? 13.0 : 15.0,
+                fontSize: 15.0,
                 color: CustomTheme().colors('text-secondary'),
               ),
             ),

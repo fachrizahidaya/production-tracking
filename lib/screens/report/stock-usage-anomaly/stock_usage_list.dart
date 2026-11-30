@@ -20,7 +20,7 @@ class _StockUsageListState extends State<StockUsageList> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
   final List<StockUsageAnomalyItem> _items = [];
-  final Map<String, bool> _checkedItems = {};
+  final Set<String> _checkingIds = {};
   Timer? _debounce;
   String _search = '';
   int _page = 1;
@@ -211,8 +211,42 @@ class _StockUsageListState extends State<StockUsageList> {
     );
   }
 
+  String _itemKey(StockUsageAnomalyItem item) =>
+      '${item.id ?? item.createdAt}-${item.fromPackingId}';
+
+  Future<void> _checkItem(StockUsageAnomalyItem item) async {
+    final id = item.id;
+    if (id == null || id.toString().trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('ID anomali tidak ditemukan')),
+      );
+      return;
+    }
+
+    final key = _itemKey(item);
+    if (_checkingIds.contains(key) || item.isChecked) return;
+
+    setState(() => _checkingIds.add(key));
+    try {
+      await _service.checkPackingGradeAUsageAnomaly(
+        context: context,
+        id: id,
+      );
+      if (!mounted) return;
+      setState(() => _checkingIds.remove(key));
+      await _loadList();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _checkingIds.remove(key));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal menandai sudah dicek: $error')),
+      );
+    }
+  }
+
   Widget _buildCard(StockUsageAnomalyItem item) {
-    final key = '${item.id ?? item.createdAt}-${item.fromPackingId}';
+    final key = _itemKey(item);
+    final isChecking = _checkingIds.contains(key);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Container(
@@ -223,16 +257,6 @@ class _StockUsageListState extends State<StockUsageList> {
           children: [
             Row(
               children: [
-                // Container(
-                //   padding: const EdgeInsets.all(10),
-                //   decoration: BoxDecoration(
-                //     color: Colors.red.shade50,
-                //     borderRadius: BorderRadius.circular(12),
-                //   ),
-                //   child: Icon(Icons.warning_amber_rounded,
-                //       color: Colors.red.shade600, size: 26),
-                // ),
-                // const SizedBox(width: 16),
                 Expanded(
                   child: Text(
                     'Stok packing dipakai',
@@ -252,9 +276,6 @@ class _StockUsageListState extends State<StockUsageList> {
             const SizedBox(height: 18),
             Row(
               children: [
-                // Icon(Icons.inventory_2_outlined,
-                //     color: Colors.grey.shade500, size: 24),
-                // const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,20 +342,53 @@ class _StockUsageListState extends State<StockUsageList> {
                     'WO tujuan', item.toWoNo, item.toWoStatus),
               ],
             ),
-            // Row(
-            //   mainAxisSize: MainAxisSize.min,
-            //   children: [
-            //     Checkbox(
-            //       value: _checkedItems[key] ?? false,
-            //       onChanged: (value) => setState(() {
-            //         _checkedItems[key] = value ?? false;
-            //       }),
-            //     ),
-            //     const Text('Sudah Dicek', style: TextStyle(fontSize: 16)),
-            //   ],
-            // ),
+            const SizedBox(height: 10),
+            Align(
+              alignment: Alignment.centerRight,
+              child: _buildCheckSection(item, isChecking),
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildCheckSection(StockUsageAnomalyItem item, bool isChecking) {
+    if (item.isChecked) {
+      final checkedAt =
+          item.checkedAt.isNotEmpty ? item.checkedAt : item.createdAt;
+      return Text(
+        'Dicek oleh ${item.checkedBy} pada ${_formatDateTime(checkedAt)}',
+        textAlign: TextAlign.right,
+        style: TextStyle(
+          color: Colors.grey.shade700,
+          fontSize: 13,
+        ),
+      );
+    }
+
+    if (isChecking) {
+      return const SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(strokeWidth: 2),
+      );
+    }
+
+    return InkWell(
+      onTap: () => _checkItem(item),
+      borderRadius: BorderRadius.circular(8),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Checkbox(
+            value: false,
+            visualDensity: VisualDensity.compact,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            onChanged: (_) => _checkItem(item),
+          ),
+          const Text('Sudah dicek', style: TextStyle(fontSize: 14)),
+        ],
       ),
     );
   }
@@ -465,8 +519,15 @@ class _StockUsageListState extends State<StockUsageList> {
 
   double _asDouble(dynamic value) => double.tryParse('$value') ?? 0;
 
+  DateTime? _parseDate(String value) {
+    final raw = value.trim();
+    if (raw.isEmpty) return null;
+    return DateTime.tryParse(raw) ??
+        DateTime.tryParse(raw.replaceFirst(' ', 'T'));
+  }
+
   String _formatDate(String value) {
-    final date = DateTime.tryParse(value);
+    final date = _parseDate(value);
     if (date == null) return value.isEmpty ? '-' : value;
     const months = [
       'Jan',
@@ -484,5 +545,28 @@ class _StockUsageListState extends State<StockUsageList> {
     ];
     return '${date.day.toString().padLeft(2, '0')} '
         '${months[date.month - 1]} ${date.year}';
+  }
+
+  String _formatDateTime(String value) {
+    final date = _parseDate(value);
+    if (date == null) return value.isEmpty ? '-' : value;
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
+    return '${date.day.toString().padLeft(2, '0')} '
+        '${months[date.month - 1]} ${date.year} '
+        '${date.hour.toString().padLeft(2, '0')}.'
+        '${date.minute.toString().padLeft(2, '0')}';
   }
 }

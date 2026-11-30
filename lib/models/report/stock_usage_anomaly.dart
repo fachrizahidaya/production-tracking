@@ -54,6 +54,8 @@ class StockUsageAnomalyItem {
   final String toPackingNo;
   final String toPackingStatus;
   final String createdAt;
+  final String checkedBy;
+  final String checkedAt;
 
   const StockUsageAnomalyItem({
     this.type = '',
@@ -78,9 +80,18 @@ class StockUsageAnomalyItem {
     this.toPackingNo = '-',
     this.toPackingStatus = '-',
     this.createdAt = '',
+    this.checkedBy = '',
+    this.checkedAt = '',
   });
 
+  bool get isChecked => checkedBy.trim().isNotEmpty;
+
   factory StockUsageAnomalyItem.fromJson(Map<String, dynamic> json) {
+    final checkedBy = _toString(json['checked_by']);
+    final checkedAt = _toString(json['checked_at']).isNotEmpty
+        ? _toString(json['checked_at'])
+        : (checkedBy.isNotEmpty ? _toString(json['created_at']) : '');
+
     return StockUsageAnomalyItem(
       type: _toString(json['type']),
       id: json['id'],
@@ -104,6 +115,40 @@ class StockUsageAnomalyItem {
       toPackingNo: _toString(json['to_packing_no'], '-'),
       toPackingStatus: _toString(json['to_packing_status'], '-'),
       createdAt: _toString(json['created_at']),
+      checkedBy: checkedBy,
+      checkedAt: checkedAt,
+    );
+  }
+
+  StockUsageAnomalyItem copyWith({
+    String? checkedBy,
+    String? checkedAt,
+  }) {
+    return StockUsageAnomalyItem(
+      type: type,
+      id: id,
+      qty: qty,
+      fromPackingQty: fromPackingQty,
+      fromSortingQty: fromSortingQty,
+      toPackingQty: toPackingQty,
+      toSortingQty: toSortingQty,
+      itemCode: itemCode,
+      itemName: itemName,
+      fromWoId: fromWoId,
+      fromWoNo: fromWoNo,
+      fromWoStatus: fromWoStatus,
+      toWoId: toWoId,
+      toWoNo: toWoNo,
+      toWoStatus: toWoStatus,
+      fromPackingId: fromPackingId,
+      fromPackingNo: fromPackingNo,
+      fromPackingStatus: fromPackingStatus,
+      toPackingId: toPackingId,
+      toPackingNo: toPackingNo,
+      toPackingStatus: toPackingStatus,
+      createdAt: createdAt,
+      checkedBy: checkedBy ?? this.checkedBy,
+      checkedAt: checkedAt ?? this.checkedAt,
     );
   }
 }

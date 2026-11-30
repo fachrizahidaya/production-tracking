@@ -112,10 +112,39 @@ class _ProcessItemState extends State<ProcessItem> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isTablet = constraints.maxWidth > 600;
+        final isMobile = MediaQuery.sizeOf(context).width <= 600;
+        final isTablet = !isMobile;
         final data = widget.item['data'] ?? [];
         final hasData = data.isNotEmpty;
         final processKey = widget.item['key'];
+
+        final content = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CardHeader(
+              data: data,
+              item: widget.item,
+              isTablet: isTablet,
+              hasData: hasData,
+              getProcessIcon: _getProcessIcon,
+              showDetails: widget.showDetails,
+              shouldSkipProcess: shouldSkipProcess,
+            ),
+            if (hasData)
+              CardContent(
+                data: ['dyeing', 'press', 'tumbler'].contains(processKey)
+                    ? data
+                    : data.first,
+                isTablet: isTablet,
+                processKey: processKey,
+              )
+            else
+              SizedBox(
+                child: NoData(),
+              ),
+          ],
+        );
 
         return Container(
           decoration: BoxDecoration(
@@ -133,46 +162,17 @@ class _ProcessItemState extends State<ProcessItem> {
               ),
             ],
           ),
-
-          /// ✅ tinggi tetap supaya grid stabil
-          constraints: BoxConstraints(
-            minHeight: hasData ? 320 : 110,
-            maxHeight: hasData ? 520 : 110,
-          ),
-
+          constraints: isMobile
+              ? null
+              : BoxConstraints(
+                  minHeight: hasData ? 320 : 110,
+                  maxHeight: hasData ? 520 : 110,
+                ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
-
-            /// ✅ biar content bisa scroll dan tidak overflow
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CardHeader(
-                    data: data,
-                    item: widget.item,
-                    isTablet: isTablet,
-                    hasData: hasData,
-                    getProcessIcon: _getProcessIcon,
-                    showDetails: widget.showDetails,
-                    shouldSkipProcess: shouldSkipProcess,
-                  ),
-                  if (hasData)
-                    CardContent(
-                      data: ['dyeing', 'press', 'tumbler'].contains(processKey)
-                          ? data
-                          : data.first,
-                      isTablet: isTablet,
-                      processKey: processKey,
-                    )
-                  else
-                    SizedBox(
-                      child: NoData(),
-                    ),
-                ],
-              ),
-            ),
+            child: isMobile
+                ? content
+                : SingleChildScrollView(child: content),
           ),
         );
       },

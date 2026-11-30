@@ -843,6 +843,43 @@ class ReportService {
     );
   }
 
+  Future<StockUsageAnomalyItem> checkPackingGradeAUsageAnomaly({
+    required BuildContext context,
+    required dynamic id,
+  }) async {
+    if (id == null || id.toString().trim().isEmpty) {
+      throw Exception('ID anomali tidak ditemukan');
+    }
+
+    final uri = Uri.parse('$baseUrl/anomalies/packing-grade-a-usage/$id/check');
+    final response = await ApiClient.instance.post(context, uri);
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception(
+        'Gagal menandai anomali: '
+        '${response.statusCode} ${response.body}',
+      );
+    }
+
+    final body = response.body.trim();
+    if (body.isEmpty) {
+      return StockUsageAnomalyItem(id: id);
+    }
+
+    final decoded = jsonDecode(body);
+    final data = decoded is Map && decoded['data'] is Map
+        ? Map<String, dynamic>.from(decoded['data'])
+        : decoded is Map
+            ? Map<String, dynamic>.from(decoded)
+            : <String, dynamic>{};
+
+    if (data.isEmpty) {
+      return StockUsageAnomalyItem(id: id);
+    }
+
+    return StockUsageAnomalyItem.fromJson(data);
+  }
+
   Future<ProcessAnomalyPage> getProcessChainAnomalies({
     required BuildContext context,
     int page = 1,

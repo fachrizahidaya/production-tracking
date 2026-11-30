@@ -371,12 +371,21 @@ class _WorkOrderState extends State<WorkOrder> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      child: Text(
-                        item.woNo,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      child: Row(
+                        children: [
+                          Text(
+                            item.woNo,
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          if (item.urgent) ...[
+                            const SizedBox(height: 8),
+                            Icon(Icons.priority_high_rounded,
+                                color: Colors.red.shade700, size: 18),
+                          ],
+                        ],
                       ),
                     ),
                     _buildStatusBadge(item.status, statusColor),
@@ -385,32 +394,28 @@ class _WorkOrderState extends State<WorkOrder> {
                 const SizedBox(height: 10),
                 _buildInfoRow(Icons.calendar_today_outlined, 'Tanggal',
                     _displayDateFromString(item.woDate)),
-                if (item.userName != null && item.userName!.isNotEmpty)
-                  _buildInfoRow(
-                      Icons.person_outline, 'Dibuat oleh', item.userName!),
+                // if (item.userName != null && item.userName!.isNotEmpty)
+                //   _buildInfoRow(
+                //       Icons.person_outline, 'Dibuat oleh', item.userName!),
                 if (item.spkNumbers.isNotEmpty)
                   _buildInfoRow(Icons.description_outlined, 'No. SPK',
                       item.spkNumbers.join(', ')),
-                if (item.designs.isNotEmpty)
-                  _buildInfoRow(Icons.palette_outlined, 'Desain',
-                      item.designs.join(', ')),
-                if (item.urgent) ...[
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Icon(Icons.priority_high_rounded,
-                          color: Colors.red.shade700, size: 18),
-                      const SizedBox(width: 6),
-                      Text(
-                        item.urgentNote?.isNotEmpty == true
-                            ? 'Urgent: ${item.urgentNote}'
-                            : 'Urgent',
-                        style: TextStyle(
-                          color: Colors.red.shade700,
-                          fontWeight: FontWeight.w600,
-                        ),
+                // if (item.designs.isNotEmpty)
+                //   _buildInfoRow(Icons.palette_outlined, 'Desain',
+                //       item.designs.join(', ')),
+                if ((item.userName ?? '').isNotEmpty ||
+                    item.createdAt.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      'Dibuat oleh ${item.userName?.isNotEmpty == true ? item.userName! : '-'} pada ${_displayDateTimeFromString(item.createdAt)}',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontSize: 12,
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ],
@@ -438,10 +443,10 @@ class _WorkOrderState extends State<WorkOrder> {
 
   Widget _buildStatusBadge(String status, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Text(
@@ -471,11 +476,43 @@ class _WorkOrderState extends State<WorkOrder> {
   String _dateOnly(DateTime date) =>
       '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 
-  String _displayDate(DateTime date) =>
-      '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+  String _displayDate(DateTime date) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
+    return '${date.day.toString().padLeft(2, '0')} '
+        '${months[date.month - 1]} ${date.year}';
+  }
 
   String _displayDateFromString(String value) {
-    final date = DateTime.tryParse(value);
+    final date = _parseDate(value);
     return date == null ? '-' : _displayDate(date.toLocal());
+  }
+
+  DateTime? _parseDate(String value) {
+    final raw = value.trim();
+    if (raw.isEmpty) return null;
+    return DateTime.tryParse(raw) ??
+        DateTime.tryParse(raw.replaceFirst(' ', 'T'));
+  }
+
+  String _displayDateTimeFromString(String value) {
+    final date = _parseDate(value);
+    if (date == null) return value.isEmpty ? '-' : value;
+    final local = date.toLocal();
+    return '${_displayDate(local)}, '
+        '${local.hour.toString().padLeft(2, '0')}.'
+        '${local.minute.toString().padLeft(2, '0')}';
   }
 }

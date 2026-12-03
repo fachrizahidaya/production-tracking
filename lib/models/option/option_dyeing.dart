@@ -27,7 +27,7 @@ class OptionDyeing {
 }
 
 class OptionDyeingService extends BaseService<OptionDyeing> {
-  final String baseUrl = '${dotenv.env['API_URL']}/units';
+  final String baseUrl = '${dotenv.env['API_URL_DEV']}/units';
 
   bool _isLoading = false;
   bool _hasMoreData = true;
@@ -92,7 +92,7 @@ class OptionDyeingService extends BaseService<OptionDyeing> {
       }
 
       final response = await http.get(
-        Uri.parse('${dotenv.env['API_URL']}/dyeing/option'),
+        Uri.parse('${dotenv.env['API_URL_DEV']}/dyeing/option'),
         headers: {'Authorization': 'Bearer $token'},
       );
 

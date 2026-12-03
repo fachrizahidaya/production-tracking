@@ -51,24 +51,10 @@ class FinishSection extends StatefulWidget {
   final dyeingQty;
   final finishedItemGrb;
   final isInitializing;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final reworkCategoryOption;
   final onMachineChanged;
-<<<<<<< HEAD
-=======
-  final reworkCategoryOption;
->>>>>>> 492187ba (fix: rework dyeing)
-=======
->>>>>>> a5bfa759 (fix: kondisi button finish process)
   final handleItemQtyWarning;
   final onAttachmentChanged;
-<<<<<<< HEAD
-=======
-  final handleItemQtyWarning;
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   const FinishSection(
       {super.key,
@@ -82,13 +68,6 @@ class FinishSection extends StatefulWidget {
       this.handleChangeInput,
       this.id,
       this.processData,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      this.isLoading,
->>>>>>> e98896ba (fix: finish)
-=======
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
       this.withItemGrade,
       this.itemGradeOption,
       this.qty,
@@ -117,26 +96,10 @@ class FinishSection extends StatefulWidget {
       this.dyeingQty,
       this.finishedItemGrb,
       this.isInitializing,
-<<<<<<< HEAD
-<<<<<<< HEAD
       this.reworkCategoryOption,
       this.onMachineChanged,
-<<<<<<< HEAD
-<<<<<<< HEAD
       this.handleItemQtyWarning,
       this.onAttachmentChanged});
-=======
-=======
-      this.reworkCategoryOption,
->>>>>>> 492187ba (fix: rework dyeing)
-=======
->>>>>>> a5bfa759 (fix: kondisi button finish process)
-      this.handleItemQtyWarning});
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-      this.handleItemQtyWarning,
-      this.onAttachmentChanged});
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   @override
   State<FinishSection> createState() => _FinishSectionState();
@@ -368,18 +331,8 @@ class _FinishSectionState extends State<FinishSection> {
       dyeingQty: widget.dyeingQty,
       finishedItemGrb: widget.finishedItemGrb,
       isInitializing: widget.isInitializing,
-<<<<<<< HEAD
-<<<<<<< HEAD
       reworkCategoryOption: widget.reworkCategoryOption,
       onMachineChanged: widget.onMachineChanged,
-<<<<<<< HEAD
-=======
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-      reworkCategoryOption: widget.reworkCategoryOption,
->>>>>>> 492187ba (fix: rework dyeing)
-=======
->>>>>>> a5bfa759 (fix: kondisi button finish process)
       handleItemQtyWarning: widget.handleItemQtyWarning,
     );
   }

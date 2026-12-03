@@ -9,9 +9,9 @@ import 'package:textile_tracking/helpers/service/base_service.dart';
 import 'package:textile_tracking/providers/api_client.dart';
 
 class WorkOrderSummaryService extends BaseService {
-  final String baseUrl = '${dotenv.env['API_URL']}/dashboard/wo-summary';
+  final String baseUrl = '${dotenv.env['API_URL_DEV']}/dashboard/wo-summary';
   final String preWoBaseUrl =
-      '${dotenv.env['API_URL']}/dashboard/pre-wo-summary';
+      '${dotenv.env['API_URL_DEV']}/dashboard/pre-wo-summary';
 
   bool _isLoading = false;
   List<dynamic> _dataList = [];
@@ -113,19 +113,9 @@ class WorkOrderSummaryService extends BaseService {
   }
 
   Future<void> getPreDataList(
-<<<<<<< HEAD
-<<<<<<< HEAD
     BuildContext context,
     Map<String, String> params,
   ) async {
-=======
-      BuildContext context, Map<String, String> params) async {
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
-=======
-    BuildContext context,
-    Map<String, String> params,
-  ) async {
->>>>>>> 53ee1f74 (fix: model)
     final url = Uri.parse(preWoBaseUrl).replace(queryParameters: params);
 
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -139,18 +129,7 @@ class WorkOrderSummaryService extends BaseService {
       _preDataList.clear();
       notifyListeners();
 
-<<<<<<< HEAD
-<<<<<<< HEAD
       final response = await ApiClient.instance.get(context, url);
-=======
-      final response = await ApiClient.instance.get(
-        context,
-        url,
-      );
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
-=======
-      final response = await ApiClient.instance.get(context, url);
->>>>>>> 53ee1f74 (fix: model)
 
       final responseData = jsonDecode(response.body);
 

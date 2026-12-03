@@ -25,56 +25,6 @@ import 'package:textile_tracking/models/dashboard/work_order_summary.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 
 class Dashboard extends StatefulWidget {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-  final bool isMobile;
-=======
->>>>>>> a9d26d44 (fix: responsive UI to mobile)
-  final Future<void> Function()? onRefreshReworkNotifications;
-
-<<<<<<< HEAD
-  const Dashboard({
-    super.key,
-<<<<<<< HEAD
-    required this.isMobile,
-    this.onRefreshReworkNotifications,
-=======
-  final bool showWorkOrderSummary;
-  final bool showActiveMachine;
-  final bool showWorkOrderProcess;
-
-  const Dashboard({
-    super.key,
-    this.showWorkOrderSummary = true,
-    this.showActiveMachine = true,
-    this.showWorkOrderProcess = true,
->>>>>>> da735e0d (feat: widget controller)
-=======
-  final bool showProcessSummary;
-  final bool showMachineStatus;
-  final bool showWorkOrderList;
-
-  const Dashboard({
-    super.key,
-    this.showProcessSummary = true,
-    this.showMachineStatus = true,
-    this.showWorkOrderList = true,
->>>>>>> 0a64a43f (fix: dashboard)
-  });
-=======
-  const Dashboard({super.key});
->>>>>>> 28a510f2 (fix: widget dashboard)
-=======
-    this.onRefreshReworkNotifications,
-  });
->>>>>>> a9d26d44 (fix: responsive UI to mobile)
-=======
-  const Dashboard({super.key, this.onRefreshReworkNotifications});
->>>>>>> 2dccfd51 (fix: home, dashboard)
-=======
   final bool isMobile;
   final Future<void> Function()? onRefreshReworkNotifications;
 
@@ -83,7 +33,6 @@ class Dashboard extends StatefulWidget {
     required this.isMobile,
     this.onRefreshReworkNotifications,
   });
->>>>>>> ecdad3e9 (fix: dashboard mobile)
 
   @override
   State<Dashboard> createState() => _DashboardState();
@@ -133,17 +82,6 @@ class _DashboardState extends State<Dashboard> {
   bool isMachineLoading = false;
   bool isSummaryLoading = false;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
   bool get _isMobile => widget.isMobile;
 
   void _applyMobileProcessParams() {
@@ -169,40 +107,7 @@ class _DashboardState extends State<Dashboard> {
         'status': params['status']!,
     };
   }
-<<<<<<< HEAD
-=======
-  bool get isMobile => MediaQuery.of(context).size.width < 600;
 
-  bool get isTablet => MediaQuery.of(context).size.width >= 600;
->>>>>>> 033236d4 (fix: UI mobile dashboard)
-
-=======
->>>>>>> b69eb184 (fix: UI dashboard)
-=======
-=======
->>>>>>> 10986a0c (fix: UI mobile dashboard)
-=======
->>>>>>> e61620ef (fix: UI mobile dashboard)
-  bool get isMobile => MediaQuery.of(context).size.width < 600;
-
-  bool get isTablet => MediaQuery.of(context).size.width >= 600;
-
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 080e1be7 (fix: UI mobile dashboard)
-=======
->>>>>>> b5cf09b7 (fix: UI dashboard)
-=======
->>>>>>> 10986a0c (fix: UI mobile dashboard)
-=======
->>>>>>> 0eefdc92 (fix: UI dashboard)
-=======
->>>>>>> e61620ef (fix: UI mobile dashboard)
-=======
->>>>>>> 63302594 (fix: UI dashboard)
-=======
-
->>>>>>> ecdad3e9 (fix: dashboard mobile)
   @override
   void initState() {
     super.initState();
@@ -221,12 +126,6 @@ class _DashboardState extends State<Dashboard> {
     };
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
       if (!mounted) return;
 
       setState(() {
@@ -238,19 +137,10 @@ class _DashboardState extends State<Dashboard> {
       });
 
       _fetchDashboardWidgets();
-=======
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2b8d7653 (fix: user name di appbar)
-=======
-      _fetchDashboardWidgets();
->>>>>>> 28a510f2 (fix: widget dashboard)
       if (mounted) {
         _loadDashboardData();
       }
     });
-<<<<<<< HEAD
-<<<<<<< HEAD
   }
 
   @override
@@ -285,7 +175,7 @@ class _DashboardState extends State<Dashboard> {
     if (mounted) setState(() => _isDashboardWidgetsLoading = true);
 
     try {
-      final baseUrl = dotenv.env['API_URL'] ?? '';
+      final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
       final headers = await _getAuthHeaders();
       final keysResponse = await http.get(
         Uri.parse('$baseUrl/dashboard/widget-keys'),
@@ -342,198 +232,7 @@ class _DashboardState extends State<Dashboard> {
     String widgetValue,
     bool isVisible,
   ) async {
-    final baseUrl = dotenv.env['API_URL'] ?? '';
-    final response = await http.patch(
-      Uri.parse('$baseUrl/dashboard/widgets'),
-      headers: await _getAuthHeaders(),
-      body: jsonEncode({
-        'widgets': [
-          {'value': widgetValue, 'is_visible': isVisible},
-        ],
-      }),
-    );
-
-    if (response.statusCode != 200 && response.statusCode != 201) {
-      dynamic responseData;
-      try {
-        responseData = jsonDecode(response.body);
-      } catch (_) {
-        responseData = null;
-      }
-      throw Exception(
-        responseData is Map
-            ? responseData['message'] ?? 'Gagal mengubah widget dashboard'
-            : 'Gagal mengubah widget dashboard',
-      );
-    }
-  }
-
-  void _showDashboardWidgetSettings() {
-    if (_dashboardWidgetOptions.isEmpty) {
-      _fetchDashboardWidgets();
-      return;
-    }
-
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (modalContext) => StatefulBuilder(
-        builder: (modalContext, setModalState) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    'Widget Dashboard',
-                    style: TextStyle(
-                      fontSize: CustomTheme().fontSize('lg'),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ..._dashboardWidgetOptions.map((option) {
-                  final value = option['value']?.toString() ?? '';
-                  return SwitchListTile(
-                    title: Text(option['label']?.toString() ?? ''),
-                    value: _dashboardWidgets[value] ?? false,
-                    onChanged: _isDashboardWidgetsUpdating
-                        ? null
-                        : (isVisible) async {
-                            final previousValue =
-                                _dashboardWidgets[value] ?? false;
-                            setState(() {
-                              _dashboardWidgets[value] = isVisible;
-                              _isDashboardWidgetsUpdating = true;
-                            });
-                            setModalState(() {});
-                            try {
-                              await _updateDashboardWidget(value, isVisible);
-                            } catch (e) {
-                              if (!mounted) return;
-                              setState(
-                                () => _dashboardWidgets[value] = previousValue,
-                              );
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(e.toString())),
-                              );
-                            } finally {
-                              if (mounted) {
-                                setState(
-                                  () => _isDashboardWidgetsUpdating = false,
-                                );
-                                if (modalContext.mounted) setModalState(() {});
-                              }
-                            }
-                          },
-                  );
-                }),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-=======
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2b8d7653 (fix: user name di appbar)
-  }
-
-  @override
-  void didUpdateWidget(covariant Dashboard oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.isMobile == widget.isMobile) return;
-
-    setState(() {
-      if (_isMobile) {
-        _applyMobileProcessParams();
-      } else {
-        _applyTabletProcessParams();
-      }
-    });
-    _loadMore();
-  }
-
-  Future<Map<String, String>> _getAuthHeaders() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('access_token');
-
-    if (token == null) throw Exception('Unauthenticated');
-
-    return {
-      'Authorization': 'Bearer $token',
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    };
-  }
-
-  Future<void> _fetchDashboardWidgets() async {
-    if (mounted) setState(() => _isDashboardWidgetsLoading = true);
-
-    try {
-      final baseUrl = dotenv.env['API_URL'] ?? '';
-      final headers = await _getAuthHeaders();
-      final keysResponse = await http.get(
-        Uri.parse('$baseUrl/dashboard/widget-keys'),
-        headers: headers,
-      );
-      final widgetsResponse = await http.get(
-        Uri.parse('$baseUrl/dashboard/widgets'),
-        headers: headers,
-      );
-
-      if (keysResponse.statusCode != 200 || widgetsResponse.statusCode != 200) {
-        throw Exception('Gagal mengambil pengaturan widget dashboard');
-      }
-
-      final keyData = List<Map<String, dynamic>>.from(
-        jsonDecode(keysResponse.body)['data'] ?? [],
-      );
-      final widgetData = List<Map<String, dynamic>>.from(
-        jsonDecode(widgetsResponse.body)['data'] ?? [],
-      );
-      final visibilityByValue = {
-        for (final widget in widgetData)
-          widget['value']?.toString() ?? '': widget['is_visible'] == true,
-      };
-      final supportedOptions = keyData
-          .where(
-            (widget) => _supportedDashboardWidgets.contains(
-              widget['value']?.toString(),
-            ),
-          )
-          .toList();
-
-      if (!mounted) return;
-      setState(() {
-        _dashboardWidgetOptions = supportedOptions;
-        for (final option in supportedOptions) {
-          final value = option['value']?.toString();
-          if (value != null) {
-            _dashboardWidgets[value] = visibilityByValue[value] ?? false;
-          }
-        }
-      });
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(e.toString())));
-      }
-    } finally {
-      if (mounted) setState(() => _isDashboardWidgetsLoading = false);
-    }
-  }
-
-  Future<void> _updateDashboardWidget(
-    String widgetValue,
-    bool isVisible,
-  ) async {
-    final baseUrl = dotenv.env['API_URL'] ?? '';
+    final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
     final response = await http.patch(
       Uri.parse('$baseUrl/dashboard/widgets'),
       headers: await _getAuthHeaders(),
@@ -634,18 +333,6 @@ class _DashboardState extends State<Dashboard> {
   bool get shouldHideActiveMachine {
     bool checkMenus(List<dynamic> menuList) {
       for (final menu in menuList) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-        final name = (menu['name'] ?? '').toString().toLowerCase();
-
-        // if (name == 'sorting' || name == 'packing') {
-        //   return true;
-        // }
-
->>>>>>> be9489fe (merge to fase 2 (#26))
-=======
->>>>>>> 28a510f2 (fix: widget dashboard)
         final children = menu['children'];
 
         if (children != null && children is List && checkMenus(children)) {
@@ -696,10 +383,6 @@ class _DashboardState extends State<Dashboard> {
 
   bool _checkIsFiltered() {
     return params.keys.any(
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
       (key) {
         if (key == 'page' || key == 'search' || key == 'per_page') {
           return false;
@@ -709,12 +392,6 @@ class _DashboardState extends State<Dashboard> {
         }
         return params[key]!.isNotEmpty;
       },
-<<<<<<< HEAD
-=======
-      (key) => key != 'page' && key != 'search' && params[key]!.isNotEmpty,
->>>>>>> 2dccfd51 (fix: home, dashboard)
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
     );
   }
 
@@ -723,9 +400,6 @@ class _DashboardState extends State<Dashboard> {
 
     setState(() => isLoading = true);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
     await _safeFetch(_handleFetchMenu);
 
     await Future.wait([
@@ -736,31 +410,6 @@ class _DashboardState extends State<Dashboard> {
       _safeFetch(_loadMore),
     ]);
 
-=======
-=======
-    await _safeFetch(_handleFetchMenu);
-
->>>>>>> b56ab1d9 (fix: filter dashboard data by accessible processes)
-    await Future.wait([
-      _safeFetch(_handleFetchStats),
-      _safeFetch(_handleFetchPie),
-      _safeFetch(_handleFetchMachine),
-      _safeFetch(_handleFetchSummary),
-      _safeFetch(_loadMore),
-    ]);
-
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
-    await Future.wait([
-      _safeFetch(_handleFetchMenu),
-      _safeFetch(_handleFetchStats),
-      _safeFetch(_handleFetchPie),
-      _safeFetch(_handleFetchMachine),
-      _safeFetch(_handleFetchSummary),
-      _safeFetch(_loadMore),
-    ]);
-
->>>>>>> 2a570ac7 (fix: dashboard)
     if (!mounted) return;
 
     setState(() => isLoading = false);
@@ -769,33 +418,10 @@ class _DashboardState extends State<Dashboard> {
   Future<void> _safeFetch(Future<void> Function() callback) async {
     try {
       await callback();
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
     } catch (e) {
       if (mounted) {
         debugPrint('Dashboard request failed: $e');
       }
-=======
-    } catch (e, s) {
-      debugPrint(e.toString());
-      debugPrintStack(stackTrace: s);
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
-    } catch (e, s) {
-      debugPrint(e.toString());
-      debugPrintStack(stackTrace: s);
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
-    } catch (e) {
-<<<<<<< HEAD
-      throw (e.toString());
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
-=======
-      if (mounted) {
-        debugPrint('Dashboard request failed: $e');
-      }
->>>>>>> fad5f863 (fix: notification dan evaluasi rework)
     }
   }
 
@@ -829,26 +455,7 @@ class _DashboardState extends State<Dashboard> {
       setState(() {
         machineList = service.dataList;
       });
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
     } catch (e) {
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 2b8d7653 (fix: user name di appbar)
-    } catch (e, s) {
-=======
-    } catch (e) {
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
-      debugPrint('Machine Error: $e');
-
-<<<<<<< HEAD
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2b8d7653 (fix: user name di appbar)
-=======
->>>>>>> b2ecef9c (feat: fcm notification)
       if (!mounted) return;
 
       setState(() {
@@ -881,11 +488,6 @@ class _DashboardState extends State<Dashboard> {
     setState(() {
       isSummaryLoading = true;
       summaryList = [];
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
       greigeSummaryList = [];
     });
 
@@ -900,76 +502,19 @@ class _DashboardState extends State<Dashboard> {
         service.getPreDataList(context, summaryParams),
       ]);
       service.filterByProcessNames(menuProcessNames);
-<<<<<<< HEAD
-=======
-    });
-
-    try {
-=======
-    });
-
-    try {
->>>>>>> 2a570ac7 (fix: dashboard)
-      final service =
-          Provider.of<WorkOrderSummaryService>(context, listen: false);
-
-<<<<<<< HEAD
-      await service.getDataList(context, summaryParams);
-<<<<<<< HEAD
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
-      await Future.wait([
-        service.getDataList(context, summaryParams),
-        service.getPreDataList(context, summaryParams),
-      ]);
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
-=======
->>>>>>> b56ab1d9 (fix: filter dashboard data by accessible processes)
 
       if (!mounted) return;
 
       setState(() {
         summaryList = service.dataList;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
         greigeSummaryList = service.preDataList;
       });
     } catch (e) {
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
-        greigeSummaryList = service.preDataList;
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
-      });
-    } catch (e) {
-      debugPrint('Summary Error: $e');
-
-<<<<<<< HEAD
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
->>>>>>> b2ecef9c (feat: fcm notification)
       if (!mounted) return;
 
       setState(() {
         summaryList = [];
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
         greigeSummaryList = [];
-=======
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
-        greigeSummaryList = [];
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
       });
     } finally {
       if (!mounted) return;
@@ -1054,37 +599,6 @@ class _DashboardState extends State<Dashboard> {
 
   Future<void> _loadMore() async {
     if (!mounted) return;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (_isLoadMore) return;
-=======
-=======
-
-    setState(() {
-      _isLoadMore = true;
-    });
->>>>>>> 2a570ac7 (fix: dashboard)
-
-    setState(() {
-      _isLoadMore = true;
-    });
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-
-    final isReset = params['page'] == '0';
-    if (!isReset && !_hasMore) return;
-
-    if (_isMobile) {
-      params['per_page'] = '10';
-    } else {
-      params.remove('per_page');
-      params.remove('start_date');
-      params.remove('end_date');
-    }
-
-    setState(() {
-      _isLoadMore = true;
-=======
     if (_isLoadMore) return;
 
     final isReset = params['page'] == '0';
@@ -1100,7 +614,6 @@ class _DashboardState extends State<Dashboard> {
 
     setState(() {
       _isLoadMore = true;
->>>>>>> ecdad3e9 (fix: dashboard mobile)
       if (isReset) {
         _dataList.clear();
         _firstLoading = true;
@@ -1112,26 +625,10 @@ class _DashboardState extends State<Dashboard> {
     params['page'] = (currentPage + 1).toString();
 
     try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 2dccfd51 (fix: home, dashboard)
       final service = Provider.of<WorkOrderProcessService>(
         context,
         listen: false,
       );
-<<<<<<< HEAD
-=======
-      final service =
-          Provider.of<WorkOrderProcessService>(context, listen: false);
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
-      final service =
-          Provider.of<WorkOrderProcessService>(context, listen: false);
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
->>>>>>> 2dccfd51 (fix: home, dashboard)
 
       await service.getDataList(context, params);
 
@@ -1145,41 +642,15 @@ class _DashboardState extends State<Dashboard> {
         }
 
         _dataList.addAll(loadData);
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
         _hasMore = _isMobile ? loadData.length >= 10 : loadData.isNotEmpty;
-=======
-        _hasMore = loadData.isNotEmpty;
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
-        _hasMore = loadData.isNotEmpty;
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
-        _hasMore = _isMobile ? loadData.length >= 10 : loadData.isNotEmpty;
->>>>>>> ecdad3e9 (fix: dashboard mobile)
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
         if (isReset) {
           _dataList.clear();
         }
-=======
-        _dataList.clear();
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
-        _dataList.clear();
->>>>>>> 2a570ac7 (fix: dashboard)
-=======
-        if (isReset) {
-          _dataList.clear();
-        }
->>>>>>> ecdad3e9 (fix: dashboard mobile)
         _hasMore = false;
       });
     } finally {
@@ -1195,10 +666,6 @@ class _DashboardState extends State<Dashboard> {
   _refetch() {
     if (!mounted) return;
     setState(() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
       if (_isMobile) {
         params['search'] = _search;
         params['page'] = '0';
@@ -1206,12 +673,6 @@ class _DashboardState extends State<Dashboard> {
       } else {
         params = {'search': _search, 'page': '0'};
       }
-<<<<<<< HEAD
-=======
-      params = {'search': _search, 'page': '0'};
->>>>>>> 2dccfd51 (fix: home, dashboard)
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
     });
     _loadMore();
   }
@@ -1239,15 +700,6 @@ class _DashboardState extends State<Dashboard> {
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
                 SliverPadding(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                   padding: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 0),
                   sliver: SliverList(
                     delegate: SliverChildListDelegate(
@@ -1280,298 +732,12 @@ class _DashboardState extends State<Dashboard> {
                           ),
                         if ((_dashboardWidgets['machine_status'] ?? false) &&
                             !shouldHideActiveMachine)
-=======
-=======
->>>>>>> 080e1be7 (fix: UI mobile dashboard)
-=======
->>>>>>> 10986a0c (fix: UI mobile dashboard)
-=======
->>>>>>> e61620ef (fix: UI mobile dashboard)
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isMobile ? 12 : 24,
-                    vertical: isMobile ? 12 : 20,
-                  ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate(
-                      [
-                        WorkOrderStats(
-                          data: statsList,
-                          isFetching: isStatsLoading,
-                        ),
-                        SizedBox(height: sectionGap),
-                        WorkOrderSummary(
-                          data: summaryList,
-                          handleRefetch: _handleFetchSummary,
-                          isFetching: isSummaryLoading,
-                          filterWidget: SummaryFilter(
-                            dariTanggal: dariTanggalSummary,
-                            sampaiTanggal: sampaiTanggalSummary,
-                            onHandleFilter: _handleSummaryFilter,
-                            params: summaryParams,
-                          ),
-                        ),
-                        if (!shouldHideActiveMachine) ...[
-                          SizedBox(height: sectionGap),
->>>>>>> 033236d4 (fix: UI mobile dashboard)
                           ActiveMachine(
                             data: machineList,
                             available: machineList['available'],
                             unavailable: machineList['unavailable'],
                             handleRefetch: _handleFetchMachine,
                             isFetching: isMachineLoading,
-<<<<<<< HEAD
-                            processNames: menuProcessNames,
-                            isMobile: _isMobile,
-                          ),
-                        if (_dashboardWidgets['wo_list'] ?? false)
-                          WorkOrderProcessScreen(
-                            data: _dataList,
-                            search: _search,
-                            handleSearch: _handleSearch,
-                            firstLoading: _firstLoading,
-                            hasMore: _hasMore,
-                            handleLoadMore: _loadMore,
-                            handleRefetch: _refetch,
-                            isLoadMore: _isLoadMore,
-                            isMobile: _isMobile,
-                            filterWidget: ProcessFilter(
-                              params: params,
-                              onHandleFilter: _handleProcessFilter,
-                              onDateRangeSelected:
-                                  _isMobile ? _handleProcessDateRange : null,
-                            ),
-                            handleFetchData: (params) async {
-                              final service =
-                                  Provider.of<WorkOrderProcessService>(
-                                context,
-                                listen: false,
-                              );
-                              await service.getDataList(context, params);
-                              return service.items;
-                            },
-                            service: WorkOrderProcessService(),
-                            isFiltered: _isFiltered,
-                          ),
-                      ].separatedBy(CustomTheme().vGap('2xl')),
-=======
-                          ),
-                        ],
-                        SizedBox(height: sectionGap),
-                        WorkOrderProcessScreen(
-                          data: _dataList,
-                          search: _search,
-                          handleSearch: _handleSearch,
-                          firstLoading: _firstLoading,
-                          hasMore: _hasMore,
-                          handleLoadMore: _loadMore,
-                          handleRefetch: _refetch,
-                          isLoadMore: _isLoadMore,
-                          filterWidget: ProcessFilter(
-                            params: params,
-                            onHandleFilter: _handleProcessFilter,
-                          ),
-                          handleFetchData: (params) async {
-                            final service =
-                                Provider.of<WorkOrderProcessService>(
-                              context,
-                              listen: false,
-                            );
-
-                            await service.getDataList(
-                              context,
-                              params,
-                            );
-
-                            return service.items;
-                          },
-                          service: WorkOrderProcessService(),
-                          isFiltered: _isFiltered,
-                        ),
-                      ],
->>>>>>> 033236d4 (fix: UI mobile dashboard)
-=======
-                  padding: CustomTheme().padding('content'),
-=======
->>>>>>> 10986a0c (fix: UI mobile dashboard)
-=======
-                  padding: CustomTheme().padding('content'),
->>>>>>> 0eefdc92 (fix: UI dashboard)
-=======
->>>>>>> e61620ef (fix: UI mobile dashboard)
-=======
-                  padding: CustomTheme().padding('content'),
->>>>>>> 63302594 (fix: UI dashboard)
-=======
-                  padding: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 0),
->>>>>>> ecdad3e9 (fix: dashboard mobile)
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate(
-                      [
-                        _buildDashboardSettingsButton(),
-                        WorkOrderStats(
-                          data: statsList,
-                          isFetching: isStatsLoading,
-                          isMobile: _isMobile,
-                        ),
-<<<<<<< HEAD
-                      ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> b69eb184 (fix: UI dashboard)
-=======
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate(
-                      [
-                        WorkOrderStats(
-                          data: statsList,
-                          isFetching: isStatsLoading,
-                        ),
-                        SizedBox(height: sectionGap),
-                        WorkOrderSummary(
-                          data: summaryList,
-                          handleRefetch: _handleFetchSummary,
-                          isFetching: isSummaryLoading,
-                          filterWidget: SummaryFilter(
-                            dariTanggal: dariTanggalSummary,
-                            sampaiTanggal: sampaiTanggalSummary,
-                            onHandleFilter: _handleSummaryFilter,
-                            params: summaryParams,
-                          ),
-                        ),
-                        if (!shouldHideActiveMachine) ...[
-                          SizedBox(height: sectionGap),
-=======
-                        if (_dashboardWidgets['process_summary'] ?? false)
-                          WorkOrderSummary(
-                            data: summaryList,
-                            greigeData: greigeSummaryList,
-                            handleRefetch: _handleFetchSummary,
-                            isFetching: isSummaryLoading,
-                            isMobile: _isMobile,
-                            dariTanggal: summaryParams['start_date'] ??
-                                dariTanggalSummary,
-                            sampaiTanggal: summaryParams['end_date'] ??
-                                sampaiTanggalSummary,
-                            onDateRangeSelected:
-                                _isMobile ? _handleSummaryDateRange : null,
-                            filterWidget: SummaryFilter(
-                              dariTanggal: dariTanggalSummary,
-                              sampaiTanggal: sampaiTanggalSummary,
-                              onHandleFilter: _handleSummaryFilter,
-                              params: summaryParams,
-                            ),
-                          ),
-                        if ((_dashboardWidgets['machine_status'] ?? false) &&
-                            !shouldHideActiveMachine)
->>>>>>> 2dccfd51 (fix: home, dashboard)
-                          ActiveMachine(
-                            data: machineList,
-                            available: machineList['available'],
-                            unavailable: machineList['unavailable'],
-                            handleRefetch: _handleFetchMachine,
-                            isFetching: isMachineLoading,
-<<<<<<< HEAD
-                          ),
-                        ],
-                        SizedBox(height: sectionGap),
-                        WorkOrderProcessScreen(
-                          data: _dataList,
-                          search: _search,
-                          handleSearch: _handleSearch,
-                          firstLoading: _firstLoading,
-                          hasMore: _hasMore,
-                          handleLoadMore: _loadMore,
-                          handleRefetch: _refetch,
-                          isLoadMore: _isLoadMore,
-                          filterWidget: ProcessFilter(
-                            params: params,
-                            onHandleFilter: _handleProcessFilter,
-                          ),
-                          handleFetchData: (params) async {
-                            final service =
-                                Provider.of<WorkOrderProcessService>(
-                              context,
-                              listen: false,
-                            );
-
-                            await service.getDataList(
-                              context,
-                              params,
-                            );
-
-                            return service.items;
-                          },
-                          service: WorkOrderProcessService(),
-                          isFiltered: _isFiltered,
-                        ),
-                      ],
->>>>>>> 080e1be7 (fix: UI mobile dashboard)
-=======
-                  padding: CustomTheme().padding('content'),
-                  sliver: SliverList(
-                      delegate: SliverChildListDelegate([
-                    WorkOrderStats(data: statsList, isFetching: isStatsLoading),
-                    WorkOrderSummary(
-                      data: summaryList,
-                      handleRefetch: _handleFetchSummary,
-                      isFetching: isSummaryLoading,
-                      filterWidget: SummaryFilter(
-                        dariTanggal: dariTanggalSummary,
-                        sampaiTanggal: sampaiTanggalSummary,
-                        onHandleFilter: _handleSummaryFilter,
-                        params: summaryParams,
-                      ),
->>>>>>> b5cf09b7 (fix: UI dashboard)
-                    ),
-                    if (!shouldHideActiveMachine)
-=======
-                    if (widget.showActiveMachine && !shouldHideActiveMachine)
->>>>>>> da735e0d (feat: widget controller)
-=======
-                    if (widget.showMachineStatus && !shouldHideActiveMachine)
->>>>>>> 0a64a43f (fix: dashboard)
-=======
-                    if ((_dashboardWidgets['machine_status'] ?? false) &&
-                        !shouldHideActiveMachine)
->>>>>>> 28a510f2 (fix: widget dashboard)
-                      ActiveMachine(
-                        data: machineList,
-                        available: machineList['available'],
-                        unavailable: machineList['unavailable'],
-                        handleRefetch: _handleFetchMachine,
-                        isFetching: isMachineLoading,
-                        processNames: menuProcessNames,
-                      ),
-                    if (_dashboardWidgets['wo_list'] ?? false)
-                      WorkOrderProcessScreen(
-                        data: _dataList,
-                        search: _search,
-                        handleSearch: _handleSearch,
-                        firstLoading: _firstLoading,
-                        hasMore: _hasMore,
-                        handleLoadMore: _loadMore,
-                        handleRefetch: _refetch,
-                        isLoadMore: _isLoadMore,
-                        filterWidget: ProcessFilter(
-                          params: params,
-                          onHandleFilter: _handleProcessFilter,
-                        ),
-                        handleFetchData: (params) async {
-                          final service = Provider.of<WorkOrderProcessService>(
-                              context,
-                              listen: false);
-                          await service.getDataList(context, params);
-                          return service.items;
-                        },
-                        service: WorkOrderProcessService(),
-                        isFiltered: _isFiltered,
-                      ),
-                  ].separatedBy(CustomTheme().vGap('2xl')))),
-=======
                             processNames: menuProcessNames,
                             isMobile: _isMobile,
                           ),
@@ -1607,7 +773,6 @@ class _DashboardState extends State<Dashboard> {
                       ].separatedBy(CustomTheme().vGap('2xl')),
                     ),
                   ),
->>>>>>> 2dccfd51 (fix: home, dashboard)
                 ),
               ],
             ),
@@ -1618,10 +783,6 @@ class _DashboardState extends State<Dashboard> {
   }
 
   Widget _buildDashboardSettingsButton() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: InkWell(
@@ -1637,7 +798,6 @@ class _DashboardState extends State<Dashboard> {
                   'Widget Dashboard',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
-<<<<<<< HEAD
               ),
               _isDashboardWidgetsLoading
                   ? SizedBox(
@@ -1648,42 +808,6 @@ class _DashboardState extends State<Dashboard> {
                   : Icon(Icons.dashboard_customize_outlined),
             ],
           ),
-=======
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: _isDashboardWidgetsLoading ? null : _showDashboardWidgetSettings,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: CustomTheme().cardTheme(),
-        child: Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Widget Dashboard',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-              ),
-            ),
-            _isDashboardWidgetsLoading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.dashboard_customize_outlined),
-          ],
->>>>>>> 28a510f2 (fix: widget dashboard)
-=======
-              ),
-              _isDashboardWidgetsLoading
-                  ? SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Icon(Icons.dashboard_customize_outlined),
-            ],
-          ),
->>>>>>> ecdad3e9 (fix: dashboard mobile)
         ),
       ),
     );

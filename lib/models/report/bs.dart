@@ -41,21 +41,11 @@ class BsListItem {
   final submitted;
   final sorting;
   final qtyBs;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> d256f82f (fix: UI evaluasi)
   final bsRate;
   final material;
   final item;
   final topMaterialCode;
   final topMaterialName;
-<<<<<<< HEAD
-=======
-  final material;
->>>>>>> aa02f1bd (feat: evaluasi bs)
-=======
->>>>>>> aa49533e (fix:)
   final defects;
   final startDate;
   final endDate;
@@ -70,52 +60,25 @@ class BsListItem {
       this.submitted,
       this.sorting,
       this.qtyBs,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> d256f82f (fix: UI evaluasi)
       this.bsRate,
       this.material,
       this.item,
       this.topMaterialCode,
       this.topMaterialName,
-<<<<<<< HEAD
-=======
-      this.material,
->>>>>>> aa02f1bd (feat: evaluasi bs)
-=======
->>>>>>> aa49533e (fix:)
       this.defects,
       this.endDate,
       this.startDate});
 
   factory BsListItem.fromJson(Map<String, dynamic> json) {
     final sorting = json['sorting'] ?? {};
-<<<<<<< HEAD
-<<<<<<< HEAD
     final wo = json['work_order'] ?? {};
     final woItems = wo is Map ? wo['items'] : null;
     final woItem = woItems is List && woItems.isNotEmpty ? woItems.first : null;
-=======
->>>>>>> aa02f1bd (feat: evaluasi bs)
-=======
-    final wo = json['work_order'] ?? {};
-    final woItems = wo is Map ? wo['items'] : null;
-    final woItem = woItems is List && woItems.isNotEmpty ? woItems.first : null;
->>>>>>> aa49533e (fix:)
     return BsListItem(
         id: json['id'] ?? '',
         startDate: json['created_at'] ?? '',
         endDate: json['completed_at'] ?? '',
-<<<<<<< HEAD
-<<<<<<< HEAD
         wo: wo,
-=======
-        wo: json['work_order'] ?? {},
->>>>>>> aa02f1bd (feat: evaluasi bs)
-=======
-        wo: wo,
->>>>>>> aa49533e (fix:)
         actionPlan: json['action_plan'] ?? '',
         preventivePlan: json['preventive_plan'] ?? '',
         reason: json['reason'] ?? json['reasons'] ?? '',
@@ -125,27 +88,11 @@ class BsListItem {
             json['qty'] ??
             sorting['qty_bs'] ??
             '',
-<<<<<<< HEAD
-<<<<<<< HEAD
         bsRate: json['bs_rate'] ?? sorting['bs_rate'] ?? '',
         material: json['material'] ?? json['semi_finished_product'] ?? '',
         item: woItem ?? json['item'] ?? {},
         topMaterialCode: json['top_material_code'] ?? '',
         topMaterialName: json['top_material_name'] ?? '',
-=======
-=======
-        bsRate: json['bs_rate'] ?? sorting['bs_rate'] ?? '',
->>>>>>> d256f82f (fix: UI evaluasi)
-        material: json['material'] ??
-            json['semi_finished_product'] ??
-            '',
-<<<<<<< HEAD
->>>>>>> aa02f1bd (feat: evaluasi bs)
-=======
-        item: woItem ?? json['item'] ?? {},
-        topMaterialCode: json['top_material_code'] ?? '',
-        topMaterialName: json['top_material_name'] ?? '',
->>>>>>> aa49533e (fix:)
         defects: json['defects'] ?? [],
         status: json['status'] ?? '',
         submitted: json['submitted_by'] ?? {});

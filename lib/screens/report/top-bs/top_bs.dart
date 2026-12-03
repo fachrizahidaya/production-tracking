@@ -23,11 +23,6 @@ class TopBsComp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> eafae816 (fix: responsive size for report)
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 130.0 : 150.0;
 
@@ -49,35 +44,6 @@ class TopBsComp extends StatelessWidget {
             Padding(
               padding: EdgeInsets.fromLTRB(12, 0, 12, 0),
               child: Row(
-=======
-=======
-    const double listHeight = 120;
-
->>>>>>> 951ed051 (feat:)
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(12, 12, 12, 0),
-              child: Text(
-                'WO / Lot BS Tertinggi',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-<<<<<<< HEAD
-              const SizedBox(height: 8),
-              Row(
->>>>>>> b4e72c28 (fix: laporan)
-=======
-            ),
-            SizedBox(height: 8),
-            Padding(
-              padding: EdgeInsets.fromLTRB(12, 0, 12, 0),
-              child: Row(
->>>>>>> 951ed051 (feat:)
                 children: [
                   Expanded(
                     flex: 5,
@@ -92,10 +58,6 @@ class TopBsComp extends StatelessWidget {
                   ),
                 ],
               ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
             ),
             const SizedBox(height: 8),
             SizedBox(
@@ -120,60 +82,17 @@ class TopBsComp extends StatelessWidget {
             ),
             const SizedBox(height: 4),
           ],
-<<<<<<< HEAD
-=======
-              const SizedBox(height: 8),
-              SizedBox(
-                height: loading || items.isEmpty
-                    ? 120
-                    : (items.length.clamp(1, 3).toDouble() * 106) + 6,
-                child: loading
-                    ? const Center(child: CircularProgressIndicator())
-                    : items.isEmpty
-                        ? const NoData()
-                        : ListView.builder(
-                            controller: scrollController,
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            itemCount: items.length,
-                            padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
-                            itemBuilder: (context, index) {
-                              return _buildTopBsCard(items[index]);
-                            },
-                          ),
-              ),
-            ],
-          ),
->>>>>>> b4e72c28 (fix: laporan)
-=======
->>>>>>> 951ed051 (feat:)
         ),
       ),
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   Widget _buildTopBsCard(TopBsItem item, {bool isLast = false}) {
     return Padding(
       padding: EdgeInsets.fromLTRB(12, 0, isLast ? 12 : 0, 12),
       child: Container(
         decoration: CustomTheme().cardTheme(),
         padding: EdgeInsets.all(12),
-=======
-  Widget _buildTopBsCard(TopBsItem item) {
-=======
-  Widget _buildTopBsCard(TopBsItem item, {bool isLast = false}) {
->>>>>>> 951ed051 (feat:)
-    return Padding(
-      padding: EdgeInsets.fromLTRB(12, 0, isLast ? 12 : 0, 12),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-<<<<<<< HEAD
-        padding: const EdgeInsets.all(12),
->>>>>>> b4e72c28 (fix: laporan)
-=======
-        padding: EdgeInsets.all(12),
->>>>>>> 951ed051 (feat:)
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -7,14 +7,7 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/spk_list.dart';
 import 'package:textile_tracking/screens/report/service.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'package:textile_tracking/screens/spk/%5Bspk_id%5D.dart';
-=======
->>>>>>> 2daf84ff (feat: spk)
-=======
-import 'package:textile_tracking/screens/spk/%5Bspk_id%5D.dart';
->>>>>>> 08f228c3 (fix: report)
 
 class SpkListDetailScreen extends StatefulWidget {
   final DateTime startDate;
@@ -318,10 +311,6 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                         ),
                       ),
                     ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
                     // const SizedBox(height: 20),
                     // const Text(
                     //   'Urutkan Berdasarkan',
@@ -353,7 +342,6 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                     //         ),
                     //         onChanged: (value) {
                     //           if (value == null) return;
-<<<<<<< HEAD
 
                     //           setModalState(() {
                     //             tempSort = value;
@@ -386,84 +374,6 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                     //     ],
                     //   ),
                     // ),
-=======
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Urutkan Berdasarkan',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: Colors.grey.shade300,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Column(
-                        children: [
-                          RadioListTile<String>(
-                            value: 'wo_date',
-                            groupValue: tempSort,
-                            title: const Text(
-                              'Tanggal WO',
-                            ),
-                            subtitle: const Text(
-                              'Urutan default',
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                            ),
-                            onChanged: (value) {
-                              if (value == null) return;
-=======
->>>>>>> 344414d5 (fix: report)
-
-                    //           setModalState(() {
-                    //             tempSort = value;
-                    //           });
-                    //         },
-                    //       ),
-                    //       const Divider(
-                    //         height: 1,
-                    //       ),
-                    //       RadioListTile<String>(
-                    //         value: 'diff_qty_abs',
-                    //         groupValue: tempSort,
-                    //         title: const Text(
-                    //           'Minus Qty Terbanyak',
-                    //         ),
-                    //         subtitle: const Text(
-                    //           'Selisih qty terbesar terlebih dahulu',
-                    //         ),
-                    //         contentPadding: const EdgeInsets.symmetric(
-                    //           horizontal: 8,
-                    //         ),
-                    //         onChanged: (value) {
-                    //           if (value == null) return;
-
-<<<<<<< HEAD
-                              setModalState(() {
-                                tempSort = value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
->>>>>>> 2daf84ff (feat: spk)
-=======
-                    //           setModalState(() {
-                    //             tempSort = value;
-                    //           });
-                    //         },
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
->>>>>>> 344414d5 (fix: report)
                     const SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
@@ -515,10 +425,6 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
       ),
       backgroundColor: Color(0xFFf9fafc),
       body: SafeArea(
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
           child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -526,17 +432,6 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
             color: Colors.white,
             padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Row(
-<<<<<<< HEAD
-=======
-          child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
->>>>>>> 2daf84ff (feat: spk)
-=======
->>>>>>> 344414d5 (fix: report)
               children: [
                 Expanded(
                   flex: 5,
@@ -575,32 +470,15 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                   child: InkWell(
                     onTap: _showFilter,
                     child: Container(
-<<<<<<< HEAD
-<<<<<<< HEAD
                       height: 51,
                       decoration: CustomTheme().cardTheme(),
                       padding: EdgeInsets.all(12),
                       child: Icon(Icons.tune_outlined, size: 18),
-=======
-                      decoration: CustomTheme().cardTheme(),
-                      padding: const EdgeInsets.all(12),
-                      child: const Icon(Icons.tune_outlined, size: 18),
->>>>>>> 2daf84ff (feat: spk)
-=======
-                      height: 51,
-                      decoration: CustomTheme().cardTheme(),
-                      padding: EdgeInsets.all(12),
-                      child: Icon(Icons.tune_outlined, size: 18),
->>>>>>> 344414d5 (fix: report)
                     ),
                   ),
                 ),
               ],
             ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
           ),
           Expanded(
             child: _loading
@@ -612,32 +490,10 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                     : Padding(
                         padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
                         child: ListView.builder(
-<<<<<<< HEAD
                           controller: _scrollController,
                           physics: AlwaysScrollableScrollPhysics(),
                           itemCount: _items.length + (_loadingMore ? 1 : 0),
                           padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
-=======
-            const SizedBox(height: 8),
-            Expanded(
-              child: _loading
-                  ? const Center(
-                      child: CircularProgressIndicator(),
-                    )
-                  : _items.isEmpty
-                      ? NoData()
-                      : ListView.builder(
-                          controller: _scrollController,
-                          physics: AlwaysScrollableScrollPhysics(),
-                          itemCount: _items.length + (_loadingMore ? 1 : 0),
-                          padding: EdgeInsets.fromLTRB(0, 6, 0, 0),
->>>>>>> 2daf84ff (feat: spk)
-=======
-                          controller: _scrollController,
-                          physics: AlwaysScrollableScrollPhysics(),
-                          itemCount: _items.length + (_loadingMore ? 1 : 0),
-                          padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
->>>>>>> 344414d5 (fix: report)
                           itemBuilder: (context, index) {
                             if (index >= _items.length) {
                               return const Padding(
@@ -648,8 +504,6 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                               );
                             }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
                             return _buildSpkListCard(_items[index],
                                 isFirst: index == 0);
                           },
@@ -657,33 +511,13 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
                       ),
           )
         ],
-=======
-                            return _buildSpkListCard(_items[index]);
-                          },
-                        ),
-            )
-          ],
-        ),
->>>>>>> 2daf84ff (feat: spk)
-=======
-                            return _buildSpkListCard(_items[index],
-                                isFirst: index == 0);
-                          },
-                        ),
-                      ),
-          )
-        ],
->>>>>>> 344414d5 (fix: report)
       )),
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   Widget _buildSpkListCard(SpkListItem item, {isFirst = false}) {
     final spkId = item.spkId?.toString() ?? '';
 
-<<<<<<< HEAD
     return Padding(
       padding: EdgeInsets.fromLTRB(0, isFirst ? 12 : 0, 0, 12),
       child: Container(
@@ -796,201 +630,11 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
               ),
             ),
           ),
-=======
-  Widget _buildSpkListCard(SpkListItem item) {
-=======
-  Widget _buildSpkListCard(SpkListItem item, {isFirst = false}) {
->>>>>>> 344414d5 (fix: report)
-=======
->>>>>>> 08f228c3 (fix: report)
-    return Padding(
-      padding: EdgeInsets.fromLTRB(0, isFirst ? 12 : 0, 0, 12),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: spkId.isEmpty
-                  ? null
-                  : () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => SpkDetail(
-                            id: spkId,
-                          ),
-                        ),
-                      );
-                    },
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            item.spkNo,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        _buildStatusBadge(item.status),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Tanggal',
-                      widget.formatDate(DateTime.parse(item.date)),
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Qty WO',
-                      widget.formatNumber(item.woQty),
-                      unit: 'PCS',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Total Sortir',
-                      widget.formatNumber(item.sortingQty),
-                      unit: 'PCS',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Total Packing',
-                      widget.formatNumber(item.packingQty),
-                      unit: 'PCS',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Grade A',
-                      widget.formatNumber(item.gradeA),
-                      unit: 'PCS',
-                      percentage:
-                          _getGradePercentage(item.gradeA, item.sortingQty),
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Grade B',
-                      widget.formatNumber(item.gradeB),
-                      unit: 'PCS',
-                      percentage:
-                          _getGradePercentage(item.gradeB, item.sortingQty),
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Grade BS',
-                      widget.formatNumber(item.gradeBs),
-                      unit: 'PCS',
-                      percentage:
-                          _getGradePercentage(item.gradeBs, item.sortingQty),
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Berat 1 Lusin',
-                      widget.formatNumber(item.dozenWeight),
-                      unit: 'KG',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Berat Grade A',
-                      widget.formatNumber(item.gradeAWeight),
-                      unit: 'KG',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfo(
-                      'Total Berat',
-                      widget.formatNumber(item.weight),
-                      unit: 'KG',
-                    ),
-                  ],
-                ),
-              ),
-            ),
-<<<<<<< HEAD
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Tanggal',
-              widget.formatDate(DateTime.parse(item.date)),
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Qty WO',
-              widget.formatNumber(item.woQty),
-              unit: 'PCS',
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Total Sortir',
-              widget.formatNumber(item.sortingQty),
-              unit: 'PCS',
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Total Packing',
-              widget.formatNumber(item.packingQty),
-              unit: 'PCS',
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Grade A',
-              widget.formatNumber(item.gradeA),
-              unit: 'PCS',
-              percentage: _getGradePercentage(item.gradeA, item.sortingQty),
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Grade B',
-              widget.formatNumber(item.gradeB),
-              unit: 'PCS',
-              percentage: _getGradePercentage(item.gradeB, item.sortingQty),
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Grade BS',
-              widget.formatNumber(item.gradeBs),
-              unit: 'PCS',
-              percentage: _getGradePercentage(item.gradeBs, item.sortingQty),
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Berat 1 Lusin',
-              widget.formatNumber(item.dozenWeight),
-              unit: 'KG',
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Berat Grade A',
-              widget.formatNumber(item.gradeAWeight),
-              unit: 'KG',
-            ),
-            const SizedBox(height: 12),
-            _buildInfo(
-              'Total Berat',
-              widget.formatNumber(item.weight),
-              unit: 'KG',
-            ),
-          ],
->>>>>>> 2daf84ff (feat: spk)
-=======
-          ),
->>>>>>> 08f228c3 (fix: report)
         ),
       ),
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
   double _getGradePercentage(dynamic gradeQty, dynamic totalSorting) {
     final grade = double.tryParse(gradeQty?.toString() ?? '') ?? 0;
     final total = double.tryParse(totalSorting?.toString() ?? '') ?? 0;
@@ -1006,7 +650,6 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
     String? unit,
     double? percentage,
   }) {
-<<<<<<< HEAD
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1042,63 +685,10 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
             ],
           ),
         ),
-=======
-  Widget _buildInfoPair(
-    String firstLabel,
-    dynamic firstValue,
-    String secondLabel,
-    dynamic secondValue,
-  ) {
-=======
->>>>>>> 344414d5 (fix: report)
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey.shade600,
-            ),
-          ),
-        ),
-        const SizedBox(width: 16),
-<<<<<<< HEAD
-        Expanded(child: _buildInfo(secondLabel, secondValue)),
->>>>>>> 2daf84ff (feat: spk)
-=======
-        Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Flexible(
-                child: Text(
-                  unit == null ? value : '$value $unit',
-                  textAlign: TextAlign.end,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              if (percentage != null) ...[
-                const SizedBox(width: 8),
-                _buildPercentageBadge(percentage),
-              ],
-            ],
-          ),
-        ),
->>>>>>> 344414d5 (fix: report)
       ],
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
   Widget _buildPercentageBadge(double percentage) {
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -1115,29 +705,8 @@ class _SpkListDetailScreenState extends State<SpkListDetailScreen> {
           fontSize: 12,
           fontWeight: FontWeight.w600,
           color: Colors.blue,
-<<<<<<< HEAD
         ),
       ),
-=======
-  Widget _buildInfo(String label, dynamic value) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          value.toString(),
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-        ),
-      ],
->>>>>>> 2daf84ff (feat: spk)
-=======
-        ),
-      ),
->>>>>>> 344414d5 (fix: report)
     );
   }
 

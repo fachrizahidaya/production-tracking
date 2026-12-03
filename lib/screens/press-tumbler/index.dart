@@ -40,16 +40,8 @@ class _PressTumblerScreenState extends State<PressTumblerScreen> {
   bool _isLoadMore = false;
   bool _showFab = true;
   bool _menuLoaded = false;
-<<<<<<< HEAD
-<<<<<<< HEAD
 
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
-=======
->>>>>>> d8439a42 (fix: refactor code)
-
-  final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
-=======
->>>>>>> ceebe357 (fix: fetch list process)
 
   final List<dynamic> _dataList = [];
   String _search = '';
@@ -202,13 +194,6 @@ class _PressTumblerScreenState extends State<PressTumblerScreen> {
           no: item['press_no'].toString(),
           canDelete: _canDelete,
           canUpdate: _canUpdate,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-          openUpdateOnStart: openUpdateOnStart,
->>>>>>> 993ef462 (fix: card navigate to update (#16))
-=======
->>>>>>> 41d0decb (fix: index dyeing - long slitting)
         ),
       ),
     );
@@ -291,13 +276,6 @@ class _PressTumblerScreenState extends State<PressTumblerScreen> {
             }
           },
         ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> d8439a42 (fix: refactor code)
-=======
->>>>>>> ceebe357 (fix: fetch list process)
         body: !_menuLoaded
             ? const Center(
                 child: CircularProgressIndicator(),
@@ -334,15 +312,8 @@ class _PressTumblerScreenState extends State<PressTumblerScreen> {
                       titleKey: 'press_no',
                       subtitleKey: 'work_orders',
                       subtitleField: 'wo_no',
-<<<<<<< HEAD
                       canUpdate: _canUpdate,
                       canDelete: _canDelete,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-                      itemField: ItemField.get,
-                      nestedField: ItemField.nested,
->>>>>>> ceebe357 (fix: fetch list process)
                     ),
                     onItemTap: (context, item) {
                       Navigator.push(
@@ -361,54 +332,10 @@ class _PressTumblerScreenState extends State<PressTumblerScreen> {
                           return null;
                         }
                       });
-<<<<<<< HEAD
-=======
-                      onUpdate: () => _openProcessDetail(
-                        item,
-                        openUpdateOnStart: true,
-                      ),
-                      onDelete: () => _handleDeleteItem(item),
-                    ),
-                    onItemTap: (context, item) {
-                      _openProcessDetail(
-                        item,
-                        openUpdateOnStart: item['status'] == 'Diproses',
-                      );
->>>>>>> d8439a42 (fix: refactor code)
-=======
-                    ),
-                    onItemTap: (context, item) {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => PressTumblerDetail(
-                              id: item['id'].toString(),
-                              no: item['press_no'].toString(),
-                              canDelete: _canDelete,
-                              canUpdate: _canUpdate,
-                            ),
-                          )).then((value) {
-                        if (value == true) {
-                          _refetch();
-                        } else {
-                          return null;
-                        }
-                      });
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
                     },
                     filterWidget: ListFilter(
                       params: params,
                       onHandleFilter: _handleFilter,
-=======
-                    },
-                    filterWidget: ListFilter(
-                      title: 'Filter',
-                      params: params,
-                      onHandleFilter: _handleFilter,
-                      onSubmitFilter: () {
-                        _submitFilter();
-                      },
->>>>>>> ceebe357 (fix: fetch list process)
                       dariTanggal: dariTanggal,
                       sampaiTanggal: sampaiTanggal,
                     ),
@@ -420,87 +347,8 @@ class _PressTumblerScreenState extends State<PressTumblerScreen> {
                     handleSearch: _handleSearch,
                     dataList: _dataList,
                   ),
-<<<<<<< HEAD
-<<<<<<< HEAD
                 ),
               ),
-=======
-        body: SafeArea(
-          child: NotificationListener(
-            onNotification: (notification) {
-              if (notification is UserScrollNotification) {
-                if (notification.direction == ScrollDirection.reverse) {
-                  if (_showFab) {
-                    setState(() => _showFab = false);
-                  }
-                } else if (notification.direction == ScrollDirection.forward) {
-                  if (!_showFab) {
-                    setState(() => _showFab = true);
-                  }
-                }
-              }
-              return false;
-            },
-            child: ProcessList(
-              fetchData: (params) async {
-                final service =
-                    Provider.of<PressTumblerService>(context, listen: false);
-                await service.getDataList(context, params);
-                return service.items;
-              },
-              isLoadMore: _isLoadMore,
-              canRead: _canRead,
-              itemBuilder: (item) => ItemProcessCard(
-                label: 'No. Press',
-                item: item,
-                titleKey: 'press_no',
-                subtitleKey: 'work_orders',
-                subtitleField: 'wo_no',
-                itemField: ItemField.get,
-                nestedField: ItemField.nested,
-                canUpdate: _canUpdate,
-                canDelete: _canDelete,
-                onUpdate: () => _openProcessDetail(
-                  item,
-                  openUpdateOnStart: true,
-=======
->>>>>>> d8439a42 (fix: refactor code)
-                ),
-              ),
-<<<<<<< HEAD
-              onItemTap: (context, item) {
-                _openProcessDetail(
-                  item,
-                  openUpdateOnStart: item['status'] == 'Diproses',
-                );
-              },
-              filterWidget: ListFilter(
-                title: 'Filter',
-                params: params,
-                onHandleFilter: _handleFilter,
-                onSubmitFilter: () {
-                  _submitFilter();
-                },
-                dariTanggal: dariTanggal,
-                sampaiTanggal: sampaiTanggal,
-              ),
-              firstLoading: _firstLoading,
-              isFiltered: _isFiltered,
-              hasMore: _hasMore,
-              handleLoadMore: _loadMore,
-              handleRefetch: _refetch,
-              handleSearch: _handleSearch,
-              dataList: _dataList,
-            ),
-          ),
-        ),
->>>>>>> 993ef462 (fix: card navigate to update (#16))
-=======
->>>>>>> d8439a42 (fix: refactor code)
-=======
-                ),
-              ),
->>>>>>> ceebe357 (fix: fetch list process)
         floatingActionButton: AnimatedSlide(
           duration: Duration(milliseconds: 200),
           offset: _showFab ? Offset.zero : Offset(0, 1),

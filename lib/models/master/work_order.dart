@@ -49,7 +49,7 @@ class WorkOrder {
 }
 
 class WorkOrderService extends BaseService<WorkOrder> {
-  final String baseUrl = '${dotenv.env['API_URL']}/work-orders';
+  final String baseUrl = '${dotenv.env['API_URL_DEV']}/work-orders';
 
   bool _isLoading = false;
   bool _hasMoreData = true;
@@ -162,22 +162,10 @@ class WorkOrderService extends BaseService<WorkOrder> {
     String token = prefs.getString('access_token').toString();
 
     try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 53ee1f74 (fix: model)
       final response = await http.get(
         url,
         headers: {'Authorization': 'Bearer $token'},
       );
-<<<<<<< HEAD
-=======
-      final response = await http.get(url, headers: {
-        'Authorization': 'Bearer $token',
-      });
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
->>>>>>> 53ee1f74 (fix: model)
 
       final responseData = json.decode(response.body);
 
@@ -275,7 +263,7 @@ class WorkOrderService extends BaseService<WorkOrder> {
       String? token = prefs.getString('access_token');
 
       final response = await http.post(
-        Uri.parse('${dotenv.env['API_URL']}/wo/active-process'),
+        Uri.parse('${dotenv.env['API_URL_DEV']}/wo/active-process'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',

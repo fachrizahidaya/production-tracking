@@ -23,20 +23,9 @@ class ProcessButton extends StatefulWidget {
   final isAllMachineDone;
   final label;
   final hasItemQtyWarning;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final attachments;
   final hasAttachment;
   final bool hasPackingGradeAStocks;
-<<<<<<< HEAD
-=======
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-  final attachments;
-  final hasAttachment;
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
-=======
->>>>>>> b69cbd78 (fix: finish packing ambil stok)
 
   const ProcessButton(
       {super.key,
@@ -57,25 +46,10 @@ class ProcessButton extends StatefulWidget {
       this.withItemQtyAndWeight,
       this.isAllMachineDone,
       this.label,
-<<<<<<< HEAD
-<<<<<<< HEAD
       this.hasItemQtyWarning = false,
       this.attachments,
       this.hasAttachment,
       this.hasPackingGradeAStocks = false});
-=======
-      this.hasItemQtyWarning = false});
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-      this.hasItemQtyWarning = false,
-      this.attachments,
-<<<<<<< HEAD
-      this.hasAttachment});
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
-=======
-      this.hasAttachment,
-      this.hasPackingGradeAStocks = false});
->>>>>>> b69cbd78 (fix: finish packing ambil stok)
 
   @override
   State<ProcessButton> createState() => _ProcessButtonState();
@@ -86,40 +60,12 @@ class _ProcessButtonState extends State<ProcessButton> {
   Widget build(BuildContext context) {
     final bool ignoresWarnings =
         widget.label == 'Sorting' || widget.label == 'Packing';
-<<<<<<< HEAD
     final bool hasBasicError = !ignoresWarnings &&
-=======
-    final bool hasBasicError =
-        !ignoresWarnings &&
->>>>>>> 0bf6ae33 (fix: lepas warning sortir dan packing)
         (widget.weightWarning != null || widget.qtyWarning != null);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    final bool isDyeingRework =
-        widget.label == 'Dyeing' && widget.data?['rework'] == true;
-=======
-    final bool isNeedMachineValidation = [
-      'dyeing',
-      'press',
-      'tumbler',
-      'long slitting',
-      'long hemming',
-      'sewing',
-      'cross cutting'
-    ].contains(widget.label.toLowerCase());
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
-
-<<<<<<< HEAD
-=======
-    final machines = widget.data?['machines'] ?? widget.form?['machines'] ?? [];
-    final result = widget.isAllMachineDone(machines);
-=======
->>>>>>> a52c5bbe (fix: hilangkan cek status mesin saat selesai)
     final bool isDyeingRework =
         widget.label == 'Dyeing' && widget.data?['rework'] == true;
 
->>>>>>> a5bfa759 (fix: kondisi button finish process)
     bool hasDyeingReworkError() {
       if (!isDyeingRework) {
         return false;
@@ -134,25 +80,7 @@ class _ProcessButtonState extends State<ProcessButton> {
           (reworkCategory == 'perbaikan' && reworkType.isEmpty) ||
           (reworkType.contains('perbaikan_warna') && reworkMethod.isEmpty);
     }
-<<<<<<< HEAD
-=======
 
-<<<<<<< HEAD
-    bool hasMachineError() {
-      if (!isNeedMachineValidation) {
-        return false;
-      }
-
-      if (isDyeingRework) {
-        return machines.isNotEmpty && !result;
-      }
-
-      return !result;
-    }
->>>>>>> a5bfa759 (fix: kondisi button finish process)
-
-=======
->>>>>>> a52c5bbe (fix: hilangkan cek status mesin saat selesai)
     double parseSafeWeight(dynamic value) {
       if (value == null) return 0;
 
@@ -215,10 +143,6 @@ class _ProcessButtonState extends State<ProcessButton> {
             ? hasInvalidQtyItems()
             : false;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
     final bool hasPackingAttachmentError = widget.label == 'Packing' &&
         ((widget.attachments == null) ||
             (widget.attachments is! List) ||
@@ -226,7 +150,6 @@ class _ProcessButtonState extends State<ProcessButton> {
                 .where((e) => e['is_add_button'] != true)
                 .isEmpty);
 
-<<<<<<< HEAD
     final bool isDisabled = hasBasicError ||
         hasWeightItemError ||
         hasQtyItemError ||
@@ -234,25 +157,7 @@ class _ProcessButtonState extends State<ProcessButton> {
         // hasPackingAttachmentError ||
         (!ignoresWarnings &&
             widget.hasItemQtyWarning == true &&
-<<<<<<< HEAD
             !widget.hasPackingGradeAStocks);
-=======
-=======
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
-    final bool isDisabled = hasBasicError ||
-        hasWeightItemError ||
-        hasQtyItemError ||
-        hasDyeingReworkError() ||
-        // hasPackingAttachmentError ||
-<<<<<<< HEAD
-        widget.hasItemQtyWarning == true;
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-        (widget.hasItemQtyWarning == true &&
-=======
->>>>>>> 0bf6ae33 (fix: lepas warning sortir dan packing)
-            !widget.hasPackingGradeAStocks);
->>>>>>> b69cbd78 (fix: finish packing ambil stok)
 
     return SafeArea(
       child: Padding(

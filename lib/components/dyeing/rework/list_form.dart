@@ -15,18 +15,12 @@ class ListForm extends StatefulWidget {
   final attachments;
   final selectWorkOrder;
   final selectMachine;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4b77f060 (feat: option rework dyeing)
   final selectReworkCategory;
   final reworkCategoryOption;
   final isSubmitting;
   final isFormIncomplete;
   final handleSubmit;
   final handlePickAttachments;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final onFormChanged;
 
   const ListForm(
@@ -45,39 +39,6 @@ class ListForm extends StatefulWidget {
       this.handlePickAttachments,
       this.onFormChanged,
       this.attachments});
-=======
-
-  const ListForm({
-    super.key,
-    this.formKey,
-    this.id,
-    this.form,
-    this.selectWorkOrder,
-    this.selectMachine,
-  });
->>>>>>> dae95221 (fix: rework)
-=======
-=======
-  final onFormChanged;
->>>>>>> c3460539 (fix: kondisi button rework)
-
-  const ListForm(
-      {super.key,
-      this.formKey,
-      this.id,
-      this.form,
-      this.data,
-      this.selectWorkOrder,
-      this.selectMachine,
-      this.selectReworkCategory,
-      this.reworkCategoryOption,
-      this.isSubmitting,
-      this.isFormIncomplete,
-      this.handleSubmit,
-      this.handlePickAttachments,
-      this.onFormChanged,
-      this.attachments});
->>>>>>> 4b77f060 (feat: option rework dyeing)
 
   @override
   State<ListForm> createState() => _ListFormState();
@@ -111,30 +72,8 @@ class _ListFormState extends State<ListForm> {
                           required: true,
                         )),
                   ),
-<<<<<<< HEAD
-<<<<<<< HEAD
               ].separatedBy(CustomTheme().hGap('xl'))),
           if (widget.form?['wo_id'] != null) _buildSemiFinishedProducts(),
-<<<<<<< HEAD
-          if (widget.form?['wo_id'] != null)
-            TemplateCard(
-                title: 'Mesin',
-                icon: Icons.local_laundry_service_outlined,
-                child: _buildMultiMesin()),
-=======
-                if (widget.form?['wo_id'] != null)
-                  Expanded(
-                    child: TemplateCard(
-                        title: 'Mesin',
-                        icon: Icons.local_laundry_service_outlined,
-                        child: _buildMultiMesin()),
-                  ),
-=======
->>>>>>> 492187ba (fix: rework dyeing)
-              ].separatedBy(CustomTheme().hGap('xl'))),
->>>>>>> 4b77f060 (feat: option rework dyeing)
-=======
->>>>>>> 60891fcb (fix: rework dyeing)
           if (widget.form?['wo_id'] != null)
             TemplateCard(
                 title: 'Mesin',
@@ -151,10 +90,6 @@ class _ListFormState extends State<ListForm> {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 60891fcb (fix: rework dyeing)
   Widget _buildSemiFinishedProducts() {
     final products = List<Map<String, dynamic>>.from(
       widget.data?['semifinished_products'] ?? [],
@@ -245,11 +180,6 @@ class _ListFormState extends State<ListForm> {
     );
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 4b77f060 (feat: option rework dyeing)
-=======
->>>>>>> 60891fcb (fix: rework dyeing)
   Widget _buildMultiMesin() {
     final machines = widget.form['machines'] as List? ?? [];
 
@@ -288,14 +218,7 @@ class _ListFormState extends State<ListForm> {
                                     .map((machine) => machine['value'])
                                     .toList();
                               });
-<<<<<<< HEAD
-<<<<<<< HEAD
                               widget.onFormChanged?.call();
-=======
->>>>>>> 4b77f060 (feat: option rework dyeing)
-=======
-                              widget.onFormChanged?.call();
->>>>>>> c3460539 (fix: kondisi button rework)
                             },
                             child: Icon(
                               Icons.close,
@@ -403,14 +326,7 @@ class _ListFormState extends State<ListForm> {
                                     widget.form['rework_method'] = [];
                                   }
                                 });
-<<<<<<< HEAD
-<<<<<<< HEAD
                                 widget.onFormChanged?.call();
-=======
->>>>>>> 4b77f060 (feat: option rework dyeing)
-=======
-                                widget.onFormChanged?.call();
->>>>>>> c3460539 (fix: kondisi button rework)
                               },
                             ),
                             if (typeValue == 'perbaikan_warna' && isSelected)
@@ -468,14 +384,7 @@ class _ListFormState extends State<ListForm> {
                     checked: checked == true,
                   );
                 });
-<<<<<<< HEAD
-<<<<<<< HEAD
                 widget.onFormChanged?.call();
-=======
->>>>>>> 4b77f060 (feat: option rework dyeing)
-=======
-                widget.onFormChanged?.call();
->>>>>>> c3460539 (fix: kondisi button rework)
               },
             );
           }).toList(),

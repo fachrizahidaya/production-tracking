@@ -10,15 +10,7 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/format_html.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'package:textile_tracking/screens/work-order/%5Bwork_order_id%5D.dart';
-=======
-import 'package:textile_tracking/screens/greige-order/%5Bgreige_order_id%5D.dart';
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-import 'package:textile_tracking/screens/work-order/%5Bwork_order_id%5D.dart';
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
 
 class DyeingPreparationDetailList extends StatelessWidget {
   final Map<String, dynamic> data;
@@ -27,8 +19,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
   final bool canUpdate;
   final VoidCallback onDelete;
   final VoidCallback onEdit;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final processName;
   final processNoKey;
   final List<Widget> Function(BuildContext)? handleBuildAttachment;
@@ -44,39 +34,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
       this.processName,
       this.processNoKey,
       this.handleBuildAttachment});
-=======
-
-  const DyeingPreparationDetailList({
-    super.key,
-    required this.data,
-    required this.onRefresh,
-    required this.canDelete,
-    required this.canUpdate,
-    required this.onDelete,
-    required this.onEdit,
-  });
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-  final processName;
-  final processNoKey;
-  final List<Widget> Function(BuildContext)? handleBuildAttachment;
-
-  const DyeingPreparationDetailList(
-      {super.key,
-      required this.data,
-      required this.onRefresh,
-      required this.canDelete,
-      required this.canUpdate,
-      required this.onDelete,
-      required this.onEdit,
-      this.processName,
-<<<<<<< HEAD
-      this.processNoKey});
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
-=======
-      this.processNoKey,
-      this.handleBuildAttachment});
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
 
   @override
   Widget build(BuildContext context) {
@@ -92,24 +49,10 @@ class DyeingPreparationDetailList extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-<<<<<<< HEAD
-<<<<<<< HEAD
                 // _buildTopBar(context, isTablet),
                 _buildOrderGreigeInfo(context, isTablet),
                 if (isTablet)
                   _buildTabletLayout(context, isLargeTablet)
-<<<<<<< HEAD
-=======
-                _buildTopBar(context, isTablet),
-=======
-                // _buildTopBar(context, isTablet),
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
-                _buildOrderGreigeInfo(context, isTablet),
-                if (isTablet)
-                  _buildTabletLayout(isLargeTablet)
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
                 else
                   _buildMobileLayout(),
               ],
@@ -138,10 +81,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
               Icons.chevron_left_outlined,
             ),
           ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
           Expanded(
             child: Text(
               'Detail Proses $processName',
@@ -150,11 +89,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
               ),
             ),
           ),
-<<<<<<< HEAD
-=======
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
           if (canShowEdit) ...[
             ActionTextButton(
               label: 'Edit',
@@ -174,15 +108,7 @@ class DyeingPreparationDetailList extends StatelessWidget {
   }
 
   Widget _buildOrderGreigeInfo(BuildContext context, bool isTablet) {
-<<<<<<< HEAD
-<<<<<<< HEAD
     final orderGreige = _mapValue(data['work_orders']);
-=======
-    final orderGreige = _mapValue(data['order_greige']);
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-    final orderGreige = _mapValue(data['work_orders']);
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
 
     return Padding(
       padding: CustomTheme().padding('content'),
@@ -211,15 +137,7 @@ class DyeingPreparationDetailList extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-<<<<<<< HEAD
-<<<<<<< HEAD
               'No. WO',
-=======
-              'No. OG',
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-              'No. WO',
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
               style: TextStyle(
                 fontSize: CustomTheme().fontSize('lg'),
                 fontWeight: CustomTheme().fontWeight('semibold'),
@@ -233,15 +151,7 @@ class DyeingPreparationDetailList extends StatelessWidget {
                 children: [
                   Flexible(
                     child: Text(
-<<<<<<< HEAD
-<<<<<<< HEAD
                       _display(orderGreige['wo_no'] ?? '-'),
-=======
-                      _display(orderGreige['og_no'] ?? orderGreige['pp_no']),
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-                      _display(orderGreige['wo_no'] ?? '-'),
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -267,10 +177,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
               ),
               child: Row(
                 children: [
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
                   // Expanded(
                   //   child: _buildOrderInfoItem(
                   //     icon: Icons.scale_outlined,
@@ -280,35 +186,11 @@ class DyeingPreparationDetailList extends StatelessWidget {
                   //   ),
                   // ),
                   // _buildVerticalDivider(true),
-<<<<<<< HEAD
                   Expanded(
                     child: _buildOrderInfoItem(
                       icon: Icons.calendar_today_outlined,
                       label: 'Tanggal WO',
                       value: _formatDate(orderGreige['wo_date']),
-=======
-                  Expanded(
-                    child: _buildOrderInfoItem(
-                      icon: Icons.scale_outlined,
-                      label: 'Jumlah Order',
-                      value: _withUnit(orderGreige['order_qty'], 'KG'),
-                      isTablet: isTablet,
-                    ),
-                  ),
-                  _buildVerticalDivider(true),
-                  Expanded(
-                    child: _buildOrderInfoItem(
-                      icon: Icons.calendar_today_outlined,
-                      label: 'Tanggal OG',
-                      value: _formatDate(orderGreige['og_date']),
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-                  Expanded(
-                    child: _buildOrderInfoItem(
-                      icon: Icons.calendar_today_outlined,
-                      label: 'Tanggal WO',
-                      value: _formatDate(orderGreige['wo_date']),
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
                       isTablet: isTablet,
                     ),
                   ),
@@ -384,15 +266,7 @@ class DyeingPreparationDetailList extends StatelessWidget {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   Widget _buildTabletLayout(BuildContext context, bool isLargeTablet) {
-=======
-  Widget _buildTabletLayout(bool isLargeTablet) {
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-  Widget _buildTabletLayout(BuildContext context, bool isLargeTablet) {
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
     return Padding(
       padding: CustomTheme().padding('card-detail'),
       child: Column(
@@ -405,31 +279,16 @@ class DyeingPreparationDetailList extends StatelessWidget {
               //   icon: Icons.info_outline,
               //   child: _buildProcessInfo(true),
               // ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
               _buildSectionCard(
                 title: 'Item Work Order',
                 icon: Icons.inventory_2_outlined,
                 child: _buildWorkOrderItems(true),
               ),
-<<<<<<< HEAD
-=======
-
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
               _buildSectionCard(
                 title: 'Timeline Proses',
                 icon: Icons.timeline_outlined,
                 child: _buildTimelineInfo(true),
               ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
               if ((data['attachments'] as List? ?? []).isNotEmpty)
                 _buildSectionCard(
                   title: 'Lampiran',
@@ -464,43 +323,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
           // ),
           //   ].separatedBy(CustomTheme().vGap('xl')),
           // ),
-=======
-            ].separatedBy(CustomTheme().vGap('xl')),
-          ),
-          Column(
-            children: [
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
-              _buildSectionCard(
-                title: 'Catatan $processName',
-                icon: Icons.note_outlined,
-                child: _buildNote(data['notes']),
-              ),
-            ].separatedBy(CustomTheme().vGap('xl')),
-          ),
-<<<<<<< HEAD
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-          // Column(
-          //   children: [
-          // _buildSectionCard(
-          //   title: 'Kebutuhan Benang',
-          //   icon: Icons.layers_outlined,
-          //   child: _buildYarnItems(true),
-          // ),
-          // _buildSectionCard(
-          //   title: 'Kebutuhan Loom Beam',
-          //   icon: Icons.inventory_2_outlined,
-          //   child: _buildLoomBeams(true),
-          // ),
-          // _buildSectionCard(
-          //   title: 'Catatan Order Greige',
-          //   icon: Icons.note_alt_outlined,
-          //   child: _buildNote(_mapValue(data['work_orders'])['notes']),
-          // ),
-          //   ].separatedBy(CustomTheme().vGap('xl')),
-          // ),
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
         ].separatedBy(CustomTheme().vGap('xl')),
       ),
     );
@@ -525,10 +347,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
                       _display(data[processNoKey]),
                       style: TextStyle(
                         fontSize: isTablet ? 24 : 20,
@@ -537,11 +355,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
                       ),
                     ),
                     Text(
-<<<<<<< HEAD
-=======
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
                       data['created_at'] != null
                           ? 'Dibuat pada ${_formatDateTime(data['created_at'])}'
                           : '-',
@@ -561,106 +374,12 @@ class DyeingPreparationDetailList extends StatelessWidget {
               ),
             ],
           ),
-<<<<<<< HEAD
-<<<<<<< HEAD
           // _buildQuickInfoRow(isTablet),
-=======
-          _buildQuickInfoRow(isTablet),
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-          // _buildQuickInfoRow(isTablet),
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
         ].separatedBy(CustomTheme().vGap('xl')),
       ),
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  Widget _buildQuickInfoRow(bool isTablet) {
-    final machine = _mapValue(data['machine']);
-
-    return Container(
-      padding: EdgeInsets.all(isTablet ? 16 : 12),
-      decoration: BoxDecoration(
-        color: Colors.grey[50],
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[200]!),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildQuickInfoItem(
-              icon: Icons.local_laundry_service_outlined,
-              label: 'Mesin',
-              value:
-                  '${_display(machine['code'])} - ${_display(machine['name'])}',
-              isTablet: isTablet,
-            ),
-          ),
-          _buildVerticalDivider(false),
-          Expanded(
-            child: _buildQuickInfoItem(
-              icon: Icons.location_on_outlined,
-              label: 'Lokasi',
-              value: _display(machine['location']),
-              isTablet: isTablet,
-            ),
-          ),
-          // if (_mainResultValue() != '-') _buildVerticalDivider(false),
-          // if (_mainResultValue() != '-')
-          //   Expanded(
-          //     child: _buildQuickInfoItem(
-          //       icon: Icons.scale_outlined,
-          //       label: 'Hasil',
-          //       value: _mainResultValue(),
-          //       isTablet: isTablet,
-          //     ),
-          //   ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuickInfoItem({
-    required IconData icon,
-    required String label,
-    required String value,
-    required bool isTablet,
-  }) {
-    return Column(
-      children: [
-        Icon(
-          icon,
-          size: isTablet ? 20 : 18,
-          color: CustomTheme().colors('primary'),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: CustomTheme().fontSize('sm'),
-            color: Colors.grey[800],
-          ),
-        ),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: isTablet ? 13 : 12,
-            fontWeight: FontWeight.w600,
-            color: Colors.grey[800],
-          ),
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ].separatedBy(CustomTheme().vGap('sm')),
-    );
-  }
-
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
   Widget _buildSectionCard({
     required String title,
     required IconData icon,
@@ -677,81 +396,12 @@ class DyeingPreparationDetailList extends StatelessWidget {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  Widget _buildResultInfo(bool isTablet) {
-    return Text('tes');
-  }
-
-  Widget _buildInfoGrid(List<Map<String, dynamic>> items, bool isTablet) {
-    if (items.isEmpty) {
-      return NoData();
-    }
-
-    return Wrap(
-      spacing: 16,
-      runSpacing: 16,
-      children: items.map((item) {
-        final width = isTablet ? 220.0 : double.infinity;
-
-        return Container(
-          width: width,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.grey[50],
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.grey[200]!),
-          ),
-          child: Row(
-            children: [
-              Icon(
-                item['icon'] as IconData,
-                size: 20,
-                color: CustomTheme().colors('primary'),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item['label'].toString(),
-                      style: TextStyle(
-                        fontSize: CustomTheme().fontSize('sm'),
-                        color: Colors.grey[600],
-                      ),
-                    ),
-                    Text(
-                      item['value'].toString(),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: CustomTheme().fontSize('base'),
-                        fontWeight: CustomTheme().fontWeight('bold'),
-                        color: Colors.grey[800],
-                      ),
-                    ),
-                  ].separatedBy(CustomTheme().vGap('xs')),
-                ),
-              ),
-            ].separatedBy(CustomTheme().hGap('md')),
-          ),
-        );
-      }).toList(),
-    );
-  }
-
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
   Widget _buildTimelineInfo(bool isTablet) {
     return Column(
       children: [
         _buildTimelineItem(
           icon: Icons.access_time_outlined,
           iconColor: Colors.blue,
-<<<<<<< HEAD
-<<<<<<< HEAD
           title: 'Proses Dibuat',
           time: data['created_at'],
           user: _mapValue(data['start_by'])['name'],
@@ -766,38 +416,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
         //     user: _mapValue(data['end_by'])['name'],
         //     isLast: true,
         //   ),
-=======
-          title: 'Mulai Proses',
-          time: data['start_time'],
-          user: _mapValue(data['start_by'])['name'],
-          isLast: data['end_time'] == null,
-        ),
-        if (data['end_time'] != null)
-          _buildTimelineItem(
-            icon: Icons.task_alt_outlined,
-            iconColor: Colors.green,
-            title: 'Selesai Proses',
-            time: data['end_time'],
-            user: _mapValue(data['end_by'])['name'],
-            isLast: true,
-          ),
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-          title: 'Proses Dibuat',
-          time: data['created_at'],
-          user: _mapValue(data['start_by'])['name'],
-          isLast: data['end_time'] == null,
-        ),
-        // if (data['end_time'] != null)
-        //   _buildTimelineItem(
-        //     icon: Icons.task_alt_outlined,
-        //     iconColor: Colors.green,
-        //     title: 'Selesai Proses',
-        //     time: data['end_time'],
-        //     user: _mapValue(data['end_by'])['name'],
-        //     isLast: true,
-        //   ),
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
       ],
     );
   }
@@ -1007,10 +625,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
   Widget _buildWorkOrderItems(bool isTablet) {
     final workOrderItems = _listValue(
       _mapValue(data['work_orders'])['items'],
@@ -1075,19 +689,6 @@ class DyeingPreparationDetailList extends StatelessWidget {
           .separatedBy(
             CustomTheme().vGap('xl'),
           ),
-<<<<<<< HEAD
-=======
-  Widget _buildVerticalDivider(bool isOrder) {
-    return Container(
-      width: 1,
-      height: 40,
-      margin: const EdgeInsets.symmetric(horizontal: 8),
-      color: isOrder
-          ? Colors.white.withOpacity(0.2)
-          : Colors.grey.withOpacity(0.2),
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
     );
   }
 
@@ -1104,19 +705,9 @@ class DyeingPreparationDetailList extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-<<<<<<< HEAD
-<<<<<<< HEAD
         builder: (context) => WorkOrderDetail(
           id: data['work_orders']?['id'].toString() ?? '-',
         ),
-=======
-        builder: (context) => GreigeOrderDetail(id: id.toString()),
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
-        builder: (context) => WorkOrderDetail(
-          id: data['work_orders']?['id'].toString() ?? '-',
-        ),
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
       ),
     );
   }
@@ -1172,20 +763,3 @@ String _formatDateTime(dynamic value) {
     return value.toString();
   }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-
-String _formatType(dynamic value) {
-  if (value == null || value.toString().isEmpty) return '-';
-
-  return value
-      .toString()
-      .split('_')
-      .map((word) =>
-          word.isEmpty ? word : '${word[0].toUpperCase()}${word.substring(1)}')
-      .join(' ');
-}
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)

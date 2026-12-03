@@ -1,8 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -20,58 +17,12 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/screens/dyeing-preparation/create/dyeing_preparation_form_section.dart';
-=======
-=======
-=======
-import 'dart:async';
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-import 'dart:convert';
-import 'dart:io';
-
-<<<<<<< HEAD
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-import 'package:flutter/foundation.dart';
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:http/http.dart' as http;
-import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
-import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
-import 'package:textile_tracking/helpers/util/note_editor.dart';
-import 'package:textile_tracking/helpers/util/separated_column.dart';
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-=======
-import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-import 'package:textile_tracking/screens/dyeing-preparation/create/dyeing_preparation_form_section.dart';
->>>>>>> 98198adc (feat: edit persiapan dyeing)
 import 'package:textile_tracking/screens/dyeing-preparation/model/dyeing_preparation.dart';
 
 class EditDyeingPreparationScreen extends StatefulWidget {
   final dynamic id;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   const EditDyeingPreparationScreen({super.key, required this.id});
-=======
-  const EditDyeingPreparationScreen({
-    super.key,
-    required this.id,
-  });
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-  const EditDyeingPreparationScreen({super.key, required this.id});
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
 
   @override
   State<EditDyeingPreparationScreen> createState() =>
@@ -85,14 +36,7 @@ class _EditDyeingPreparationScreenState
   final TextEditingController _yarnQtyController = TextEditingController();
   final TextEditingController _warpingTypeController = TextEditingController();
   final TextEditingController _notesController = TextEditingController();
-<<<<<<< HEAD
-<<<<<<< HEAD
-  final String baseUrl = dotenv.env['API_URL'] ?? '';
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-  final String baseUrl = dotenv.env['API_URL'] ?? '';
->>>>>>> 98198adc (feat: edit persiapan dyeing)
+  final String baseUrl = dotenv.env['API_URL_DEV'] ?? '';
 
   bool _isLoading = true;
   bool _isFetchingMachine = false;
@@ -101,24 +45,14 @@ class _EditDyeingPreparationScreenState
   Map<String, dynamic> _data = {};
   final Map<String, dynamic> _form = {};
   List<dynamic> _machineOption = [];
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 98198adc (feat: edit persiapan dyeing)
   final List<Map<String, dynamic>> _greigeForms = [];
   List<Map<String, dynamic>> existingItems = [];
   List<Map<String, dynamic>> itemOptions = [];
   Map<String, dynamic> woData = {};
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
   late List<Map<String, dynamic>> allAttachments;
   final ValueNotifier<bool> _attachmentLoading = ValueNotifier(false);
 
   void _syncAttachmentsToForm() {
-<<<<<<< HEAD
-<<<<<<< HEAD
     final attachments =
         allAttachments.where((e) => e['is_add_button'] != true).toList();
 
@@ -128,45 +62,14 @@ class _EditDyeingPreparationScreenState
         .map((e) => e['id'])
         .toList();
   }
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-    final attachments = allAttachments
-        .where(
-          (e) => e['is_add_button'] != true,
-        )
-        .toList();
-=======
-    final attachments =
-        allAttachments.where((e) => e['is_add_button'] != true).toList();
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
-
-    _form['attachments'] = attachments;
-    _form['attachment_ids'] = attachments
-        .where((e) => e['isNew'] != true && e['id'] != null)
-        .map((e) => e['id'])
-        .toList();
-  }
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 
   @override
   void initState() {
     super.initState();
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
     allAttachments = [
       {'is_add_button': true},
     ];
 
-<<<<<<< HEAD
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadData();
     });
@@ -174,29 +77,15 @@ class _EditDyeingPreparationScreenState
 
   @override
   void dispose() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 98198adc (feat: edit persiapan dyeing)
     _disposeGreigeForms();
     _isSubmitting.dispose();
     _attachmentLoading.dispose();
-<<<<<<< HEAD
-=======
-    _isSubmitting.dispose();
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
     _yarnQtyController.dispose();
     _warpingTypeController.dispose();
     _notesController.dispose();
     super.dispose();
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 98198adc (feat: edit persiapan dyeing)
   String _baseCode(String? code) {
     if (code == null || code.isEmpty) return '';
 
@@ -260,17 +149,7 @@ class _EditDyeingPreparationScreenState
 
         final response = await http.get(
           uri,
-<<<<<<< HEAD
-<<<<<<< HEAD
           headers: {'Authorization': 'Bearer $token'},
-=======
-          headers: {
-            'Authorization': 'Bearer $token',
-          },
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-          headers: {'Authorization': 'Bearer $token'},
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
         );
 
         final responseData = jsonDecode(response.body);
@@ -284,8 +163,6 @@ class _EditDyeingPreparationScreenState
 
       final data = optionCache[baseCode] ?? [];
 
-<<<<<<< HEAD
-<<<<<<< HEAD
       options.addAll(
         data.map<Map<String, dynamic>>((rawOption) {
           final option = Map<String, dynamic>.from(rawOption);
@@ -307,50 +184,6 @@ class _EditDyeingPreparationScreenState
           };
         }),
       );
-=======
-      options.addAll(data.map<Map<String, dynamic>>((rawOption) {
-        final option = Map<String, dynamic>.from(rawOption);
-
-        return {
-          "work_order_item_id": item["id"],
-          "spk_item_id": item["spk_item_id"],
-          "source_item_id": _workOrderItemId(item),
-          "item_id": option["value"],
-          "item_code": option["code"],
-          "item_name": option["label"],
-          "spk_no": null,
-          "qty": item["qty"],
-          "weight": item["weight"],
-          "qty_tolerance": 0,
-          "unit_id": item["unit_id"] ?? item["unit"]?["id"] ?? 1,
-          "weight_unit_id":
-              item["weight_unit_id"] ?? item["weight_unit"]?["id"] ?? 2,
-        };
-      }));
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-      options.addAll(
-        data.map<Map<String, dynamic>>((rawOption) {
-          final option = Map<String, dynamic>.from(rawOption);
-
-          return {
-            "work_order_item_id": item["id"],
-            "spk_item_id": item["spk_item_id"],
-            "source_item_id": _workOrderItemId(item),
-            "item_id": option["value"],
-            "item_code": option["code"],
-            "item_name": option["label"],
-            "spk_no": null,
-            "qty": item["qty"],
-            "weight": item["weight"],
-            "qty_tolerance": 0,
-            "unit_id": item["unit_id"] ?? item["unit"]?["id"] ?? 1,
-            "weight_unit_id":
-                item["weight_unit_id"] ?? item["weight_unit"]?["id"] ?? 2,
-          };
-        }),
-      );
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
     }
 
     return options;
@@ -417,16 +250,8 @@ class _EditDyeingPreparationScreenState
           "spk_no": greige["greige_item_op_no"],
           "qty": greige["qty"] ?? item["qty"],
           "weight": greige["weight"] ?? item["weight"],
-<<<<<<< HEAD
-<<<<<<< HEAD
           "source_qty": item["source_qty"] ?? item["qty"],
           "source_weight": item["source_weight"] ?? item["weight"],
-=======
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-          "source_qty": item["source_qty"] ?? item["qty"],
-          "source_weight": item["source_weight"] ?? item["weight"],
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
           "qty_tolerance": greige["qty_tolerance"] ?? 0,
           "unit_id": greige["unit_id"] ?? 1,
           "weight_unit_id": greige["weight_unit_id"] ?? 2,
@@ -435,11 +260,6 @@ class _EditDyeingPreparationScreenState
     }).toList();
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> 98198adc (feat: edit persiapan dyeing)
   Future<void> _loadData() async {
     setState(() {
       _isLoading = true;
@@ -447,55 +267,22 @@ class _EditDyeingPreparationScreenState
     });
 
     try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
       final service = Provider.of<DyeingPreparationService>(
         context,
         listen: false,
       );
-<<<<<<< HEAD
       await service.fetchPreparationDetail(context, widget.id);
-=======
-      final service =
-          Provider.of<DyeingPreparationService>(context, listen: false);
-<<<<<<< HEAD
-      await service.getDataView(context, widget.id);
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-=======
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
-      await service.fetchPreparationDetail(context, widget.id);
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 
       final response = service.dataView;
       final detail = response['data'] is Map<String, dynamic>
           ? Map<String, dynamic>.from(response['data'])
           : Map<String, dynamic>.from(response);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
       woData = Map<String, dynamic>.from(detail["work_orders"] ?? {});
-=======
-      final machine = _mapValue(detail['machine']);
-      final orderGreige = _mapValue(detail['order_greige']);
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-      woData = Map<String, dynamic>.from(
-        detail["work_orders"] ?? {},
-      );
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-      woData = Map<String, dynamic>.from(detail["work_orders"] ?? {});
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
 
       _form
         ..clear()
         ..addAll({
-<<<<<<< HEAD
-<<<<<<< HEAD
           "wo_id": detail["wo_id"],
           "no_wo": woData["wo_no"] ?? detail["wo_no"] ?? "",
           "notes": detail["notes"] ?? "",
@@ -505,7 +292,6 @@ class _EditDyeingPreparationScreenState
           "attachment_ids": List<Map<String, dynamic>>.from(
             detail["attachments"] ?? [],
           ).map((e) => e["id"]).where((id) => id != null).toList(),
-<<<<<<< HEAD
         });
 
       allAttachments = [
@@ -520,45 +306,6 @@ class _EditDyeingPreparationScreenState
       existingItems = _mapExistingItems(workOrderItems, options);
       itemOptions = options;
 
-=======
-          'machine_id': detail['machine_id']?.toString(),
-          'yarn_qty': detail['yarn_qty']?.toString() ?? '',
-          'order_greige_id': detail['order_greige_id']?.toString(),
-          'no_greige_order': orderGreige['og_no']?.toString() ?? '',
-
-          // tambahkan ini
-          'warping_type': detail['warping_type']?.toString() ?? '',
-          'notes': detail['notes']?.toString() ?? '',
-=======
-          "wo_id": detail["wo_id"],
-          "no_wo": woData["wo_no"] ?? detail["wo_no"] ?? "",
-          "notes": detail["notes"] ?? "",
-<<<<<<< HEAD
-          "items": List<Map<String, dynamic>>.from(
-            detail["items"] ?? [],
-          ),
->>>>>>> e7255bda (feat: edit persiapan dyeing)
-        });
-
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-        });
-
-      allAttachments = [
-        ...List<Map<String, dynamic>>.from(detail["attachments"] ?? []),
-        {'is_add_button': true},
-      ];
-      _syncAttachmentsToForm();
-
-      final workOrderItems = List<dynamic>.from(woData["items"] ?? []);
-      final options = await _fetchGreigeItemOptions(workOrderItems);
-
-      existingItems = _mapExistingItems(workOrderItems, options);
-      itemOptions = options;
-
->>>>>>> 98198adc (feat: edit persiapan dyeing)
       _yarnQtyController.text = detail['yarn_qty']?.toString() ?? '';
       _warpingTypeController.text = detail['warping_type']?.toString() ?? '';
 
@@ -582,10 +329,6 @@ class _EditDyeingPreparationScreenState
     });
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
   Future<File?> compressImage(String path) async {
     if (kIsWeb) {
       return File(path);
@@ -604,26 +347,10 @@ class _EditDyeingPreparationScreenState
     return result != null ? File(result.path) : null;
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   Future<void> _pickAttachments(ImageSource source) async {
     try {
       final picker = ImagePicker();
       final XFile? image = await picker.pickImage(source: source);
-<<<<<<< HEAD
-=======
-  Future<void> _pickAttachments() async {
-=======
-  Future<void> _pickAttachments(ImageSource source) async {
->>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
-    try {
-      final picker = ImagePicker();
-      final XFile? image = await picker.pickImage(
-        source: source,
-      );
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
 
       if (image == null) return;
 
@@ -632,17 +359,7 @@ class _EditDyeingPreparationScreenState
       if (compressedFile == null) return;
 
       setState(() {
-<<<<<<< HEAD
-<<<<<<< HEAD
         allAttachments.removeWhere((e) => e['is_add_button'] == true);
-=======
-        allAttachments.removeWhere(
-          (e) => e['is_add_button'] == true,
-        );
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
-        allAttachments.removeWhere((e) => e['is_add_button'] == true);
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
 
         allAttachments.add({
           'name': compressedFile.path.split('/').last,
@@ -651,17 +368,7 @@ class _EditDyeingPreparationScreenState
           'isNew': true,
         });
 
-<<<<<<< HEAD
-<<<<<<< HEAD
         allAttachments.add({'is_add_button': true});
-=======
-        allAttachments.add({
-          'is_add_button': true,
-        });
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
-        allAttachments.add({'is_add_button': true});
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
 
         _syncAttachmentsToForm();
       });
@@ -676,19 +383,7 @@ class _EditDyeingPreparationScreenState
     }
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   void showImageDialog(BuildContext context, bool isNew, String filePath) {
-=======
-  void showImageDialog(
-    BuildContext context,
-    bool isNew,
-    String filePath,
-  ) {
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
-  void showImageDialog(BuildContext context, bool isNew, String filePath) {
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
     showDialog(
       context: context,
       builder: (context) {
@@ -706,24 +401,8 @@ class _EditDyeingPreparationScreenState
               minScale: 1,
               maxScale: 4,
               child: isNew
-<<<<<<< HEAD
-<<<<<<< HEAD
                   ? Image.file(File(filePath), fit: BoxFit.contain)
                   : Image.network(filePath, fit: BoxFit.contain),
-=======
-                  ? Image.file(
-                      File(filePath),
-                      fit: BoxFit.contain,
-                    )
-                  : Image.network(
-                      filePath,
-                      fit: BoxFit.contain,
-                    ),
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
-                  ? Image.file(File(filePath), fit: BoxFit.contain)
-                  : Image.network(filePath, fit: BoxFit.contain),
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
             ),
           ),
         );
@@ -743,17 +422,7 @@ class _EditDyeingPreparationScreenState
       message: 'Apakah Anda yakin ingin menghapus lampiran ini?',
       buttonBackground: CustomTheme().buttonColor('danger'),
       onConfirm: () async {
-<<<<<<< HEAD
-<<<<<<< HEAD
         await Future.delayed(const Duration(milliseconds: 200));
-=======
-        await Future.delayed(
-          const Duration(milliseconds: 200),
-        );
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
-        await Future.delayed(const Duration(milliseconds: 200));
->>>>>>> 3e92b8eb (fix: persiapan dyeing)
 
         if (!mounted) {
           completer.complete(false);
@@ -777,16 +446,6 @@ class _EditDyeingPreparationScreenState
 
   bool get _isFormInvalid {
     return _form['wo_id'] == null || _form['wo_id'].toString().isEmpty;
-=======
-  bool get _isFormInvalid {
-<<<<<<< HEAD
-    return (_form['machine_id'] == null ||
-            _form['machine_id'].toString().isEmpty) ||
-        (_form['yarn_qty'] == null || _form['yarn_qty'].toString().isEmpty);
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-    return _form['wo_id'] == null || _form['wo_id'].toString().isEmpty;
->>>>>>> 98198adc (feat: edit persiapan dyeing)
   }
 
   Future<void> _handleSubmit() async {
@@ -794,13 +453,10 @@ class _EditDyeingPreparationScreenState
 
     final dyeingPreparation = DyeingPreparation(
       woId: int.tryParse(_form['wo_id']?.toString() ?? ''),
-<<<<<<< HEAD
-<<<<<<< HEAD
       items: _form['items'] ?? [],
       notes: _form['notes']?.toString(),
       attachments: _form['attachments'],
       attachmentIds: _form['attachment_ids'],
-<<<<<<< HEAD
     );
 
     try {
@@ -813,33 +469,6 @@ class _EditDyeingPreparationScreenState
         dyeingPreparation,
         _isSubmitting,
       );
-=======
-=======
-      items: _form['items'] ?? [],
-      notes: _form['notes']?.toString(),
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-    );
-
-    try {
-      final message = await Provider.of<DyeingPreparationService>(context,
-              listen: false)
-          .updateItem(
-              context, widget.id.toString(), dyeingPreparation, _isSubmitting);
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-    );
-
-    try {
-      final message = await Provider.of<DyeingPreparationService>(
-        context,
-        listen: false,
-      ).updatePreparation(
-        context,
-        widget.id.toString(),
-        dyeingPreparation,
-        _isSubmitting,
-      );
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 
       await showAlertDialog(
         context: context,
@@ -847,8 +476,6 @@ class _EditDyeingPreparationScreenState
         message: message,
       );
 
-<<<<<<< HEAD
-<<<<<<< HEAD
       if (!mounted) return;
 
       // keluar dari Edit
@@ -856,20 +483,6 @@ class _EditDyeingPreparationScreenState
 
       // keluar dari Detail
       Navigator.pop(context, true);
-=======
-      if (mounted) {
-        Navigator.pop(context, true);
-      }
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-      if (!mounted) return;
-
-      // keluar dari Edit
-      Navigator.pop(context, true);
-
-      // keluar dari Detail
-      Navigator.pop(context, true);
->>>>>>> 98198adc (feat: edit persiapan dyeing)
     } catch (e) {
       await showAlertDialog(
         context: context,
@@ -879,8 +492,6 @@ class _EditDyeingPreparationScreenState
     }
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   @override
   Widget build(BuildContext context) {
     return DyeingPreparationFormSection(
@@ -917,152 +528,6 @@ class _EditDyeingPreparationScreenState
       (item['weight'] as TextEditingController?)?.dispose();
     }
     _greigeForms.clear();
-=======
-  Future<void> _handleCancel() async {
-    showConfirmationDialog(
-      context: context,
-      isLoading: _isSubmitting,
-      onConfirm: () async {
-        Navigator.pop(context);
-        Navigator.pop(context);
-      },
-      title: 'Batal Edit Proses Persiapan Dyeing',
-      message: 'Anda yakin ingin kembali? Semua perubahan tidak disimpan',
-      buttonBackground: CustomTheme().buttonColor('danger'),
-    );
-  }
-
-=======
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-  @override
-  Widget build(BuildContext context) {
-    return DyeingPreparationFormSection(
-      id: widget.id,
-      title: 'Edit Persiapan Dyeing',
-      form: _form,
-      formKey: _formKey,
-      woData: woData,
-      handleSubmit: _handleSubmit,
-      isSubmitting: _isSubmitting,
-      selectWorkOrder: () {},
-      firstLoading: _isLoading,
-      existingItems: existingItems,
-      itemOptions: itemOptions,
-      greigeInfoMessage: null,
-      greigeReady: existingItems.isNotEmpty,
-      handleChangeInput: _handleChangeInput,
-      note: _notesController,
-      isEdit: true,
-      disableWorkOrder: true,
-      attachments: allAttachments,
-      onAddAttachment: _pickAttachments,
-      onDeleteAttachment: _handleDeleteAttachment,
-      onPreviewImage: (isNew, filePath) {
-        showImageDialog(context, isNew, filePath);
-      },
-    );
-  }
-
-<<<<<<< HEAD
-  Widget _buildSummaryCard() {
-    final orderGreige = _mapValue(_data['order_greige']);
-
-    return TemplateCard(
-      title: 'Informasi Persiapan Dyeing',
-      icon: Icons.assignment_outlined,
-      child: Column(
-        children: [
-          _InfoLine('No. Persiapan Dyeing', _display(_data['warping_no'])),
-          // _InfoLine('Status', _display(_data['status'])),
-          // _InfoLine('Greige Order', _display(orderGreige['og_no'])),
-        ].separatedBy(Divider(height: 18, color: Colors.grey.shade200)),
-      ),
-    );
-  }
-
-  Widget _buildGreigeCard() {
-    return TemplateCard(
-      title: 'Greige Order',
-      icon: Icons.assessment_outlined,
-      child: SelectForm(
-        label: 'Greige Order',
-        onTap: () {},
-        selectedLabel: _form['no_greige_order']?.toString() ?? '',
-        selectedValue: _form['order_greige_id']?.toString() ?? '',
-        required: true,
-        isDisabled: true,
-      ),
-    );
-  }
-
-  Widget _buildYarnCard() {
-    return TemplateCard(
-      title: 'Benang',
-      icon: Icons.join_inner_outlined,
-      child: TextForm(
-        label: 'Jumlah Benang (KG)',
-        controller: _yarnQtyController,
-        req: false,
-        isNumber: true,
-        isSorting: true,
-        handleChange: (value) => _handleChangeInput('yarn_qty', value),
-      ),
-    );
-  }
-
-  Widget _buildAdditionalCard() {
-    return Column(
-      children: [
-        NoteEditor(
-          controller: _notesController,
-          form: _form,
-          formKey: 'notes',
-          label: 'Catatan',
-          onChanged: (value) {
-            _handleChangeInput('notes', value);
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSubmitSection() {
-    return ValueListenableBuilder<bool>(
-      valueListenable: _isSubmitting,
-      builder: (context, isSubmitting, _) {
-        return Row(
-          children: [
-            Expanded(
-              child: CancelButton(
-                label: 'Batal',
-                onPressed: () => Navigator.pop(context),
-                customHeight: 50.0,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: FormButton(
-                label: 'Simpan',
-                isLoading: isSubmitting,
-                isDisabled: _isFormInvalid,
-                customHeight: 50.0,
-                onPressed: _handleSubmit,
-              ),
-            ),
-          ],
-        );
-      },
-    );
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-  void _disposeGreigeForms() {
-    for (final item in _greigeForms) {
-      (item['spk_no'] as TextEditingController?)?.dispose();
-      (item['qty'] as TextEditingController?)?.dispose();
-      (item['weight'] as TextEditingController?)?.dispose();
-    }
-    _greigeForms.clear();
->>>>>>> 98198adc (feat: edit persiapan dyeing)
   }
 }
 

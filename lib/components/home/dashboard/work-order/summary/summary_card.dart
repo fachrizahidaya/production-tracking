@@ -12,18 +12,7 @@ class SummaryCard extends StatefulWidget {
   final bool isSelected;
   final showProgress;
   final filter;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
   final bool isGreige;
-=======
-  final isMobile;
->>>>>>> 033236d4 (fix: UI mobile dashboard)
-=======
->>>>>>> 6ac3cb90 (fix: filter summary)
-=======
-  final bool isGreige;
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
 
   const SummaryCard(
       {super.key,
@@ -31,21 +20,8 @@ class SummaryCard extends StatefulWidget {
       this.onTap,
       this.isSelected = false,
       this.showProgress,
-<<<<<<< HEAD
-<<<<<<< HEAD
-      this.filter,
-<<<<<<< HEAD
-      this.isGreige = false});
-=======
-      this.isMobile = false});
->>>>>>> 033236d4 (fix: UI mobile dashboard)
-=======
-      this.filter});
->>>>>>> 6ac3cb90 (fix: filter summary)
-=======
       this.filter,
       this.isGreige = false});
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
 
   @override
   State<SummaryCard> createState() => _SummaryCardState();
@@ -68,28 +44,6 @@ class _SummaryCardState extends State<SummaryCard>
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  void _showWorkOrdersByStatusDialog({
-    required String title,
-    required List<dynamic> woList,
-  }) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return CardDialog(
-          title: title,
-          woList: woList,
-          isGreige: widget.isGreige,
-        );
-      },
-    );
-  }
-
->>>>>>> 85bc2d46 (fix: dashboard work order summary untuk greige)
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
   @override
   void dispose() {
     _animationController.dispose();
@@ -119,15 +73,8 @@ class _SummaryCardState extends State<SummaryCard>
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
   Widget _buildCard(bool isTablet) {
     return Container(
-<<<<<<< HEAD
       width: double.infinity,
       decoration: CustomTheme().cardTheme().copyWith(
             border: Border.all(
@@ -157,92 +104,6 @@ class _SummaryCardState extends State<SummaryCard>
           ),
         ],
       ),
-=======
-  Widget _buildCard(bool isMobile) {
-=======
-  Widget _buildCard(bool isTablet) {
->>>>>>> 6ac3cb90 (fix: filter summary)
-=======
-  Widget _buildCard(bool isMobile) {
->>>>>>> 10986a0c (fix: UI mobile dashboard)
-=======
-  Widget _buildCard(bool isTablet) {
->>>>>>> 9f65c6a4 (fix: filter summary)
-=======
-  Widget _buildCard(bool isMobile) {
->>>>>>> e61620ef (fix: UI mobile dashboard)
-=======
-  Widget _buildCard(bool isTablet) {
->>>>>>> 887d25ac (fix: filter summary)
-    final Map<String, dynamic> summary =
-        (widget.data['summary'] as Map<String, dynamic>?) ??
-            {
-              'completed': 0,
-              'in_progress': 0,
-              'waiting': 0,
-              'skipped': 0,
-            };
-
-    final statusColor = _getSummaryColor(summary);
-
-    return AnimatedContainer(
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
-      width: double.infinity,
-      decoration: CustomTheme().cardTheme().copyWith(
-            border: Border.all(
-              color: widget.isSelected
-                  ? CustomTheme().buttonColor('primary')
-                  : Colors.grey[200]!,
-              width: widget.isSelected ? 2 : 1,
-            ),
-          ),
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CardHeader(
-            data: widget.data,
-            isTablet: isTablet,
-            filter: widget.filter,
-            getTotalCount: _getTotalCount,
-          ),
-          const SizedBox(height: 10),
-          CardContent(
-            data: widget.data,
-            filter: widget.filter,
-            isTablet: isTablet,
-            showProgress: widget.showProgress,
-          ),
-        ],
-      ),
-<<<<<<< HEAD
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CardHeader(
-              data: widget.data,
-              isTablet: isTablet,
-              statusColor: statusColor,
-              filter: widget.filter,
-              getTotalCount: _getTotalCount,
-            ),
-            CardContent(
-              data: widget.data,
-              filter: widget.filter,
-              isTablet: isTablet,
-              showProgress: widget.showProgress,
-              showWorkOrdersByStatusDialog: _showWorkOrdersByStatusDialog,
-            ),
-          ],
-        ),
-      ),
->>>>>>> 033236d4 (fix: UI mobile dashboard)
-=======
->>>>>>> ecdad3e9 (fix: dashboard mobile)
     );
   }
 

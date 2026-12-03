@@ -67,16 +67,8 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B43EE47CF8411F8CEEE67F5A /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		B6597A8DC7BA3E0964ED80DD /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
-<<<<<<< HEAD
-<<<<<<< HEAD
 		C0DE00000000000000000002 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C0DE00000000000000000003 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
-=======
->>>>>>> 93a99ac9 (chore: ios)
-=======
-		C0DE00000000000000000002 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		C0DE00000000000000000003 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
->>>>>>> 66c7a591 (fix: ios)
 		E98E9AA704C0239FDB0D7995 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -85,14 +77,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-<<<<<<< HEAD
-<<<<<<< HEAD
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
-=======
->>>>>>> 93a99ac9 (chore: ios)
-=======
-				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
->>>>>>> 7005ae51 (chore: for iOS)
 				09F5357FD9E348129068D101 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -185,13 +170,6 @@
 				E98E9AA704C0239FDB0D7995 /* Pods-RunnerTests.release.xcconfig */,
 				B43EE47CF8411F8CEEE67F5A /* Pods-RunnerTests.profile.xcconfig */,
 			);
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-			name = Pods;
->>>>>>> 93a99ac9 (chore: ios)
-=======
->>>>>>> 3c9129a3 (chore: ios)
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -228,34 +206,8 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 				B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */,
 				1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */,
-=======
-				1DD1FA939E4E846AB735AF66 /* [CP] Embed Pods Frameworks */,
-				FC8DD28A70D3E52D14136F56 /* [CP] Copy Pods Resources */,
->>>>>>> 93a99ac9 (chore: ios)
-=======
->>>>>>> 7005ae51 (chore: for iOS)
-=======
-				1DD1FA939E4E846AB735AF66 /* [CP] Embed Pods Frameworks */,
-				FC8DD28A70D3E52D14136F56 /* [CP] Copy Pods Resources */,
->>>>>>> 1dbb047b (chore: ios)
-=======
-				6ACC71EBB5DA4E1AE3400D9D /* [CP] Embed Pods Frameworks */,
-				257F34A0924835A73A2BE20C /* [CP] Copy Pods Resources */,
->>>>>>> 66c7a591 (fix: ios)
-=======
->>>>>>> 72e9e090 (chore: package)
-=======
-				B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */,
-				1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */,
->>>>>>> 2c0241f2 (fix: warping - shearing)
 			);
 			buildRules = (
 			);
@@ -334,78 +286,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 		1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */ = {
-=======
-		1DD1FA939E4E846AB735AF66 /* [CP] Embed Pods Frameworks */ = {
->>>>>>> 93a99ac9 (chore: ios)
-=======
-		257F34A0924835A73A2BE20C /* [CP] Copy Pods Resources */ = {
->>>>>>> 66c7a591 (fix: ios)
-=======
-		1FB7F8AB2A313DE4E216FAA5 /* [CP] Copy Pods Resources */ = {
->>>>>>> 2c0241f2 (fix: warping - shearing)
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 66c7a591 (fix: ios)
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
-=======
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
->>>>>>> 2c0241f2 (fix: warping - shearing)
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
-<<<<<<< HEAD
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
-<<<<<<< HEAD
-=======
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
->>>>>>> 93a99ac9 (chore: ios)
-			showEnvVarsInLog = 0;
-		};
-=======
->>>>>>> 7005ae51 (chore: for iOS)
-=======
-			showEnvVarsInLog = 0;
-		};
->>>>>>> 66c7a591 (fix: ios)
-=======
->>>>>>> 72e9e090 (chore: package)
-=======
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
->>>>>>> 2c0241f2 (fix: warping - shearing)
 		2D602E86E0E22BDD068B4E92 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -459,10 +356,6 @@
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
 		};
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 2c0241f2 (fix: warping - shearing)
 		B15EA81487E95BA4135038E0 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -480,11 +373,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-<<<<<<< HEAD
-=======
->>>>>>> 93a99ac9 (chore: ios)
-=======
->>>>>>> 2c0241f2 (fix: warping - shearing)
 		C6FCCFD1DF889CF4F98FC62B /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -507,29 +395,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-		FC8DD28A70D3E52D14136F56 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
->>>>>>> 93a99ac9 (chore: ios)
-=======
->>>>>>> 7005ae51 (chore: for iOS)
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -642,45 +507,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-<<<<<<< HEAD
-<<<<<<< HEAD
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-=======
->>>>>>> 66c7a591 (fix: ios)
-=======
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
->>>>>>> 3c9129a3 (chore: ios)
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = RP9L4Q9H5J;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
-=======
-				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				APS_ENVIRONMENT = production;
->>>>>>> b2ecef9c (feat: fcm notification)
-=======
->>>>>>> 66c7a591 (fix: ios)
-=======
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
->>>>>>> 3c9129a3 (chore: ios)
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-<<<<<<< HEAD
-<<<<<<< HEAD
 				MARKETING_VERSION = 2.4.0;
-=======
->>>>>>> b2ecef9c (feat: fcm notification)
-=======
-				MARKETING_VERSION = 2.4.0;
->>>>>>> a5809869 (chore: ios)
 				PRODUCT_BUNDLE_IDENTIFIER = com.kss.textiletracking;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -866,45 +704,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-<<<<<<< HEAD
-<<<<<<< HEAD
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-=======
->>>>>>> 66c7a591 (fix: ios)
-=======
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
->>>>>>> 3c9129a3 (chore: ios)
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = RP9L4Q9H5J;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
-=======
-				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				APS_ENVIRONMENT = development;
->>>>>>> b2ecef9c (feat: fcm notification)
-=======
->>>>>>> 66c7a591 (fix: ios)
-=======
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
->>>>>>> 3c9129a3 (chore: ios)
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-<<<<<<< HEAD
-<<<<<<< HEAD
 				MARKETING_VERSION = 2.4.0;
-=======
->>>>>>> b2ecef9c (feat: fcm notification)
-=======
-				MARKETING_VERSION = 2.4.0;
->>>>>>> a5809869 (chore: ios)
 				PRODUCT_BUNDLE_IDENTIFIER = com.kss.textiletracking;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -923,45 +734,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-<<<<<<< HEAD
-<<<<<<< HEAD
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-=======
->>>>>>> 66c7a591 (fix: ios)
-=======
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
->>>>>>> 3c9129a3 (chore: ios)
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = RP9L4Q9H5J;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
-=======
-				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				APS_ENVIRONMENT = production;
->>>>>>> b2ecef9c (feat: fcm notification)
-=======
->>>>>>> 66c7a591 (fix: ios)
-=======
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
->>>>>>> 3c9129a3 (chore: ios)
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-<<<<<<< HEAD
-<<<<<<< HEAD
 				MARKETING_VERSION = 2.4.0;
-=======
->>>>>>> b2ecef9c (feat: fcm notification)
-=======
-				MARKETING_VERSION = 2.4.0;
->>>>>>> a5809869 (chore: ios)
 				PRODUCT_BUNDLE_IDENTIFIER = com.kss.textiletracking;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

@@ -7,21 +7,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final VoidCallback? onReturn;
   final List<Widget>? actions;
-<<<<<<< HEAD
-<<<<<<< HEAD
-  final bool isWithNotification;
-  final int notificationCount;
-  final VoidCallback? onNotifications;
-  final String notificationTooltip;
-  final bool isWithAnomalyNotification;
-  final int anomalyNotificationCount;
-  final VoidCallback? onAnomalyNotifications;
-  final String anomalyNotificationTooltip;
-=======
->>>>>>> d8439a42 (fix: refactor code)
-  final bool isWithAccount;
-  final bool showAvatar;
-=======
   final bool isWithNotification;
   final int notificationCount;
   final VoidCallback? onNotifications;
@@ -31,14 +16,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onAnomalyNotifications;
   final String anomalyNotificationTooltip;
   final bool isWithAccount;
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2b8d7653 (fix: user name di appbar)
-=======
   final bool showAvatar;
->>>>>>> a9d26d44 (fix: responsive UI to mobile)
   final bool showNameWithAvatar;
   final tab;
   final bool? canDelete;
@@ -56,35 +34,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final handleSave;
   final name;
   final bool isLoading;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 0a64a43f (fix: dashboard)
   final bool isDashboardSettingsLoading;
   final VoidCallback? onDashboardSettings;
   final VoidCallback? onReportSettings;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final VoidCallback? onEdit;
-=======
-  final VoidCallback? onDashboardSettings;
->>>>>>> da735e0d (feat: widget controller)
-=======
->>>>>>> 951ed051 (feat:)
-=======
-  final VoidCallback? onEdit;
->>>>>>> 2c7d9bab (fix: rework)
 
   const CustomAppBar(
       {super.key,
       required this.title,
       this.onReturn,
       this.actions,
-<<<<<<< HEAD
-<<<<<<< HEAD
       this.isWithNotification = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
       this.notificationCount = 0,
       this.onNotifications,
       this.notificationTooltip = 'Evaluasi',
@@ -92,29 +52,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.anomalyNotificationCount = 0,
       this.onAnomalyNotifications,
       this.anomalyNotificationTooltip = 'Notifikasi',
-<<<<<<< HEAD
-=======
->>>>>>> d8439a42 (fix: refactor code)
-=======
-      this.isWithNotification = false,
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
-      this.reworkNotificationCount = 0,
-      this.onReworkNotifications,
-<<<<<<< HEAD
->>>>>>> a9d26d44 (fix: responsive UI to mobile)
-=======
-      this.isWithBsNotification = false,
-      this.bsNotificationCount = 0,
-      this.onBsNotifications,
->>>>>>> 83f4dcb6 (feat: notifikasi evaluasi bs)
-=======
-      this.notificationCount = 0,
-      this.onNotifications,
-      this.notificationTooltip = 'Evaluasi',
->>>>>>> 07c9d402 (fix: notification all evaluasi)
-=======
->>>>>>> d94a57a8 (feat:)
       this.isWithAccount = false,
       this.showAvatar = true,
       this.tab,
@@ -131,20 +68,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.isTextEditor = false,
       this.handleSave,
       this.name,
-<<<<<<< HEAD
-<<<<<<< HEAD
-      this.handleFinish,
-      this.isLoading = false,
-<<<<<<< HEAD
-      this.isDashboardSettingsLoading = false,
-      this.onDashboardSettings,
-      this.onReportSettings,
-      this.onEdit,
-      this.showNameWithAvatar = false});
-=======
-      this.isLoading = false});
->>>>>>> d8439a42 (fix: refactor code)
-=======
       this.handleFinish,
       this.isLoading = false,
       this.isDashboardSettingsLoading = false,
@@ -152,10 +75,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.onReportSettings,
       this.onEdit,
       this.showNameWithAvatar = false});
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
-      this.showNameWithAvatar = false});
->>>>>>> 2b8d7653 (fix: user name di appbar)
 
   @override
   Widget build(BuildContext context) {
@@ -178,9 +97,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       actions: [
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
         if (isWithNotification)
           _buildNotificationButton(
             tooltip: notificationTooltip,
@@ -195,20 +111,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             count: anomalyNotificationCount,
             onPressed: onAnomalyNotifications,
           ),
-<<<<<<< HEAD
-=======
->>>>>>> 0a64a43f (fix: dashboard)
-=======
-        if (isWithNotification)
-          _buildNotificationButton(
-            tooltip: notificationTooltip,
-            icon: Icons.assignment_late_outlined,
-            count: notificationCount,
-            onPressed: onNotifications,
-          ),
->>>>>>> a9d26d44 (fix: responsive UI to mobile)
-=======
->>>>>>> d94a57a8 (feat:)
         if (isDashboardSettingsLoading)
           const Padding(
             padding: EdgeInsets.all(14),
@@ -219,44 +121,23 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           )
         else if (onDashboardSettings != null)
-<<<<<<< HEAD
-=======
-        if (onDashboardSettings != null)
->>>>>>> da735e0d (feat: widget controller)
-=======
->>>>>>> 0a64a43f (fix: dashboard)
           IconButton(
             tooltip: 'Atur widget dashboard',
             onPressed: onDashboardSettings,
             icon: const Icon(Icons.dashboard_customize_outlined),
           ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
         if (onReportSettings != null)
           IconButton(
             tooltip: 'Atur widget laporan',
             onPressed: onReportSettings,
             icon: const Icon(Icons.dashboard_customize_outlined),
           ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 2c7d9bab (fix: rework)
         if (onEdit != null)
           IconButton(
             tooltip: 'Edit',
             onPressed: onEdit,
             icon: const Icon(Icons.edit_outlined),
           ),
-<<<<<<< HEAD
-=======
->>>>>>> da735e0d (feat: widget controller)
-=======
->>>>>>> 951ed051 (feat:)
-=======
->>>>>>> 2c7d9bab (fix: rework)
         if (isWithAccount)
           PopupMenuButton<String>(
             icon: Row(
@@ -272,11 +153,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> a9d26d44 (fix: responsive UI to mobile)
                   if (showAvatar)
                     CircleAvatar(
                       radius: 16,
@@ -288,36 +164,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                           fontWeight: FontWeight.bold,
                           fontSize: CustomTheme().fontSize('sm'),
                         ),
-<<<<<<< HEAD
                       ),
                     )
                   else
                     const Icon(Icons.account_circle_outlined),
-=======
-=======
->>>>>>> 2b8d7653 (fix: user name di appbar)
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: CustomTheme().colors('primary'),
-                    child: Text(
-                      getInitial(name),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: CustomTheme().fontSize('sm'),
-                      ),
-                    ),
-                  ),
-<<<<<<< HEAD
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> 2b8d7653 (fix: user name di appbar)
-=======
-                      ),
-                    )
-                  else
-                    const Icon(Icons.account_circle_outlined),
->>>>>>> a9d26d44 (fix: responsive UI to mobile)
                 ].separatedBy(CustomTheme().hGap('xl'))),
             color: Colors.white,
             offset: Offset(0, 40),

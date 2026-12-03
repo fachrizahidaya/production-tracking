@@ -43,14 +43,7 @@ class ReworkListItem {
   final dyeing;
   final reworkReference;
   final reworkCategories;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final item;
-=======
->>>>>>> 2c7d9bab (fix: rework)
-=======
-  final item;
->>>>>>> 991dab53 (fix: evaluasi)
   final startDate;
   final endDate;
 
@@ -66,30 +59,14 @@ class ReworkListItem {
       this.dyeing,
       this.reworkReference,
       this.reworkCategories,
-<<<<<<< HEAD
-<<<<<<< HEAD
       this.item,
-=======
->>>>>>> 2c7d9bab (fix: rework)
-=======
-      this.item,
->>>>>>> 991dab53 (fix: evaluasi)
       this.endDate,
       this.startDate});
 
   factory ReworkListItem.fromJson(Map<String, dynamic> json) {
-<<<<<<< HEAD
-<<<<<<< HEAD
     final wo = json['work_order'] ?? {};
     final woItems = wo is Map ? wo['items'] : null;
     final woItem = woItems is List && woItems.isNotEmpty ? woItems.first : null;
-=======
->>>>>>> 2c7d9bab (fix: rework)
-=======
-    final wo = json['work_order'] ?? {};
-    final woItems = wo is Map ? wo['items'] : null;
-    final woItem = woItems is List && woItems.isNotEmpty ? woItems.first : null;
->>>>>>> aa49533e (fix:)
     return ReworkListItem(
         id: json['id'] ?? '',
         reworkNo: json['rework_no'] ??
@@ -99,15 +76,7 @@ class ReworkListItem {
             '',
         startDate: json['created_at'] ?? '',
         endDate: json['completed_at'] ?? '',
-<<<<<<< HEAD
-<<<<<<< HEAD
         wo: wo,
-=======
-        wo: json['work_order'] ?? {},
->>>>>>> 2c7d9bab (fix: rework)
-=======
-        wo: wo,
->>>>>>> aa49533e (fix:)
         actionPlan: json['action_plan'] ?? '',
         preventivePlan: json['preventive_plan'] ?? '',
         reason: json['reasons'] ?? [],
@@ -116,18 +85,7 @@ class ReworkListItem {
         reworkCategories: json['rework_categories'] ??
             json['dyeing']?['rework_categories'] ??
             [],
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
         item: woItem ?? json['item'] ?? json['dyeing']?['item'] ?? {},
-=======
->>>>>>> 2c7d9bab (fix: rework)
-=======
-        item: json['item'] ?? json['dyeing']?['item'] ?? {},
->>>>>>> 991dab53 (fix: evaluasi)
-=======
-        item: woItem ?? json['item'] ?? json['dyeing']?['item'] ?? {},
->>>>>>> aa49533e (fix:)
         status: json['status'] ?? '',
         submitted: json['submitted_by'] ?? {});
   }

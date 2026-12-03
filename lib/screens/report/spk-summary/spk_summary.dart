@@ -18,10 +18,6 @@ class SpkSummaryComp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Container(
@@ -43,7 +39,6 @@ class SpkSummaryComp extends StatelessWidget {
                         child: Text(dateRangeText),
                       ),
                     ),
-<<<<<<< HEAD
                   ),
                 ],
               ),
@@ -64,61 +59,6 @@ class SpkSummaryComp extends StatelessWidget {
           ],
         ),
       ),
-=======
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 5,
-                child: InkWell(
-                  onTap: onSelectDateRange,
-                  child: Container(
-                    decoration: CustomTheme().cardTheme(),
-                    padding: const EdgeInsets.all(12),
-                    child: Text(dateRangeText),
-=======
->>>>>>> 951ed051 (feat:)
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildTotalSpkCard(),
-                  const SizedBox(height: 12),
-                  _buildTotalQuantityCard(),
-                  const SizedBox(height: 12),
-                  _buildStatusCard(),
-                ],
-              ),
-            ),
-          ],
-        ),
-<<<<<<< HEAD
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildTotalSpkCard(),
-              const SizedBox(height: 12),
-              _buildTotalQuantityCard(),
-              const SizedBox(height: 12),
-              _buildStatusCard(),
-            ],
-          ),
-        ),
-      ],
->>>>>>> b4e72c28 (fix: laporan)
-=======
-      ),
->>>>>>> 951ed051 (feat:)
     );
   }
 
@@ -169,14 +109,7 @@ class SpkSummaryComp extends StatelessWidget {
 
   Widget _buildTotalQuantityCard() {
     return Container(
-<<<<<<< HEAD
-<<<<<<< HEAD
       width: double.infinity,
-=======
->>>>>>> b4e72c28 (fix: laporan)
-=======
-      width: double.infinity,
->>>>>>> 951ed051 (feat:)
       decoration: CustomTheme().cardTheme(),
       padding: const EdgeInsets.all(12),
       child: Column(

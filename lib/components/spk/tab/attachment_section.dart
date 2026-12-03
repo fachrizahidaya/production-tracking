@@ -36,7 +36,7 @@ class AttachmentSection extends StatelessWidget {
   List<Widget> _buildAttachmentList(
     BuildContext context,
   ) {
-    final baseUrl = dotenv.env['IMAGE_URL'] ?? '';
+    final baseUrl = dotenv.env['IMAGE_URL_DEV'] ?? '';
 
     return attachments.map((item) {
       final String? filePath = item['file_path'];

@@ -3,7 +3,8 @@ import 'package:textile_tracking/screens/storage_service.dart';
 
 class EnvConfig {
   static String get apiUrl {
-    final configuredUrl = dotenv.env['API_URL'] ?? dotenv.env['API_URL'] ?? '';
+    final configuredUrl =
+        dotenv.env['API_URL_DEV'] ?? dotenv.env['API_URL_DEV'] ?? '';
     return configuredUrl.endsWith('/')
         ? configuredUrl.substring(0, configuredUrl.length - 1)
         : configuredUrl;
@@ -13,17 +14,7 @@ class EnvConfig {
     bool includeContentType = true,
   }) async {
     final token = await StorageService.getToken();
-<<<<<<< HEAD
-<<<<<<< HEAD
     final headers = <String, String>{'Accept': 'application/json'};
-=======
-    final headers = <String, String>{
-      'Accept': 'application/json',
-    };
->>>>>>> d47c1466 (feat: service tersendiri)
-=======
-    final headers = <String, String>{'Accept': 'application/json'};
->>>>>>> fe1ad3ee (fix: service)
 
     if (includeContentType) {
       headers['Content-Type'] = 'application/json';

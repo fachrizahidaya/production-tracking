@@ -7,14 +7,7 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/wo_list.dart';
 import 'package:textile_tracking/screens/report/service.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'package:textile_tracking/screens/work-order/%5Bwork_order_id%5D.dart';
-=======
->>>>>>> 951ed051 (feat:)
-=======
-import 'package:textile_tracking/screens/work-order/%5Bwork_order_id%5D.dart';
->>>>>>> 08f228c3 (fix: report)
 
 class WoListDetailScreen extends StatefulWidget {
   final DateTime startDate;
@@ -318,10 +311,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
                         ),
                       ),
                     ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
                     // const SizedBox(height: 20),
                     // const Text(
                     //   'Urutkan Berdasarkan',
@@ -353,7 +342,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
                     //         ),
                     //         onChanged: (value) {
                     //           if (value == null) return;
-<<<<<<< HEAD
 
                     //           setModalState(() {
                     //             tempSort = value;
@@ -408,128 +396,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
                     //     ),
                     //   ),
                     // ),
-=======
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Urutkan Berdasarkan',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: Colors.grey.shade300,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Column(
-                        children: [
-                          RadioListTile<String>(
-                            value: 'wo_date',
-                            groupValue: tempSort,
-                            title: const Text(
-                              'Tanggal WO',
-                            ),
-                            subtitle: const Text(
-                              'Urutan default',
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                            ),
-                            onChanged: (value) {
-                              if (value == null) return;
-=======
->>>>>>> 344414d5 (fix: report)
-
-                    //           setModalState(() {
-                    //             tempSort = value;
-                    //           });
-                    //         },
-                    //       ),
-                    //       const Divider(
-                    //         height: 1,
-                    //       ),
-                    //       RadioListTile<String>(
-                    //         value: 'diff_qty_abs',
-                    //         groupValue: tempSort,
-                    //         title: const Text(
-                    //           'Minus Qty Terbanyak',
-                    //         ),
-                    //         subtitle: const Text(
-                    //           'Selisih qty terbesar terlebih dahulu',
-                    //         ),
-                    //         contentPadding: const EdgeInsets.symmetric(
-                    //           horizontal: 8,
-                    //         ),
-                    //         onChanged: (value) {
-                    //           if (value == null) return;
-
-<<<<<<< HEAD
-                              setModalState(() {
-                                tempSort = value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(
-                            context,
-                            {
-                              'start': tempStartDate,
-                              'end': tempEndDate,
-                              'sort': tempSort,
-                            },
-                          );
-                        },
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 12,
-                          ),
-                          child: Text('Terapkan'),
-                        ),
-                      ),
-                    ),
->>>>>>> 951ed051 (feat:)
-=======
-                    //           setModalState(() {
-                    //             tempSort = value;
-                    //           });
-                    //         },
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
-                    // const SizedBox(height: 24),
-                    // SizedBox(
-                    //   width: double.infinity,
-                    //   child: ElevatedButton(
-                    //     onPressed: () {
-                    //       Navigator.pop(
-                    //         context,
-                    //         {
-                    //           'start': tempStartDate,
-                    //           'end': tempEndDate,
-                    //           'sort': tempSort,
-                    //         },
-                    //       );
-                    //     },
-                    //     child: const Padding(
-                    //       padding: EdgeInsets.symmetric(
-                    //         vertical: 12,
-                    //       ),
-                    //       child: Text('Terapkan'),
-                    //     ),
-                    //   ),
-                    // ),
->>>>>>> 344414d5 (fix: report)
                   ],
                 ),
               ),
@@ -559,10 +425,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
       ),
       backgroundColor: const Color(0xFFf9fafc),
       body: SafeArea(
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
           child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -570,17 +432,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
             color: Colors.white,
             padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Row(
-<<<<<<< HEAD
-=======
-          child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
->>>>>>> 951ed051 (feat:)
-=======
->>>>>>> 344414d5 (fix: report)
               children: [
                 Expanded(
                   flex: 5,
@@ -619,32 +470,15 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
                   child: InkWell(
                     onTap: _showFilter,
                     child: Container(
-<<<<<<< HEAD
-<<<<<<< HEAD
                       height: 51,
                       decoration: CustomTheme().cardTheme(),
                       padding: EdgeInsets.all(12),
                       child: Icon(Icons.tune_outlined, size: 18),
-=======
-                      decoration: CustomTheme().cardTheme(),
-                      padding: const EdgeInsets.all(12),
-                      child: const Icon(Icons.tune_outlined, size: 18),
->>>>>>> 951ed051 (feat:)
-=======
-                      height: 51,
-                      decoration: CustomTheme().cardTheme(),
-                      padding: EdgeInsets.all(12),
-                      child: Icon(Icons.tune_outlined, size: 18),
->>>>>>> 344414d5 (fix: report)
                     ),
                   ),
                 ),
               ],
             ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
           ),
           Expanded(
             child: _loading
@@ -654,30 +488,10 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
                     : Padding(
                         padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
                         child: ListView.builder(
-<<<<<<< HEAD
                           controller: _scrollController,
                           physics: AlwaysScrollableScrollPhysics(),
                           itemCount: _items.length + (_loadingMore ? 1 : 0),
                           padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-=======
-            const SizedBox(height: 8),
-            Expanded(
-              child: _loading
-                  ? Center(child: CircularProgressIndicator())
-                  : _items.isEmpty
-                      ? NoData()
-                      : ListView.builder(
-                          controller: _scrollController,
-                          physics: AlwaysScrollableScrollPhysics(),
-                          itemCount: _items.length + (_loadingMore ? 1 : 0),
-                          padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
->>>>>>> 951ed051 (feat:)
-=======
-                          controller: _scrollController,
-                          physics: AlwaysScrollableScrollPhysics(),
-                          itemCount: _items.length + (_loadingMore ? 1 : 0),
-                          padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
->>>>>>> 344414d5 (fix: report)
                           itemBuilder: (context, index) {
                             if (index >= _items.length) {
                               return const Padding(
@@ -689,8 +503,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
                             }
 
                             return _buildWoListCard(_items[index],
-<<<<<<< HEAD
-<<<<<<< HEAD
                                 isFirst: index == 0);
                           },
                         ),
@@ -698,34 +510,13 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
           ),
           const SizedBox(height: 4),
         ],
-=======
-                                isLast: index == _items.length - 1);
-                          },
-                        ),
-            ),
-            const SizedBox(height: 4),
-          ],
-        ),
->>>>>>> 951ed051 (feat:)
-=======
-                                isFirst: index == 0);
-                          },
-                        ),
-                      ),
-          ),
-          const SizedBox(height: 4),
-        ],
->>>>>>> 344414d5 (fix: report)
       )),
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   Widget _buildWoListCard(WoListItem item, {isFirst = false}) {
     final workOrderId = item.workOrderId?.toString() ?? '';
 
-<<<<<<< HEAD
     return Padding(
       padding: EdgeInsets.fromLTRB(0, isFirst ? 12 : 0, 0, 12),
       child: Container(
@@ -835,197 +626,11 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
               ),
             ),
           ),
-=======
-  Widget _buildWoListCard(WoListItem item, {isLast = false}) {
-=======
-  Widget _buildWoListCard(WoListItem item, {isFirst = false}) {
->>>>>>> 344414d5 (fix: report)
-=======
->>>>>>> 08f228c3 (fix: report)
-    return Padding(
-      padding: EdgeInsets.fromLTRB(0, isFirst ? 12 : 0, 0, 12),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: workOrderId.isEmpty
-                  ? null
-                  : () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => WorkOrderDetail(
-                            id: workOrderId,
-                          ),
-                        ),
-                      );
-                    },
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            item.woNo,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        _buildStatusBadge(item.status),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Tanggal',
-                      widget.formatDate(DateTime.parse(item.date)),
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Qty WO',
-                      widget.formatNumber(item.woQty),
-                      unit: 'PCS',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Grade A',
-                      widget.formatNumber(_getSortingGradeQty(item, 'A')),
-                      unit: 'PCS',
-                      percentage: _getSortingGradePercentage(item, 'A'),
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Grade BS',
-                      widget.formatNumber(_getSortingGradeQty(item, 'BS')),
-                      unit: 'PCS',
-                      percentage: _getSortingGradePercentage(item, 'BS'),
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Total Sortir',
-                      widget.formatNumber(item.sortingQty),
-                      unit: 'PCS',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Total Packing',
-                      widget.formatNumber(item.packingQty),
-                      unit: 'PCS',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Berat 1 Lusin',
-                      widget.formatNumber(item.weightPerDozen),
-                      unit: 'KG',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Gramasi',
-                      widget.formatNumber(item.gsm),
-                      unit: 'GSM',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Berat Grade A',
-                      widget.formatNumber(item.gradeAWeight),
-                      unit: 'KG',
-                    ),
-                    const SizedBox(height: 12),
-                    _buildInfoItem(
-                      'Total Berat',
-                      widget.formatNumber(item.weight),
-                      unit: 'KG',
-                    ),
-                  ],
-                ),
-              ),
-            ),
-<<<<<<< HEAD
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Tanggal',
-              widget.formatDate(DateTime.parse(item.date)),
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Qty WO',
-              widget.formatNumber(item.woQty),
-              unit: 'PCS',
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Grade A',
-              widget.formatNumber(_getSortingGradeQty(item, 'A')),
-              unit: 'PCS',
-              percentage: _getSortingGradePercentage(item, 'A'),
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Grade BS',
-              widget.formatNumber(_getSortingGradeQty(item, 'BS')),
-              unit: 'PCS',
-              percentage: _getSortingGradePercentage(item, 'BS'),
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Total Sortir',
-              widget.formatNumber(item.sortingQty),
-              unit: 'PCS',
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Total Packing',
-              widget.formatNumber(item.packingQty),
-              unit: 'PCS',
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Berat 1 Lusin',
-              widget.formatNumber(item.weightPerDozen),
-              unit: 'KG',
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Gramasi',
-              widget.formatNumber(item.gsm),
-              unit: 'GSM',
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Berat Grade A',
-              widget.formatNumber(item.gradeAWeight),
-              unit: 'KG',
-            ),
-            const SizedBox(height: 12),
-            _buildInfoItem(
-              'Total Berat',
-              widget.formatNumber(item.weight),
-              unit: 'KG',
-            ),
-          ],
->>>>>>> 951ed051 (feat:)
-=======
-          ),
->>>>>>> 08f228c3 (fix: report)
         ),
       ),
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
   dynamic _getSortingGradeQty(WoListItem item, String grade) {
     if (item.sortingGrades is! List) return 0;
 
@@ -1060,7 +665,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
   }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-<<<<<<< HEAD
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
@@ -1092,62 +696,12 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
                 _buildPercentageBadge(percentage),
               ],
             ],
-=======
-  Widget _buildInfoItem(String label, String value) {
-    return Column(
-=======
->>>>>>> 344414d5 (fix: report)
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey.shade600,
-            ),
-          ),
-        ),
-<<<<<<< HEAD
-        const SizedBox(height: 3),
-        Text(
-          (value),
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
->>>>>>> 951ed051 (feat:)
-=======
-        const SizedBox(width: 16),
-        Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Flexible(
-                child: Text(
-                  unit == null ? value : '$value $unit',
-                  textAlign: TextAlign.end,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              if (percentage != null) ...[
-                const SizedBox(width: 8),
-                _buildPercentageBadge(percentage),
-              ],
-            ],
->>>>>>> 344414d5 (fix: report)
           ),
         ),
       ],
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 344414d5 (fix: report)
   Widget _buildPercentageBadge(double percentage) {
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -1169,11 +723,6 @@ class _WoListDetailScreenState extends State<WoListDetailScreen> {
     );
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
-=======
->>>>>>> 344414d5 (fix: report)
   Widget _buildStatusBadge(String status) {
     return Container(
       padding: const EdgeInsets.symmetric(

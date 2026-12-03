@@ -30,21 +30,8 @@ class SpkListComp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
     final listHeight = isTablet ? 320.0 : 350.0;
-=======
-    const double listHeight = 380;
->>>>>>> 2daf84ff (feat: spk)
-=======
-    const double listHeight = 350;
->>>>>>> 344414d5 (fix: report)
-=======
-    final isTablet = MediaQuery.sizeOf(context).width >= 600;
-    final listHeight = isTablet ? 320.0 : 350.0;
->>>>>>> eafae816 (fix: responsive size for report)
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -103,21 +90,11 @@ class SpkListComp extends StatelessWidget {
             SizedBox(
               height: loading || items.isEmpty ? 120 : listHeight,
               child: loading
-<<<<<<< HEAD
-<<<<<<< HEAD
                   ? const Center(
-=======
-                  ? Center(
->>>>>>> 2daf84ff (feat: spk)
-=======
-                  ? const Center(
->>>>>>> 987fb185 (fix: report)
                       child: CircularProgressIndicator(),
                     )
                   : items.isEmpty
                       ? NoData()
-<<<<<<< HEAD
-<<<<<<< HEAD
                       : LayoutBuilder(
                           builder: (context, constraints) {
                             final cardWidth =
@@ -127,23 +104,6 @@ class SpkListComp extends StatelessWidget {
                                       isTablet ? 520.0 : 300.0,
                                     )
                                     .toDouble();
-=======
-                      : LayoutBuilder(
-                          builder: (context, constraints) {
-<<<<<<< HEAD
-                            final cardWidth = (constraints.maxWidth * 0.8)
-                                .clamp(260.0, 300.0)
-                                .toDouble();
->>>>>>> 987fb185 (fix: report)
-=======
-                            final cardWidth =
-                                (constraints.maxWidth * (isTablet ? 0.65 : 0.8))
-                                    .clamp(
-                                      isTablet ? 440.0 : 260.0,
-                                      isTablet ? 520.0 : 300.0,
-                                    )
-                                    .toDouble();
->>>>>>> eafae816 (fix: responsive size for report)
 
                             return ScrollConfiguration(
                               behavior: ScrollConfiguration.of(context)
@@ -168,36 +128,13 @@ class SpkListComp extends StatelessWidget {
                                     width: cardWidth,
                                     child: _buildSpkListCard(
                                       items[index],
-<<<<<<< HEAD
-<<<<<<< HEAD
                                       isTablet: isTablet,
-=======
->>>>>>> 987fb185 (fix: report)
-=======
-                                      isTablet: isTablet,
->>>>>>> eafae816 (fix: responsive size for report)
                                       isLast: index == items.length - 1,
                                     ),
                                   );
                                 },
                               ),
                             );
-<<<<<<< HEAD
-=======
-                      : ListView.builder(
-                          controller: scrollController,
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          itemCount: items.length + (loadingMore ? 1 : 0),
-                          padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
-                          scrollDirection: Axis.horizontal,
-                          itemBuilder: (context, index) {
-                            return SizedBox(
-                                width: 360,
-                                child: _buildSpkListCard(items[index],
-                                    isLast: index == items.length - 1));
->>>>>>> 2daf84ff (feat: spk)
-=======
->>>>>>> 987fb185 (fix: report)
                           },
                         ),
             ),
@@ -208,10 +145,6 @@ class SpkListComp extends StatelessWidget {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> eafae816 (fix: responsive size for report)
   Widget _buildSpkListCard(
     SpkListItem item, {
     required bool isTablet,
@@ -219,15 +152,6 @@ class SpkListComp extends StatelessWidget {
   }) {
     return Padding(
       padding: EdgeInsets.fromLTRB(12, 0, isLast ? 16 : 0, 12),
-=======
-  Widget _buildSpkListCard(SpkListItem item, {isLast = false}) {
-    return Padding(
-<<<<<<< HEAD
-      padding: EdgeInsets.fromLTRB(12, 0, isLast ? 12 : 0, 12),
->>>>>>> 2daf84ff (feat: spk)
-=======
-      padding: EdgeInsets.fromLTRB(12, 0, isLast ? 16 : 0, 12),
->>>>>>> 344414d5 (fix: report)
       child: Container(
         decoration: CustomTheme().cardTheme(),
         padding: EdgeInsets.all(12),
@@ -252,10 +176,6 @@ class SpkListComp extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> eafae816 (fix: responsive size for report)
             ..._buildInfoRows(
               [
                 MapEntry(
@@ -285,48 +205,6 @@ class SpkListComp extends StatelessWidget {
                 MapEntry('Total Berat', '${formatNumber(item.weight)} KG'),
               ],
               isTablet ? 3 : 2,
-<<<<<<< HEAD
-=======
-            _buildInfoPair(
-              'Tanggal',
-              formatDate(DateTime.parse(item.date)),
-              'Qty WO',
-              '${formatNumber(item.woQty)} PCS',
-            ),
-            const SizedBox(height: 14),
-            _buildInfoPair(
-              'Total Sortir',
-              '${formatNumber(item.sortingQty)} PCS',
-              'Total Packing',
-              '${formatNumber(item.packingQty)} PCS',
-            ),
-            const SizedBox(height: 14),
-            _buildInfoPair(
-              'Grade A',
-              '${formatNumber(item.gradeA)} PCS',
-              'Grade B',
-              '${formatNumber(item.gradeB)} PCS',
-            ),
-            const SizedBox(height: 14),
-            _buildInfoPair(
-              'Grade BS',
-              '${formatNumber(item.gradeBs)} PCS',
-              'Berat 1 Lusin',
-              '${formatNumber(item.dozenWeight)} KG',
-            ),
-            const SizedBox(height: 14),
-            _buildInfoPair(
-              'Berat Grade A',
-              '${formatNumber(item.gradeAWeight)} KG',
-              'Total Berat',
-<<<<<<< HEAD
-              formatNumber(item.weight),
->>>>>>> 2daf84ff (feat: spk)
-=======
-              '${formatNumber(item.weight)} KG',
->>>>>>> 08f228c3 (fix: report)
-=======
->>>>>>> eafae816 (fix: responsive size for report)
             ),
           ],
         ),
@@ -334,8 +212,6 @@ class SpkListComp extends StatelessWidget {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   List<Widget> _buildInfoRows(
     List<MapEntry<String, String>> items,
     int columnCount,
@@ -367,55 +243,6 @@ class SpkListComp extends StatelessWidget {
     }
 
     return rows;
-=======
-  Widget _buildInfoPair(
-    String firstLabel,
-    dynamic firstValue,
-    String secondLabel,
-    dynamic secondValue,
-  ) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: _buildInfo(firstLabel, firstValue)),
-        const SizedBox(width: 16),
-        Expanded(child: _buildInfo(secondLabel, secondValue)),
-      ],
-    );
->>>>>>> 2daf84ff (feat: spk)
-=======
-  List<Widget> _buildInfoRows(
-    List<MapEntry<String, String>> items,
-    int columnCount,
-  ) {
-    final rows = <Widget>[];
-
-    for (var start = 0; start < items.length; start += columnCount) {
-      if (rows.isNotEmpty) {
-        rows.add(const SizedBox(height: 14));
-      }
-
-      rows.add(
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: List.generate(columnCount * 2 - 1, (position) {
-            if (position.isOdd) {
-              return const SizedBox(width: 16);
-            }
-
-            final index = start + (position ~/ 2);
-            return Expanded(
-              child: index < items.length
-                  ? _buildInfo(items[index].key, items[index].value)
-                  : const SizedBox.shrink(),
-            );
-          }),
-        ),
-      );
-    }
-
-    return rows;
->>>>>>> eafae816 (fix: responsive size for report)
   }
 
   Widget _buildInfo(String label, dynamic value) {

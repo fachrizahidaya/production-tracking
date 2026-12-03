@@ -47,8 +47,6 @@ class SortingSection extends StatefulWidget {
 class _SortingSectionState extends State<SortingSection> {
   num _gradeAInput(int itemIndex) {
     if (itemIndex < 0 || itemIndex >= _items.length) return 0;
-<<<<<<< HEAD
-<<<<<<< HEAD
     final item = _items[itemIndex];
     final grades = item['grades'] ?? [];
     num total = 0;
@@ -70,45 +68,11 @@ class _SortingSectionState extends State<SortingSection> {
     for (final transfer in transfers) {
       if (transfer is Map) {
         total += parseSafe(transfer['qty']);
-=======
-    final grades = _items[itemIndex]['grades'] ?? [];
-    num total = 0;
-    for (final grade in grades) {
-      if ((grade['code'] ?? '').toString().toUpperCase() == 'A') {
-        total += num.tryParse(grade['qty'].toString()) ?? 0;
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-=======
-    final item = _items[itemIndex];
-    final grades = item['grades'] ?? [];
-    num total = 0;
-    for (final grade in grades) {
-      if ((grade['code'] ?? '').toString().toUpperCase() == 'A') {
-        total += parseSafe(grade['qty']);
-      }
-    }
-
-    return total +
-        _transferQty(item['transfers_in']) -
-        _transferQty(item['transfers_out']);
-  }
-
-  num _transferQty(dynamic transfers) {
-    if (transfers is! List) return 0;
-
-    num total = 0;
-    for (final transfer in transfers) {
-      if (transfer is Map) {
-        total += parseSafe(transfer['qty']);
->>>>>>> d8b3b57f (fix: warning for qty grade A diambil)
       }
     }
     return total;
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> dd7ae319 (fix: sortir)
   num? _maxGradeASourceQty(int itemIndex) {
     if (itemIndex < 0 || itemIndex >= _items.length) return null;
 
@@ -129,11 +93,6 @@ class _SortingSectionState extends State<SortingSection> {
     return null;
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-=======
->>>>>>> dd7ae319 (fix: sortir)
   dynamic get _currentWoId {
     final workOrder = widget.processData?['work_orders'];
     if (workOrder is Map && workOrder['id'] != null) return workOrder['id'];
@@ -624,12 +583,7 @@ class _SortingSectionState extends State<SortingSection> {
       final matchingKey = groupedItems.keys.cast<dynamic>().firstWhere(
         (key) {
           final item = groupedItems[key]!;
-<<<<<<< HEAD
           return item['wo_item_id']?.toString() == woItem['id']?.toString();
-=======
-          return item['wo_item_id']?.toString() ==
-              woItem['id']?.toString();
->>>>>>> cae2ded8 (fix: sortir)
         },
         orElse: () => null,
       );
@@ -970,8 +924,6 @@ class _SortingSectionState extends State<SortingSection> {
     double gradeB = 0;
     double gradeBS = 0;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
     for (final grade in grades) {
       if (grade is! Map) continue;
       final code = (grade['code'] ?? '').toString().toUpperCase();
@@ -979,32 +931,11 @@ class _SortingSectionState extends State<SortingSection> {
 
       if (code == 'A') {
         gradeA += _summaryGradeA(item, grade, itemIndex);
-=======
-    double spraying = 0;
-    double combing = 0;
-    double reworkLongHemming = 0;
-
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-    for (final grade in grades) {
-      if (grade is! Map) continue;
-      final code = (grade['code'] ?? '').toString().toUpperCase();
-      final qty = _parseQty(grade['qty']);
-
-      if (code == 'A') {
-<<<<<<< HEAD
-        gradeA += qty;
->>>>>>> a72125bb (fix: warning qty sorting)
-=======
-        gradeA += _summaryGradeA(item, grade, itemIndex);
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
       } else if (code == 'B') {
         gradeB += qty;
       } else if (code == 'BS') {
         gradeBS += qty;
       }
-<<<<<<< HEAD
-<<<<<<< HEAD
     }
 
     final repair = grades.isEmpty
@@ -1013,26 +944,6 @@ class _SortingSectionState extends State<SortingSection> {
             _parseQty(grades[0]['rework_long_hemming']) +
             _parseQty(grades[0]['combing']);
     final totalSorting = gradeA + gradeB + gradeBS + repair;
-=======
-
-      spraying += _parseQty(grade['spraying']);
-      combing += _parseQty(grade['combing']);
-      reworkLongHemming += _parseQty(grade['rework_long_hemming']);
-    }
-
-    final totalSorting =
-        gradeA + gradeB + gradeBS + spraying + combing + reworkLongHemming;
->>>>>>> a72125bb (fix: warning qty sorting)
-=======
-    }
-
-    final repair = grades.isEmpty
-        ? 0.0
-        : _parseQty(grades[0]['spraying']) +
-            _parseQty(grades[0]['rework_long_hemming']) +
-            _parseQty(grades[0]['combing']);
-    final totalSorting = gradeA + gradeB + gradeBS + repair;
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
 
     final lowerLimit = referenceQty * 0.90;
     final upperLimit = referenceQty * 1.10;
@@ -1043,18 +954,8 @@ class _SortingSectionState extends State<SortingSection> {
 
       return 'Total hasil sortir ${totalSorting < referenceQty ? 'kurang' : 'lebih'} '
           '${differencePercent.abs().toStringAsFixed(2)}% '
-<<<<<<< HEAD
-<<<<<<< HEAD
           '(Batas: ${formatNumber(lowerLimit)} – '
           '${formatNumber(upperLimit)})';
-=======
-          '(Batas: ${lowerLimit.toStringAsFixed(0)} – '
-          '${upperLimit.toStringAsFixed(0)})';
->>>>>>> a72125bb (fix: warning qty sorting)
-=======
-          '(Batas: ${formatNumber(lowerLimit)} – '
-          '${formatNumber(upperLimit)})';
->>>>>>> e2334212 (fix: finish proses)
     }
 
     return null;
@@ -1072,22 +973,10 @@ class _SortingSectionState extends State<SortingSection> {
       }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
     final sourceExceeded = _sourceQtyExceeded.values.any((value) => value);
 
     widget.onQtyWarning?.call(
       warning != null || sourceExceeded,
-=======
-    widget.onQtyWarning?.call(
-      warning != null,
->>>>>>> a72125bb (fix: warning qty sorting)
-=======
-    final sourceExceeded = _sourceQtyExceeded.values.any((value) => value);
-
-    widget.onQtyWarning?.call(
-      warning != null || sourceExceeded,
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
     );
   }
 
@@ -1128,10 +1017,6 @@ class _SortingSectionState extends State<SortingSection> {
 
     return DefaultTabController(
       length: items.length,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
       child: Builder(
         builder: (context) {
           final tabController = DefaultTabController.of(context);
@@ -1151,20 +1036,9 @@ class _SortingSectionState extends State<SortingSection> {
                     CustomTheme().vGap('xl'),
                   ],
                   _buildGlobalSummary(),
-<<<<<<< HEAD
-<<<<<<< HEAD
                   const SizedBox(height: 16),
                   KeyedSubtree(
                     key: const ValueKey('sorting-edit-body'),
-=======
-                  KeyedSubtree(
-                    key: const ValueKey('sorting-finish-body'),
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-=======
-                  const SizedBox(height: 16),
-                  KeyedSubtree(
-                    key: const ValueKey('sorting-edit-body'),
->>>>>>> dd7ae319 (fix: sortir)
                     child: Column(
                       children: [
                         Container(
@@ -1194,9 +1068,6 @@ class _SortingSectionState extends State<SortingSection> {
                                       horizontal: 8,
                                     ),
                                     child: Tab(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                                       text: (items[i]['code'] ??
                                               items[i]['semifinished_product']
                                                   ?['code'] ??
@@ -1205,24 +1076,6 @@ class _SortingSectionState extends State<SortingSection> {
                                               items[i]['item_code'] ??
                                               'Item ${i + 1}')
                                           .toString(),
-=======
-                                      text: 'Item ${i + 1}',
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-=======
-=======
->>>>>>> 143fc05c (long hemming - packing (#36))
-                                      text: (items[i]['code'] ??
-                                              items[i]['semifinished_product']?
-                                                  ['code'] ??
-                                              items[i]['finished_product']?
-                                                  ['code'] ??
-                                              items[i]['item_code'] ??
-                                              'Item ${i + 1}')
-                                          .toString(),
-<<<<<<< HEAD
->>>>>>> 315dbb9f (fix: material di tab)
-=======
->>>>>>> 143fc05c (long hemming - packing (#36))
                                     ),
                                   ),
                               ],
@@ -1231,52 +1084,6 @@ class _SortingSectionState extends State<SortingSection> {
                         ),
                         _buildItemCard(itemIndex),
                       ].separatedBy(CustomTheme().vGap('xl')),
-<<<<<<< HEAD
-=======
-      child: Column(
-        children: [
-          /*
-|--------------------------------------------------------------------------
-| TAB HEADER
-|--------------------------------------------------------------------------
-*/
-          _buildGlobalSummary(),
-          SizedBox(height: 16),
-          _buildSortingWarning(),
-          SizedBox(height: 16),
-          Container(
-            height: 50,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(
-                12,
-              ),
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: TabBar(
-                isScrollable: true,
-                dividerColor: Colors.transparent,
-                labelColor: Colors.white,
-                unselectedLabelColor: Colors.black,
-                indicatorColor: Colors.white,
-                indicator: BoxDecoration(
-                  color: Colors.blue[800],
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                tabAlignment: TabAlignment.start,
-                tabs: List.generate(
-                  items.length,
-                  (index) => Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 4,
-                      horizontal: 8,
-                    ),
-                    child: Tab(
-                      text: 'Item ${index + 1}',
->>>>>>> a72125bb (fix: warning qty sorting)
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
                     ),
                   ),
                 ],
@@ -1305,29 +1112,15 @@ class _SortingSectionState extends State<SortingSection> {
     return Container(
       padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> dd7ae319 (fix: sortir)
         color: Colors.white,
         border: Border.all(
           width: 0.5,
           color: CustomTheme().colors('text-primary').withOpacity(0.2),
         ),
-<<<<<<< HEAD
-=======
-        color: Colors.grey[100],
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-=======
->>>>>>> dd7ae319 (fix: sortir)
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         children: [
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
           if (qtyWarning != null) ...[
             _buildQtyWarning(qtyWarning),
             const SizedBox(height: 16),
@@ -1336,14 +1129,7 @@ class _SortingSectionState extends State<SortingSection> {
             key: ValueKey('sorting-item-fields-$itemIndex'),
             child: Column(
               children: [
-<<<<<<< HEAD
                 /*
-=======
-          if (qtyWarning != null) _buildQtyWarning(qtyWarning),
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-          /*
->>>>>>> e2334212 (fix: finish proses)
       |--------------------------------------------------------------------------
       | GRADES
       |--------------------------------------------------------------------------
@@ -1363,7 +1149,6 @@ class _SortingSectionState extends State<SortingSection> {
                       SizedBox(height: 12),
                     ),
                   ),
-<<<<<<< HEAD
                 ),
                 SortingGradeASourceSection(
                   key: ValueKey('grade-a-source-$itemIndex'),
@@ -1380,28 +1165,6 @@ class _SortingSectionState extends State<SortingSection> {
                   onExceededChanged: (exceeded) =>
                       _setSourceQtyExceeded(itemIndex, exceeded),
                 ),
-=======
-              ].separatedBy(
-                SizedBox(height: 12),
-              ),
-            ),
-          ),
-          SortingGradeASourceSection(
-            key: ValueKey('grade-a-source-$itemIndex'),
-            initialTransfers: _gradeATransfers(itemIndex),
-            itemId: _gradeAItemId(itemIndex),
-            excludeWoId: _currentWoId,
-            sortingId: widget.processData?['id'],
-            gradeAInput: _gradeAInput(itemIndex),
-            maxTakenQty: _maxGradeASourceQty(itemIndex),
-            onTotalChanged: (total) {
-              setState(() => _absorbedQty[itemIndex] = total);
-            },
-            onRowsChanged: (rows) => _setAbsorbedRows(itemIndex, rows),
-            onExceededChanged: (exceeded) =>
-                _setSourceQtyExceeded(itemIndex, exceeded),
-          ),
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
 
                 /*
       |--------------------------------------------------------------------------
@@ -1459,14 +1222,6 @@ class _SortingSectionState extends State<SortingSection> {
               ),
             ),
           ),
-<<<<<<< HEAD
-=======
-              ].separatedBy(
-                const SizedBox(height: 16),
-              ),
-            ),
-          ),
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
         ],
       ),
     );
@@ -1505,11 +1260,6 @@ class _SortingSectionState extends State<SortingSection> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
-<<<<<<< HEAD
-=======
-        children: [
-          Row(
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
         children: [
           Row(
             children: [
@@ -1518,7 +1268,6 @@ class _SortingSectionState extends State<SortingSection> {
 | GRADE LABEL
 |--------------------------------------------------------------------------
 */
-<<<<<<< HEAD
               Expanded(
                 flex: 1,
                 child: Text(
@@ -1528,17 +1277,6 @@ class _SortingSectionState extends State<SortingSection> {
                   ),
                 ),
               ),
-=======
-          Expanded(
-            flex: 1,
-            child: Text(
-              grade['code'] ?? '-',
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
 
               /*
 |--------------------------------------------------------------------------
@@ -1552,15 +1290,10 @@ class _SortingSectionState extends State<SortingSection> {
                   children: [
                     if (grade['code'] == 'A')
                       Text(
-<<<<<<< HEAD
                         getSpkNo(item),
                         style: const TextStyle(
                           color: Colors.blue,
                         ),
-=======
-                        'Perhitungan otomatis dari total Tipe BS',
-                        style: TextStyle(color: Colors.grey),
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
                       ),
                   ],
                 ),
@@ -1572,7 +1305,6 @@ class _SortingSectionState extends State<SortingSection> {
                   children: isBS
                       ? [
                           Text(
-<<<<<<< HEAD
                             'Perhitungan otomatis dari total Tipe BS',
                             style: TextStyle(color: Colors.grey),
                           ),
@@ -1600,27 +1332,6 @@ class _SortingSectionState extends State<SortingSection> {
                             ],
                 ),
               ),
-=======
-                            'Material code belum tersedia',
-                            style: TextStyle(color: Colors.grey),
-                          ),
-                        ]
-                      : [
-                          Text(
-                            grade['semifinished_product']?['code'] ??
-                                grade['finished_product']?['code'] ??
-                                '-',
-                          ),
-                          Text(
-                            grade['semifinished_product']?['name'] ??
-                                grade['finished_product']?['name'] ??
-                                '-',
-                            style: const TextStyle(color: Colors.grey),
-                          ),
-                        ],
-            ),
-          ),
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
 
               /*
 |--------------------------------------------------------------------------
@@ -1652,37 +1363,7 @@ class _SortingSectionState extends State<SortingSection> {
                   },
                 ),
               ),
-<<<<<<< HEAD
             ],
-=======
-              onChanged: (value) {
-                grade['qty'] = num.tryParse(
-                      value.toString(),
-                    ) ??
-                    0;
-
-                _syncFormItems();
-
-                setState(() {});
-
-                _validateAllSortingQty();
-              },
-            ),
->>>>>>> a72125bb (fix: warning qty sorting)
-          ),
-          if (grade['code'] == 'A' && transferOutNote != null) ...[
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                const Spacer(flex: 4),
-                Expanded(
-                  flex: 2,
-                  child: transferOutNote,
-                ),
-              ],
-            ),
-          ],
-        ],
           ),
           if (grade['code'] == 'A' && transferOutNote != null) ...[
             const SizedBox(height: 8),
@@ -2285,16 +1966,8 @@ class _SortingSectionState extends State<SortingSection> {
 
       if (code == 'A') {
         gradeA += _summaryGradeA(item, grade, itemIndex);
-<<<<<<< HEAD
-<<<<<<< HEAD
         gradeAAdditional += _gradeAAdditional(item, grade, itemIndex);
         gradeATaken += _gradeATaken(item, grade);
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-=======
-        gradeAAdditional += _gradeAAdditional(item, grade, itemIndex);
-        gradeATaken += _gradeATaken(item, grade);
->>>>>>> dd7ae319 (fix: sortir)
       } else if (code == 'B') {
         gradeB += qty;
       } else if (code == 'BS') {
@@ -2385,10 +2058,6 @@ class _SortingSectionState extends State<SortingSection> {
     return total;
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> dd7ae319 (fix: sortir)
   double _gradeAAdditional(Map item, Map grade, int itemIndex) {
     if (_absorbedQty.containsKey(itemIndex)) {
       return (_absorbedQty[itemIndex] ?? 0).toDouble();
@@ -2410,25 +2079,12 @@ class _SortingSectionState extends State<SortingSection> {
     return parseSafe(grade['qty_out']);
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
   Widget _summaryBox(
     String title,
     dynamic value, {
     String valuePrefix = '',
     Color? valueColor,
   }) {
-=======
-  Widget _summaryBox(
-    String title,
-    dynamic value,
-    {
-    String valuePrefix = '',
-    Color? valueColor,
-    }
-  ) {
->>>>>>> dd7ae319 (fix: sortir)
     return Expanded(
       child: Container(
         padding: EdgeInsets.all(12),
@@ -2484,17 +2140,8 @@ class _SortingSectionState extends State<SortingSection> {
 
         if (code == 'A') {
           totalGradeA += _summaryGradeA(item, grade, itemIndex);
-<<<<<<< HEAD
-<<<<<<< HEAD
           totalGradeAAdditional += _gradeAAdditional(item, grade, itemIndex);
           totalGradeATaken += _gradeATaken(item, grade);
-=======
->>>>>>> 55af24ba (fix: sortir ambil stok dari wo lain)
-=======
-          totalGradeAAdditional +=
-              _gradeAAdditional(item, grade, itemIndex);
-          totalGradeATaken += _gradeATaken(item, grade);
->>>>>>> dd7ae319 (fix: sortir)
         } else if (code == 'B') {
           totalGradeB += qty;
         } else if (code == 'BS') {
@@ -2563,25 +2210,7 @@ class _SortingSectionState extends State<SortingSection> {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   Widget _buildQtyWarning(String warning) {
-=======
-  Widget _buildQtyWarning() {
-    String? warning;
-
-    for (int i = 0; i < _items.length; i++) {
-      warning = _validateSortingQty(i);
-
-      if (warning != null) {
-        break;
-      }
-    }
-
-    if (warning == null) {
-      return const SizedBox.shrink();
-    }
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
@@ -2613,56 +2242,4 @@ class _SortingSectionState extends State<SortingSection> {
       ),
     );
   }
-
-  Widget _buildSortingWarning() {
-    String? warning;
-
-    for (int i = 0; i < _items.length; i++) {
-      warning = _validateSortingQty(i);
-
-      if (warning != null) {
-        break;
-      }
-    }
-
-    if (warning == null) {
-      return const SizedBox.shrink();
-    }
-
->>>>>>> a72125bb (fix: warning qty sorting)
-=======
-  Widget _buildQtyWarning(String warning) {
->>>>>>> e2334212 (fix: finish proses)
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.orange.shade50,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: Colors.orange.shade200,
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.warning_amber_rounded,
-            color: Colors.orange.shade700,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              warning,
-              style: TextStyle(
-                color: Colors.orange.shade900,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
 }

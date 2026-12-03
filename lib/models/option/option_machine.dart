@@ -98,7 +98,7 @@ class OptionMachineService extends BaseService<OptionMachine> {
             currentMachineIds.map((id) => id.toString()).toList();
       }
 
-      final uri = Uri.parse('${dotenv.env['API_URL']}/machine/option')
+      final uri = Uri.parse('${dotenv.env['API_URL_DEV']}/machine/option')
           .replace(queryParameters: queryParams);
 
       final response = await http.get(
@@ -181,37 +181,6 @@ class OptionMachineService extends BaseService<OptionMachine> {
       process: 'sewing',
       currentMachineIds: currentMachineIds,
     );
-<<<<<<< HEAD
-  }
-
-  Future<void> fetchOptionsSizing({List<dynamic>? currentMachineIds}) async {
-    await _fetchOptionsGeneric(
-      process: 'sizing',
-      currentMachineIds: currentMachineIds,
-    );
-  }
-
-  Future<void> fetchOptionsWeaving({List<dynamic>? currentMachineIds}) async {
-    await _fetchOptionsGeneric(
-      process: 'weaving',
-      currentMachineIds: currentMachineIds,
-    );
-  }
-
-  Future<void> fetchOptionsShearing({List<dynamic>? currentMachineIds}) async {
-    await _fetchOptionsGeneric(
-      process: 'shearing',
-      currentMachineIds: currentMachineIds,
-    );
-  }
-
-  Future<void> fetchOptionsWarping({List<dynamic>? currentMachineIds}) async {
-    await _fetchOptionsGeneric(
-      process: 'warping',
-      currentMachineIds: currentMachineIds,
-    );
-=======
->>>>>>> 53ee1f74 (fix: model)
   }
 
   Future<void> fetchOptionsSizing({List<dynamic>? currentMachineIds}) async {

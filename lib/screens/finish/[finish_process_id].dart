@@ -150,10 +150,6 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
 
   bool _hasItemQtyWarning = false;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> b69cbd78 (fix: finish packing ambil stok)
   bool get _hasPackingGradeAStocks {
     final stocks = woData['packing_grade_a_stocks'] ??
         data['packing_grade_a_stocks'] ??
@@ -161,11 +157,6 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     return widget.label == 'Packing' && stocks is List && stocks.isNotEmpty;
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
->>>>>>> b69cbd78 (fix: finish packing ambil stok)
   @override
   void initState() {
     super.initState();
@@ -465,10 +456,6 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     }
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
   Future<void> _handleFetchReworkCategory() async {
     if (widget.label != 'Dyeing') return;
 
@@ -491,11 +478,6 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     }
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
   void _setNumberControllerText(
     TextEditingController controller,
     dynamic value,
@@ -1186,10 +1168,6 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> e28148e9 (fix:)
   bool canStartCurrentProcess(
     List<dynamic> processes,
     String currentProcess,
@@ -1219,8 +1197,6 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     return true;
   }
 
-=======
->>>>>>> e98896ba (fix: finish)
   double _getTotalItemQty() {
     final workOrders = data['work_orders'];
     if (workOrders == null) return 0;
@@ -1655,18 +1631,7 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
                               validateWeight: _validateWeight,
                               weightWarning: _weightWarningValidationMessage,
                               validateQty: _validateQty,
-<<<<<<< HEAD
-<<<<<<< HEAD
                               // qtyWarning: _itemWarningValidationMessage,
-=======
-                              qtyWarning: _itemWarningValidationMessage,
-<<<<<<< HEAD
->>>>>>> e98896ba (fix: finish)
-=======
->>>>>>> e28148e9 (fix:)
-=======
-                              // qtyWarning: _itemWarningValidationMessage,
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
                               weightDefect: _weightDefectController,
                               combing: _combingController,
                               spraying: _sprayingController,
@@ -1678,18 +1643,8 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
                               finishedItem: finishedItemOption,
                               finishedItemGrb: finishedItemGrb,
                               isInitializing: _isInitializingSorting,
-<<<<<<< HEAD
-<<<<<<< HEAD
                               reworkCategoryOption: reworkCategoryOption,
                               onMachineChanged: () => setState(() {}),
-<<<<<<< HEAD
-=======
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-                              reworkCategoryOption: reworkCategoryOption,
->>>>>>> 492187ba (fix: rework dyeing)
-=======
->>>>>>> a5bfa759 (fix: kondisi button finish process)
                               qtyWarning: _itemWarningValidationMessage,
                               handleItemQtyWarning: (hasWarning) {
                                 if (!mounted) return;
@@ -1698,18 +1653,9 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
                                   _hasItemQtyWarning = hasWarning;
                                 });
                               },
-<<<<<<< HEAD
-<<<<<<< HEAD
                               onAttachmentChanged: () {
                                 _updateAttachmentStatus();
                               },
-=======
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-                              onAttachmentChanged: () {
-                                _updateAttachmentStatus();
-                              },
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
                             ),
                       WorkOrderInfoTab(
                         data: data['work_orders'],
@@ -1743,18 +1689,8 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
             isAllMachineDone: isAllMachineDone,
             label: widget.label,
             hasItemQtyWarning: _hasItemQtyWarning,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> b69cbd78 (fix: finish packing ambil stok)
             hasPackingGradeAStocks: _hasPackingGradeAStocks,
             hasAttachment: _hasAttachment,
-=======
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-            hasAttachment: _hasAttachment,
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
           ),
         ),
       ),

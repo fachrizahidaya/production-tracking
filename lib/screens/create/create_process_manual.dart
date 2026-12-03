@@ -373,21 +373,11 @@ class _CreateProcessManualState extends State<CreateProcessManual> {
       return;
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
     if (widget.label == 'Dyeing' ||
         widget.label == 'Press' ||
         widget.label == 'Tumbler' ||
         widget.label == 'Long Slitting' ||
         widget.label == 'Long Hemming' ||
-<<<<<<< HEAD
-=======
-    if (widget.label == 'Long Hemming' ||
->>>>>>> b1d11352 (fix: check machine saat mulai)
-=======
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
         widget.label == 'Cross Cutting' ||
         widget.label == 'Sewing') {
       showSelectDialog(

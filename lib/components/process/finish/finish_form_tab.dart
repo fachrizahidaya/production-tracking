@@ -6,9 +6,18 @@ class FinishFormTab extends StatefulWidget {
   final id;
   final form;
   final formKey;
+  final handleSelectMachine;
   final isLoading;
   final maklon;
+  final isMaklon;
+  final withMaklonOrMachine;
+  final withOnlyMaklon;
+  final withNoMaklonOrMachine;
+  final handleSelectUnit;
+  final handleSelectLengthUnit;
+  final handleSelectWidthUnit;
   final handleChangeInput;
+  final processId;
   final length;
   final width;
   final weight;
@@ -16,181 +25,65 @@ class FinishFormTab extends StatefulWidget {
   final qty;
   final qtyItem;
   final handleSelectWo;
+  final handleSelectQtyUnit;
+  final handleSelectQtyUnitItem;
+  final handleSelectQtyUnitDyeing;
   final data;
+  final weightDozen;
   final gsm;
   final totalWeight;
   final woData;
 
+  final isSubmitting;
+  final isFormIncomplete;
+  final isChanged;
+  final initialQty;
+  final initialWeight;
+  final initialLength;
+  final initialWidth;
+  final initialNotes;
+  final allAttachments;
+  final handlePickAttachments;
   final processData;
   final withItemGrade;
   final itemGradeOption;
   final withQtyAndWeight;
   final label;
   final forDyeing;
+  final forPacking;
+  final forHemming;
+  final forSewing;
   final validateWeight;
   final weightWarning;
   final validateQty;
   final qtyWarning;
+  final handleTotalItemQty;
+  final handleRemainingQtyForGrade;
+  final onGradeChanged;
+  final dyeingLotNo;
+  final handleSelectFinishedMaterial;
   final weightGood;
   final weightDefect;
   final packingQty;
   final combing;
   final spraying;
+  final reworkLongHemming;
   final itemTypeOption;
   final defects;
   final defectQty;
+  final handleUpdateDefect;
   final weightGradeA;
   final finishedItem;
+  final grades;
   final dyeingQty;
   final finishedItemGrb;
+  final finishedItemGood;
   final isInitializing;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final reworkCategoryOption;
   final onMachineChanged;
-<<<<<<< HEAD
   final handleItemQtyWarning;
   final onAttachmentChanged;
 
-  const FinishFormTab(
-      {super.key,
-      this.form,
-      this.formKey,
-      this.id,
-      this.isLoading,
-      this.maklon,
-      this.handleChangeInput,
-      this.handleSelectWo,
-      this.itemGradeOption,
-      this.length,
-      this.note,
-      this.processData,
-      this.qty,
-      this.qtyItem,
-      this.weight,
-      this.width,
-      this.withItemGrade,
-      this.withQtyAndWeight,
-      this.label,
-      this.forDyeing,
-      this.data,
-      this.gsm,
-      this.totalWeight,
-      this.validateWeight,
-      this.weightWarning,
-      this.qtyWarning,
-      this.validateQty,
-      this.weightDefect,
-      this.weightGood,
-      this.woData,
-      this.packingQty,
-      this.combing,
-      this.spraying,
-      this.itemTypeOption,
-      this.defects,
-      this.defectQty,
-      this.weightGradeA,
-      this.finishedItem,
-      this.dyeingQty,
-      this.finishedItemGrb,
-      this.isInitializing,
-      this.reworkCategoryOption,
-      this.onMachineChanged,
-      this.handleItemQtyWarning,
-      this.onAttachmentChanged});
-=======
-=======
-  final reworkCategoryOption;
->>>>>>> 492187ba (fix: rework dyeing)
-=======
->>>>>>> a5bfa759 (fix: kondisi button finish process)
-  final handleItemQtyWarning;
-  final onAttachmentChanged;
-
-<<<<<<< HEAD
-  const FinishFormTab({
-    super.key,
-    this.form,
-    this.formKey,
-    this.handleSelectMachine,
-    this.id,
-    this.isLoading,
-    this.isMaklon,
-    this.maklon,
-    this.withMaklonOrMachine,
-    this.withNoMaklonOrMachine,
-    this.withOnlyMaklon,
-    this.handleChangeInput,
-    this.handleSelectLengthUnit,
-    this.handleSelectUnit,
-    this.handleSelectWidthUnit,
-    this.allAttachments,
-    this.handlePickAttachments,
-    this.handleSelectQtyUnit,
-    this.handleSelectQtyUnitItem,
-    this.handleSelectQtyUnitDyeing,
-    this.handleSelectWo,
-    this.initialLength,
-    this.initialNotes,
-    this.initialQty,
-    this.initialWeight,
-    this.initialWidth,
-    this.isChanged,
-    this.isFormIncomplete,
-    this.isSubmitting,
-    this.itemGradeOption,
-    this.length,
-    this.note,
-    this.processData,
-    this.processId,
-    this.qty,
-    this.qtyItem,
-    this.weight,
-    this.width,
-    this.withItemGrade,
-    this.withQtyAndWeight,
-    this.label,
-    this.forDyeing,
-    this.data,
-    this.forPacking,
-    this.weightDozen,
-    this.gsm,
-    this.totalWeight,
-    this.validateWeight,
-    this.weightWarning,
-    this.qtyWarning,
-    this.validateQty,
-    this.handleRemainingQtyForGrade,
-    this.handleTotalItemQty,
-    this.onGradeChanged,
-    this.dyeingLotNo,
-    this.forHemming,
-    this.forSewing,
-    this.handleSelectFinishedMaterial,
-    this.weightDefect,
-    this.weightGood,
-    this.woData,
-    this.packingQty,
-    this.combing,
-    this.spraying,
-    this.reworkLongHemming,
-    this.itemTypeOption,
-    this.defects,
-    this.defectQty,
-    this.handleUpdateDefect,
-    this.weightGradeA,
-    this.finishedItem,
-    this.grades,
-    this.dyeingQty,
-    this.finishedItemGood,
-    this.finishedItemGrb,
-    this.isInitializing,
-    this.reworkCategoryOption,
-    this.onMachineChanged,
-    this.handleItemQtyWarning,
-  });
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
   const FinishFormTab(
       {super.key,
       this.form,
@@ -272,7 +165,6 @@ class FinishFormTab extends StatefulWidget {
       this.onMachineChanged,
       this.handleItemQtyWarning,
       this.onAttachmentChanged});
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
 
   @override
   State<FinishFormTab> createState() => _FinishFormTabState();
@@ -306,13 +198,6 @@ class _FinishFormTabState extends State<FinishFormTab>
                   handleChangeInput: widget.handleChangeInput,
                   id: widget.id,
                   processData: widget.processData,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-                  isLoading: widget.isLoading,
->>>>>>> e98896ba (fix: finish)
-=======
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
                   withItemGrade: widget.withItemGrade,
                   itemGradeOption: widget.itemGradeOption,
                   qty: widget.qty,
@@ -341,24 +226,10 @@ class _FinishFormTabState extends State<FinishFormTab>
                   dyeingQty: widget.dyeingQty,
                   finishedItemGrb: widget.finishedItemGrb,
                   isInitializing: widget.isInitializing,
-<<<<<<< HEAD
-<<<<<<< HEAD
                   reworkCategoryOption: widget.reworkCategoryOption,
                   onMachineChanged: widget.onMachineChanged,
-<<<<<<< HEAD
-=======
-                  reworkCategoryOption: widget.reworkCategoryOption,
->>>>>>> 492187ba (fix: rework dyeing)
-=======
->>>>>>> a5bfa759 (fix: kondisi button finish process)
                   handleItemQtyWarning: widget.handleItemQtyWarning,
                   onAttachmentChanged: widget.onAttachmentChanged,
-<<<<<<< HEAD
-=======
-                  handleItemQtyWarning: widget.handleItemQtyWarning,
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
->>>>>>> 2d04b2b6 (fix: attachment mandatory for packing)
                 ),
               ],
             ),

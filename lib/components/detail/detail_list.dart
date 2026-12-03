@@ -700,26 +700,10 @@ Ringkasan Sorting
 
   Widget _buildSummaryItem(
     String title,
-<<<<<<< HEAD
-<<<<<<< HEAD
     dynamic value, {
     String valuePrefix = '',
     Color? valueColor,
   }) {
-=======
-    dynamic value,
-    {
-    String valuePrefix = '',
-    Color? valueColor,
-  }
-  ) {
->>>>>>> dd7ae319 (fix: sortir)
-=======
-    dynamic value, {
-    String valuePrefix = '',
-    Color? valueColor,
-  }) {
->>>>>>> 80d4e6a7 (fix: detail packing)
     return Expanded(
       child: Container(
         padding: EdgeInsets.all(12),
@@ -1624,20 +1608,10 @@ Catatan WO
           ) ??
           0;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 93396702 (fix: keterangan ambil stok)
       final gradeAAdditionalQty = _packingGradeASourceRows(item).fold<double>(
         0,
         (total, usage) => total + parseSafe(usage['qty']),
       );
-<<<<<<< HEAD
-=======
-
->>>>>>> 80d4e6a7 (fix: detail packing)
-=======
->>>>>>> 93396702 (fix: keterangan ambil stok)
 
       final weight = double.tryParse(
             item['weight_grade_a']?.toString() ?? '0',
@@ -2109,10 +2083,6 @@ Catatan WO
     /// MULTIPLE ITEMS
     return DefaultTabController(
       length: items.length,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 80d4e6a7 (fix: detail packing)
       child: Builder(
         builder: (context) {
           final tabController = DefaultTabController.of(context);
@@ -2144,9 +2114,6 @@ Catatan WO
                           for (int index = 0; index < items.length; index++)
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                               child: Tab(
                                 text: (items[index]['code'] ??
                                         items[index]['semifinished_product']
@@ -2158,60 +2125,7 @@ Catatan WO
                               ),
                             ),
                         ],
-=======
-      child: Column(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: TabBar(
-                isScrollable: true,
-                dividerColor: Colors.transparent,
-                labelColor: Colors.white,
-                unselectedLabelColor: Colors.black,
-                indicatorColor: Colors.white,
-                indicator: BoxDecoration(
-                  color: Colors.blue[800],
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                tabAlignment: TabAlignment.start,
-                tabs: items.asMap().entries.map(
-                  (entry) {
-                    final index = entry.key;
-
-                    return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8),
-                      child: Tab(
-                        text: 'Item ${index + 1}',
->>>>>>> 12b70b7f (fix: mulai weaving)
                       ),
-<<<<<<< HEAD
-=======
-                              child: Tab(text: 'Item ${index + 1}'),
-=======
-=======
->>>>>>> 143fc05c (long hemming - packing (#36))
-                              child: Tab(
-                                text: (items[index]['code'] ??
-                                        items[index]['semifinished_product']?
-                                            ['code'] ??
-                                        items[index]['finished_product']?
-                                            ['code'] ??
-                                        'Item ${index + 1}')
-                                    .toString(),
-                              ),
-<<<<<<< HEAD
->>>>>>> 315dbb9f (fix: material di tab)
-=======
->>>>>>> 143fc05c (long hemming - packing (#36))
-                            ),
-                        ],
-                      ),
->>>>>>> 80d4e6a7 (fix: detail packing)
                     ),
                   ),
                   buildItem(item),
@@ -2220,34 +2134,6 @@ Catatan WO
             },
           );
         },
-<<<<<<< HEAD
-=======
-                    );
-                  },
-                ).toList(),
-              ),
-            ),
-          ),
-          SizedBox(
-            height: isPacking
-                ? 250
-                : widget.label == 'Long Hemming'
-                    ? 250
-                    : isQtyProcess
-                        ? 200
-                        : 150,
-            child: TabBarView(
-              children: items.map((item) {
-                return buildItem(item);
-              }).toList(),
-            ),
-          ),
-        ].separatedBy(
-          CustomTheme().vGap('lg'),
-        ),
->>>>>>> e379a12c (fix: detail process)
-=======
->>>>>>> 80d4e6a7 (fix: detail packing)
       ),
     );
   }

@@ -1,7 +1,5 @@
 // ignore_for_file: use_build_context_synchronously, unused_element, unused_element_parameter
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,7 +7,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/components/detail/dyeing_preparation_detail_list.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-<<<<<<< HEAD
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
@@ -19,32 +16,6 @@ import 'package:textile_tracking/screens/dyeing-preparation/detail/edit_dyeing_p
 import 'package:textile_tracking/screens/dyeing-preparation/model/dyeing_preparation.dart';
 import 'package:textile_tracking/screens/pdf/pdf_viewer_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
-=======
-=======
-import 'dart:io';
-
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:provider/provider.dart';
-import 'package:textile_tracking/components/detail/dyeing_preparation_detail_list.dart';
-import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/master/container/template.dart';
-=======
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
-import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
-import 'package:textile_tracking/helpers/result/show_image_dialog.dart';
-import 'package:textile_tracking/helpers/util/format_bytes.dart';
-import 'package:textile_tracking/screens/dyeing-preparation/detail/edit_dyeing_preparation.dart';
-import 'package:textile_tracking/screens/dyeing-preparation/model/dyeing_preparation.dart';
-<<<<<<< HEAD
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-import 'package:textile_tracking/screens/pdf/pdf_viewer_screen.dart';
-import 'package:url_launcher/url_launcher.dart';
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 
 class DyeingPreparationDetailScreen extends StatefulWidget {
   final id;
@@ -72,21 +43,7 @@ class _DyeingPreparationDetailScreenState
   final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
   bool _isLoading = true;
   String? _errorMessage;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
   Map<String, dynamic> _data = {};
-=======
-  final OptionGreigeOrderService _greigeOrderService =
-      OptionGreigeOrderService();
-
-  Map<String, dynamic> _greigeOrder = {};
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> f011fd6f (fix: detail persiapan dyeing)
-=======
-  Map<String, dynamic> _data = {};
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
 
   @override
   void initState() {
@@ -112,75 +69,22 @@ class _DyeingPreparationDetailScreenState
       final dyeingPreparationService =
           Provider.of<DyeingPreparationService>(context, listen: false);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
       await dyeingPreparationService.fetchPreparationDetail(
         context,
         widget.id,
       );
-<<<<<<< HEAD
 
       final detail = _detailData(dyeingPreparationService.dataView);
-=======
-      await warpingService.getDataView(context, widget.id);
-
-      final detail = _detailData(warpingService.dataView);
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
-=======
-
-      final detail = _detailData(dyeingPreparationService.dataView);
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 
       setState(() {
         _data = detail;
 
         _isLoading = false;
       });
-<<<<<<< HEAD
     } catch (e) {
       _errorMessage = e.toString();
     } finally {
       if (mounted && _isLoading) {
-=======
-      await dyeingPreparationService.getDataView(context, widget.id);
-
-      final detail = _detailData(dyeingPreparationService.dataView);
-
-      final orderGreige = detail['order_greige'] is Map
-          ? Map<String, dynamic>.from(detail['order_greige'])
-          : <String, dynamic>{};
-
-      final orderGreigeId = orderGreige['id'];
-
-      if (orderGreigeId != null) {
-        await _greigeOrderService.getDataView(orderGreigeId.toString());
-
-        final response = _greigeOrderService.dataView;
-
-        _greigeOrder = response['data'] is Map<String, dynamic>
-            ? Map<String, dynamic>.from(response['data'])
-            : Map<String, dynamic>.from(response);
-      } else {
-        _greigeOrder = {};
-      }
-=======
-      await service.getDataView(context, widget.id);
->>>>>>> 4518d0ce (feat: persiapan dyeing detail)
-    } catch (e) {
-      _errorMessage = e.toString();
-    } finally {
-      if (mounted) {
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-    } catch (e) {
-      _errorMessage = e.toString();
-    } finally {
-      if (mounted && _isLoading) {
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
         setState(() {
           _isLoading = false;
         });
@@ -194,11 +98,6 @@ class _DyeingPreparationDetailScreenState
     return response;
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
   int _fileSize(dynamic value) {
     if (value is int) return value;
     if (value is num) return value.toInt();
@@ -209,7 +108,7 @@ class _DyeingPreparationDetailScreenState
 
   List<Widget> _buildAttachmentList(BuildContext context) {
     final existingAttachments = (_data['attachments'] ?? []) as List<dynamic>;
-    final baseUrl = dotenv.env['IMAGE_URL'] ?? '';
+    final baseUrl = dotenv.env['IMAGE_URL_DEV'] ?? '';
 
     return existingAttachments.map<Widget>((item) {
       final attachment = Map<String, dynamic>.from(item);
@@ -353,47 +252,9 @@ class _DyeingPreparationDetailScreenState
     }).toList();
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  Widget _buildAttachmentSection(BuildContext context) {
-    final attachments = (_data['attachments'] ?? []) as List<dynamic>;
-
-    if (attachments.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
-    return Padding(
-      padding: CustomTheme().padding('content'),
-      child: TemplateCard(
-        icon: Icons.attachment_outlined,
-        title: 'Lampiran',
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 260),
-          child: SingleChildScrollView(
-            child: Column(
-              children: _buildAttachmentList(context),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
   Future _handleDelete(dynamic _) async {
     final data = _data;
 
-=======
-  Future<void> _handleDelete(Map<String, dynamic> data) async {
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-  Future _handleDelete(dynamic _) async {
-    final data = _data;
-
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
     final hasDeletePermission = widget.canDelete == true;
     final canDeleteItem = data['can_delete'] != false;
 
@@ -410,36 +271,18 @@ class _DyeingPreparationDetailScreenState
     showConfirmationDialog(
       context: context,
       title: 'Hapus Data',
-<<<<<<< HEAD
-<<<<<<< HEAD
       message: 'Apakah Anda yakin ingin menghapus proses Persiapan Dyeing?',
-=======
-      message: 'Apakah Anda yakin ingin menghapus proses persiapan dyeing?',
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-      message: 'Apakah Anda yakin ingin menghapus proses Persiapan Dyeing?',
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
       isLoading: _deleteLoading,
       buttonBackground: CustomTheme().buttonColor('danger'),
       onConfirm: () async {
         try {
           final message = await Provider.of<DyeingPreparationService>(context,
                   listen: false)
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
               .deleteItem(
             context,
             widget.id.toString(),
             _deleteLoading,
           );
-<<<<<<< HEAD
-=======
-              .deleteItem(context, widget.id.toString(), _deleteLoading);
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
 
           if (Navigator.canPop(context)) {
             Navigator.pop(context);
@@ -471,10 +314,6 @@ class _DyeingPreparationDetailScreenState
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: () {
@@ -493,7 +332,6 @@ class _DyeingPreparationDetailScreenState
                   id: widget.id,
                 ),
               ),
-<<<<<<< HEAD
             );
 
             if (!mounted) return;
@@ -539,14 +377,7 @@ class _DyeingPreparationDetailScreenState
                       canDelete: widget.canDelete,
                       canUpdate: widget.canUpdate,
                       onDelete: () => _handleDelete(data),
-<<<<<<< HEAD
-<<<<<<< HEAD
                       handleBuildAttachment: _buildAttachmentList,
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-=======
-                      handleBuildAttachment: _buildAttachmentList,
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
                       onEdit: () async {
                         final result = await Navigator.push(
                           context,
@@ -563,95 +394,12 @@ class _DyeingPreparationDetailScreenState
                           Navigator.pop(context, true);
                         }
                       },
-<<<<<<< HEAD
                     ),
                   ),
                 ],
               );
             },
           ),
-=======
-    return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
-      body: SafeArea(
-        child: Consumer<DyeingPreparationService>(
-          builder: (context, service, _) {
-            if (_isLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
-
-            if (_errorMessage != null) {
-              return _ErrorView(
-                message: _errorMessage!,
-                onRetry: _fetchDetail,
-              );
-            }
-
-            final data = Map<String, dynamic>.from(
-              _detailData(service.dataView),
-=======
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
-            );
-
-            if (!mounted) return;
-
-            if (result == true) {
-              Navigator.pop(context, true);
-            }
-          },
-<<<<<<< HEAD
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-          id: widget.id,
-          updateStatus:
-              widget.canUpdate == true && (_data['can_update'] != false),
-          deleteStatus:
-              widget.canDelete == true && (_data['can_delete'] != false),
-          label: 'Persiapan Dyeing',
-        ),
-        backgroundColor: const Color(0xFFF7F8FA),
-        body: SafeArea(
-          child: Consumer<DyeingPreparationService>(
-            builder: (context, service, _) {
-              if (_isLoading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-
-              if (_errorMessage != null) {
-                return _ErrorView(
-                  message: _errorMessage!,
-                  onRetry: _fetchDetail,
-                );
-              }
-
-              final data = Map<String, dynamic>.from(
-                _detailData(service.dataView),
-              );
-
-              return DyeingPreparationDetailList(
-                data: data,
-                processName: 'Persiapan Dyeing',
-                processNoKey: 'prep_no',
-                onRefresh: _fetchDetail,
-                canDelete: widget.canDelete,
-                canUpdate: widget.canUpdate,
-                onDelete: () => _handleDelete(data),
-                onEdit: () async {
-                  final result = await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => EditDyeingPreparationScreen(
-                        id: widget.id,
-                      ),
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
->>>>>>> 402f7283 (fix: detail persiapan dyeing)
         ),
       ),
     );

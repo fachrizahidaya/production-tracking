@@ -5,37 +5,15 @@ import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/button/cancel_button.dart';
 import 'package:textile_tracking/components/master/button/form_button.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'package:textile_tracking/components/master/dialog/select_dialog.dart';
 import 'package:textile_tracking/components/master/form/select_form.dart';
 import 'package:textile_tracking/components/master/form/text_form.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'package:textile_tracking/helpers/util/attachment_picker.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
-<<<<<<< HEAD
-=======
-import 'package:textile_tracking/helpers/util/attachment_picker.dart';
->>>>>>> ac275d71 (fix: attachment for dyeing preparation)
-=======
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
 import 'package:textile_tracking/helpers/util/note_editor.dart';
-=======
-=======
-import 'package:textile_tracking/components/master/dialog/select_dialog.dart';
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-import 'package:textile_tracking/components/master/form/select_form.dart';
-import 'package:textile_tracking/components/master/form/text_form.dart';
-import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-import 'package:textile_tracking/helpers/util/note_editor.dart';
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 
 class DyeingPreparationFormSection extends StatefulWidget {
@@ -48,11 +26,7 @@ class DyeingPreparationFormSection extends StatefulWidget {
   final ValueNotifier<bool> isSubmitting;
   final VoidCallback selectWorkOrder;
   final bool firstLoading;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final List<Map<String, dynamic>> existingItems;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final List<Map<String, dynamic>>? itemOptions;
   final greigeInfoMessage;
   final note;
@@ -63,90 +37,6 @@ class DyeingPreparationFormSection extends StatefulWidget {
   final onAddAttachment;
   final onDeleteAttachment;
   final onPreviewImage;
-<<<<<<< HEAD
-<<<<<<< HEAD
-  final greigeReady;
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-  final List<Map<String, dynamic>> existingItems;
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-
-  const DyeingPreparationFormSection({
-    super.key,
-    this.id,
-    required this.title,
-    required this.form,
-    required this.formKey,
-    required this.woData,
-    required this.handleSubmit,
-    required this.isSubmitting,
-    required this.selectWorkOrder,
-    required this.firstLoading,
-<<<<<<< HEAD
-<<<<<<< HEAD
-    this.existingItems = const [],
-    this.itemOptions,
-    this.greigeInfoMessage,
-    this.handleChangeInput,
-    this.note,
-    this.disableWorkOrder,
-    this.isEdit,
-    this.attachments,
-    this.onAddAttachment,
-    this.onDeleteAttachment,
-    this.onPreviewImage,
-    this.greigeReady = false,
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-    this.existingItems = const [],
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-  });
-=======
-=======
-  final List<Map<String, dynamic>>? itemOptions;
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-  final greigeInfoMessage;
-  final note;
-  final handleChangeInput;
-  final isEdit;
-  final disableWorkOrder;
-=======
->>>>>>> ac275d71 (fix: attachment for dyeing preparation)
-
-  const DyeingPreparationFormSection(
-      {super.key,
-      this.id,
-      required this.title,
-      required this.form,
-      required this.formKey,
-      required this.woData,
-      required this.handleSubmit,
-      required this.isSubmitting,
-      required this.selectWorkOrder,
-      required this.firstLoading,
-      this.existingItems = const [],
-      this.itemOptions,
-      this.greigeInfoMessage,
-      this.handleChangeInput,
-<<<<<<< HEAD
-      this.note});
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-      this.note,
-      this.disableWorkOrder,
-<<<<<<< HEAD
-      this.isEdit});
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-      this.isEdit,
-      this.attachments,
-      this.onAddAttachment,
-      this.onDeleteAttachment,
-      this.onPreviewImage});
->>>>>>> ac275d71 (fix: attachment for dyeing preparation)
-=======
   final greigeReady;
 
   const DyeingPreparationFormSection({
@@ -173,7 +63,6 @@ class DyeingPreparationFormSection extends StatefulWidget {
     this.onPreviewImage,
     this.greigeReady = false,
   });
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
 
   @override
   State<DyeingPreparationFormSection> createState() =>
@@ -184,10 +73,6 @@ class _DyeingPreparationFormSectionState
     extends State<DyeingPreparationFormSection> {
   final ValueNotifier<bool> _isLoading = ValueNotifier(false);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 58e6a88e (feat: persiapan dyeing)
   final List<Map<String, dynamic>> greigeForms = [];
 
   @override
@@ -197,8 +82,6 @@ class _DyeingPreparationFormSectionState
   }
 
   @override
-<<<<<<< HEAD
-<<<<<<< HEAD
   void didUpdateWidget(
     covariant DyeingPreparationFormSection oldWidget,
   ) {
@@ -206,21 +89,6 @@ class _DyeingPreparationFormSectionState
 
     if (oldWidget.existingItems != widget.existingItems ||
         oldWidget.greigeReady != widget.greigeReady) {
-=======
-  void didUpdateWidget(covariant DyeingPreparationFormSection oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    if (oldWidget.existingItems != widget.existingItems) {
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-  void didUpdateWidget(
-    covariant DyeingPreparationFormSection oldWidget,
-  ) {
-    super.didUpdateWidget(oldWidget);
-
-    if (oldWidget.existingItems != widget.existingItems ||
-        oldWidget.greigeReady != widget.greigeReady) {
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
       _setGreigeForms(widget.existingItems);
     }
   }
@@ -233,10 +101,6 @@ class _DyeingPreparationFormSectionState
   }
 
   String _itemValue(Map<String, dynamic> item, int index) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
     return [
       item['work_order_item_id'],
       item['item_id'],
@@ -246,26 +110,6 @@ class _DyeingPreparationFormSectionState
 
   String _normalizeNumber(String value) {
     return value.replaceAll(".", "").replaceAll(",", ".");
-<<<<<<< HEAD
-  }
-
-  double? _parseSourceNumber(dynamic value) {
-    if (value is num) return value.toDouble();
-
-    final text = value?.toString().trim() ?? '';
-    return double.tryParse(text) ?? double.tryParse(_normalizeNumber(text));
-  }
-
-  String _formatInputNumber(dynamic value) {
-    if (value == null || value.toString().trim().isEmpty) return '';
-
-    final number = _parseSourceNumber(value);
-    return number == null ? value.toString() : formatNumber(number);
-=======
-    return (item['spk_item_id'] ?? item['item_id'] ?? index).toString();
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
   }
 
   double? _parseSourceNumber(dynamic value) {
@@ -287,8 +131,6 @@ class _DyeingPreparationFormSectionState
     int index,
   ) {
     return {
-<<<<<<< HEAD
-<<<<<<< HEAD
       "id": item["id"],
       "work_order_item_id": item["work_order_item_id"],
       "item_id": item["item_id"],
@@ -348,70 +190,6 @@ class _DyeingPreparationFormSectionState
     );
   }
 
-=======
-=======
-      "id": item["id"],
-      "work_order_item_id": item["work_order_item_id"],
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-      "item_id": item["item_id"],
-      "spk_item_id": item["spk_item_id"],
-      "item_code": item["item_code"],
-      "item_name": item["item_name"],
-      "qty_tolerance": item["qty_tolerance"],
-      "unit_id": item["unit_id"],
-      "weight_unit_id": item["weight_unit_id"],
-      "source_index": index,
-      "item_value": _itemValue(item, index),
-
-      // WAJIB dari Work Order
-      "source_qty": item["source_qty"] ?? item["qty"],
-      "source_weight": item["source_weight"] ?? item["weight"],
-
-      "spk_no": TextEditingController(
-        text: item["spk_no"]?.toString() ?? "",
-      ),
-
-      "qty": TextEditingController(
-        text: _formatInputNumber(item["qty"]),
-      ),
-
-      "weight": TextEditingController(
-        text: _formatInputNumber(item["weight"]),
-      ),
-    };
-  }
-
-<<<<<<< HEAD
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-  void _calculateGreigeWeight(int index) {
-    final item = greigeForms[index];
-
-    final sourceQty = _parseSourceNumber(item["source_qty"]);
-    final sourceWeight = _parseSourceNumber(item["source_weight"]);
-
-    final qtyGreige = double.tryParse(
-      _normalizeNumber(
-        (item["qty"] as TextEditingController).text,
-      ),
-    );
-
-    if (sourceQty == null ||
-        sourceWeight == null ||
-        qtyGreige == null ||
-        sourceQty == 0) {
-      (item["weight"] as TextEditingController).clear();
-      return;
-    }
-
-    final weightGreige = (sourceWeight / sourceQty) * qtyGreige;
-
-    (item["weight"] as TextEditingController).text = formatNumber(
-      double.parse(weightGreige.toStringAsFixed(2)),
-    );
-  }
-
->>>>>>> dad94917 (fix: rumus otomatis berat greige persiapan dyeing)
   void _disposeGreigeForms() {
     for (final item in greigeForms) {
       (item["spk_no"] as TextEditingController?)?.dispose();
@@ -424,16 +202,11 @@ class _DyeingPreparationFormSectionState
   void _setGreigeForms(List<Map<String, dynamic>> items) {
     _disposeGreigeForms();
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
     if (items.isEmpty) {
       _syncGreigeItemsToForm();
       return;
     }
 
-<<<<<<< HEAD
     for (var index = 0; index < items.length; index++) {
       greigeForms.add(
         _createGreigeForm(
@@ -441,29 +214,12 @@ class _DyeingPreparationFormSectionState
           index,
         ),
       );
-=======
-    for (var index = 0; index < items.length; index++) {
-      greigeForms.add(_createGreigeForm(items[index], index));
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-    for (var index = 0; index < items.length; index++) {
-      greigeForms.add(
-        _createGreigeForm(
-          items[index],
-          index,
-        ),
-      );
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
     }
 
     _syncGreigeItemsToForm();
   }
 
   void _syncGreigeItemsToForm() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
     final Map<dynamic, Map<String, dynamic>> groupedItems = {};
 
     for (final item in greigeForms) {
@@ -474,15 +230,7 @@ class _DyeingPreparationFormSectionState
       groupedItems.putIfAbsent(
         workOrderItemId,
         () => {
-<<<<<<< HEAD
-<<<<<<< HEAD
           "wo_item_id": workOrderItemId,
-=======
-          "work_order_item_id": workOrderItemId,
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
-=======
-          "wo_item_id": workOrderItemId,
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
           "notes": null,
           "greige_items": <Map<String, dynamic>>[],
         },
@@ -512,7 +260,6 @@ class _DyeingPreparationFormSectionState
     }
 
     widget.form?["items"] = groupedItems.values.toList();
-<<<<<<< HEAD
   }
 
   List<Map<String, dynamic>> _itemOptions(dynamic workOrderItemId) {
@@ -524,61 +271,6 @@ class _DyeingPreparationFormSectionState
         .toList();
 
     return options.asMap().entries.map((entry) {
-=======
-    widget.form?['items'] = greigeForms.map((item) {
-      return {
-        "work_order_item_id": item["work_order_item_id"],
-        "notes": null,
-        "greige_items": [
-          {
-            "id": item["id"],
-            "greige_item_id": item["item_id"],
-            "greige_item_op_no":
-                (item["spk_no"] as TextEditingController).text.isEmpty
-                    ? null
-                    : (item["spk_no"] as TextEditingController).text,
-            "qty": int.tryParse(
-                  (item["qty"] as TextEditingController)
-                      .text
-                      .replaceAll('.', ''),
-                ) ??
-                0,
-            "qty_tolerance": item["qty_tolerance"] ?? 0,
-            "weight": double.tryParse(
-                  (item["weight"] as TextEditingController)
-                      .text
-                      .replaceAll('.', ''),
-                ) ??
-                0,
-            "unit_id": item["unit_id"],
-            "weight_unit_id": item["weight_unit_id"],
-          }
-        ]
-      };
-    }).toList();
-=======
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
-  }
-
-<<<<<<< HEAD
-  List<Map<String, dynamic>> get _itemOptions {
-<<<<<<< HEAD
-    return widget.existingItems.asMap().entries.map((entry) {
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-    final options = widget.itemOptions?.isNotEmpty == true
-=======
-  List<Map<String, dynamic>> _itemOptions(dynamic workOrderItemId) {
-    final allOptions = widget.itemOptions?.isNotEmpty == true
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
-        ? widget.itemOptions!
-        : widget.existingItems;
-    final options = allOptions
-        .where((item) => item["work_order_item_id"] == workOrderItemId)
-        .toList();
-
-    return options.asMap().entries.map((entry) {
->>>>>>> 98198adc (feat: edit persiapan dyeing)
       final index = entry.key;
       final item = entry.value;
 
@@ -597,63 +289,7 @@ class _DyeingPreparationFormSectionState
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   void _handleAddGreigeItem(Map<String, dynamic> sourceItem) {
-    final options = widget.itemOptions?.isNotEmpty == true
-        ? widget.itemOptions!
-        : widget.existingItems;
-    final matchingOptions = options
-        .where(
-          (item) =>
-              item["work_order_item_id"] == sourceItem["work_order_item_id"],
-        )
-        .toList();
-
-    if (matchingOptions.isEmpty) {
-=======
-  void _handleAddGreigeItem() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (greigeForms.length >= widget.existingItems.length) {
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-      _showStockMoreWarning();
-      return;
-    }
-
-    setState(() {
-<<<<<<< HEAD
-      greigeForms.add(
-        _createGreigeForm(matchingOptions.first, greigeForms.length),
-      );
-=======
-      final index = greigeForms.length;
-      greigeForms.add(_createGreigeForm(widget.existingItems[index], index));
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-    setState(() {
-      greigeForms.add({
-        "id": null,
-        "work_order_item_id": null,
-        "item_id": null,
-        "spk_item_id": null,
-        "qty_tolerance": 0,
-        "unit_id": null,
-        "weight_unit_id": null,
-        "source_index": null,
-        "item_value": "",
-        "item_code": "",
-        "item_name": "",
-        "spk_no": TextEditingController(),
-        "qty": TextEditingController(),
-        "weight": TextEditingController(),
-      });
-
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-=======
-  void _handleAddGreigeItem(Map<String, dynamic> sourceItem) {
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
     final options = widget.itemOptions?.isNotEmpty == true
         ? widget.itemOptions!
         : widget.existingItems;
@@ -670,14 +306,9 @@ class _DyeingPreparationFormSectionState
     }
 
     setState(() {
-<<<<<<< HEAD
-      greigeForms.add(_createGreigeForm(options.first, greigeForms.length));
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
       greigeForms.add(
         _createGreigeForm(matchingOptions.first, greigeForms.length),
       );
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
       _syncGreigeItemsToForm();
     });
   }
@@ -692,15 +323,7 @@ class _DyeingPreparationFormSectionState
 
         return SelectDialog(
           label: 'Greige Awal',
-<<<<<<< HEAD
-<<<<<<< HEAD
           options: _itemOptions(formItem["work_order_item_id"]),
-=======
-          options: _itemOptions,
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-          options: _itemOptions(formItem["work_order_item_id"]),
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
           selected: formItem["item_value"]?.toString() ?? '',
           isAnyAdditionalData: true,
           handleChangeValue: (selected) {
@@ -708,19 +331,10 @@ class _DyeingPreparationFormSectionState
               setState(() {
                 formItem["item_id"] = null;
                 formItem["spk_item_id"] = null;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
                 formItem["work_order_item_id"] = null;
                 formItem["qty_tolerance"] = 0;
                 formItem["unit_id"] = null;
                 formItem["weight_unit_id"] = null;
-<<<<<<< HEAD
-=======
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
                 formItem["source_index"] = null;
                 formItem["item_value"] = "";
                 formItem["item_code"] = "";
@@ -734,11 +348,6 @@ class _DyeingPreparationFormSectionState
             }
 
             final sourceIndex = selected["source_index"] as int;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
             final allOptions = widget.itemOptions?.isNotEmpty == true
                 ? widget.itemOptions!
                 : widget.existingItems;
@@ -772,74 +381,20 @@ class _DyeingPreparationFormSectionState
               formItem["qty_tolerance"] = selectedItem["qty_tolerance"];
               formItem["unit_id"] = selectedItem["unit_id"];
               formItem["weight_unit_id"] = selectedItem["weight_unit_id"];
-=======
-            final selectedItem = widget.existingItems[sourceIndex];
-=======
-            final options = widget.itemOptions?.isNotEmpty == true
-                ? widget.itemOptions!
-                : widget.existingItems;
-            final selectedItem = options[sourceIndex];
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-            final selectedValue = selected["value"]?.toString() ?? "";
-            // final isSelectedInAnotherForm = greigeForms.asMap().entries.any(
-            //       (entry) =>
-            //           entry.key != formIndex &&
-            //           entry.value["item_value"]?.toString() == selectedValue,
-            //     );
-
-            // if (isSelectedInAnotherForm) {
-            //   _showStockMoreWarning();
-            //   return;
-            // }
-
-            setState(() {
-              formItem["work_order_item_id"] =
-                  selectedItem["work_order_item_id"];
-              formItem["item_id"] = selectedItem["item_id"];
-              formItem["spk_item_id"] = selectedItem["spk_item_id"];
-<<<<<<< HEAD
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-              formItem["qty_tolerance"] = selectedItem["qty_tolerance"];
-              formItem["unit_id"] = selectedItem["unit_id"];
-              formItem["weight_unit_id"] = selectedItem["weight_unit_id"];
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
               formItem["source_index"] = sourceIndex;
               formItem["item_value"] = selectedValue;
               formItem["item_code"] =
                   selectedItem["item_code"]?.toString() ?? "";
               formItem["item_name"] =
                   selectedItem["item_name"]?.toString() ?? "";
-<<<<<<< HEAD
-<<<<<<< HEAD
 
               (formItem["spk_no"] as TextEditingController).text =
                   selectedItem["spk_no"]?.toString() ?? "";
               (formItem["qty"] as TextEditingController).text =
                   _formatInputNumber(selectedItem["qty"]);
-<<<<<<< HEAD
               (formItem["weight"] as TextEditingController).text =
                   _formatInputNumber(selectedItem["weight"]);
 
-=======
-=======
-
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-              (formItem["spk_no"] as TextEditingController).text =
-                  selectedItem["spk_no"]?.toString() ?? "";
-              (formItem["qty"] as TextEditingController).text =
-                  selectedItem["qty"]?.toString() ?? "";
-              (formItem["weight"] as TextEditingController).text =
-                  selectedItem["weight"]?.toString() ?? "";
-<<<<<<< HEAD
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-=======
-              (formItem["weight"] as TextEditingController).text =
-                  _formatInputNumber(selectedItem["weight"]);
->>>>>>> c32df2f7 (fix: rumus persiapan dyeing untuk qty dan berat)
-
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
               _syncGreigeItemsToForm();
             });
           },
@@ -848,8 +403,6 @@ class _DyeingPreparationFormSectionState
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   void _removeGreigeItem(int index) {
     final workOrderItemId = greigeForms[index]["work_order_item_id"];
     final formCount = greigeForms
@@ -857,17 +410,6 @@ class _DyeingPreparationFormSectionState
         .length;
 
     if (formCount <= 1) return;
-<<<<<<< HEAD
-=======
-  void _removeGreigeItem(int index) {
-<<<<<<< HEAD
-    if (greigeForms.length <= 1) return;
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
-=======
-    if (index == 0 || greigeForms.length <= 1) return;
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
 
     setState(() {
       final item = greigeForms.removeAt(index);
@@ -880,13 +422,6 @@ class _DyeingPreparationFormSectionState
     });
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
   Future<void> _handleCancel(BuildContext context) async {
     Widget buildBoldMessage(String woNo) {
       return RichText(
@@ -905,15 +440,7 @@ class _DyeingPreparationFormSectionState
               ),
             ),
             const TextSpan(
-<<<<<<< HEAD
-<<<<<<< HEAD
               text: ' tidak dibuat dan semua perubahan tidak disimpan!',
-=======
-              text: ' tidak dimulai dan semua perubahan tidak disimpan!',
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-              text: ' tidak dibuat dan semua perubahan tidak disimpan!',
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
             ),
           ],
         ),
@@ -932,19 +459,9 @@ class _DyeingPreparationFormSectionState
           Navigator.pop(context);
           Navigator.pop(context);
         },
-<<<<<<< HEAD
-<<<<<<< HEAD
         title: widget.isEdit
             ? 'Batal Edit Persiapan Dyeing'
             : 'Batal Buat Persiapan Dyeing',
-=======
-        title: 'Batal Persiapan Dyeing',
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-        title: widget.isEdit
-            ? 'Batal Edit Persiapan Dyeing'
-            : 'Batal Buat Persiapan Dyeing',
->>>>>>> 98198adc (feat: edit persiapan dyeing)
         buttonBackground: CustomTheme().buttonColor('danger'),
         child: buildBoldMessage(widget.woData['wo_no']?.toString() ?? '-'),
       );
@@ -965,15 +482,7 @@ class _DyeingPreparationFormSectionState
           ),
           children: [
             const TextSpan(
-<<<<<<< HEAD
-<<<<<<< HEAD
               text: 'Anda yakin ingin membuat Persiapan Dyeing untuk ',
-=======
-              text: 'Anda yakin ingin memulai Persiapan Dyeing untuk ',
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-              text: 'Anda yakin ingin membuat Persiapan Dyeing untuk ',
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
             ),
             TextSpan(
               text: woNo,
@@ -994,10 +503,6 @@ class _DyeingPreparationFormSectionState
       return;
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
     final attachments = widget.attachments is List
         ? List<dynamic>.from(widget.attachments)
         : <dynamic>[];
@@ -1014,11 +519,6 @@ class _DyeingPreparationFormSectionState
       return;
     }
 
-<<<<<<< HEAD
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
     showConfirmationDialog(
       context: context,
       isLoading: widget.isSubmitting,
@@ -1026,32 +526,13 @@ class _DyeingPreparationFormSectionState
         await Future.delayed(const Duration(milliseconds: 200));
         widget.isSubmitting.value = true;
         try {
-<<<<<<< HEAD
-<<<<<<< HEAD
           _syncGreigeItemsToForm();
-=======
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-          _syncGreigeItemsToForm();
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
           await widget.handleSubmit();
         } finally {
           widget.isSubmitting.value = false;
         }
       },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
       title: widget.isEdit ? 'Edit Persiapan Dyeing' : 'Buat Persiapan Dyeing',
-=======
-      title: 'Mulai Persiapan Dyeing',
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-      title: 'Buat Persiapan Dyeing',
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-      title: widget.isEdit ? 'Edit Persiapan Dyeing' : 'Buat Persiapan Dyeing',
->>>>>>> 98198adc (feat: edit persiapan dyeing)
       buttonBackground: CustomTheme().buttonColor('primary'),
       child: buildBoldMessage(widget.woData['wo_no']?.toString() ?? '-'),
     );
@@ -1059,15 +540,7 @@ class _DyeingPreparationFormSectionState
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-<<<<<<< HEAD
     final isDisabled = widget.form?['wo_id'] == null || !widget.greigeReady;
-=======
-    final isDisabled = widget.form?['wo_id'] == null;
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-    final isDisabled = widget.form?['wo_id'] == null || !widget.greigeReady;
->>>>>>> 98c728df (fix: button untuk persiapan dyeing)
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -1087,19 +560,12 @@ class _DyeingPreparationFormSectionState
 
                     return SingleChildScrollView(
                       padding: CustomTheme().padding('content'),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 58e6a88e (feat: persiapan dyeing)
                       child: Form(
                         key: widget.formKey,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             _buildWorkOrderForm(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                             if (widget.greigeReady)
                               _buildGreigeItemsForm(isTablet)
                             else if (widget.greigeInfoMessage != null)
@@ -1110,7 +576,6 @@ class _DyeingPreparationFormSectionState
                                 onAddAttachment: (source) async {
                                   await widget.onAddAttachment?.call(source);
                                 },
-<<<<<<< HEAD
                                 onDeleteAttachment: widget.onDeleteAttachment ??
                                     (_) async => false,
                                 onPreviewImage: (isNew, filePath) {
@@ -1132,76 +597,6 @@ class _DyeingPreparationFormSectionState
                             ]
                           ].separatedBy(CustomTheme().vGap('2xl')),
                         ),
-=======
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildWorkOrderForm(),
-                          // if (widget.form?['wo_id'] != null) ...[
-                          // InfoTab(
-                          //   data: widget.woData,
-                          //   label: 'Persiapan Dyeing',
-                          //   isTablet: isTablet,
-                          // ),
-                          // ItemTab(
-                          //   data: widget.woData,
-                          //   label: 'Persiapan Dyeing',
-                          //   withSpk: false,
-                          // ),
-                          // NoteItem(
-                          //   data: widget.woData,
-                          //   label: 'Persiapan Dyeing',
-                          // ),
-                          // AttachmentTab(
-                          //   existingAttachment:
-                          //       widget.woData['attachments'] ?? [],
-                          // ),
-                          // ],
-                        ].separatedBy(CustomTheme().vGap('2xl')),
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-                            if (widget.existingItems.isNotEmpty)
-=======
-                            if ((widget.itemOptions?.isNotEmpty == true
-                                    ? widget.itemOptions!
-                                    : widget.existingItems)
-                                .isNotEmpty)
->>>>>>> 98198adc (feat: edit persiapan dyeing)
-=======
-                            if (widget.greigeReady)
->>>>>>> 4fb34730 (fix: persiapan dyeing buat ddan edit)
-                              _buildGreigeItemsForm(isTablet)
-                            else if (widget.greigeInfoMessage != null)
-                              _buildGreigeInfo(),
-                            if (widget.greigeReady) ...[
-                              AttachmentPicker(
-                                attachments: widget.attachments ?? [],
-                                onAddAttachment:
-                                    widget.onAddAttachment ?? () {},
-=======
->>>>>>> d1fb6021 (fix: attachment pick dari galeri untuk warping - persiapan dyeing)
-                                onDeleteAttachment: widget.onDeleteAttachment ??
-                                    (_) async => false,
-                                onPreviewImage: (isNew, filePath) {
-                                  widget.onPreviewImage?.call(
-                                    isNew,
-                                    filePath,
-                                  );
-                                },
-                              ),
-                              NoteEditor(
-                                controller: widget.note,
-                                formKey: 'notes',
-                                label: 'Catatan',
-                                form: widget.form,
-                                onChanged: (value) {
-                                  widget.handleChangeInput('notes', value);
-                                },
-                              ),
-                            ]
-                          ].separatedBy(CustomTheme().vGap('2xl')),
-                        ),
->>>>>>> 58e6a88e (feat: persiapan dyeing)
                       ),
                     );
                   },
@@ -1233,19 +628,7 @@ class _DyeingPreparationFormSectionState
                       ),
                       Expanded(
                         child: FormButton(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                           label: widget.isEdit ? 'Simpan' : 'Buat',
-=======
-                          label: 'Mulai',
->>>>>>> aaa92328 (feat: persiapan dyeing)
-=======
-                          label: 'Buat',
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-                          label: widget.isEdit ? 'Simpan' : 'Buat',
->>>>>>> 98198adc (feat: edit persiapan dyeing)
                           isDisabled: isDisabled,
                           onPressed: () => _handleSubmit(context),
                           customHeight: 56.0,
@@ -1264,10 +647,6 @@ class _DyeingPreparationFormSectionState
   }
 
   Widget _buildWorkOrderForm() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 58e6a88e (feat: persiapan dyeing)
     return TemplateCard(
       icon: Icons.assignment_outlined,
       title: 'Work Order',
@@ -1277,23 +656,12 @@ class _DyeingPreparationFormSectionState
         selectedLabel: widget.form?['no_wo'] ?? '',
         selectedValue: widget.form?['wo_id']?.toString() ?? '',
         required: true,
-<<<<<<< HEAD
-<<<<<<< HEAD
         isDisabled: widget.disableWorkOrder,
-=======
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-        isDisabled: widget.disableWorkOrder,
->>>>>>> 98198adc (feat: edit persiapan dyeing)
       ),
     );
   }
 
   Widget _buildGreigeItemsForm(bool isTablet) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
     final groupedIndexes = <dynamic, List<int>>{};
 
     for (final entry in greigeForms.asMap().entries) {
@@ -1305,7 +673,6 @@ class _DyeingPreparationFormSectionState
           .add(entry.key);
     }
 
-<<<<<<< HEAD
     return TemplateCard(
       icon: Icons.inventory_2_outlined,
       title: "Item",
@@ -1315,78 +682,16 @@ class _DyeingPreparationFormSectionState
             .map((indexes) => _buildGreigeItem(indexes, isTablet))
             .toList()
             .separatedBy(CustomTheme().vGap('xl')),
-=======
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
-    return TemplateCard(
-      icon: Icons.inventory_2_outlined,
-      title: "Item",
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-<<<<<<< HEAD
-        children: [
-          ...greigeForms.asMap().entries.map((entry) {
-            return _buildGreigeItem(entry.key, isTablet);
-          }),
-          Align(
-            alignment: Alignment.centerRight,
-            child: OutlinedButton.icon(
-              onPressed: _handleAddGreigeItem,
-              icon: const Icon(Icons.add),
-              label: const Text("Tambah Item"),
-            ),
-          ),
-        ].separatedBy(CustomTheme().vGap('xl')),
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-        children: groupedIndexes.values
-            .map((indexes) => _buildGreigeItem(indexes, isTablet))
-            .toList()
-            .separatedBy(CustomTheme().vGap('xl')),
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
       ),
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
   Widget _buildGreigeItem(List<int> indexes, bool isTablet) {
     final item = greigeForms[indexes.first];
     final itemCode =
         item["source_item_code"]?.toString() ?? item["item_code"]?.toString();
     final itemName =
         item["source_item_name"]?.toString() ?? item["item_name"]?.toString();
-<<<<<<< HEAD
-=======
-  Widget _buildGreigeItem(int index, bool isTablet) {
-    final item = greigeForms[index];
-    final fields = [
-      TextForm(
-        label: "No. OP",
-        controller: item["spk_no"],
-        handleChange: (_) => _syncGreigeItemsToForm(),
-      ),
-      TextForm(
-        label: "Qty Greige",
-        controller: item["qty"],
-        isNumber: true,
-        handleChange: (_) {
-          _calculateGreigeWeight(index);
-          _syncGreigeItemsToForm();
-        },
-      ),
-      TextForm(
-        label: "Berat Greige",
-        controller: item["weight"],
-        isNumber: true,
-        handleChange: (_) => _syncGreigeItemsToForm(),
-      ),
-    ];
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -1397,128 +702,14 @@ class _DyeingPreparationFormSectionState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-<<<<<<< HEAD
-<<<<<<< HEAD
-          Text(
-<<<<<<< HEAD
-            [itemCode, itemName]
-                .where((value) => value != null && value.isNotEmpty)
-                .join(' - '),
-=======
-            "Item ${index + 1}",
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
           Text(
             [itemCode, itemName]
                 .where((value) => value != null && value.isNotEmpty)
                 .join(' - '),
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
             style: TextStyle(
               fontSize: CustomTheme().fontSize('lg'),
               fontWeight: CustomTheme().fontWeight('semibold'),
             ),
-<<<<<<< HEAD
-=======
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  "Item ${index + 1}",
-                  style: TextStyle(
-                    fontSize: CustomTheme().fontSize('lg'),
-                    fontWeight: CustomTheme().fontWeight('semibold'),
-                  ),
-                ),
-              ),
-              if (index != 0 && greigeForms.length > 1)
-                IconButton(
-                  tooltip: 'Hapus Item',
-                  onPressed: () => _removeGreigeItem(index),
-                  icon: const Icon(
-                    Icons.delete_outline_rounded,
-                    color: Colors.red,
-                  ),
-                ),
-            ],
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
-          ),
-<<<<<<< HEAD
-          Text(
-            'Batas Maks Qty: ${_formatInputNumber(item["source_qty"])}',
-          ),
-          Text(
-            'Batas Maks Berat: ${_formatInputNumber(item["source_weight"])}',
-          ),
-          ...indexes.map(
-            (index) => _buildGreigeForm(
-              index,
-              isTablet,
-              indexes.length > 1,
-            ),
-          ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: OutlinedButton.icon(
-              onPressed: () => _handleAddGreigeItem(item),
-              icon: const Icon(Icons.add),
-              label: const Text("Tambah Form"),
-            ),
-          ),
-        ].separatedBy(CustomTheme().vGap('xl')),
-      ),
-    );
-  }
-
-  Widget _buildGreigeForm(
-    int index,
-    bool isTablet,
-    bool canRemove,
-  ) {
-    final item = greigeForms[index];
-    final fields = [
-      TextForm(
-        label: "No. OP",
-        controller: item["spk_no"],
-        handleChange: (_) => _syncGreigeItemsToForm(),
-      ),
-      TextForm(
-        label: "Qty Greige (PCS)",
-        controller: item["qty"],
-        isNumber: true,
-        handleChange: (_) {
-          _calculateGreigeWeight(index);
-          _syncGreigeItemsToForm();
-        },
-      ),
-      TextForm(
-        label: "Berat Greige (KG)",
-        controller: item["weight"],
-        isNumber: true,
-        handleChange: (_) => _syncGreigeItemsToForm(),
-      ),
-    ];
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (canRemove)
-            Align(
-              alignment: Alignment.centerRight,
-              child: IconButton(
-                tooltip: 'Hapus Form',
-                onPressed: () => _removeGreigeItem(index),
-                icon: const Icon(
-                  Icons.delete_outline_rounded,
-                  color: Colors.red,
-                ),
-              ),
-=======
           ),
           Text(
             'Batas Maks Qty: ${_formatInputNumber(item["source_qty"])}',
@@ -1595,18 +786,9 @@ class _DyeingPreparationFormSectionState
                   color: Colors.red,
                 ),
               ),
->>>>>>> 84353c69 (fix: persiapan dyeing attachment)
             ),
           SelectForm(
             label: "Greige Awal",
-=======
-          SelectForm(
-<<<<<<< HEAD
-            label: "Item",
->>>>>>> 58e6a88e (feat: persiapan dyeing)
-=======
-            label: "Greige Awal",
->>>>>>> e4d5800d (fix: buat persiapan dyeing)
             selectedValue: item["item_value"]?.toString() ?? "",
             selectedCode: item["item_code"]?.toString() ?? "",
             selectedLabel: item["item_name"]?.toString() ?? "",
@@ -1627,57 +809,6 @@ class _DyeingPreparationFormSectionState
               children: fields,
             ),
         ].separatedBy(CustomTheme().vGap('xl')),
-<<<<<<< HEAD
-      ),
-    );
-  }
-
-  Widget _buildGreigeInfo() {
-    return TemplateCard(
-      icon: Icons.info_outline,
-      title: 'Greige Awal',
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.orange.shade50,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: Colors.orange.shade200,
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              Icons.info_outline,
-              color: Colors.orange.shade700,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                widget.greigeInfoMessage!,
-                style: TextStyle(
-                  color: Colors.orange.shade900,
-                ),
-              ),
-            ),
-          ],
-=======
-    return Form(
-      key: widget.formKey,
-      child: TemplateCard(
-        icon: Icons.assignment_outlined,
-        title: 'Work Order',
-        child: SelectForm(
-          label: 'Work Order',
-          onTap: widget.selectWorkOrder,
-          selectedLabel: widget.form?['no_wo'] ?? '',
-          selectedValue: widget.form?['wo_id']?.toString() ?? '',
-          required: true,
->>>>>>> aaa92328 (feat: persiapan dyeing)
-        ),
-=======
->>>>>>> 58e6a88e (feat: persiapan dyeing)
       ),
     );
   }

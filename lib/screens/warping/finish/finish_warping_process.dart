@@ -54,8 +54,6 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
     'yarn_qty': null,
     'notes': '',
     'warping_type': '',
-<<<<<<< HEAD
-<<<<<<< HEAD
     'beam_qty': null,
     'section': null,
     'length': null,
@@ -64,20 +62,6 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
     'gempor': null,
     'broken_yarns': [],
     'machines': [],
-=======
->>>>>>> 5d1f483f (fix: warping, sizing)
-=======
-    'beam_qty': null,
-    'section': null,
-<<<<<<< HEAD
-    'lengths': [],
->>>>>>> 4b1b6a58 (fix: finish warping)
-=======
-    'length': null,
-    'weight': null,
-    'broken_yarns': [],
-    'machines': [],
->>>>>>> 0bd1c847 (fix: selesai warping - shearing)
   };
 
   @override

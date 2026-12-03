@@ -16,159 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-version: 2.5.1+146
-=======
-version: 1.2.2+105
->>>>>>> 79636a9d (chore: update app version)
-=======
-version: 1.2.2+106
->>>>>>> 0821e8c8 (chore: update app version)
-=======
-version: 1.2.2+109
->>>>>>> c41d3470 (fix: update sortir (#25))
-=======
-version: 1.2.1+107
->>>>>>> 9173a09f (chore: update app version)
-=======
-version: 1.2.1+110
->>>>>>> 5b2ef9c3 (chore: update app version)
-=======
-version: 1.2.1+111
->>>>>>> de41b3f4 (chore: update app version)
-=======
-version: 1.2.1+112
->>>>>>> e7dbf413 (chore: update version)
-=======
-version: 1.2.1+113
->>>>>>> f237ed1c (chore: update version)
-=======
-version: 1.2.1+114
->>>>>>> 06ebb52b (chore: update version)
-=======
-version: 1.2.1+115
->>>>>>> 53775c45 (chore: update version)
-=======
-version: 1.2.1+116
->>>>>>> 32f2cc68 (chore: update version)
-=======
-version: 2.4.0+126
->>>>>>> 3a7d5d7b (chore: update version)
-=======
-version: 2.4.0+127
->>>>>>> cbca4e3e (chore: update version)
-=======
-version: 2.4.0+128
->>>>>>> 11517e7e (chore: update version)
-=======
-version: 2.4.0+129
->>>>>>> 6d1f32c1 (chore: update version)
-=======
-version: 2.4.1+130
->>>>>>> 14e1d3e6 (chore: update version)
-=======
-version: 2.4.1+131
->>>>>>> 8dcdc7ce (chore: update version)
-=======
-version: 2.4.1+132
->>>>>>> 01316d05 (chore: update version)
-=======
-version: 2.4.1+133
->>>>>>> cf6bd1fb (chore: update version)
-=======
-version: 2.4.1+134
->>>>>>> f6517aa9 (chore: update version)
-=======
-version: 2.4.1+135
->>>>>>> 4b25bb3a (chore: update app version)
-=======
-version: 2.4.1+136
->>>>>>> 594b5088 (chore: update app version)
-=======
-version: 2.4.1+137
->>>>>>> be218d0c (chore: update version)
-=======
-version: 2.4.1+136
->>>>>>> 143fc05c (long hemming - packing (#36))
-=======
-version: 2.4.1+138
->>>>>>> e61ff772 (chore: update app version)
-=======
-version: 2.4.1+139
->>>>>>> 787463b5 (chore: update app version)
-=======
-version: 2.4.1+140
->>>>>>> aa81da0a (fix: packing form)
-=======
-version: 2.4.1+141
->>>>>>> 83b02a46 (chore: update app version)
-=======
-version: 2.4.1+142
->>>>>>> 94e8584f (chore: update app version)
-=======
-version: 2.4.1+137
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
-=======
-version: 2.4.2+143
->>>>>>> 3ce97dcf (chore: update app version)
-=======
-version: 2.5.1+144
->>>>>>> e3d6683e (chore: update app version)
-=======
-version: 2.5.1+145
->>>>>>> 39cdd13f (chore: update app version)
-=======
-version: 2.5.1+146
->>>>>>> 36198ec8 (chore: update version)
-=======
-version: 2.5.1+147
->>>>>>> 6cf612c8 (chore: update version)
-=======
-version: 2.5.1.1+147
->>>>>>> 35f90254 (chore: update version for ios)
-=======
-version: 2.5.2+148
->>>>>>> 8b450d1b (chore: update version)
-=======
 version: 2.5.1+148
->>>>>>> 65d3b84c (chore: rollback version app)
 
 environment:
   sdk: ^3.6.0
@@ -213,34 +61,14 @@ dependencies:
   video_player: ^2.9.2
   url_launcher: ^6.3.2
   flutter_pdfview: ^1.4.4
-<<<<<<< HEAD
   dart_jsonwebtoken: ^2.17.0
-<<<<<<< HEAD
-<<<<<<< HEAD
   connectivity_plus: ^6.0.5
   internet_connection_checker_plus: ^3.1.1
   firebase_core: ^4.1.1
   firebase_messaging: ^16.0.2
   device_info_plus: ^12.1.0
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ea3363be (chore: update version)
   android_id: ^0.4.0
   flutter_local_notifications: ^19.4.0
-=======
->>>>>>> 25f3ec52 (fix: create)
-=======
-  connectivity_plus: ^6.0.5
-  internet_connection_checker_plus: ^3.1.1
->>>>>>> 7010052c (chore: install package)
-=======
-  connectivity_plus: ^6.0.5
-  internet_connection_checker_plus: ^3.1.1
->>>>>>> cce9f873 (chore: package)
-=======
-  flutter_local_notifications: ^19.4.0
->>>>>>> b2ecef9c (feat: fcm notification)
 
 dev_dependencies:
   flutter_test:

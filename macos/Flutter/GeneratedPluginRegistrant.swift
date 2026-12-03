@@ -5,22 +5,8 @@
 import FlutterMacOS
 import Foundation
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 import connectivity_plus
-<<<<<<< HEAD
-<<<<<<< HEAD
 import device_info_plus
-=======
->>>>>>> 7010052c (chore: install package)
-=======
->>>>>>> 3416d8b7 (chore: package)
-=======
-import connectivity_plus
->>>>>>> aca0ce86 (chore: package)
-=======
-import device_info_plus
->>>>>>> b2ecef9c (feat: fcm notification)
 import file_picker
 import file_selector_macos
 import firebase_core
@@ -37,22 +23,8 @@ import video_player_avfoundation
 import webview_flutter_wkwebview
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
-<<<<<<< HEAD
-<<<<<<< HEAD
   ConnectivityPlusPlugin.register(with: registry.registrar(forPlugin: "ConnectivityPlusPlugin"))
-<<<<<<< HEAD
-<<<<<<< HEAD
   DeviceInfoPlusMacosPlugin.register(with: registry.registrar(forPlugin: "DeviceInfoPlusMacosPlugin"))
-=======
->>>>>>> 7010052c (chore: install package)
-=======
->>>>>>> 3416d8b7 (chore: package)
-=======
-  ConnectivityPlusPlugin.register(with: registry.registrar(forPlugin: "ConnectivityPlusPlugin"))
->>>>>>> aca0ce86 (chore: package)
-=======
-  DeviceInfoPlusMacosPlugin.register(with: registry.registrar(forPlugin: "DeviceInfoPlusMacosPlugin"))
->>>>>>> b2ecef9c (feat: fcm notification)
   FilePickerPlugin.register(with: registry.registrar(forPlugin: "FilePickerPlugin"))
   FileSelectorPlugin.register(with: registry.registrar(forPlugin: "FileSelectorPlugin"))
   FLTFirebaseCorePlugin.register(with: registry.registrar(forPlugin: "FLTFirebaseCorePlugin"))

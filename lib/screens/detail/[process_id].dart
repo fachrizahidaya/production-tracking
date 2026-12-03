@@ -15,17 +15,7 @@ import 'package:textile_tracking/models/option/option_item.dart';
 import 'package:textile_tracking/models/option/option_item_type.dart';
 import 'package:textile_tracking/models/option/option_machine.dart';
 import 'package:textile_tracking/models/option/option_master_item_grade.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'package:textile_tracking/models/process/dyeing.dart';
-=======
->>>>>>> 12b70b7f (fix: mulai weaving)
-=======
->>>>>>> e28148e9 (fix:)
-=======
-import 'package:textile_tracking/models/process/dyeing.dart';
->>>>>>> 492187ba (fix: rework dyeing)
 import 'package:textile_tracking/screens/update/%5Bupdate_process_id%5D.dart';
 
 class ProcessDetail<T> extends StatefulWidget {
@@ -194,28 +184,9 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     'total_sorting': '0',
     'semifinished_products': [],
     'items': [],
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
     'rework_category': null,
     'rework_type': [],
     'rework_method': [],
-=======
-    /**
-     * Phase 2
-     */
-    'warping_weight': '0'
->>>>>>> 7fd183df (feat: create and finish warping, weaving)
-=======
->>>>>>> 6f05bd35 (merge to fase 2  (#27))
-=======
->>>>>>> e28148e9 (fix:)
-=======
-    'rework_category': null,
-    'rework_type': [],
-    'rework_method': [],
->>>>>>> 492187ba (fix: rework dyeing)
   };
 
   final fieldConfigs = [
@@ -288,10 +259,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
   Future<void> _postInit() async {
     await _getDataView();
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 
     if (!mounted) return;
 
@@ -299,11 +266,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
     if (!mounted) return;
 
-=======
-    await _handleFetchMachine();
->>>>>>> 12b70b7f (fix: mulai weaving)
     await _handleFetchItemGrade();
-<<<<<<< HEAD
 
     if (!mounted) return;
 
@@ -321,62 +284,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
       });
     }
 
-=======
-=======
-=======
-
->>>>>>> 492187ba (fix: rework dyeing)
-    if (!mounted) return;
-
-    await _handleFetchMachine();
-
-    if (!mounted) return;
-
-    await _handleFetchItemGrade();
-<<<<<<< HEAD
-=======
-    if (!mounted) return;
-
-    await _handleFetchMachine();
-    if (!mounted) return;
-
-    await _handleFetchItemGrade();
->>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
-=======
-
->>>>>>> 492187ba (fix: rework dyeing)
-    if (!mounted) return;
-
-    await _handleFetchItemType();
-
-    if (!mounted) return;
-
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
-    await _handleFetchFinishedGrbMaterial();
-    if (!mounted) return;
-
-    await _handleFetchFinishedGoodMaterial();
-<<<<<<< HEAD
->>>>>>> bf8a2c09 (fix: update process)
-=======
-    if (!mounted) return;
-=======
-    if (widget.label == 'Dyeing' && data['rework'] == true) {
-      await _handleFetchReworkCategory();
-
-      if (!mounted) return;
-
-      setState(() {
-        _mapExistingDyeingRework(data);
-      });
-    }
->>>>>>> 492187ba (fix: rework dyeing)
-
->>>>>>> e28148e9 (fix:)
     _syncGradesWithOptions();
     _syncDefectsWithOptions();
   }
@@ -573,10 +480,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
   Future<void> _handleUpdate(String id) async {
     try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
       final isDyeingRework = widget.label == 'Dyeing' && data['rework'] == true;
 
       if (isDyeingRework) {
@@ -606,41 +509,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
         return;
       }
 
-=======
-      final item = widget.modelBuilder(_form, data);
-      await widget.handleUpdateService(context, id, item, _isLoading);
-
-      if (!mounted) return;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 993ef462 (fix: card navigate to update (#16))
-=======
-=======
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> c4e60ea2 (version 1.2.2 (#23))
-      if (widget.openUpdateOnStart) {
-        final navigator = Navigator.of(context);
-        if (navigator.canPop()) {
-          navigator.pop();
-        }
-        if (navigator.canPop()) {
-          navigator.pop(true);
-        }
-        return;
-      }
-
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 3653fedf (fix: update to list)
-=======
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> f08e4da2 (fix: card navigate to update)
-=======
->>>>>>> c4e60ea2 (version 1.2.2 (#23))
       Navigator.pushNamedAndRemoveUntil(context, widget.route, (_) => false);
     } catch (e) {
       rethrow;
@@ -686,19 +554,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
           weightGradeA: _weightGradeAController,
           finishedItemGrb: finishedItemGrb,
           finishedItemGood: finishedItemGood,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
           handleSelectReworkCategory: _selectReworkCategory,
           reworkCategoryOption: reworkCategoryOption,
-=======
->>>>>>> 12b70b7f (fix: mulai weaving)
-=======
->>>>>>> e28148e9 (fix:)
-=======
-          handleSelectReworkCategory: _selectReworkCategory,
-          reworkCategoryOption: reworkCategoryOption,
->>>>>>> 492187ba (fix: rework dyeing)
         ),
       ),
     );
@@ -706,24 +563,10 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     if (!mounted) return;
 
     if (widget.openUpdateOnStart) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
       final navigator = Navigator.of(context);
       if (navigator.canPop()) {
         navigator.pop(result == true);
       }
-<<<<<<< HEAD
-=======
-      Navigator.pop(context, result == true);
->>>>>>> 993ef462 (fix: card navigate to update (#16))
-=======
-      Navigator.pop(context, result == true);
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
       return;
     }
 
@@ -865,11 +708,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     }
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
   Future<void> _handleFetchItemType({String search = ''}) async {
     final service = context.read<OptionItemTypeService>();
 
@@ -881,50 +719,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
       setState(() {
         itemTypeOption = service.dataListOption;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  String formatProcessLabel(String label) {
-    final trimmed = label.trim().toLowerCase();
-
-    // kalau lebih dari 1 kata → pakai underscore
-    if (trimmed.contains(' ')) {
-      return trimmed.replaceAll(RegExp(r'\s+'), '_');
-    }
-
-    return trimmed;
-  }
-
-  Future<void> _handleFetchFinishedMaterial() async {
-    final service = Provider.of<OptionItemService>(context, listen: false);
-
-    try {
-      String baseCode = '';
-      String colorCode = '';
-
-      final itemCode = woData['items']?[0]?['item_code'] ?? '';
-
-      if (itemCode.isNotEmpty) {
-        final parts = itemCode.split('-');
-        baseCode = parts.first;
-        colorCode = parts.last;
-      }
-
-      await service.fetchOptions(
-        process: formatProcessLabel(widget.label),
-        baseCode: baseCode,
-        colorCode: colorCode,
-      );
-
-      final data = service.dataListOption;
-
-      setState(() {
-        finishedItemMaterial = data;
->>>>>>> 12b70b7f (fix: mulai weaving)
-=======
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
       });
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -933,11 +727,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     }
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> bf8a2c09 (fix: update process)
-=======
->>>>>>> 7c3993ee (Release/version 1.2.1 (#30))
   Future<void> _handleFetchFinishedGrbMaterial() async {
     final service = Provider.of<OptionItemService>(context, listen: false);
 
@@ -1075,12 +864,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     return null;
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
   void _selectReworkCategory() {
     if (reworkCategoryOption.isEmpty) {
       showAlertDialog(
@@ -1089,41 +872,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
         message: 'Saat ini tidak ada kategori rework yang tersedia.',
       );
       return;
-<<<<<<< HEAD
-=======
-  double getTotalItemQty() {
-    final items = data['work_orders']?['items'] as List<dynamic>?;
-
-    if (items == null || items.isEmpty) return 0;
-
-    return items.fold<double>(0, (sum, item) {
-      final qty = double.tryParse(item['qty']?.toString() ?? '0') ?? 0;
-      return sum + qty;
-    });
-  }
-
-  double getRemainingQtyForGrade(int index) {
-    final totalQty = getTotalItemQty();
-    if (totalQty == 0) return 0;
-
-    final grades = _form['grades'] as List<dynamic>?;
-
-    if (grades == null) return totalQty;
-
-    double usedQty = 0;
-
-    for (int i = 0; i < grades.length; i++) {
-      if (i == index) continue;
-
-      final qty = double.tryParse(
-            grades[i]?['qty']?.toString() ?? '0',
-          ) ??
-          0;
-
-      usedQty += qty;
->>>>>>> 12b70b7f (fix: mulai weaving)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
     }
 
     showDialog(
@@ -1151,13 +899,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     );
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> bf8a2c09 (fix: update process)
-=======
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
   double _calculateTotalSortingFromWo() {
     final processes = woData['processes'];
 
@@ -1220,11 +961,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     });
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
   Future<void> _handleFetchReworkCategory() async {
     if (widget.label != 'Dyeing') return;
 
@@ -1363,13 +1099,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     return null;
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 12b70b7f (fix: mulai weaving)
-=======
->>>>>>> e28148e9 (fix:)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
   @override
   Widget build(BuildContext context) {
     if (widget.openUpdateOnStart) {

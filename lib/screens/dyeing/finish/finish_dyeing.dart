@@ -101,21 +101,9 @@ class _FinishDyeingState extends State<FinishDyeing> {
           'qty': form['qty'],
           'notes': form['notes'] ?? '',
           'rework': form['rework'] == true ? 1 : 0,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
           'rework_category': form['rework_category'],
           'rework_type': form['rework_type'] ?? [],
           'rework_method': form['rework_method'] ?? [],
-=======
->>>>>>> afaf3965 (fix: finish dyeing)
-=======
->>>>>>> 8b50666c (fix: selesai dyeing)
-=======
-          'rework_category': form['rework_category'],
-          'rework_type': form['rework_type'] ?? [],
-          'rework_method': form['rework_method'] ?? [],
->>>>>>> 492187ba (fix: rework dyeing)
           '_method': 'PATCH',
           'attachments': form['attachments'],
         };

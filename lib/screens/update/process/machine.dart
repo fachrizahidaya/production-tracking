@@ -16,19 +16,9 @@ class MachineEditSection extends StatefulWidget {
   final newMachines;
   final withAddMachine;
   final onMachineChanged;
-<<<<<<< HEAD
-<<<<<<< HEAD
   final WrapCrossAlignment wrapCrossAxisAlignment;
   final int columns;
   final bool compactDisplay;
-<<<<<<< HEAD
-=======
->>>>>>> 19332abb (fix: machine)
-=======
-  final WrapCrossAlignment wrapCrossAxisAlignment;
->>>>>>> 8d5918f0 (fix: posisis mesin)
-=======
->>>>>>> dd7ae319 (fix: sortir)
 
   const MachineEditSection(
       {super.key,
@@ -38,25 +28,10 @@ class MachineEditSection extends StatefulWidget {
       this.getMachineStatus,
       this.newMachines,
       this.withAddMachine = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
       this.onMachineChanged,
       this.wrapCrossAxisAlignment = WrapCrossAlignment.center,
       this.columns = 4,
       this.compactDisplay = false});
-=======
-      this.onMachineChanged});
->>>>>>> 19332abb (fix: machine)
-=======
-      this.onMachineChanged,
-<<<<<<< HEAD
-      this.wrapCrossAxisAlignment = WrapCrossAlignment.center});
->>>>>>> 8d5918f0 (fix: posisis mesin)
-=======
-      this.wrapCrossAxisAlignment = WrapCrossAlignment.center,
-      this.columns = 4,
-      this.compactDisplay = false});
->>>>>>> dd7ae319 (fix: sortir)
 
   @override
   State<MachineEditSection> createState() => _MachineEditSectionState();
@@ -200,14 +175,8 @@ class _MachineEditSectionState extends State<MachineEditSection> {
                           /// BADGE
                           if (widget.compactDisplay || status != 'Tersedia')
                             CustomBadge(
-<<<<<<< HEAD
                               status:
                                   status == 'Selesai' ? 'Selesai' : 'Diproses',
-=======
-                              status: status == 'Selesai'
-                                  ? 'Selesai'
-                                  : 'Diproses',
->>>>>>> dd7ae319 (fix: sortir)
                               title: status ?? 'Tersedia',
                             ),
 

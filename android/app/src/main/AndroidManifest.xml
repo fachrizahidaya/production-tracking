@@ -40,18 +40,9 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="default_notifications" />
-<<<<<<< HEAD
-<<<<<<< HEAD
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_notification" />
-=======
->>>>>>> b2ecef9c (feat: fcm notification)
-=======
-        <meta-data
-            android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@drawable/ic_stat_notification" />
->>>>>>> 5f6d468a (fix: notification)
 
     </application>
 

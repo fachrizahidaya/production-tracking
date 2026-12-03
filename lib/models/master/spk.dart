@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 class SpkService extends ChangeNotifier {
-  final String baseUrl = '${dotenv.env['API_URL']}/spk';
+  final String baseUrl = '${dotenv.env['API_URL_DEV']}/spk';
 
   Map<String, dynamic> _dataView = {};
 
@@ -57,7 +57,6 @@ class SpkService extends ChangeNotifier {
 
     if (response.statusCode == 200) {
       return Map<String, dynamic>.from(responseData['data'] ?? {});
-<<<<<<< HEAD
     }
 
     throw responseData['message'];
@@ -96,58 +95,7 @@ class SpkService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('access_token');
 
-    final url = Uri.parse('${dotenv.env['API_URL']}/spk-items/$id');
-
-    final response = await http.get(
-      url,
-      headers: {'Authorization': 'Bearer $token'},
-    );
-
-    final responseData = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      return Map<String, dynamic>.from(responseData);
-=======
->>>>>>> 53ee1f74 (fix: model)
-    }
-
-    throw responseData['message'];
-  }
-
-  Future<Map<String, dynamic>> checkStock({
-    required int spkItemId,
-    int? itemId,
-    int qty = 0,
-  }) async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('access_token');
-
-    final url = Uri.parse(
-      '$baseUrl/check-stock'
-      '?spk_item_id=$spkItemId'
-      '&item_id=${itemId ?? ''}'
-      '&qty=$qty',
-    );
-
-    final response = await http.get(
-      url,
-      headers: {'Authorization': 'Bearer $token'},
-    );
-
-    final responseData = jsonDecode(response.body);
-
-    if (response.statusCode == 200) {
-      return Map<String, dynamic>.from(responseData);
-    }
-
-    throw responseData['message'];
-  }
-
-  Future<Map<String, dynamic>> getSpkItem(int id) async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('access_token');
-
-    final url = Uri.parse('${dotenv.env['API_URL']}/spk-items/$id');
+    final url = Uri.parse('${dotenv.env['API_URL_DEV']}/spk-items/$id');
 
     final response = await http.get(
       url,

@@ -1,49 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/screens/create/create_greige_order_process_manual.dart';
-import 'package:textile_tracking/screens/sizing/model/sizing.dart';
+import 'package:textile_tracking/screens/shearing/create/create_shearing_process_manual.dart';
 
-class CreateSizingProcessManual extends StatelessWidget {
+class CreateForm extends StatelessWidget {
   final dynamic id;
   final Map<String, dynamic>? data;
   final Map<String, dynamic>? form;
   final handleSubmit;
   final processId;
 
-  const CreateSizingProcessManual({
-    super.key,
-    this.id,
-    this.data,
-    this.form,
-    this.handleSubmit,
-    this.processId,
-  });
+  const CreateForm(
+      {super.key,
+      this.id,
+      this.data,
+      this.form,
+      this.handleSubmit,
+      this.processId});
 
   @override
   Widget build(BuildContext context) {
-    final SizingService sizingService = SizingService();
-
-    return CreateGreigeOrderProcessManual(
-      title: 'Mulai Sizing',
-      label: 'Sizing',
+    return CreateShearingProcessManual(
       id: id,
       data: data,
-      form: form,
       processId: processId,
-      processService: sizingService,
-      idProcess: 'sizing_id',
+      form: form,
       handleSubmit: handleSubmit,
-      fetchGreigeOrder: (service) => service.fetchSizingOptions(),
-      getGreigeOrderOptions: (service) => service.dataListOption,
-<<<<<<< HEAD
-<<<<<<< HEAD
-      optionBadgeKey: 'warping_type',
-=======
->>>>>>> 5d1f483f (fix: warping, sizing)
-=======
-      optionBadgeKey: 'warping_type',
->>>>>>> 79249c56 (fix:)
-      fetchMachine: (service) => service.fetchOptionsSizing(),
-      getMachineOptions: (service) => service.dataListOption,
     );
   }
 }

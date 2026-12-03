@@ -13,14 +13,6 @@ class DyeingDetail extends StatefulWidget {
   final canDelete;
   final canUpdate;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
-=======
->>>>>>> 1fbefda7 (fix: rework dyeing)
   const DyeingDetail({
     super.key,
     required this.id,
@@ -28,36 +20,6 @@ class DyeingDetail extends StatefulWidget {
     this.canDelete,
     this.canUpdate,
   });
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 7a2dc490 (fix: card navigate to update)
-  const DyeingDetail(
-      {super.key,
-      required this.id,
-      required this.no,
-      this.canDelete,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-      this.canUpdate,
-      this.openUpdateOnStart = false});
->>>>>>> 993ef462 (fix: card navigate to update (#16))
-=======
-      this.canUpdate});
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
-=======
-      this.canUpdate,
-      this.openUpdateOnStart = false});
->>>>>>> 7a2dc490 (fix: card navigate to update)
-=======
-      this.canUpdate});
->>>>>>> b7f652f8 (feat: multi mesin dyeing - long slitting)
-=======
->>>>>>> 1fbefda7 (fix: rework dyeing)
 
   @override
   State<DyeingDetail> createState() => _DyeingDetailState();
@@ -74,10 +36,6 @@ class _DyeingDetailState extends State<DyeingDetail> {
       label: 'Dyeing',
       prefix: 'DYE',
       isMultiMachine: true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
       service: Provider.of<DyeingService>(
         context,
         listen: false,
@@ -92,12 +50,6 @@ class _DyeingDetailState extends State<DyeingDetail> {
       | Dyeing Rework atau Dyeing normal.
       |
       */
-<<<<<<< HEAD
-=======
-      service: Provider.of<DyeingService>(context, listen: false),
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
       handleUpdateService: (context, id, item, isLoading) =>
           Provider.of<DyeingService>(
         context,
@@ -178,21 +130,11 @@ class _DyeingDetailState extends State<DyeingDetail> {
       withMaklon: false,
       forDyeing: true,
       getMachineOptions: (service) => service.dataListOption,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
       fetchMachine: (
         service,
         currentMachineIds,
       ) =>
           service.fetchOptionsDyeing(
-<<<<<<< HEAD
-=======
-      fetchMachine: (service, currentMachineIds) => service.fetchOptionsDyeing(
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
         currentMachineIds: currentMachineIds,
       ),
       idProcess: 'dyeing_id',
@@ -243,23 +185,12 @@ class _DyeingDetailState extends State<DyeingDetail> {
           notes: form['notes'],
           start_time: form['start_time'],
           end_time: form['end_time'],
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 492187ba (fix: rework dyeing)
           start_by_id: int.tryParse(
             form['start_by_id']?.toString() ?? '',
           ),
           end_by_id: int.tryParse(
             form['end_by_id']?.toString() ?? '',
           ),
-<<<<<<< HEAD
-=======
-          start_by_id: int.tryParse(form['start_by_id']?.toString() ?? ''),
-          end_by_id: int.tryParse(form['end_by_id']?.toString() ?? ''),
->>>>>>> 26308054 (feat: multi mesin dyeing - long slitting)
-=======
->>>>>>> 492187ba (fix: rework dyeing)
           machines: form['machines'] ?? [],
           machine_ids: form['machine_ids'] ?? [],
           attachments: form['attachments'],

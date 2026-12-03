@@ -26,22 +26,11 @@ class ProcessItemsQtySection extends StatefulWidget {
 }
 
 class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> eadea6fb (fix: sewing)
   final Map<String, TextEditingController> _qtyControllers = {};
 
   String _itemKey(Map<String, dynamic> item) =>
       '${item['wo_item_id']}:${item['item_id'] ?? item['finished_product']?['id']}';
   final Map<String, String?> _qtyWarnings = {};
-<<<<<<< HEAD
-=======
-  final Map<int, TextEditingController> _qtyControllers = {};
-  final Map<int, String?> _qtyWarnings = {};
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
->>>>>>> eadea6fb (fix: sewing)
 
   @override
   void initState() {
@@ -54,17 +43,8 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
         text: item['qty']?.toString() ?? '0',
       );
 
-<<<<<<< HEAD
-<<<<<<< HEAD
       _qtyWarnings[_itemKey(Map<String, dynamic>.from(item))] =
           _validateItemQty(i, item['qty']);
-=======
-      _qtyWarnings[i] = _validateItemQty(i, item['qty']);
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-      _qtyWarnings[_itemKey(Map<String, dynamic>.from(item))] =
-          _validateItemQty(i, item['qty']);
->>>>>>> eadea6fb (fix: sewing)
     }
   }
 
@@ -155,18 +135,8 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
 
       return 'Qty ${inputQty < referenceQty ? 'kurang' : 'lebih'} '
           '${differencePercent.abs().toStringAsFixed(2)}% '
-<<<<<<< HEAD
-<<<<<<< HEAD
           '(Batas: ${formatNumber(lowerLimit)} – '
           '${formatNumber(upperLimit)})';
-=======
-          '(Batas: ${lowerLimit.toStringAsFixed(0)} – '
-          '${upperLimit.toStringAsFixed(0)})';
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-          '(Batas: ${formatNumber(lowerLimit)} – '
-          '${formatNumber(upperLimit)})';
->>>>>>> e2334212 (fix: finish proses)
     }
 
     return null;
@@ -190,17 +160,8 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
     );
 
     setState(() {
-<<<<<<< HEAD
-<<<<<<< HEAD
       _qtyWarnings[_itemKey(Map<String, dynamic>.from(widget.items[index]))] =
           warning;
-=======
-      _qtyWarnings[index] = warning;
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-    _qtyWarnings[_itemKey(Map<String, dynamic>.from(widget.items[index]))] =
-        warning;
->>>>>>> eadea6fb (fix: sewing)
     });
 
     widget.onChange(
@@ -366,15 +327,7 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
             ),
           ),
         ),
-<<<<<<< HEAD
-<<<<<<< HEAD
         if (_qtyWarnings[warningKey] != null)
-=======
-        if (_qtyWarnings[index] != null)
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-        if (_qtyWarnings[warningKey] != null)
->>>>>>> eadea6fb (fix: sewing)
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(12),
@@ -396,15 +349,7 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-<<<<<<< HEAD
-<<<<<<< HEAD
                     _qtyWarnings[warningKey]!,
-=======
-                    _qtyWarnings[index]!,
->>>>>>> 0ea83b69 (fix: warning cross cutting, sewing)
-=======
-                    _qtyWarnings[warningKey]!,
->>>>>>> eadea6fb (fix: sewing)
                     style: TextStyle(
                       color: Colors.orange.shade900,
                       fontWeight: FontWeight.w500,
@@ -471,27 +416,12 @@ class _ProcessItemsQtySectionState extends State<ProcessItemsQtySection> {
                     tabAlignment: TabAlignment.start,
                     tabs: widget.items.asMap().entries.map((entry) {
                       final index = entry.key;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 315dbb9f (fix: material di tab)
-=======
->>>>>>> 143fc05c (long hemming - packing (#36))
                       final item = entry.value;
                       final itemCode = item['code'] ??
                           item['semifinished_product']?['code'] ??
                           item['finished_product']?['code'] ??
                           item['item_code'] ??
                           'Item ${index + 1}';
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> bb29b60b (fix: clear warning)
-=======
->>>>>>> 315dbb9f (fix: material di tab)
-=======
->>>>>>> 143fc05c (long hemming - packing (#36))
 
                       return Padding(
                         padding: const EdgeInsets.symmetric(

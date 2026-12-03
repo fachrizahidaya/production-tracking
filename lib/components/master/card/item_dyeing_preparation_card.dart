@@ -17,10 +17,6 @@ class ItemDyeingPreparationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 458d207b (fix: ui order greige detail)
     return LayoutBuilder(
       builder: (context, constraints) {
         final isTablet = constraints.maxWidth > 600;
@@ -41,35 +37,12 @@ class ItemDyeingPreparationCard extends StatelessWidget {
           ),
         );
       },
-<<<<<<< HEAD
     );
   }
 
   Widget _buildHeader(bool isTablet) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-=======
-    return CustomCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeader(),
-          const Divider(),
-          _buildInformation(),
-        ].separatedBy(CustomTheme().vGap('lg')),
-      ),
-=======
->>>>>>> 458d207b (fix: ui order greige detail)
-    );
-  }
-
-  Widget _buildHeader(bool isTablet) {
-    return Row(
-<<<<<<< HEAD
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
->>>>>>> 458d207b (fix: ui order greige detail)
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
@@ -79,15 +52,7 @@ class ItemDyeingPreparationCard extends StatelessWidget {
               Text(
                 item['prep_no'] ?? '-',
                 style: TextStyle(
-<<<<<<< HEAD
-<<<<<<< HEAD
                   fontSize: CustomTheme().fontSize(isTablet ? 'lg' : 'md'),
-=======
-                  fontSize: CustomTheme().fontSize('lg'),
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-                  fontSize: CustomTheme().fontSize(isTablet ? 'lg' : 'md'),
->>>>>>> 458d207b (fix: ui order greige detail)
                   fontWeight: CustomTheme().fontWeight('bold'),
                 ),
               ),
@@ -95,28 +60,13 @@ class ItemDyeingPreparationCard extends StatelessWidget {
                 item['wo_no'] ?? '-',
                 style: TextStyle(
                   color: Colors.grey[600],
-<<<<<<< HEAD
-<<<<<<< HEAD
                   fontSize: CustomTheme().fontSize(isTablet ? 'xl' : 'lg'),
                 ),
                 overflow: TextOverflow.ellipsis,
-=======
-                  fontSize: CustomTheme().fontSize('md'),
-                ),
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-                  fontSize: CustomTheme().fontSize(isTablet ? 'xl' : 'lg'),
-                ),
-                overflow: TextOverflow.ellipsis,
->>>>>>> 458d207b (fix: ui order greige detail)
               ),
             ].separatedBy(CustomTheme().vGap('sm')),
           ),
         ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 458d207b (fix: ui order greige detail)
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -127,7 +77,6 @@ class ItemDyeingPreparationCard extends StatelessWidget {
                 withStatus: true,
               ),
           ].separatedBy(CustomTheme().hGap('md')),
-<<<<<<< HEAD
         ),
       ].separatedBy(CustomTheme().hGap('xl')),
     );
@@ -203,111 +152,16 @@ class ItemDyeingPreparationCard extends StatelessWidget {
 
   Widget _buildInfoRow(
     bool isTablet,
-=======
-        CustomBadge(
-          title: item['status'] ?? '-',
-          status: item['status'],
-          withStatus: true,
-=======
->>>>>>> 458d207b (fix: ui order greige detail)
-        ),
-      ].separatedBy(CustomTheme().hGap('xl')),
-    );
-  }
-
-  Widget _buildInformation(bool isTablet) {
-    final children = [
-      _buildInfoSection(
-        isTablet,
-        icon: Icons.calendar_today_outlined,
-        title: 'Tanggal Persiapan',
-        value: formatDateSafe(item['prep_date']),
-      ),
-      _buildInfoSection(
-        isTablet,
-        icon: Icons.person_outline,
-        title: 'Dibuat Oleh',
-        value: _getUserName(item['start_by']),
-      ),
-    ];
-
-    return Row(
-      children: children
-          .map(
-            (child) => Expanded(
-              child: Container(
-                padding: CustomTheme().padding('card'),
-                decoration: BoxDecoration(
-                  color: Colors.grey[50],
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.grey[200]!),
-                ),
-                child: child,
-              ),
-            ),
-          )
-          .toList()
-          .separatedBy(CustomTheme().hGap('xl')),
-    );
-  }
-
-  Widget _buildInfoSection(
-    bool isTablet, {
-    required IconData icon,
-    required String title,
-    required String value,
-  }) {
-    return isTablet
-        ? Row(
-            children: [
-              Expanded(
-                child: _buildInfoRow(
-                  isTablet,
-                  icon,
-                  title,
-                  value,
-                ),
-              ),
-            ],
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildInfoRow(
-                isTablet,
-                icon,
-                title,
-                value,
-              ),
-            ],
-          );
-  }
-
-  Widget _buildInfoRow(
-<<<<<<< HEAD
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-    bool isTablet,
->>>>>>> 458d207b (fix: ui order greige detail)
     IconData icon,
     String title,
     String value,
   ) {
     return Row(
-<<<<<<< HEAD
-<<<<<<< HEAD
       mainAxisSize: MainAxisSize.min,
-=======
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-      mainAxisSize: MainAxisSize.min,
->>>>>>> 458d207b (fix: ui order greige detail)
       children: [
         Container(
           padding: CustomTheme().padding('process-content'),
           decoration: BoxDecoration(
-<<<<<<< HEAD
-<<<<<<< HEAD
             color: CustomTheme().buttonColor('primary').withOpacity(0.1),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -318,26 +172,6 @@ class ItemDyeingPreparationCard extends StatelessWidget {
           ),
         ),
         Flexible(
-=======
-            color: CustomTheme().buttonColor('primary').withOpacity(.1),
-            borderRadius: BorderRadius.circular(6),
-=======
-            color: CustomTheme().buttonColor('primary').withOpacity(0.1),
-            borderRadius: BorderRadius.circular(4),
->>>>>>> 458d207b (fix: ui order greige detail)
-          ),
-          child: Icon(
-            icon,
-            size: isTablet ? 20 : 18,
-            color: CustomTheme().buttonColor('primary'),
-          ),
-        ),
-<<<<<<< HEAD
-        Expanded(
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-        Flexible(
->>>>>>> 458d207b (fix: ui order greige detail)
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -345,17 +179,8 @@ class ItemDyeingPreparationCard extends StatelessWidget {
                 title,
                 style: TextStyle(
                   color: Colors.grey[600],
-<<<<<<< HEAD
-<<<<<<< HEAD
                   fontSize: CustomTheme().fontSize(isTablet ? 12 : 10),
                   fontWeight: CustomTheme().fontWeight('semibold'),
-=======
-                  fontSize: CustomTheme().fontSize('sm'),
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-                  fontSize: CustomTheme().fontSize(isTablet ? 12 : 10),
-                  fontWeight: CustomTheme().fontWeight('semibold'),
->>>>>>> 458d207b (fix: ui order greige detail)
                 ),
               ),
               Text(
@@ -364,14 +189,7 @@ class ItemDyeingPreparationCard extends StatelessWidget {
                   fontWeight: CustomTheme().fontWeight('semibold'),
                   fontSize: CustomTheme().fontSize('md'),
                 ),
-<<<<<<< HEAD
-<<<<<<< HEAD
                 overflow: TextOverflow.ellipsis,
-=======
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
-                overflow: TextOverflow.ellipsis,
->>>>>>> 458d207b (fix: ui order greige detail)
               ),
             ].separatedBy(CustomTheme().vGap('sm')),
           ),
@@ -379,10 +197,6 @@ class ItemDyeingPreparationCard extends StatelessWidget {
       ].separatedBy(CustomTheme().hGap('xl')),
     );
   }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 458d207b (fix: ui order greige detail)
 
   String _getUserName(dynamic user) {
     if (user is Map) {
@@ -404,9 +218,4 @@ class ItemDyeingPreparationCard extends StatelessWidget {
         return status ?? '-';
     }
   }
-<<<<<<< HEAD
-=======
->>>>>>> 0c42bb91 (feat: buat persiapan dyeing)
-=======
->>>>>>> 458d207b (fix: ui order greige detail)
 }

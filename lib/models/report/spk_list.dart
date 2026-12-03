@@ -32,14 +32,7 @@ class SpkList {
 }
 
 class SpkListItem {
-<<<<<<< HEAD
-<<<<<<< HEAD
   final spkId;
-=======
->>>>>>> a594be33 (feat: report)
-=======
-  final spkId;
->>>>>>> 08f228c3 (fix: report)
   final spkNo;
   final date;
   final status;
@@ -56,17 +49,8 @@ class SpkListItem {
   final gradeBs;
 
   SpkListItem(
-<<<<<<< HEAD
-<<<<<<< HEAD
       {this.spkId,
       this.date,
-=======
-      {this.date,
->>>>>>> a594be33 (feat: report)
-=======
-      {this.spkId,
-      this.date,
->>>>>>> 08f228c3 (fix: report)
       this.gradeAWeight,
       this.packingQty,
       this.sortingQty,
@@ -83,14 +67,7 @@ class SpkListItem {
 
   factory SpkListItem.fromJson(Map<String, dynamic> json) {
     return SpkListItem(
-<<<<<<< HEAD
-<<<<<<< HEAD
         spkId: json['spk_id'] ?? '',
-=======
->>>>>>> a594be33 (feat: report)
-=======
-        spkId: json['spk_id'] ?? '',
->>>>>>> 08f228c3 (fix: report)
         date: json['spk_date'] ?? '',
         gradeAWeight: json['weight_grade_a'] ?? 0,
         packingQty: json['total_packing'] ?? 0,

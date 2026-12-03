@@ -4,8 +4,6 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/production_summary.dart';
@@ -29,46 +27,6 @@ import 'package:textile_tracking/screens/report/spk-list/spk_list.dart';
 import 'package:textile_tracking/screens/report/spk-summary/spk_summary.dart';
 import 'package:textile_tracking/screens/report/top-bs/top_bs.dart';
 import 'package:textile_tracking/screens/report/wo-list/wo_list.dart';
-=======
-import 'package:textile_tracking/components/master/text/no_data.dart';
-=======
-import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
->>>>>>> 951ed051 (feat:)
-import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/production_summary.dart';
-import 'package:textile_tracking/models/report/production_trend.dart';
-import 'package:textile_tracking/models/report/rework_comparison.dart';
-import 'package:textile_tracking/models/report/sorting_result.dart';
-import 'package:textile_tracking/models/report/spk_list.dart';
-import 'package:textile_tracking/models/report/spk_summary.dart';
-import 'package:textile_tracking/models/report/top_bs.dart';
-import 'package:textile_tracking/models/report/wo_list.dart';
-import 'package:textile_tracking/screens/report/detail/spk_list.dart';
-import 'package:textile_tracking/screens/report/detail/wo_list.dart';
-import 'package:textile_tracking/screens/report/normal-rework/normal_rework.dart';
-import 'package:textile_tracking/screens/report/production-trend/production_trend.dart';
-import 'package:textile_tracking/screens/report/service.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 5e76ff2c (feat: report)
-=======
-import 'package:textile_tracking/screens/report/sorting-result/sorting_result.dart';
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
-=======
->>>>>>> a594be33 (feat: report)
-=======
-=======
-import 'package:textile_tracking/screens/report/sorting-detail/sorting_detail.dart';
-import 'package:textile_tracking/screens/report/detail/sorting_result.dart';
->>>>>>> 951ed051 (feat:)
-import 'package:textile_tracking/screens/report/sorting-result/sorting_result.dart';
-import 'package:textile_tracking/screens/report/spk-list/spk_list.dart';
-import 'package:textile_tracking/screens/report/spk-summary/spk_summary.dart';
-import 'package:textile_tracking/screens/report/top-bs/top_bs.dart';
-import 'package:textile_tracking/screens/report/wo-list/wo_list.dart';
->>>>>>> b4e72c28 (fix: laporan)
 
 class ReportScreen extends StatefulWidget {
   const ReportScreen({super.key});
@@ -79,10 +37,6 @@ class ReportScreen extends StatefulWidget {
 
 class _ReportScreenState extends State<ReportScreen> {
   final ReportService _reportService = ReportService();
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
   final Map<String, bool> _reportWidgets = {
     'sortingDetail': true,
     'sortingResult': true,
@@ -93,7 +47,6 @@ class _ReportScreenState extends State<ReportScreen> {
     'productionTrend': true,
     'normalRework': true,
   };
-<<<<<<< HEAD
   ProductionSummary? productionSummary;
   SortingResult? sortingResult;
   TopBs? topBs;
@@ -188,112 +141,6 @@ class _ReportScreenState extends State<ReportScreen> {
   bool _spkHasMore = false;
   String spkSort = 'wo_date';
   String spkSearch = '';
-
-  num productionTrendGradeA = 0;
-  num productionTrendGradeB = 0;
-  num productionTrendGradeBS = 0;
-  num productionTrendTotal = 0;
-=======
-=======
->>>>>>> 951ed051 (feat:)
-  ProductionSummary? productionSummary;
-  SortingResult? sortingResult;
-  TopBs? topBs;
-  SpkSummary? spkSummary;
-  ProductionTrend? productionTrend;
-  ReworkComparison? reworkComparison;
-  WoList? woList;
-  SpkList? spkList;
-  bool isLoading = false;
-  final ScrollController _sortingScrollController = ScrollController();
-  final ScrollController _topBsScrollController = ScrollController();
-  final TextEditingController _sortingSearchController =
-      TextEditingController();
-  final ScrollController _woScrollController = ScrollController();
-  final ScrollController _spkScrollController = ScrollController();
-  final TextEditingController _woSearchController = TextEditingController();
-  final TextEditingController _spkSearchController = TextEditingController();
-
-  final DateTime now = DateTime.now();
-
-  DateTime? sortingStartDate;
-  DateTime? sortingEndDate;
-  late DateTime startDate = DateTime(
-    now.year,
-    now.month - 2,
-    1,
-  );
-  late DateTime endDate = DateTime(now.year, now.month, now.day);
-
-  late DateTime topBsStartDate = DateTime(
-    now.year,
-    now.month - 2,
-    1,
-  );
-  late DateTime topBsEndDate = DateTime(now.year, now.month, now.day);
-  late DateTime spkSummaryStartDate = DateTime(
-    now.year,
-    now.month - 2,
-    1,
-  );
-  late DateTime spkSummaryEndDate = DateTime(now.year, now.month, now.day);
-  late DateTime productionTrendStartDate = DateTime(
-    now.year,
-    now.month - 2,
-    1,
-  );
-  late DateTime productionTrendEndDate = DateTime(now.year, now.month, now.day);
-  late DateTime reworkComparisonStartDate = DateTime(
-    now.year,
-    now.month - 2,
-    1,
-  );
-  late DateTime reworkComparisonEndDate =
-      DateTime(now.year, now.month, now.day);
-  late DateTime woListStartDate = DateTime(
-    now.year,
-    now.month - 2,
-    1,
-  );
-  late DateTime woListEndDate = DateTime(now.year, now.month, now.day);
-  late DateTime spkListStartDate = DateTime(
-    now.year,
-    now.month - 2,
-    1,
-  );
-  late DateTime spkListEndDate = DateTime(now.year, now.month, now.day);
-  Timer? _sortingSearchDebounce;
-  Timer? _woSearchDebounce;
-  Timer? _spkSearchDebounce;
-
-  final List<SortingResultItem> _sortingItems = [];
-  final List<TopBsItem> _topBsItems = [];
-  final List<ReworkComparisonItem> _reworkComparisonItems = [];
-  final List<WoListItem> _woItems = [];
-  final List<SpkListItem> _spkItems = [];
-
-  bool _sortingLoading = false;
-  String sortingSort = 'wo_date';
-  String sortingSearch = '';
-<<<<<<< HEAD
->>>>>>> 5e76ff2c (feat: report)
-=======
-  bool _topBsLoading = false;
-  bool productionTrendLoading = false;
-  bool _reworkComparisonLoading = false;
-  int _woPage = 1;
-  bool _woLoading = false;
-  bool _woLoadingMore = false;
-  bool _woHasMore = false;
-  String woSort = 'wo_date';
-  String woSearch = '';
-  int _spkPage = 1;
-  bool _spkLoading = false;
-  bool _spkLoadingMore = false;
-  bool _spkHasMore = false;
-  String spkSort = 'wo_date';
-  String spkSearch = '';
->>>>>>> a594be33 (feat: report)
 
   num productionTrendGradeA = 0;
   num productionTrendGradeB = 0;
@@ -306,15 +153,9 @@ class _ReportScreenState extends State<ReportScreen> {
 
     sortingStartDate = startDate;
     sortingEndDate = endDate;
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> a594be33 (feat: report)
     woListStartDate = startDate;
     woListEndDate = endDate;
 
-<<<<<<< HEAD
     _topBsScrollController.addListener(_onTopBsScroll);
     _woScrollController.addListener(_onWoScroll);
     _spkScrollController.addListener(_onSpkScroll);
@@ -334,61 +175,6 @@ class _ReportScreenState extends State<ReportScreen> {
 
   void _onWoScroll() {
     if (!_woScrollController.hasClients) return;
-<<<<<<< HEAD
-  }
-
-  void _onSpkScroll() {
-    if (!_spkScrollController.hasClients) return;
-
-    final position = _spkScrollController.position;
-=======
-=======
-
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
-    _sortingScrollController.addListener(_onSortingScroll);
-=======
->>>>>>> 951ed051 (feat:)
-    _topBsScrollController.addListener(_onTopBsScroll);
-    _woScrollController.addListener(_onWoScroll);
-    _spkScrollController.addListener(_onSpkScroll);
-    _loadProductionSummary();
-    _loadSortingResult();
-    _loadTopBs();
-    _loadSpkSummary();
-    _loadProductionTrend();
-    _loadReworkComparison();
-    _loadWoList();
-    _loadSpkList();
-  }
-
-<<<<<<< HEAD
-  void _onSortingScroll() {
-    if (!_sortingScrollController.hasClients) return;
-
-    final position = _sortingScrollController.position;
-
-    if (position.pixels >= position.maxScrollExtent - 100) {
-      _loadMoreSortingResult();
-    }
->>>>>>> 5e76ff2c (feat: report)
-  }
-
-=======
->>>>>>> 951ed051 (feat:)
-  void _onTopBsScroll() {
-    if (!_sortingScrollController.hasClients) return;
-  }
-
-  void _onWoScroll() {
-    if (!_woScrollController.hasClients) return;
-
-    final position = _woScrollController.position;
-
-    if (position.pixels >= position.maxScrollExtent - 100) {
-      _loadMoreWoList();
-    }
-=======
->>>>>>> 2daf84ff (feat: spk)
   }
 
   void _onSpkScroll() {
@@ -416,9 +202,6 @@ class _ReportScreenState extends State<ReportScreen> {
     );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
   void _onWoSearchChanged(String value) {
     _woSearchDebounce?.cancel();
 
@@ -455,202 +238,8 @@ class _ReportScreenState extends State<ReportScreen> {
         await _loadSpkList();
       },
     );
-=======
-=======
-  void _clearSortingSearch() async {
-    _sortingSearchDebounce?.cancel();
-=======
-  void _onWoSearchChanged(String value) {
-    _woSearchDebounce?.cancel();
->>>>>>> a594be33 (feat: report)
-
-    _woSearchDebounce = Timer(
-      const Duration(milliseconds: 500),
-      () async {
-        final search = value.trim();
-
-        if (search == woSearch) {
-          return;
-        }
-
-        woSearch = search;
-
-        await _loadWoList();
-      },
-    );
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  void _onSpkSearchChanged(String value) {
-    _spkSearchDebounce?.cancel();
-
-    _spkSearchDebounce = Timer(
-      const Duration(milliseconds: 500),
-      () async {
-        final search = value.trim();
-
-        if (search == spkSearch) {
-          return;
-        }
-
-        spkSearch = search;
-
-        await _loadSpkList();
-      },
-    );
-  }
-
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
-  Future<void> _loadMoreSortingResult() async {
-    if (_sortingLoading || _sortingLoadingMore || !_sortingHasMore) {
-      return;
-    }
-
-    setState(() {
-      _sortingLoadingMore = true;
-    });
-
-    try {
-      final nextPage = _sortingPage + 1;
-
-      final result = await _reportService.getSortingResult(
-          startDate: sortingStartDate,
-          endDate: sortingEndDate,
-          page: nextPage,
-          perPage: 20,
-          sort: sortingSort,
-          search: sortingSearch);
-
-      if (!mounted) return;
-
-      setState(() {
-        _sortingItems.addAll(result.data);
-
-        _sortingPage = result.currentPage;
-
-        _sortingHasMore = result.currentPage < result.lastPage;
-
-        _sortingLoadingMore = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-
-      setState(() {
-        _sortingLoadingMore = false;
-      });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Gagal mengambil data berikutnya: $e',
-          ),
-        ),
-      );
-    }
->>>>>>> 5e76ff2c (feat: report)
-  }
-
-=======
->>>>>>> 951ed051 (feat:)
-  Future<void> _loadMoreWoList() async {
-    if (_woLoading || _woLoadingMore || !_woHasMore) {
-      return;
-    }
-
-    setState(() {
-      _woLoadingMore = true;
-    });
-
-    try {
-      final nextPage = _woPage + 1;
-
-      final result = await _reportService.getWoList(
-          startDate: woListStartDate,
-          endDate: woListEndDate,
-          page: nextPage,
-          perPage: 20,
-          sort: woSort,
-          search: woSearch);
-
-      if (!mounted) return;
-
-      setState(() {
-        _woItems.addAll(result.data);
-
-        _woPage = result.currentPage;
-
-        _woHasMore = result.currentPage < result.lastPage;
-
-        _woLoadingMore = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-
-      setState(() {
-        _woLoadingMore = false;
-      });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Gagal mengambil data berikutnya: $e',
-          ),
-        ),
-      );
-    }
-  }
-
-  Future<void> _loadMoreSpkList() async {
-    if (_spkLoading || _spkLoadingMore || !_spkHasMore) {
-      return;
-    }
-
-    setState(() {
-      _spkLoadingMore = true;
-    });
-
-    try {
-      final nextPage = _spkPage + 1;
-
-      final result = await _reportService.getSpkList(
-          startDate: spkSummaryStartDate,
-          endDate: spkSummaryEndDate,
-          page: nextPage,
-          perPage: 20,
-          sort: spkSort,
-          search: spkSearch);
-
-      if (!mounted) return;
-
-      setState(() {
-        _spkItems.addAll(result.data);
-
-        _spkPage = result.currentPage;
-
-        _spkHasMore = result.currentPage < result.lastPage;
-
-        _spkLoadingMore = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-
-      setState(() {
-        _spkLoadingMore = false;
-      });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Gagal mengambil data berikutnya: $e',
-          ),
-        ),
-      );
-    }
-  }
-
-=======
->>>>>>> 2daf84ff (feat: spk)
   Future<void> _loadProductionSummary() async {
     setState(() {
       isLoading = true;
@@ -683,14 +272,6 @@ class _ReportScreenState extends State<ReportScreen> {
 
     setState(() {
       _sortingLoading = true;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      _sortingPage = 1;
-      _sortingHasMore = true;
->>>>>>> 5e76ff2c (feat: report)
-=======
->>>>>>> 951ed051 (feat:)
       _sortingItems.clear();
     });
 
@@ -699,15 +280,7 @@ class _ReportScreenState extends State<ReportScreen> {
           startDate: sortingStartDate,
           endDate: sortingEndDate,
           page: 1,
-<<<<<<< HEAD
-<<<<<<< HEAD
           perPage: 10,
-=======
-          perPage: 20,
->>>>>>> 5e76ff2c (feat: report)
-=======
-          perPage: 10,
->>>>>>> 951ed051 (feat:)
           sort: sortingSort,
           search: sortingSearch);
 
@@ -716,14 +289,6 @@ class _ReportScreenState extends State<ReportScreen> {
       setState(() {
         sortingResult = result;
         _sortingItems.addAll(result.data);
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-        _sortingPage = result.currentPage;
-        _sortingHasMore = result.currentPage < result.lastPage;
->>>>>>> 5e76ff2c (feat: report)
-=======
->>>>>>> 951ed051 (feat:)
         _sortingLoading = false;
       });
     } catch (e) {
@@ -738,10 +303,6 @@ class _ReportScreenState extends State<ReportScreen> {
     }
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
   Future<void> _loadTopBs() async {
     if (_topBsLoading) return;
 
@@ -854,10 +415,6 @@ class _ReportScreenState extends State<ReportScreen> {
     }
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> a594be33 (feat: report)
   Future<void> _loadReworkComparison() async {
     if (_reworkComparisonLoading) return;
 
@@ -897,16 +454,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
     setState(() {
       _woLoading = true;
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-      _woPage = 1;
-      _woHasMore = true;
->>>>>>> a594be33 (feat: report)
-=======
-
->>>>>>> 951ed051 (feat:)
       _woItems.clear();
     });
 
@@ -915,15 +463,7 @@ class _ReportScreenState extends State<ReportScreen> {
           startDate: woListStartDate,
           endDate: woListEndDate,
           page: 1,
-<<<<<<< HEAD
-<<<<<<< HEAD
           perPage: 10,
-=======
-          perPage: 20,
->>>>>>> a594be33 (feat: report)
-=======
-          perPage: 10,
->>>>>>> 951ed051 (feat:)
           sort: woSort,
           search: woSearch);
 
@@ -932,16 +472,7 @@ class _ReportScreenState extends State<ReportScreen> {
       setState(() {
         woList = result;
         _woItems.addAll(result.data);
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-        _woPage = result.currentPage;
-        _woHasMore = result.currentPage < result.lastPage;
->>>>>>> a594be33 (feat: report)
-=======
-
->>>>>>> 951ed051 (feat:)
         _woLoading = false;
       });
     } catch (e) {
@@ -961,16 +492,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
     setState(() {
       _spkLoading = true;
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-      _spkPage = 1;
-      _spkHasMore = true;
->>>>>>> a594be33 (feat: report)
-=======
-
->>>>>>> 2daf84ff (feat: spk)
       _spkItems.clear();
     });
 
@@ -979,15 +501,7 @@ class _ReportScreenState extends State<ReportScreen> {
           startDate: spkSummaryStartDate,
           endDate: spkSummaryEndDate,
           page: 1,
-<<<<<<< HEAD
-<<<<<<< HEAD
           perPage: 10,
-=======
-          perPage: 20,
->>>>>>> a594be33 (feat: report)
-=======
-          perPage: 10,
->>>>>>> 2daf84ff (feat: spk)
           search: spkSearch);
 
       if (!mounted) return;
@@ -995,16 +509,7 @@ class _ReportScreenState extends State<ReportScreen> {
       setState(() {
         spkList = result;
         _spkItems.addAll(result.data);
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-        _spkPage = result.currentPage;
-        _spkHasMore = result.currentPage < result.lastPage;
->>>>>>> a594be33 (feat: report)
-=======
-
->>>>>>> 2daf84ff (feat: spk)
         _spkLoading = false;
       });
     } catch (e) {
@@ -1019,13 +524,6 @@ class _ReportScreenState extends State<ReportScreen> {
     }
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 5e76ff2c (feat: report)
-=======
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
-=======
->>>>>>> a594be33 (feat: report)
   Future<void> _showSortingFilter() async {
     DateTime? tempStartDate = sortingStartDate ?? startDate;
     DateTime? tempEndDate = sortingEndDate ?? endDate;
@@ -1261,10 +759,6 @@ class _ReportScreenState extends State<ReportScreen> {
     await _loadSortingResult();
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> a594be33 (feat: report)
   Future<void> _showWoFilter() async {
     DateTime? tempStartDate = woListStartDate ?? startDate;
     DateTime? tempEndDate = woListEndDate ?? endDate;
@@ -1437,10 +931,6 @@ class _ReportScreenState extends State<ReportScreen> {
     await _loadWoList();
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
   void _showReportWidgetSettings() {
     const widgets = {
       // 'sortingDetail': 'Ringkasan Produksi',
@@ -1502,19 +992,10 @@ class _ReportScreenState extends State<ReportScreen> {
     );
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 5e76ff2c (feat: report)
-=======
->>>>>>> a594be33 (feat: report)
-=======
->>>>>>> 951ed051 (feat:)
   @override
   void dispose() {
     super.dispose();
     _sortingScrollController.dispose();
-<<<<<<< HEAD
-<<<<<<< HEAD
     _woScrollController.dispose();
     _spkScrollController.dispose();
     _sortingSearchController.dispose();
@@ -1523,42 +1004,14 @@ class _ReportScreenState extends State<ReportScreen> {
     _sortingSearchDebounce?.cancel();
     _woSearchDebounce?.cancel();
     _spkSearchDebounce?.cancel();
-=======
-=======
-    _woScrollController.dispose();
-    _spkScrollController.dispose();
->>>>>>> a594be33 (feat: report)
-    _sortingSearchController.dispose();
-    _woSearchController.dispose();
-    _spkSearchController.dispose();
-    _sortingSearchDebounce?.cancel();
-<<<<<<< HEAD
->>>>>>> 5e76ff2c (feat: report)
-=======
-    _woSearchDebounce?.cancel();
-    _spkSearchDebounce?.cancel();
->>>>>>> a594be33 (feat: report)
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-<<<<<<< HEAD
-<<<<<<< HEAD
       appBar: CustomAppBar(
         title: 'Laporan',
         onReportSettings: _showReportWidgetSettings,
-=======
-      appBar: AppBar(
-        title: Text('Laporan'),
-        automaticallyImplyLeading: true,
-        actions: [],
->>>>>>> 5e76ff2c (feat: report)
-=======
-      appBar: CustomAppBar(
-        title: 'Laporan',
-        onReportSettings: _showReportWidgetSettings,
->>>>>>> 951ed051 (feat:)
       ),
       backgroundColor: Color(0xFFf9fafc),
       body: SafeArea(
@@ -1566,115 +1019,6 @@ class _ReportScreenState extends State<ReportScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
-=======
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: Container(
-                decoration: CustomTheme().cardTheme(),
-                child: InkWell(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => ReworkList()),
-                    );
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text('Ke Report Rework'),
-                        Icon(Icons.chevron_right),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: Container(
-                decoration: CustomTheme().cardTheme(),
-                child: InkWell(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => ReworkList()),
-                    );
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text('Ke Report Packing'),
-                        Icon(Icons.chevron_right),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
->>>>>>> 08f228c3 (fix: report)
-=======
-            // Padding(
-            //   padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
-            //   child: Container(
-            //     decoration: CustomTheme().cardTheme(),
-            //     child: InkWell(
-            //       onTap: () {
-            //         Navigator.push(
-            //           context,
-            //           MaterialPageRoute(builder: (context) => ReworkList()),
-            //         );
-            //       },
-            //       child: Padding(
-            //         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            //         child: Row(
-            //           crossAxisAlignment: CrossAxisAlignment.center,
-            //           children: [
-            //             Text('Ke Report Rework'),
-            //             Icon(Icons.chevron_right),
-            //           ],
-            //         ),
-            //       ),
-            //     ),
-            //   ),
-            // ),
-            // Padding(
-            //   padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
-            //   child: Container(
-            //     decoration: CustomTheme().cardTheme(),
-            //     child: InkWell(
-            //       onTap: () {
-            //         Navigator.push(
-            //           context,
-            //           MaterialPageRoute(builder: (context) => ReworkList()),
-            //         );
-            //       },
-            //       child: Padding(
-            //         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            //         child: Row(
-            //           crossAxisAlignment: CrossAxisAlignment.center,
-            //           children: [
-            //             Text('Ke Report Packing'),
-            //             Icon(Icons.chevron_right),
-            //           ],
-            //         ),
-            //       ),
-            //     ),
-            //   ),
-            // ),
->>>>>>> 8de49694 (fix: hide unnecessary)
-=======
->>>>>>> 2c7d9bab (fix: rework)
             if (_reportWidgets['sortingDetail'] == true) _buildSortingDetail(),
             if (_reportWidgets['sortingResult'] == true) _buildSortingResult(),
             if (_reportWidgets['topBs'] == true) _buildTopBS(),
@@ -1684,26 +1028,6 @@ class _ReportScreenState extends State<ReportScreen> {
             if (_reportWidgets['productionTrend'] == true)
               _buildProductionTrend(),
             if (_reportWidgets['normalRework'] == true) _buildNormalAndRework(),
-<<<<<<< HEAD
-=======
-            _buildSortingDetail(),
-            _buildSortingResult(),
-<<<<<<< HEAD
-            _buildTopBS()
->>>>>>> 5e76ff2c (feat: report)
-=======
-            _buildTopBS(),
-            _buildWoList(),
-            _buildSpkSummary(),
-<<<<<<< HEAD
-            _buildProductionTrend()
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
-=======
-            _buildProductionTrend(),
-            _buildNormalAndRework(),
->>>>>>> a594be33 (feat: report)
-=======
->>>>>>> 951ed051 (feat:)
           ],
         ),
       )),
@@ -1714,10 +1038,6 @@ class _ReportScreenState extends State<ReportScreen> {
     return '${_formatDate(startDate)} - ${_formatDate(endDate)}';
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
   String _getDateRangeTopBsText() {
     return '${_formatDate(topBsStartDate)} - ${_formatDate(topBsEndDate)}';
   }
@@ -1730,21 +1050,10 @@ class _ReportScreenState extends State<ReportScreen> {
     return '${_formatDate(productionTrendStartDate)} - ${_formatDate(productionTrendEndDate)}';
   }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> a594be33 (feat: report)
   String _getDateRangeReworkComparisonText() {
     return '${_formatDate(reworkComparisonStartDate)} - ${_formatDate(reworkComparisonEndDate)}';
   }
 
-<<<<<<< HEAD
-=======
->>>>>>> 5e76ff2c (feat: report)
-=======
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
-=======
->>>>>>> a594be33 (feat: report)
   String _formatDate(DateTime date) {
     const months = [
       'Jan',
@@ -1776,10 +1085,6 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Widget _buildSortingDetail() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 951ed051 (feat:)
     return SortingDetailComp(
       data: productionSummary,
       dateRangeText: _getDateRangeText(),
@@ -1791,7 +1096,6 @@ class _ReportScreenState extends State<ReportScreen> {
           lastDate: DateTime(2045),
           initialDateRange: DateTimeRange(start: startDate, end: endDate),
         );
-<<<<<<< HEAD
 
         if (picked != null) {
           setState(() {
@@ -1802,633 +1106,14 @@ class _ReportScreenState extends State<ReportScreen> {
           await _loadProductionSummary();
         }
       },
-=======
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    flex: 5,
-                    child: InkWell(
-                      onTap: () async {
-                        final picked = await showDateRangePicker(
-                            context: context,
-                            firstDate: new DateTime(2019),
-                            lastDate: new DateTime(2045),
-                            initialDateRange:
-                                DateTimeRange(start: startDate, end: endDate));
-=======
->>>>>>> 951ed051 (feat:)
-
-        if (picked != null) {
-          setState(() {
-            startDate = picked.start;
-            endDate = picked.end;
-          });
-
-<<<<<<< HEAD
-                          await _loadProductionSummary();
-                        }
-                      },
-                      child: Container(
-                        decoration: CustomTheme().cardTheme(),
-                        child: Padding(
-                          padding: EdgeInsets.all(12),
-                          child: Text(_getDateRangeText()),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 8,
-                  ),
-                  Expanded(
-                    child: InkWell(
-                      onTap: () async {},
-                      child: Container(
-                        decoration: CustomTheme().cardTheme(),
-                        child: Padding(
-                          padding: EdgeInsets.all(12),
-                          child: Icon(
-                            Icons.download_outlined,
-                            size: 18,
-                          ),
-                        ),
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Total WO / Lot',
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w500),
-                            ),
-                            Icon(Icons.chevron_right_outlined)
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Text(
-                          formatNumber(productionSummary?.totalWo),
-                          style: TextStyle(
-                              fontSize: 24, fontWeight: FontWeight.bold),
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  formatNumber(
-                                      productionSummary?.totalActiveWO),
-                                  style: TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text('aktif',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300))
-                              ],
-                            ),
-                            Text('・'),
-                            Row(
-                              children: [
-                                Text(
-                                    formatNumber(
-                                        productionSummary?.totalDoneWO),
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w500)),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text('selesai',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300))
-                              ],
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 12,
-              ),
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'WO / Lot Aktif',
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w500),
-                            ),
-                            Icon(Icons.chevron_right_outlined)
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Text(
-                          formatNumber(productionSummary?.totalActiveWO),
-                          style: TextStyle(
-                              fontSize: 24, fontWeight: FontWeight.bold),
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  'Sedang diproses',
-                                  style: TextStyle(),
-                                ),
-                              ],
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 12,
-              ),
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'WO / Lot Selesai',
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w500),
-                            ),
-                            Icon(Icons.chevron_right_outlined)
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Text(
-                          formatNumber(productionSummary?.totalDoneWO),
-                          style: TextStyle(
-                              fontSize: 24, fontWeight: FontWeight.bold),
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Row(
-                              children: [
-                                Text('Dari',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300)),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  formatNumber(productionSummary?.totalWo),
-                                  style: TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text('total WO / Lot',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300))
-                              ],
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 12,
-              ),
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'WO / Lot Aktif',
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w500),
-                            ),
-                            Icon(Icons.chevron_right_outlined)
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Text(
-                          formatNumber(productionSummary?.reworkCount),
-                          style: TextStyle(
-                              color: Colors.red,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  'Dari total Wo / Lot',
-                                  style: TextStyle(),
-                                ),
-                              ],
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 12,
-              ),
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Qty Proses',
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w500),
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              formatNumber(productionSummary?.totalProcessQty),
-                              style: TextStyle(
-                                  color: Colors.redAccent,
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(
-                              width: 4,
-                            ),
-                            Text('PCS',
-                                style: TextStyle(fontWeight: FontWeight.w300))
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Row(
-                              children: [
-                                Text('Dari total qty SPK',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300)),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  formatNumber(productionSummary?.totalSpkQty),
-                                  style: TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text('PCS',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300))
-                              ],
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 12,
-              ),
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Qty Packing',
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w500),
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              formatNumber(productionSummary?.totalPackingQty),
-                              style: TextStyle(
-                                  color: Colors.redAccent,
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(
-                              width: 4,
-                            ),
-                            Text(
-                              'PCS',
-                              style: TextStyle(fontWeight: FontWeight.w400),
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Row(
-                              children: [
-                                Text('Dari total sortir Grade A',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300)),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  formatNumber(productionSummary?.gradeAQty),
-                                  style: TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text('PCS',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w300))
-                              ],
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 12,
-              ),
-              Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Rincian Sortir',
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold),
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  'Total: ${formatNumber(productionSummary?.totalSortingQty)}',
-                                  style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  'PCS',
-                                  style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 12,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  'Grade A',
-                                  style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600),
-                                ),
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  formatNumber(productionSummary?.gradeAQty),
-                                  style: TextStyle(
-                                      color: Colors.green,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  'PCS',
-                                  style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 12,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Grade B',
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.w600),
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  formatNumber(productionSummary?.gradeBQty),
-                                  style: TextStyle(
-                                      color: Colors.orange,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  'PCS',
-                                  style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 12,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Grade BS',
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.w600),
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  formatNumber(productionSummary?.gradeBSQty),
-                                  style: TextStyle(
-                                      color: Colors.red,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  'PCS',
-                                  style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  )),
-            ],
-          ),
-        ),
-      ],
->>>>>>> 5e76ff2c (feat: report)
-=======
-          await _loadProductionSummary();
-        }
-      },
->>>>>>> 951ed051 (feat:)
     );
   }
 
   Widget _buildSortingResult() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> b4e72c28 (fix: laporan)
     return SortingResultComp(
       formatNumber: formatNumber,
       items: _sortingItems,
       loading: _sortingLoading,
-<<<<<<< HEAD
-<<<<<<< HEAD
       searchController: _sortingSearchController,
       scrollController: _sortingScrollController,
       showFilter: _showSortingFilter,
@@ -2446,31 +1131,6 @@ class _ReportScreenState extends State<ReportScreen> {
           ),
         );
       },
-=======
-      loadingMore: _sortingLoadingMore,
-      searchController: _sortingSearchController,
-      scrollController: _sortingScrollController,
-      showFilter: _showSortingFilter,
->>>>>>> b4e72c28 (fix: laporan)
-=======
-      searchController: _sortingSearchController,
-      scrollController: _sortingScrollController,
-      showFilter: _showSortingFilter,
-      onSeeAll: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => SortingResultDetailScreen(
-              startDate: sortingStartDate ?? startDate,
-              endDate: sortingEndDate ?? endDate,
-              sort: sortingSort,
-              search: sortingSearch,
-              formatNumber: formatNumber,
-            ),
-          ),
-        );
-      },
->>>>>>> 951ed051 (feat:)
       onSearchChaged: _onSortingSearchChanged,
       onClearSearch: () async {
         _sortingSearchController.clear();
@@ -2479,654 +1139,9 @@ class _ReportScreenState extends State<ReportScreen> {
         });
         await _loadSortingResult();
       },
-<<<<<<< HEAD
-=======
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-      child: Container(
-          decoration: CustomTheme().cardTheme(),
-          child: Padding(
-            padding: EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Hasil Sortir per WO',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(
-                  height: 8,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        flex: 5,
-                        child: Container(
-                          decoration: CustomTheme().cardTheme(),
-                          child: TextField(
-                              controller: _sortingSearchController,
-                              textInputAction: TextInputAction.search,
-                              decoration: InputDecoration(
-                                hintText: 'Cari...',
-                                prefixIcon: Icon(Icons.search),
-                                suffixIcon:
-                                    _sortingSearchController.text.isNotEmpty
-                                        ? IconButton(
-                                            onPressed: () async {
-                                              _sortingSearchController.clear();
-                                              setState(() {
-                                                sortingSearch = '';
-                                              });
-                                              await _loadSortingResult();
-                                            },
-                                            icon: Icon(Icons.close))
-                                        : null,
-                                border: InputBorder.none,
-                                contentPadding: EdgeInsets.all(12),
-                              ),
-                              onChanged: _onSortingSearchChanged),
-                        )),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: _showSortingFilter,
-                        child: Container(
-                          decoration: CustomTheme().cardTheme(),
-                          child: Padding(
-                            padding: EdgeInsets.all(12),
-                            child: Icon(
-                              Icons.tune_outlined,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 8,
-                ),
-                SizedBox(
-                  height: _sortingLoading || _sortingItems.isEmpty
-                      ? 120
-                      : (_sortingItems.length.clamp(1, 3).toDouble() * 106) + 6,
-                  child: _sortingLoading
-                      ? Center(
-                          child: CircularProgressIndicator(),
-                        )
-                      : _sortingItems.isEmpty
-                          ? NoData()
-                          : ListView.builder(
-                              controller: _sortingScrollController,
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount: _sortingItems.length +
-                                  (_sortingLoadingMore ? 1 : 0),
-                              padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
-                              itemBuilder: (context, index) {
-                                if (index >= _sortingItems.length) {
-                                  return const Padding(
-                                    padding: EdgeInsets.all(16),
-                                    child: Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
-                                  );
-                                }
-
-                                final item = _sortingItems[index];
-
-                                return _buildSortingResultCard(item);
-                              },
-                            ),
-                )
-              ],
-            ),
-          )),
     );
   }
 
-  Widget _buildSortingResultCard(SortingResultItem item) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(0, 0, 0, 12),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-        child: Padding(
-          padding: EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    item.woNo,
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow('Grade A', item.gradeA),
-              SizedBox(
-                height: 6,
-              ),
-              _buildSortingRow(
-                'Grade B',
-                item.gradeB,
-              ),
-              SizedBox(height: 6),
-              _buildSortingRow(
-                'Grade BS',
-                item.gradeBS,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Total Qty',
-                item.totalQty,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Qty WO',
-                item.woQty,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Selisih',
-                item.diff,
-              ),
-            ],
-          ),
-        ),
-      ),
->>>>>>> 5e76ff2c (feat: report)
-    );
-  }
-
-<<<<<<< HEAD
-  Widget _buildTopBS() {
-<<<<<<< HEAD
-    return TopBsComp(
-      items: _topBsItems,
-      loading: _topBsLoading,
-      scrollController: _topBsScrollController,
-      dateRangeText: _getDateRangeTopBsText(),
-      formatNumber: formatNumber,
-      onSelectDateRange: () async {
-        final picked = await showDateRangePicker(
-          context: context,
-          firstDate: DateTime(2019),
-          lastDate: DateTime(2045),
-          initialDateRange: DateTimeRange(
-            start: topBsStartDate,
-            end: topBsEndDate,
-          ),
-        );
-
-        if (picked != null) {
-          setState(() {
-            topBsStartDate = picked.start;
-            topBsEndDate = picked.end;
-          });
-
-          await _loadTopBs();
-        }
-      },
-    );
-  }
-
-  Widget _buildSpkSummary() {
-    return SpkSummaryComp(
-      data: spkSummary,
-      dateRangeText: _getDateRangeSpkSummaryText(),
-      formatNumber: formatNumber,
-      onSelectDateRange: () async {
-        final picked = await showDateRangePicker(
-          context: context,
-          firstDate: DateTime(2019),
-          lastDate: DateTime(2045),
-          initialDateRange: DateTimeRange(
-            start: spkSummaryStartDate,
-            end: spkSummaryEndDate,
-          ),
-        );
-
-        if (picked != null) {
-          setState(() {
-            spkSummaryStartDate = picked.start;
-            spkSummaryEndDate = picked.end;
-          });
-
-          await Future.wait([
-            _loadSpkSummary(),
-            _loadSpkList(),
-          ]);
-        }
-      },
-    );
-  }
-
-  Widget _buildProductionTrend() {
-    return ProductionTrendComp(
-      dateRangeText: _getDateRangeProductionTrendText(),
-      gradeA: productionTrendGradeA,
-      gradeB: productionTrendGradeB,
-      gradeBS: productionTrendGradeBS,
-      formatNumber: formatNumber,
-      onSelectDateRange: () async {
-        final picked = await showDateRangePicker(
-          context: context,
-          firstDate: DateTime(2019),
-          lastDate: DateTime(2045),
-          initialDateRange: DateTimeRange(
-            start: productionTrendStartDate,
-            end: productionTrendEndDate,
-          ),
-        );
-
-        if (picked != null) {
-          setState(() {
-            productionTrendStartDate = picked.start;
-            productionTrendEndDate = picked.end;
-          });
-
-          await _loadProductionTrend();
-        }
-      },
-    );
-  }
-
-  Widget _buildNormalAndRework() {
-    return NormalReworkComp(
-      dateRangeText: _getDateRangeReworkComparisonText(),
-      normalCount: productionTrendGradeA,
-      reworkCount: productionTrendGradeB,
-      formatNumber: formatNumber,
-      onSelectDateRange: () async {
-        final picked = await showDateRangePicker(
-          context: context,
-          firstDate: DateTime(2019),
-          lastDate: DateTime(2045),
-          initialDateRange: DateTimeRange(
-            start: reworkComparisonStartDate,
-            end: reworkComparisonEndDate,
-          ),
-        );
-
-        if (picked != null) {
-          setState(() {
-            reworkComparisonStartDate = picked.start;
-            reworkComparisonEndDate = picked.end;
-          });
-
-          await _loadReworkComparison();
-        }
-      },
-    );
-  }
-
-  Widget _buildWoList() {
-    return WoListComp(
-      items: _woItems,
-      loading: _woLoading,
-      loadingMore: _woLoadingMore,
-      searchController: _woSearchController,
-      scrollController: _woScrollController,
-      onSearchChanged: _onWoSearchChanged,
-      showFilter: _showWoFilter,
-      formatDate: _formatDate,
-      formatNumber: formatNumber,
-      onSeeAll: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => WoListDetailScreen(
-              startDate: woListStartDate ?? startDate,
-              endDate: woListEndDate ?? endDate,
-              sort: woSort,
-              search: woSearch,
-              formatNumber: formatNumber,
-              formatDate: _formatDate,
-            ),
-          ),
-        );
-      },
-      onClearSearch: () async {
-        _woSearchController.clear();
-        setState(() {
-          woSearch = '';
-        });
-        await _loadWoList();
-      },
-    );
-  }
-
-  Widget _buildSpkList() {
-    return SpkListComp(
-      items: _spkItems,
-      loading: _spkLoading,
-      loadingMore: _spkLoadingMore,
-      searchController: _spkSearchController,
-      scrollController: _spkScrollController,
-      onSearchChanged: _onSpkSearchChanged,
-      formatDate: _formatDate,
-      formatNumber: formatNumber,
-      onSeeAll: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => SpkListDetailScreen(
-              startDate: spkListStartDate ?? startDate,
-              endDate: spkListEndDate ?? endDate,
-              sort: spkSort,
-              search: spkSearch,
-              formatNumber: formatNumber,
-              formatDate: _formatDate,
-            ),
-          ),
-        );
-      },
-      onClearSearch: () async {
-        _spkSearchController.clear();
-        setState(() {
-          spkSearch = '';
-        });
-        await _loadSpkList();
-      },
-=======
-=======
-  Widget _buildTopBsCard(TopBsItem item) {
->>>>>>> 54eafee8 (feat: top bs, sorting per grade)
-    return Padding(
-      padding: EdgeInsets.fromLTRB(0, 0, 0, 12),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-        child: Padding(
-          padding: EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    item.woNo,
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow('Qty BS', item.bsQty),
-              SizedBox(
-                height: 6,
-              ),
-              _buildSortingRow(
-                'Presentase',
-                item.bsPercentage,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildWoListCard(WoListItem item) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(0, 0, 0, 12),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-        child: Padding(
-          padding: EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    item.woNo,
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 6,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Tanggal'),
-                  Row(
-                    children: [
-                      Text(
-                        _formatDate(DateTime.parse(item.date)),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 6,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Status'),
-                  Row(
-                    children: [
-                      Text(
-                        (item.status),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 6,
-              ),
-              _buildSortingRow(
-                'Qty WO',
-                item.woQty,
-              ),
-              SizedBox(height: 6),
-              _buildSortingRow(
-                'Total Sortir',
-                item.sortingQty,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Total Packing',
-                item.packingQty,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Berat 1 Lusin',
-                item.weightPerDozen,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Gramasi',
-                item.gsm,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Berat Grade A',
-                item.gradeAWeight,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Total Berat',
-                item.weight,
-              ),
-            ],
-          ),
-        ),
-      ),
-=======
->>>>>>> b4e72c28 (fix: laporan)
-    );
-  }
-
-<<<<<<< HEAD
-  Widget _buildSpkListCard(SpkListItem item) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(0, 0, 0, 12),
-      child: Container(
-        decoration: CustomTheme().cardTheme(),
-        child: Padding(
-          padding: EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    item.spkNo,
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 6,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Tanggal'),
-                  Row(
-                    children: [
-                      Text(
-                        _formatDate(DateTime.parse(item.date)),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 6,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Status'),
-                  Row(
-                    children: [
-                      Text(
-                        (item.status),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Qty WO',
-                item.woQty,
-              ),
-              SizedBox(height: 8),
-              _buildSortingRow(
-                'Total Sortir',
-                item.sortingQty,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Total Packing',
-                item.packingQty,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Berat 1 Lusin',
-                item.dozenWeight,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Berat Grade A',
-                item.gradeAWeight,
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              _buildSortingRow(
-                'Total Berat',
-                item.weight,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSortingRow(
-    String title,
-    num value,
-  ) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(title),
-        Row(
-          children: [
-            Text(
-              formatNumber(value),
-              style: TextStyle(
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            SizedBox(width: 2),
-            Text('PCS'),
-          ],
-        ),
-      ],
->>>>>>> 5e76ff2c (feat: report)
-    );
-  }
-
-=======
->>>>>>> 951ed051 (feat:)
   Widget _buildTopBS() {
     return TopBsComp(
       items: _topBsItems,

@@ -51,16 +51,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   showFlutterNotification(message);
   // If you're going to use other Firebase services in the background, such as Firestore,
   // make sure you call `initializeApp` before using other Firebase services.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  print('Handling a background message ${message.messageId}');
->>>>>>> 72e9e090 (chore: package)
-=======
->>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
-=======
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
 }
 
 /// Create a [AndroidNotificationChannel] for heads up notifications
@@ -88,7 +78,8 @@ Future<void> setupFlutterNotifications() async {
   /// default FCM channel to enable heads up notifications.
   await flutterLocalNotificationsPlugin
       .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+        AndroidFlutterLocalNotificationsPlugin
+      >()
       ?.createNotificationChannel(channel);
 
   /// Update the iOS foreground notification presentation options to allow
@@ -102,16 +93,6 @@ Future<void> setupFlutterNotifications() async {
 }
 
 void showFlutterNotification(RemoteMessage message) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-  print('foreground message received: ${message.messageId}');
->>>>>>> 72e9e090 (chore: package)
-=======
->>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
-=======
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
   RemoteNotification? notification = message.notification;
   AndroidNotification? android = message.notification?.android;
   if (notification != null && android != null && !kIsWeb) {
@@ -201,28 +182,16 @@ class _Application extends State<Application> {
     // Delay getInitialMessage call by 3 seconds
     Future.delayed(const Duration(seconds: 3), () {
       FirebaseMessaging.instance.getInitialMessage().then(
-            (value) => setState(
-              () {
-                _resolved = true;
-                initialMessage = value?.data.toString();
-              },
-            ),
-          );
+        (value) => setState(() {
+          _resolved = true;
+          initialMessage = value?.data.toString();
+        }),
+      );
     });
 
     FirebaseMessaging.onMessage.listen(showFlutterNotification);
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      print('A new onMessageOpenedApp event was published!');
->>>>>>> 72e9e090 (chore: package)
-=======
->>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
-=======
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
       Navigator.pushNamed(
         context,
         '/message',
@@ -240,16 +209,6 @@ class _Application extends State<Application> {
         },
         body: constructFCMPayload(_token),
       );
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      print('FCM request for device sent!');
->>>>>>> 72e9e090 (chore: package)
-=======
->>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
-=======
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
     } catch (e) {
       print(e);
     }
@@ -271,28 +230,7 @@ class _Application extends State<Application> {
         {
           if (defaultTargetPlatform == TargetPlatform.iOS ||
               defaultTargetPlatform == TargetPlatform.macOS) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
             String? token = await FirebaseMessaging.instance.getAPNSToken();
-<<<<<<< HEAD
-=======
-            print('FlutterFire Messaging Example: Getting APNs token...');
-            String? token = await FirebaseMessaging.instance.getAPNSToken();
-            print('FlutterFire Messaging Example: Got APNs token: $token');
->>>>>>> 72e9e090 (chore: package)
-=======
-            String? token = await FirebaseMessaging.instance.getAPNSToken();
->>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
-=======
-            String? token = await FirebaseMessaging.instance.getAPNSToken();
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
-          } else {
-            print(
-              'FlutterFire Messaging Example: Getting an APNs token is only supported on iOS and macOS platforms.',
-            );
-=======
->>>>>>> 095c5e1f (feat: attachment video di evaluasi)
           }
         }
         break;
@@ -362,9 +300,9 @@ class _Application extends State<Application> {
             ),
             ElevatedButton(
               onPressed: () {
-                FirebaseMessaging.instance
-                    .getInitialMessage()
-                    .then((RemoteMessage? message) {
+                FirebaseMessaging.instance.getInitialMessage().then((
+                  RemoteMessage? message,
+                ) {
                   if (message != null) {
                     Navigator.pushNamed(
                       context,

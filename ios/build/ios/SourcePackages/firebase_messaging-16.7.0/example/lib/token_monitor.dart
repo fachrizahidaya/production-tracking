@@ -25,16 +25,6 @@ class _TokenMonitor extends State<TokenMonitor> {
   late Stream<String> _tokenStream;
 
   void setToken(String? token) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    print('FCM Token: $token');
->>>>>>> 72e9e090 (chore: package)
-=======
->>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
-=======
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
     setState(() {
       _token = token;
     });
@@ -45,8 +35,8 @@ class _TokenMonitor extends State<TokenMonitor> {
     super.initState();
     FirebaseMessaging.instance
         .getToken(
-            vapidKey:
-                'BNKkaUWxyP_yC_lki1kYazgca0TNhuzt2drsOrL6WrgGbqnMnr8ZMLzg_rSPDm6HKphABS0KzjPfSqCXHXEd06Y')
+          vapidKey: 'BNKkaUWxyP_yC_lki1kYazgca0TNhuzt2drsOrL6WrgGbqnMnr8ZMLzg_rSPDm6HKphABS0KzjPfSqCXHXEd06Y',
+        )
         .then(setToken);
     _tokenStream = FirebaseMessaging.instance.onTokenRefresh;
     _tokenStream.listen(setToken);

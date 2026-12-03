@@ -108,7 +108,7 @@ class _DyeingPreparationDetailScreenState
 
   List<Widget> _buildAttachmentList(BuildContext context) {
     final existingAttachments = (_data['attachments'] ?? []) as List<dynamic>;
-    final baseUrl = dotenv.env['IMAGE_URL'] ?? '';
+    final baseUrl = dotenv.env['IMAGE_URL_DEV'] ?? '';
 
     return existingAttachments.map<Widget>((item) {
       final attachment = Map<String, dynamic>.from(item);

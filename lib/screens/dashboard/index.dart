@@ -175,7 +175,7 @@ class _DashboardState extends State<Dashboard> {
     if (mounted) setState(() => _isDashboardWidgetsLoading = true);
 
     try {
-      final baseUrl = dotenv.env['API_URL'] ?? '';
+      final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
       final headers = await _getAuthHeaders();
       final keysResponse = await http.get(
         Uri.parse('$baseUrl/dashboard/widget-keys'),
@@ -232,7 +232,7 @@ class _DashboardState extends State<Dashboard> {
     String widgetValue,
     bool isVisible,
   ) async {
-    final baseUrl = dotenv.env['API_URL'] ?? '';
+    final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
     final response = await http.patch(
       Uri.parse('$baseUrl/dashboard/widgets'),
       headers: await _getAuthHeaders(),

@@ -16,24 +16,41 @@ class _ProcessTabState extends State<ProcessTab> {
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> items =
         (widget.data?['processes'] ?? []).cast<Map<String, dynamic>>();
+    final isMobile = MediaQuery.sizeOf(context).width <= 600;
 
-    return items.isEmpty
-        ? const Center(child: Text('No Data'))
-        : GridView.builder(
-            padding: CustomTheme().padding('content'),
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 520,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 16,
-              childAspectRatio: 0.9,
-            ),
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              return ProcessItem(
-                item: items[index],
-                allProcesses: items,
-              );
-            },
+    if (items.isEmpty) {
+      return const Center(child: Text('No Data'));
+    }
+
+    if (isMobile) {
+      return ListView.separated(
+        padding: CustomTheme().padding('content'),
+        itemCount: items.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 16),
+        itemBuilder: (context, index) {
+          return ProcessItem(
+            item: items[index],
+            allProcesses: items,
           );
+        },
+      );
+    }
+
+    return GridView.builder(
+      padding: CustomTheme().padding('content'),
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 520,
+        mainAxisSpacing: 16,
+        crossAxisSpacing: 16,
+        childAspectRatio: 0.9,
+      ),
+      itemCount: items.length,
+      itemBuilder: (context, index) {
+        return ProcessItem(
+          item: items[index],
+          allProcesses: items,
+        );
+      },
+    );
   }
 }

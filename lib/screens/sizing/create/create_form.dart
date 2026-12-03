@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/screens/sizing/create/create_sizing_process_manual.dart';
+import 'package:textile_tracking/screens/shearing/create/create_shearing_process_manual.dart';
 
 class CreateForm extends StatelessWidget {
   final dynamic id;
@@ -18,7 +18,7 @@ class CreateForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CreateSizingProcessManual(
+    return CreateShearingProcessManual(
       id: id,
       data: data,
       processId: processId,

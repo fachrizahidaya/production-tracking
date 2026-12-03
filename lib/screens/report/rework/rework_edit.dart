@@ -767,7 +767,7 @@ class _ReworkEditScreenState extends State<ReworkEditScreen> {
       return source;
     }
 
-    final base = dotenv.env['IMAGE_URL'] ?? '';
+    final base = dotenv.env['IMAGE_URL_DEV'] ?? '';
     if (base.isEmpty) return source;
     if (base.endsWith('/') && source.startsWith('/')) {
       return '$base${source.substring(1)}';

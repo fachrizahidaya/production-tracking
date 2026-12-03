@@ -3,7 +3,8 @@ import 'package:textile_tracking/screens/storage_service.dart';
 
 class EnvConfig {
   static String get apiUrl {
-    final configuredUrl = dotenv.env['API_URL'] ?? dotenv.env['API_URL'] ?? '';
+    final configuredUrl =
+        dotenv.env['API_URL_DEV'] ?? dotenv.env['API_URL_DEV'] ?? '';
     return configuredUrl.endsWith('/')
         ? configuredUrl.substring(0, configuredUrl.length - 1)
         : configuredUrl;

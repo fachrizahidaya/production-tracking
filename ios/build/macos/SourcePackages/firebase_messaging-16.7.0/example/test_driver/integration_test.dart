@@ -7,26 +7,28 @@ import 'dart:io';
 import 'package:integration_test/integration_test_driver.dart';
 
 Future<void> main() => integrationDriver(
-      writeResponseOnFailure: true,
-      responseDataCallback: (Map<String, dynamic>? data) async {
-        final results =
-            (data?['testResults'] as Map?)?.cast<String, dynamic>() ??
-                const <String, dynamic>{};
-        var passed = 0;
-        var failed = 0;
-        for (final entry in results.entries) {
-          final ok = entry.value == 'success';
-          ok ? passed++ : failed++;
-          // ignore: avoid_print
-        }
-        // ignore: avoid_print
+  writeResponseOnFailure: true,
+  responseDataCallback: (Map<String, dynamic>? data) async {
+    final results =
+        (data?['testResults'] as Map?)?.cast<String, dynamic>() ??
+        const <String, dynamic>{};
+    var passed = 0;
+    var failed = 0;
+    for (final entry in results.entries) {
+      final ok = entry.value == 'success';
+      ok ? passed++ : failed++;
+      // ignore: avoid_print
+    }
+    // ignore: avoid_print
 
-        if (results.isEmpty) {
-          // ignore: avoid_print
-          print('[E] No tests reported by the app - treating as '
-              'infrastructure failure.');
-          exit(1);
-        }
-        await writeResponseData(data);
-      },
-    );
+    if (results.isEmpty) {
+      // ignore: avoid_print
+      print(
+        '[E] No tests reported by the app - treating as '
+        'infrastructure failure.',
+      );
+      exit(1);
+    }
+    await writeResponseData(data);
+  },
+);

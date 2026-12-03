@@ -124,54 +124,61 @@ class _InfoTabState extends State<InfoTab> {
   }
 
   Widget _buildQuickInfoRow(bool isTablet) {
+    final items = [
+      _buildQuickInfoItem(
+        icon: Icons.calendar_month_outlined,
+        label: 'Tanggal WO',
+        value: _formatDate(widget.data['wo_date']),
+        isTablet: isTablet,
+      ),
+      _buildQuickInfoItem(
+        icon: Icons.scale_outlined,
+        label: 'Berat Greige',
+        value:
+            '${formatNumber(widget.data['greige_qty'])} ${widget.data['greige_unit']?['code']}',
+        isTablet: isTablet,
+      ),
+      _buildQuickInfoItem(
+        icon: Icons.access_time_outlined,
+        label: 'Proses saat ini',
+        value: widget.data['current_process'] ?? '-',
+        isTablet: isTablet,
+      ),
+      _buildQuickInfoItem(
+        icon: Icons.person_outlined,
+        label: 'Dibuat Oleh',
+        value: widget.data['user'] != null ? widget.data['user']['name'] : '-',
+        isTablet: isTablet,
+      ),
+    ];
+
     return Container(
       padding: CustomTheme().padding(isTablet ? 'content' : 'card'),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.15),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildQuickInfoItem(
-              icon: Icons.calendar_month_outlined,
-              label: 'Tanggal WO',
-              value: _formatDate(widget.data['wo_date']),
-              isTablet: isTablet,
+      child: isTablet
+          ? Row(
+              children: [
+                for (var i = 0; i < items.length; i++) ...[
+                  if (i > 0) _buildVerticalDivider(),
+                  Expanded(child: items[i]),
+                ],
+              ],
+            )
+          : Column(
+              children: [
+                for (var i = 0; i < items.length; i++) ...[
+                  if (i > 0) ...[
+                    CustomTheme().vGap('sm'),
+                    _buildHorizontalDivider(),
+                    CustomTheme().vGap('sm'),
+                  ],
+                  items[i],
+                ],
+              ],
             ),
-          ),
-          _buildVerticalDivider(),
-          Expanded(
-            child: _buildQuickInfoItem(
-              icon: Icons.scale_outlined,
-              label: 'Berat Greige',
-              value:
-                  '${formatNumber(widget.data['greige_qty'])} ${widget.data['greige_unit']?['code']}',
-              isTablet: isTablet,
-            ),
-          ),
-          _buildVerticalDivider(),
-          Expanded(
-            child: _buildQuickInfoItem(
-              icon: Icons.access_time_outlined,
-              label: 'Proses saat ini',
-              value: widget.data['current_process'] ?? '-',
-              isTablet: isTablet,
-            ),
-          ),
-          _buildVerticalDivider(),
-          Expanded(
-            child: _buildQuickInfoItem(
-              icon: Icons.person_outlined,
-              label: 'Dibuat Oleh',
-              value: widget.data['user'] != null
-                  ? widget.data['user']['name']
-                  : '-',
-              isTablet: isTablet,
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -181,11 +188,48 @@ class _InfoTabState extends State<InfoTab> {
     required String value,
     required bool isTablet,
   }) {
+    if (!isTablet) {
+      return Row(
+        children: [
+          Icon(
+            icon,
+            size: CustomTheme().iconSize('lg'),
+            color: Colors.white,
+          ),
+          CustomTheme().hGap('md'),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: CustomTheme().fontSize('sm'),
+                    color: Colors.white.withOpacity(0.7),
+                  ),
+                ),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: CustomTheme().fontSize('md'),
+                    fontWeight: CustomTheme().fontWeight('semibold'),
+                    color: Colors.white,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ].separatedBy(CustomTheme().vGap('sm')),
+            ),
+          ),
+        ],
+      );
+    }
+
     return Column(
       children: [
         Icon(
           icon,
-          size: CustomTheme().iconSize(isTablet ? 'xl' : 'lg'),
+          size: CustomTheme().iconSize('xl'),
           color: Colors.white,
         ),
         Text(
@@ -214,6 +258,15 @@ class _InfoTabState extends State<InfoTab> {
       width: 1,
       height: 40,
       margin: EdgeInsets.symmetric(horizontal: 8),
+      color: Colors.white.withOpacity(0.2),
+    );
+  }
+
+  Widget _buildHorizontalDivider() {
+    return Container(
+      height: 1,
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(vertical: 4),
       color: Colors.white.withOpacity(0.2),
     );
   }

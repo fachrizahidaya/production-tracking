@@ -27,7 +27,7 @@ class OptionGreigeOrder {
 }
 
 class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
-  final String baseUrl = '${dotenv.env['API_URL']}/order-greiges/option';
+  final String baseUrl = '${dotenv.env['API_URL_DEV']}/order-greiges/option';
 
   bool _isLoading = false;
   bool _hasMoreData = true;
@@ -78,7 +78,7 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
     final token = prefs.getString('access_token');
     if (token == null) throw Exception('Access token is missing');
 
-    final uri = Uri.parse('${dotenv.env['API_URL']}/order-greiges/$id');
+    final uri = Uri.parse('${dotenv.env['API_URL_DEV']}/order-greiges/$id');
 
     try {
       _dataView = {};
@@ -126,7 +126,7 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
       if (token == null) throw Exception('Access token is missing');
 
       final uri =
-          Uri.parse('${dotenv.env['API_URL']}/order-greige/option').replace(
+          Uri.parse('${dotenv.env['API_URL_DEV']}/order-greige/option').replace(
         queryParameters: {
           'per_page': '100',
           'type': endpoint,

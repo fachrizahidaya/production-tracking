@@ -33,6 +33,7 @@ class WorkOrderListItem {
   final bool urgent;
   final String? urgentNote;
   final String? userName;
+  final String createdAt;
   final List<String> spkNumbers;
   final List<String> designs;
   final bool canDelete;
@@ -46,6 +47,7 @@ class WorkOrderListItem {
     this.urgent = false,
     this.urgentNote,
     this.userName,
+    this.createdAt = '',
     this.spkNumbers = const [],
     this.designs = const [],
     this.canDelete = false,
@@ -79,6 +81,7 @@ class WorkOrderListItem {
       urgent: json['urgent'] == true,
       urgentNote: json['urgent_note']?.toString(),
       userName: user['name']?.toString(),
+      createdAt: (json['created_at'] ?? '').toString(),
       spkNumbers: spkNumbers,
       designs: rawDesigns.map((value) => value.toString()).toList(),
       canDelete: json['can_delete'] == true,

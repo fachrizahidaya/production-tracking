@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/report/stock_usage_anomaly.dart';
 import 'package:textile_tracking/providers/api_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:textile_tracking/models/report/production_summary.dart';
@@ -19,11 +18,12 @@ import 'package:textile_tracking/models/report/rework_comparison.dart';
 import 'package:textile_tracking/models/report/sorting_result.dart';
 import 'package:textile_tracking/models/report/spk_list.dart';
 import 'package:textile_tracking/models/report/spk_summary.dart';
+import 'package:textile_tracking/models/report/stock_usage_anomaly.dart';
 import 'package:textile_tracking/models/report/top_bs.dart';
 import 'package:textile_tracking/models/report/wo_list.dart';
 
 class ReportService {
-  final String baseUrl = dotenv.env['API_URL'] ?? '';
+  final String baseUrl = dotenv.env['API_URL_DEV'] ?? '';
 
   String _formatDate(DateTime date) {
     return '${date.year.toString().padLeft(4, '0')}-'
@@ -841,6 +841,43 @@ class ReportService {
       'Failed to load packing grade A usage anomalies: '
       '${response.statusCode} ${response.body}',
     );
+  }
+
+  Future<StockUsageAnomalyItem> checkPackingGradeAUsageAnomaly({
+    required BuildContext context,
+    required dynamic id,
+  }) async {
+    if (id == null || id.toString().trim().isEmpty) {
+      throw Exception('ID anomali tidak ditemukan');
+    }
+
+    final uri = Uri.parse('$baseUrl/anomalies/packing-grade-a-usage/$id/check');
+    final response = await ApiClient.instance.post(context, uri);
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception(
+        'Gagal menandai anomali: '
+        '${response.statusCode} ${response.body}',
+      );
+    }
+
+    final body = response.body.trim();
+    if (body.isEmpty) {
+      return StockUsageAnomalyItem(id: id);
+    }
+
+    final decoded = jsonDecode(body);
+    final data = decoded is Map && decoded['data'] is Map
+        ? Map<String, dynamic>.from(decoded['data'])
+        : decoded is Map
+            ? Map<String, dynamic>.from(decoded)
+            : <String, dynamic>{};
+
+    if (data.isEmpty) {
+      return StockUsageAnomalyItem(id: id);
+    }
+
+    return StockUsageAnomalyItem.fromJson(data);
   }
 
   Future<ProcessAnomalyPage> getProcessChainAnomalies({

@@ -3,6 +3,7 @@ import 'package:textile_tracking/components/master/theme.dart';
 
 class CustomForm extends StatefulWidget {
   final String hintText;
+  final String? label;
   final bool isPassword;
   final TextEditingController controller;
   final ValueChanged<String>? handleChange;
@@ -10,6 +11,7 @@ class CustomForm extends StatefulWidget {
   const CustomForm({
     super.key,
     required this.hintText,
+    this.label,
     this.isPassword = false,
     required this.controller,
     this.handleChange,
@@ -42,15 +44,15 @@ class _CustomFormState extends State<CustomForm> {
     return IconButton(
       onPressed: _handleToggleVisibility,
       icon: Icon(
-        _obscureText ? Icons.visibility_off : Icons.visibility,
-        color: Colors.grey,
+        _obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+        color: Colors.grey.shade600,
       ),
     );
   }
 
   String? renderValidate(String? value) {
     if (value == null || value.isEmpty) {
-      return '${widget.hintText} is required';
+      return '${widget.label ?? widget.hintText} is required';
     }
 
     return null;
@@ -58,7 +60,7 @@ class _CustomFormState extends State<CustomForm> {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
+    final field = TextFormField(
       controller: widget.controller,
       obscureText: widget.isPassword && _obscureText,
       textInputAction:
@@ -73,6 +75,26 @@ class _CustomFormState extends State<CustomForm> {
         renderSuffix(),
       ),
       validator: renderValidate,
+    );
+
+    if (widget.label == null) {
+      return field;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          widget.label!,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
+          ),
+        ),
+        const SizedBox(height: 8),
+        field,
+      ],
     );
   }
 }

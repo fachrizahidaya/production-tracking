@@ -24,7 +24,7 @@ class OptionItem {
 }
 
 class OptionItemService extends BaseService<OptionItem> {
-  final String baseUrl = '${dotenv.env['API_URL']}/greige-item/option';
+  final String baseUrl = '${dotenv.env['API_URL_DEV']}/greige-item/option';
 
   bool _isLoading = false;
   bool _hasMoreData = true;
@@ -91,7 +91,7 @@ class OptionItemService extends BaseService<OptionItem> {
       if (token == null) throw Exception('Access token is missing');
 
       final uri =
-          Uri.parse('${dotenv.env['API_URL']}/greige-item/option').replace(
+          Uri.parse('${dotenv.env['API_URL_DEV']}/greige-item/option').replace(
         queryParameters: {
           if (process != null && process.isNotEmpty) 'process': process,
           if (colorCode != null && colorCode.isNotEmpty)
@@ -148,7 +148,7 @@ class OptionItemService extends BaseService<OptionItem> {
   //     final token = prefs.getString('access_token');
   //     if (token == null) throw Exception('Access token is missing');
 
-  //     final uri = Uri.parse('${dotenv.env['API_URL']}/item/option')
+  //     final uri = Uri.parse('${dotenv.env['API_URL_DEV']}/item/option')
   //         .replace(queryParameters: {
   //       'page': _currentPage.toString(),
   //       if (type != null && type.isNotEmpty) 'type': type,

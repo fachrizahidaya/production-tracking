@@ -78,7 +78,8 @@ Future<void> setupFlutterNotifications() async {
   /// default FCM channel to enable heads up notifications.
   await flutterLocalNotificationsPlugin
       .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+        AndroidFlutterLocalNotificationsPlugin
+      >()
       ?.createNotificationChannel(channel);
 
   /// Update the iOS foreground notification presentation options to allow
@@ -181,13 +182,11 @@ class _Application extends State<Application> {
     // Delay getInitialMessage call by 3 seconds
     Future.delayed(const Duration(seconds: 3), () {
       FirebaseMessaging.instance.getInitialMessage().then(
-            (value) => setState(
-              () {
-                _resolved = true;
-                initialMessage = value?.data.toString();
-              },
-            ),
-          );
+        (value) => setState(() {
+          _resolved = true;
+          initialMessage = value?.data.toString();
+        }),
+      );
     });
 
     FirebaseMessaging.onMessage.listen(showFlutterNotification);
@@ -202,11 +201,6 @@ class _Application extends State<Application> {
   }
 
   Future<void> sendPushMessage() async {
-    if (_token == null) {
-      print('Unable to send FCM message, no token exists.');
-      return;
-    }
-
     try {
       await http.post(
         Uri.parse('https://api.rnfirebase.io/messaging/send'),
@@ -224,24 +218,12 @@ class _Application extends State<Application> {
     switch (value) {
       case 'subscribe':
         {
-          print(
-            'FlutterFire Messaging Example: Subscribing to topic "fcm_test".',
-          );
           await FirebaseMessaging.instance.subscribeToTopic('fcm_test');
-          print(
-            'FlutterFire Messaging Example: Subscribing to topic "fcm_test" successful.',
-          );
         }
         break;
       case 'unsubscribe':
         {
-          print(
-            'FlutterFire Messaging Example: Unsubscribing from topic "fcm_test".',
-          );
           await FirebaseMessaging.instance.unsubscribeFromTopic('fcm_test');
-          print(
-            'FlutterFire Messaging Example: Unsubscribing from topic "fcm_test" successful.',
-          );
         }
         break;
       case 'get_apns_token':
@@ -249,10 +231,6 @@ class _Application extends State<Application> {
           if (defaultTargetPlatform == TargetPlatform.iOS ||
               defaultTargetPlatform == TargetPlatform.macOS) {
             String? token = await FirebaseMessaging.instance.getAPNSToken();
-          } else {
-            print(
-              'FlutterFire Messaging Example: Getting an APNs token is only supported on iOS and macOS platforms.',
-            );
           }
         }
         break;
@@ -322,9 +300,9 @@ class _Application extends State<Application> {
             ),
             ElevatedButton(
               onPressed: () {
-                FirebaseMessaging.instance
-                    .getInitialMessage()
-                    .then((RemoteMessage? message) {
+                FirebaseMessaging.instance.getInitialMessage().then((
+                  RemoteMessage? message,
+                ) {
                   if (message != null) {
                     Navigator.pushNamed(
                       context,

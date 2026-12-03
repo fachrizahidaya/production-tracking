@@ -38,17 +38,17 @@ class _ListItemState extends State<ListItem> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isTablet = constraints.maxWidth > 600;
+        final isTablet = MediaQuery.sizeOf(context).width > 600;
 
         return GestureDetector(
           child: Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(isTablet ? 8 : 6),
               border: Border.all(color: Colors.grey.shade200),
             ),
             child: Padding(
-              padding: CustomTheme().padding('card'),
+              padding: EdgeInsets.all(isTablet ? 16 : 10),
               child: isTablet ? _buildTabletLayout() : _buildMobileLayout(),
             ),
           ),
@@ -71,10 +71,10 @@ class _ListItemState extends State<ListItem> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: _buildProdukJadiInfo(),
+              child: _buildProdukJadiInfo(true),
             ),
             Expanded(
-              child: _buildGreigeInfo(),
+              child: _buildGreigeInfo(true),
             ),
           ].separatedBy(CustomTheme().hGap('xl')),
         ),
@@ -89,21 +89,21 @@ class _ListItemState extends State<ListItem> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildQuantitySection(false, withSpk),
-        _buildProdukJadiInfo(),
-        _buildGreigeInfo(),
+        _buildProdukJadiInfo(false),
+        _buildGreigeInfo(false),
         _buildAdditionalInfo(false),
-      ].separatedBy(CustomTheme().vGap('xl')),
+      ].separatedBy(CustomTheme().vGap('sm')),
     );
   }
 
   /// Produk Jadi Info (Code + Name)
-  Widget _buildProdukJadiInfo() {
+  Widget _buildProdukJadiInfo(bool isTablet) {
     return Container(
       width: double.infinity,
-      padding: CustomTheme().padding('card'),
+      padding: EdgeInsets.all(isTablet ? 16 : 10),
       decoration: BoxDecoration(
         color: Colors.blue.shade50,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(isTablet ? 10 : 8),
         border: Border.all(
           color: Colors.blue.shade100,
         ),
@@ -114,6 +114,7 @@ class _ListItemState extends State<ListItem> {
           Text(
             'PRODUK JADI',
             style: TextStyle(
+              fontSize: CustomTheme().fontSize(isTablet ? 'md' : 'xs'),
               fontWeight: CustomTheme().fontWeight('bold'),
               color: Colors.blue.shade700,
             ),
@@ -121,7 +122,7 @@ class _ListItemState extends State<ListItem> {
           Text(
             item['item_code']?.toString() ?? '-',
             style: TextStyle(
-              fontSize: CustomTheme().fontSize('lg'),
+              fontSize: CustomTheme().fontSize(isTablet ? 'lg' : 'sm'),
               fontWeight: CustomTheme().fontWeight('semibold'),
               color: Colors.grey[800],
             ),
@@ -131,29 +132,29 @@ class _ListItemState extends State<ListItem> {
           Text(
             item['item_name']?.toString() ?? '-',
             style: TextStyle(
-              fontSize: CustomTheme().fontSize('lg'),
+              fontSize: CustomTheme().fontSize(isTablet ? 'lg' : 'sm'),
               fontWeight: CustomTheme().fontWeight('semibold'),
               color: Colors.grey[600],
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-        ].separatedBy(CustomTheme().vGap('md')),
+        ].separatedBy(CustomTheme().vGap(isTablet ? 'md' : 'xs')),
       ),
     );
   }
 
   /// Item Info (Code + Name)
 
-  Widget _buildGreigeInfo() {
+  Widget _buildGreigeInfo(bool isTablet) {
     final List greigeItems = item['greige_items'] ?? [];
 
     return Container(
       width: double.infinity,
-      padding: CustomTheme().padding('card'),
+      padding: EdgeInsets.all(isTablet ? 16 : 10),
       decoration: BoxDecoration(
         color: Colors.orange.shade50,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(isTablet ? 10 : 8),
         border: Border.all(
           color: Colors.orange.shade100,
         ),
@@ -164,6 +165,7 @@ class _ListItemState extends State<ListItem> {
           Text(
             'GREIGE AWAL',
             style: TextStyle(
+              fontSize: CustomTheme().fontSize(isTablet ? 'md' : 'xs'),
               fontWeight: CustomTheme().fontWeight('bold'),
               color: Colors.orange.shade700,
             ),
@@ -172,6 +174,7 @@ class _ListItemState extends State<ListItem> {
             Text(
               '-',
               style: TextStyle(
+                fontSize: CustomTheme().fontSize(isTablet ? 'md' : 'sm'),
                 color: Colors.grey[600],
               ),
             ),
@@ -180,8 +183,8 @@ class _ListItemState extends State<ListItem> {
 
             return Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              margin: const EdgeInsets.only(top: 12),
+              padding: EdgeInsets.all(isTablet ? 12 : 8),
+              margin: EdgeInsets.only(top: isTablet ? 12 : 8),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(8),
@@ -197,7 +200,7 @@ class _ListItemState extends State<ListItem> {
                       children: [
                         Icon(
                           Icons.confirmation_number_outlined,
-                          size: 16,
+                          size: isTablet ? 16 : 14,
                           color: Colors.orange.shade700,
                         ),
                         const SizedBox(width: 6),
@@ -205,6 +208,8 @@ class _ListItemState extends State<ListItem> {
                           child: Text(
                             'OP No : ${greige['greige_item_op_no']}',
                             style: TextStyle(
+                              fontSize: CustomTheme()
+                                  .fontSize(isTablet ? 'md' : 'xs'),
                               fontWeight: CustomTheme().fontWeight('semibold'),
                               color: Colors.orange.shade700,
                             ),
@@ -213,36 +218,41 @@ class _ListItemState extends State<ListItem> {
                       ],
                     ),
                   if (greige['greige_item_op_no'] != null)
-                    const SizedBox(height: 8),
+                    SizedBox(height: isTablet ? 8 : 4),
                   Text(
                     greigeItem?['code']?.toString() ?? '-',
                     style: TextStyle(
-                      fontSize: CustomTheme().fontSize('lg'),
+                      fontSize: CustomTheme().fontSize(isTablet ? 'lg' : 'sm'),
                       fontWeight: CustomTheme().fontWeight('semibold'),
                       color: Colors.grey[800],
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: isTablet ? 4 : 2),
                   Text(
                     greigeItem?['name']?.toString() ?? '-',
                     style: TextStyle(
-                      fontSize: CustomTheme().fontSize('md'),
+                      fontSize: CustomTheme().fontSize(isTablet ? 'md' : 'xs'),
                       color: Colors.grey[600],
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Row(
+                  SizedBox(height: isTablet ? 8 : 4),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Qty : ${_formatQuantity(greige['qty'])} PCS',
                         style: TextStyle(
+                          fontSize:
+                              CustomTheme().fontSize(isTablet ? 'md' : 'xs'),
                           color: Colors.grey[700],
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      SizedBox(height: isTablet ? 4 : 2),
                       Text(
                         'Berat : ${_formatQuantity(greige['weight'])} KG',
                         style: TextStyle(
+                          fontSize:
+                              CustomTheme().fontSize(isTablet ? 'md' : 'xs'),
                           color: Colors.grey[700],
                         ),
                       ),
@@ -315,50 +325,46 @@ class _ListItemState extends State<ListItem> {
       );
     }
 
-    // Mobile: Horizontal scroll chips
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          if (desain != null)
-            _buildInfoChip(
-              title: 'Desain',
-              icon: Icons.design_services_outlined,
-              label: desain['value']?.toString() ?? '-',
-              isTablet: isTablet,
-            ),
-          if (ukuran != null)
-            _buildInfoChip(
-              title: 'Size',
-              icon: Icons.numbers_outlined,
-              label: ukuran['value']?.toString() ?? '-',
-              isTablet: isTablet,
-            ),
-          if (bahan != null)
-            _buildInfoChip(
-              title: 'Bahan',
-              icon: Icons.cut_outlined,
-              label: bahan['value']?.toString() ?? '-',
-              isTablet: isTablet,
-            ),
-          if (gsm != null)
-            _buildInfoChip(
-              title: 'GSM',
-              icon: Icons.numbers_outlined,
-              label: gsm['value']?.toString() ?? '-',
-              isTablet: isTablet,
-            ),
-          if (warna != null)
-            _buildInfoChip(
-              title: 'Warna',
-              icon: Icons.color_lens_outlined,
-              label: warna['value']?.toString() ?? '-',
-              isTablet: isTablet,
-            ),
-        ],
-      ),
+    // Mobile: stack chips vertically
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (desain != null)
+          _buildInfoChip(
+            title: 'Desain',
+            icon: Icons.design_services_outlined,
+            label: desain['value']?.toString() ?? '-',
+            isTablet: isTablet,
+          ),
+        if (ukuran != null)
+          _buildInfoChip(
+            title: 'Size',
+            icon: Icons.numbers_outlined,
+            label: ukuran['value']?.toString() ?? '-',
+            isTablet: isTablet,
+          ),
+        if (bahan != null)
+          _buildInfoChip(
+            title: 'Bahan',
+            icon: Icons.cut_outlined,
+            label: bahan['value']?.toString() ?? '-',
+            isTablet: isTablet,
+          ),
+        if (gsm != null)
+          _buildInfoChip(
+            title: 'GSM',
+            icon: Icons.numbers_outlined,
+            label: gsm['value']?.toString() ?? '-',
+            isTablet: isTablet,
+          ),
+        if (warna != null)
+          _buildInfoChip(
+            title: 'Warna',
+            icon: Icons.color_lens_outlined,
+            label: warna['value']?.toString() ?? '-',
+            isTablet: isTablet,
+          ),
+      ].separatedBy(CustomTheme().vGap('sm')),
     );
   }
 
@@ -370,178 +376,181 @@ class _ListItemState extends State<ListItem> {
     required bool isTablet,
   }) {
     return Container(
-      padding: CustomTheme().padding('badge-rework'),
+      width: isTablet ? null : double.infinity,
+      padding: EdgeInsets.symmetric(
+        horizontal: isTablet ? 10 : 8,
+        vertical: isTablet ? 8 : 6,
+      ),
       decoration: BoxDecoration(
         color: Colors.grey[50],
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(isTablet ? 8 : 6),
         border: Border.all(color: Colors.grey[200]!),
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisSize: isTablet ? MainAxisSize.min : MainAxisSize.max,
         children: [
+          Text(
+            '$title:',
+            style: TextStyle(
+              fontSize: CustomTheme().fontSize(isTablet ? 'md' : 'xs'),
+              color: Colors.grey[500],
+              fontWeight: CustomTheme().fontWeight('semibold'),
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           Flexible(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '$title:',
-                  style: TextStyle(
-                    fontSize: CustomTheme().fontSize('md'),
-                    color: Colors.grey[500],
-                    fontWeight: CustomTheme().fontWeight('semibold'),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  ' $label',
-                  style: TextStyle(
-                    fontSize: CustomTheme().fontSize('sm'),
-                    color: Colors.grey[700],
-                    fontWeight: CustomTheme().fontWeight('semibold'),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+            child: Text(
+              ' $label',
+              style: TextStyle(
+                fontSize: CustomTheme().fontSize(isTablet ? 'sm' : 'xs'),
+                color: Colors.grey[700],
+                fontWeight: CustomTheme().fontWeight('semibold'),
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-        ].separatedBy(CustomTheme().hGap('md')),
+        ],
       ),
     );
   }
 
   /// Quantity Section
   Widget _buildQuantitySection(bool isTablet, withSpk) {
-    return Container(
-      padding: CustomTheme().padding('card'),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
+    Widget metric({
+      required String title,
+      required Widget value,
+    }) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: CustomTheme().fontSize(isTablet ? 'md' : 'xs'),
+              color: Colors.grey[600],
+              fontWeight: CustomTheme().fontWeight('semibold'),
+            ),
+          ),
+          value,
+        ],
+      );
+    }
+
+    final spkSection = metric(
+      title: 'SPK',
+      value: GestureDetector(
+        onTap: withSpk == true ? _openSpkDetail : null,
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 80),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'SPK',
-                    style: TextStyle(
-                      color: Colors.grey[600],
-                      fontWeight: CustomTheme().fontWeight('semibold'),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: withSpk == true ? _openSpkDetail : null,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            item['spk_no']?.toString() ?? '-',
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: CustomTheme().fontSize('xl'),
-                              fontWeight: CustomTheme().fontWeight('bold'),
-                              color:
-                                  withSpk == true ? Colors.blue : Colors.black,
-                            ),
-                          ),
-                        ),
-                        if (withSpk == true)
-                          const Icon(
-                            Icons.chevron_right_outlined,
-                            color: Colors.blue,
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
+            Flexible(
+              child: Text(
+                item['spk_no']?.toString() ?? '-',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: CustomTheme().fontSize(isTablet ? 'xl' : 'md'),
+                  fontWeight: CustomTheme().fontWeight('bold'),
+                  color: withSpk == true ? Colors.blue : Colors.black,
+                ),
               ),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Qty',
-                  style: TextStyle(
-                    color: Colors.grey[600],
-                    fontWeight: CustomTheme().fontWeight('semibold'),
-                  ),
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        _formatQuantity(item['qty']),
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: CustomTheme().fontSize('xl'),
-                          fontWeight: CustomTheme().fontWeight('bold'),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      item['unit']?['code']?.toString() ?? '-',
-                      style: TextStyle(
-                        fontSize: CustomTheme().fontSize('lg'),
-                        color: Colors.grey[600],
-                      ),
-                    ),
-                  ].separatedBy(CustomTheme().hGap('sm')),
-                ),
-              ],
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Berat',
-                  style: TextStyle(
-                    fontWeight: CustomTheme().fontWeight('semibold'),
-                    color: Colors.grey[600],
-                  ),
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        _formatQuantity(item['weight']),
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: CustomTheme().fontSize('xl'),
-                          fontWeight: CustomTheme().fontWeight('bold'),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      item['weight_unit']?['code']?.toString() ?? '-',
-                      style: TextStyle(
-                        fontSize: CustomTheme().fontSize('lg'),
-                        color: Colors.grey[600],
-                      ),
-                    ),
-                  ].separatedBy(CustomTheme().hGap('sm')),
-                ),
-              ],
-            ),
-          ].separatedBy(SizedBox(
-            width: 24,
-          )),
+            if (withSpk == true)
+              Icon(
+                Icons.chevron_right_outlined,
+                color: Colors.blue,
+                size: isTablet ? 24 : 18,
+              ),
+          ],
         ),
       ),
+    );
+
+    final qtySection = metric(
+      title: 'Qty',
+      value: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Text(
+              _formatQuantity(item['qty']),
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: CustomTheme().fontSize(isTablet ? 'xl' : 'md'),
+                fontWeight: CustomTheme().fontWeight('bold'),
+              ),
+            ),
+          ),
+          Text(
+            item['unit']?['code']?.toString() ?? '-',
+            style: TextStyle(
+              fontSize: CustomTheme().fontSize(isTablet ? 'lg' : 'sm'),
+              color: Colors.grey[600],
+            ),
+          ),
+        ].separatedBy(CustomTheme().hGap('sm')),
+      ),
+    );
+
+    final weightSection = metric(
+      title: 'Berat',
+      value: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Text(
+              _formatQuantity(item['weight']),
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: CustomTheme().fontSize(isTablet ? 'xl' : 'md'),
+                fontWeight: CustomTheme().fontWeight('bold'),
+              ),
+            ),
+          ),
+          Text(
+            item['weight_unit']?['code']?.toString() ?? '-',
+            style: TextStyle(
+              fontSize: CustomTheme().fontSize(isTablet ? 'lg' : 'sm'),
+              color: Colors.grey[600],
+            ),
+          ),
+        ].separatedBy(CustomTheme().hGap('sm')),
+      ),
+    );
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(isTablet ? 16 : 10),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(isTablet ? 10 : 8),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: isTablet
+          ? SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 80),
+                    child: spkSection,
+                  ),
+                  qtySection,
+                  weightSection,
+                ].separatedBy(const SizedBox(width: 24)),
+              ),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                spkSection,
+                qtySection,
+                weightSection,
+              ].separatedBy(CustomTheme().vGap('xs')),
+            ),
     );
   }
 

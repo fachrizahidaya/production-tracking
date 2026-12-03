@@ -379,16 +379,30 @@ class _CardContentState extends State<CardContent> {
                 .separatedBy(CustomTheme().vGap('xl')),
           ),
 
-          /// EXPAND (🔥 SCROLLABLE)
-          secondChild: SizedBox(
-            height: 300, // 🔥 batas tinggi
-            child: ListView.builder(
-              itemCount: reworks.length,
-              itemBuilder: (context, i) {
-                return _buildReworkItem(reworks[i], isTablet, processKey);
-              },
-            ),
-          ),
+          /// EXPAND
+          secondChild: isTablet
+              ? SizedBox(
+                  height: 300,
+                  child: ListView.separated(
+                    itemCount: reworks.length,
+                    separatorBuilder: (_, __) => CustomTheme().vGap('xl'),
+                    itemBuilder: (context, i) {
+                      return _buildReworkItem(
+                        reworks[i],
+                        isTablet,
+                        processKey,
+                      );
+                    },
+                  ),
+                )
+              : Column(
+                  children: reworks
+                      .map<Widget>(
+                        (rw) => _buildReworkItem(rw, isTablet, processKey),
+                      )
+                      .toList()
+                      .separatedBy(CustomTheme().vGap('xl')),
+                ),
         ),
       ].separatedBy(CustomTheme().vGap('lg')),
     );

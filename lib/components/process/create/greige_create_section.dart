@@ -22,6 +22,7 @@ class GreigeCreateSection extends StatefulWidget {
   final beamQty;
   final section;
   final onFormChanged;
+  final String orderLabel;
 
   const GreigeCreateSection(
       {super.key,
@@ -42,7 +43,8 @@ class GreigeCreateSection extends StatefulWidget {
       this.yarnQty,
       this.beamQty,
       this.section,
-      this.onFormChanged});
+      this.onFormChanged,
+      this.orderLabel = 'Order Greige'});
 
   @override
   State<GreigeCreateSection> createState() => _GreigeCreateSectionState();
@@ -70,6 +72,7 @@ class _GreigeCreateSectionState extends State<GreigeCreateSection> {
       yarnQty: widget.yarnQty,
       beamQty: widget.beamQty,
       section: widget.section,
+      orderLabel: widget.orderLabel,
     );
   }
 }

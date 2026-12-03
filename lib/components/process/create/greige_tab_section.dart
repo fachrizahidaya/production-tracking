@@ -34,6 +34,7 @@ class GreigeTabSection extends StatefulWidget {
   final yarnQty;
   final beamQty;
   final section;
+  final String orderLabel;
 
   const GreigeTabSection(
       {super.key,
@@ -59,7 +60,8 @@ class GreigeTabSection extends StatefulWidget {
       this.note,
       this.yarnQty,
       this.beamQty,
-      this.section});
+      this.section,
+      this.orderLabel = 'Order Greige'});
 
   @override
   State<GreigeTabSection> createState() => _GreigeTabSectionState();
@@ -242,6 +244,7 @@ class _GreigeTabSectionState extends State<GreigeTabSection> {
                         yarnQty: widget.yarnQty,
                         beamQty: widget.beamQty,
                         section: widget.section,
+                        orderLabel: widget.orderLabel,
                       ),
                       GreigeInfoTab(data: widget.greigeOrderData)
                     ],

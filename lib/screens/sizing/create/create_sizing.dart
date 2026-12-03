@@ -15,7 +15,7 @@ class CreateSizing extends StatelessWidget {
       BuildContext context, Map<String, dynamic> form, isLoading) async {
     final sizing = Sizing(
       notes: form['notes'],
-      orderGreigeId: int.tryParse(form['order_greige_id']?.toString() ?? ''),
+      orderBeamId: int.tryParse(form['order_beam_id']?.toString() ?? ''),
       machineId: int.tryParse(form['machine_id']?.toString() ?? ''),
       machine_ids: (form['machines'] as List?)
           ?.map((e) => int.tryParse(e['value'].toString()))

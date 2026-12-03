@@ -16,7 +16,7 @@ class CreateWarping extends StatelessWidget {
     final isSingle = form['warping_type'] == 'single_warping';
 
     final warping = Warping(
-      orderGreigeId: int.tryParse(form['order_greige_id']?.toString() ?? ''),
+      orderBeamId: int.tryParse(form['order_beam_id']?.toString() ?? ''),
       machineId: int.tryParse(form['machine_id']?.toString() ?? ''),
       notes: form['notes']?.toString() ?? '',
       warpingType: form['warping_type']?.toString(),

@@ -9,7 +9,7 @@ import 'package:textile_tracking/providers/api_client.dart';
 class Warping {
   final id;
   final warpingNo;
-  final orderGreigeId;
+  final orderBeamId;
   final machineId;
   final warpingType;
   final notes;
@@ -30,7 +30,7 @@ class Warping {
       {this.id,
       this.warpingNo,
       this.machineId,
-      this.orderGreigeId,
+      this.orderBeamId,
       this.warpingType,
       this.yarnQty,
       this.notes,
@@ -51,7 +51,7 @@ class Warping {
       id: json['id'],
       warpingNo: json['warping_no'],
       machineId: json['machine_id'],
-      orderGreigeId: json['order_greige_id'],
+      orderBeamId: json['order_beam_id'],
       warpingType: json['warping_type'],
       yarnQty: json['yarn_qty'],
       notes: json['notes'],
@@ -75,7 +75,7 @@ class Warping {
       'id': id,
       'warping_no': warpingNo,
       'machine_id': machineId,
-      'order_greige_id': orderGreigeId,
+      'order_beam_id': orderBeamId,
       'warping_type': warpingType,
       'yarn_qty': yarnQty,
       'notes': notes,

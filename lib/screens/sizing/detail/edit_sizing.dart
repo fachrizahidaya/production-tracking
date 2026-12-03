@@ -151,7 +151,7 @@ class _EditSizingScreenState extends State<EditSizingScreen> {
     if (_isFormInvalid) return;
 
     final sizing = Sizing(
-      orderGreigeId: int.tryParse(_form['order_greige_id']?.toString() ?? ''),
+      orderBeamId: int.tryParse(_form['order_beam_id']?.toString() ?? ''),
       notes: _form['notes']?.toString(),
       machines: List<Map<String, dynamic>>.from(_data['machines'] ?? []),
       machine_ids: _newMachines

@@ -25,6 +25,7 @@ class CreateSizingProcessManual extends StatelessWidget {
     return CreateGreigeOrderProcessManual(
       title: 'Mulai Sizing',
       label: 'Sizing',
+      orderLabel: 'Order Beam',
       id: id,
       data: data,
       form: form,

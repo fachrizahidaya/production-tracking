@@ -29,6 +29,7 @@ class CreateGreigeOrderProcessManual extends StatefulWidget {
   final processId;
   final idProcess;
   final String? optionBadgeKey;
+  final String orderLabel;
 
   const CreateGreigeOrderProcessManual({
     super.key,
@@ -51,6 +52,7 @@ class CreateGreigeOrderProcessManual extends StatefulWidget {
     this.idProcess,
     this.isMaklon,
     this.optionBadgeKey,
+    this.orderLabel = 'Order Greige',
   });
 
   @override
@@ -316,7 +318,7 @@ class _CreateGreigeOrderProcessManualState
       useSafeArea: true,
       builder: (BuildContext context) {
         return SelectDialog(
-          label: 'Order Greige',
+          label: widget.orderLabel,
           options: greigeOrderOption,
           badgeKey: widget.optionBadgeKey,
           selected: widget.form?['order_greige_id']?.toString() ?? '',
@@ -407,6 +409,7 @@ class _CreateGreigeOrderProcessManualState
       title: widget.title,
       form: widget.form,
       label: widget.label,
+      orderLabel: widget.orderLabel,
       formKey: _formKey,
       greigeOrderData: widget.data != null && widget.data!.isNotEmpty
           ? widget.data!

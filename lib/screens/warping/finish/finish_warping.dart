@@ -29,7 +29,7 @@ class _FinishWarpingState extends State<FinishWarping> {
   }
 
   final Map<String, dynamic> _form = {
-    'order_greige_id': null,
+    'order_beam_id': null,
     'machine_id': null,
     'yarn_qty': null,
     'notes': '',

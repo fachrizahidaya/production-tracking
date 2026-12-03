@@ -155,7 +155,7 @@ class _EditWarpingScreenState extends State<EditWarpingScreen> {
     final isSingle = _form['warping_type'] == 'single_warping';
 
     final warping = Warping(
-      orderGreigeId: int.tryParse(_form['order_greige_id']),
+      orderBeamId: int.tryParse(_form['order_beam_id']),
       warpingType: _form['warping_type'],
       notes: _form['notes'],
       yarnQty: num.tryParse(_form['yarn_qty'] ?? ''),

@@ -7,7 +7,7 @@ class Sizing {
   final String? sizingNo;
   final int? machineId;
 
-  final orderGreigeId;
+  final orderBeamId;
   final yarnQty;
   final length;
   final section;
@@ -22,7 +22,7 @@ class Sizing {
       this.sizingNo,
       this.machineId,
       this.length,
-      this.orderGreigeId,
+      this.orderBeamId,
       this.section,
       this.yarnQty,
       this.notes,
@@ -36,7 +36,7 @@ class Sizing {
       id: json['id'],
       sizingNo: json['sizing_no'],
       machineId: json['machine_id'],
-      orderGreigeId: json['order_greige_id'],
+      orderBeamId: json['order_beam_id'],
       yarnQty: json['yarn_qty'],
       notes: json['notes'],
       length: json['length'],
@@ -52,7 +52,7 @@ class Sizing {
       'id': id,
       'sizing_no': sizingNo,
       'machine_id': machineId,
-      'order_greige_id': orderGreigeId,
+      'order_beam_id': orderBeamId,
       'yarn_qty': yarnQty,
       'notes': notes,
       'length': length,

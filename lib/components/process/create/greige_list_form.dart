@@ -27,6 +27,7 @@ class GreigeListForm extends StatefulWidget {
   final beamQty;
   final section;
   final onFormChanged;
+  final String orderLabel;
 
   const GreigeListForm(
       {super.key,
@@ -47,7 +48,8 @@ class GreigeListForm extends StatefulWidget {
       this.yarnQty,
       this.beamQty,
       this.section,
-      this.onFormChanged});
+      this.onFormChanged,
+      this.orderLabel = 'Order Greige'});
 
   @override
   State<GreigeListForm> createState() => _GreigeListFormState();
@@ -79,10 +81,10 @@ class _GreigeListFormState extends State<GreigeListForm> {
               children: [
                 Expanded(
                   child: TemplateCard(
-                    title: 'Order Greige',
+                    title: widget.orderLabel,
                     icon: Icons.assessment_outlined,
                     child: SelectForm(
-                      label: 'Order Greige',
+                      label: widget.orderLabel,
                       onTap: () => widget.selectGreigeOrder(),
                       selectedLabel: widget.form?['no_greige_order'] ?? '',
                       selectedValue:

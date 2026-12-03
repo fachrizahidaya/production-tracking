@@ -29,6 +29,7 @@ class GreigeFormInfoTab extends StatefulWidget {
   final beamQty;
   final section;
   final onFormChanged;
+  final String orderLabel;
 
   const GreigeFormInfoTab(
       {super.key,
@@ -51,7 +52,8 @@ class GreigeFormInfoTab extends StatefulWidget {
       this.yarnQty,
       this.beamQty,
       this.section,
-      this.onFormChanged});
+      this.onFormChanged,
+      this.orderLabel = 'Order Greige'});
 
   @override
   State<GreigeFormInfoTab> createState() => _GreigeFormInfoTabState();
@@ -171,6 +173,7 @@ class _GreigeFormInfoTabState extends State<GreigeFormInfoTab> {
                 yarnQty: widget.yarnQty,
                 beamQty: widget.beamQty,
                 section: widget.section,
+                orderLabel: widget.orderLabel,
               ),
               _buildGreigeOrderSummary(),
             ].separatedBy(CustomTheme().vGap('2xl')),

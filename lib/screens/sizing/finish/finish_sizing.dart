@@ -61,8 +61,7 @@ class _FinishSizingState extends State<FinishSizing> {
         final sizing = Sizing(
           notes: form['notes'],
           panjangGulungan: form['roll_length'],
-          orderGreigeId:
-              int.tryParse(form['order_greige_id']?.toString() ?? ''),
+          orderBeamId: int.tryParse(form['order_beam_id']?.toString() ?? ''),
           machineId: int.tryParse(form['machine_id']?.toString() ?? ''),
           attachments: form['attachments'],
         );

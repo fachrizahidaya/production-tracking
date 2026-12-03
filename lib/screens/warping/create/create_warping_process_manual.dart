@@ -25,6 +25,7 @@ class CreateWarpingProcessManual extends StatelessWidget {
     return CreateGreigeOrderProcessManual(
       title: 'Mulai Warping',
       label: 'Warping',
+      orderLabel: 'Order Beam',
       id: id,
       data: data,
       form: form,

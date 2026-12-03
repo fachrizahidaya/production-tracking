@@ -18,25 +18,8 @@ Future<void> main() => integrationDriver(
           final ok = entry.value == 'success';
           ok ? passed++ : failed++;
           // ignore: avoid_print
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
         }
         // ignore: avoid_print
-=======
-          print('${ok ? '✅' : '❌'} ${entry.key}');
-        }
-        // ignore: avoid_print
-        print('Web e2e summary: $passed passed, $failed failed, '
->>>>>>> 72e9e090 (chore: package)
-=======
-        }
-        // ignore: avoid_print
->>>>>>> 23e18a8d (fix: selesai proses di sewing, sortir)
-=======
-        }
-        // ignore: avoid_print
->>>>>>> d25c7e0f (Feat/fase 2 (#37))
             '${results.length} total');
         if (results.isEmpty) {
           // ignore: avoid_print

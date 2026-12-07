@@ -26,6 +26,7 @@ class ProcessButton extends StatefulWidget {
   final attachments;
   final hasAttachment;
   final bool hasPackingGradeAStocks;
+  final bool hasZeroPackingTotal;
 
   const ProcessButton(
       {super.key,
@@ -49,7 +50,8 @@ class ProcessButton extends StatefulWidget {
       this.hasItemQtyWarning = false,
       this.attachments,
       this.hasAttachment,
-      this.hasPackingGradeAStocks = false});
+      this.hasPackingGradeAStocks = false,
+      this.hasZeroPackingTotal = false});
 
   @override
   State<ProcessButton> createState() => _ProcessButtonState();
@@ -60,8 +62,7 @@ class _ProcessButtonState extends State<ProcessButton> {
   Widget build(BuildContext context) {
     final bool ignoresWarnings =
         widget.label == 'Sorting' || widget.label == 'Packing';
-    final bool hasBasicError =
-        !ignoresWarnings &&
+    final bool hasBasicError = !ignoresWarnings &&
         (widget.weightWarning != null || widget.qtyWarning != null);
 
     final bool isDyeingRework =
@@ -144,6 +145,9 @@ class _ProcessButtonState extends State<ProcessButton> {
             ? hasInvalidQtyItems()
             : false;
 
+    final bool hasPackingTotalError =
+        widget.label == 'Packing' && widget.hasZeroPackingTotal;
+
     final bool hasPackingAttachmentError = widget.label == 'Packing' &&
         ((widget.attachments == null) ||
             (widget.attachments is! List) ||
@@ -154,6 +158,7 @@ class _ProcessButtonState extends State<ProcessButton> {
     final bool isDisabled = hasBasicError ||
         hasWeightItemError ||
         hasQtyItemError ||
+        hasPackingTotalError ||
         hasDyeingReworkError() ||
         // hasPackingAttachmentError ||
         (!ignoresWarnings &&

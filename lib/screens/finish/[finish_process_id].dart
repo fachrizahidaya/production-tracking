@@ -149,6 +149,7 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
   var processId = '';
 
   bool _hasItemQtyWarning = false;
+  bool _hasZeroPackingTotal = false;
 
   bool get _hasPackingGradeAStocks {
     final stocks = woData['packing_grade_a_stocks'] ??
@@ -1211,6 +1212,21 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     });
   }
 
+  double _getTotalPackingQty() {
+    final items = widget.form?['items'];
+
+    if (items is! List) return 0;
+
+    return items.fold<double>(0, (total, item) {
+      final qty = item is Map ? item['qty'] : null;
+      final parsedQty = qty is num
+          ? qty.toDouble()
+          : double.tryParse(qty?.toString().trim() ?? '') ?? 0;
+
+      return total + parsedQty;
+    });
+  }
+
   double getTotalItemWeight() {
     final items = List<Map<String, dynamic>>.from(
       woData['items'] ?? [],
@@ -1651,6 +1667,9 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
 
                                 setState(() {
                                   _hasItemQtyWarning = hasWarning;
+                                  _hasZeroPackingTotal =
+                                      widget.label == 'Packing' &&
+                                          _getTotalPackingQty() <= 0;
                                 });
                               },
                               onAttachmentChanged: () {
@@ -1689,6 +1708,7 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
             isAllMachineDone: isAllMachineDone,
             label: widget.label,
             hasItemQtyWarning: _hasItemQtyWarning,
+            hasZeroPackingTotal: _hasZeroPackingTotal,
             hasPackingGradeAStocks: _hasPackingGradeAStocks,
             hasAttachment: _hasAttachment,
           ),

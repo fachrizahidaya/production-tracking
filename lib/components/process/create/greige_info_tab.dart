@@ -134,16 +134,16 @@ class GreigeInfoTab extends StatelessWidget {
             icon: Icons.info_outline,
             child: _buildDetailGrid(),
           ),
-          TemplateCard(
-            title: 'Kebutuhan Benang',
-            icon: Icons.layers_outlined,
-            child: _buildYarnTable(yarnItems),
-          ),
-          TemplateCard(
-            title: 'Kebutuhan Loom Beam',
-            icon: Icons.inventory_2_outlined,
-            child: _buildLoomBeamTable(loomBeams),
-          ),
+          // TemplateCard(
+          //   title: 'Kebutuhan Benang',
+          //   icon: Icons.layers_outlined,
+          //   child: _buildYarnTable(yarnItems),
+          // ),
+          // TemplateCard(
+          //   title: 'Kebutuhan Loom Beam',
+          //   icon: Icons.inventory_2_outlined,
+          //   child: _buildLoomBeamTable(loomBeams),
+          // ),
           TemplateCard(
             title: 'Catatan',
             icon: Icons.sticky_note_2_outlined,
@@ -435,41 +435,49 @@ class GreigeInfoTab extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 1100
-            ? 4
-            : constraints.maxWidth >= 720
-                ? 2
-                : 1;
-        final spacing = 24.0;
-        final width =
-            (constraints.maxWidth - (spacing * (columns - 1))) / columns;
+        final itemWidth = (constraints.maxWidth - 32) / 3;
 
         return Wrap(
-          spacing: spacing,
-          runSpacing: 22,
+          spacing: 16,
+          runSpacing: 16,
+          crossAxisAlignment: WrapCrossAlignment.start,
           children: items
-              .map((item) => SizedBox(
-                    width: width,
-                    child: _buildDetailItem(item),
-                  ))
+              .map(
+                (item) => Container(
+                  width: itemWidth,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[50],
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Colors.grey[200]!),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.label,
+                        style: TextStyle(
+                          fontSize: CustomTheme().fontSize('sm'),
+                          color: Colors.grey[600],
+                        ),
+                      ),
+                      Text(
+                        item.value,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: CustomTheme().fontSize('base'),
+                          fontWeight: CustomTheme().fontWeight('bold'),
+                          color: Colors.grey[800],
+                        ),
+                      ),
+                    ].separatedBy(CustomTheme().vGap('xs')),
+                  ),
+                ),
+              )
               .toList(),
         );
       },
-    );
-  }
-
-  Widget _buildDetailItem(_DetailItem item) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(item.label, style: _labelStyle()),
-        Text(
-          item.value,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: _valueStyle(fontSize: 'md'),
-        ),
-      ].separatedBy(CustomTheme().vGap('sm')),
     );
   }
 

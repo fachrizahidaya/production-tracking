@@ -188,15 +188,15 @@ class GreigeProcessDetailList extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Expanded(
-                    child: _buildOrderInfoItem(
-                      icon: Icons.scale_outlined,
-                      label: 'Jumlah Order',
-                      value: _withUnit(orderGreige['order_qty'], 'KG'),
-                      isTablet: isTablet,
-                    ),
-                  ),
-                  _buildVerticalDivider(true),
+                  // Expanded(
+                  //   child: _buildOrderInfoItem(
+                  //     icon: Icons.scale_outlined,
+                  //     label: 'Jumlah Order',
+                  //     value: _withUnit(orderGreige['order_qty'], 'KG'),
+                  //     isTablet: isTablet,
+                  //   ),
+                  // ),
+                  // _buildVerticalDivider(true),
                   Expanded(
                     child: _buildOrderInfoItem(
                       icon: Icons.calendar_today_outlined,
@@ -360,25 +360,25 @@ class GreigeProcessDetailList extends StatelessWidget {
               ),
             ].separatedBy(CustomTheme().vGap('xl')),
           ),
-          Column(
-            children: [
-              _buildSectionCard(
-                title: 'Kebutuhan Benang',
-                icon: Icons.layers_outlined,
-                child: _buildYarnItems(true),
-              ),
-              _buildSectionCard(
-                title: 'Kebutuhan Loom Beam',
-                icon: Icons.inventory_2_outlined,
-                child: _buildLoomBeams(true),
-              ),
-              _buildSectionCard(
-                title: 'Catatan Order Greige',
-                icon: Icons.note_alt_outlined,
-                child: _buildNote(_mapValue(data['order_greige'])['notes']),
-              ),
-            ].separatedBy(CustomTheme().vGap('xl')),
-          ),
+          // Column(
+          //   children: [
+          //     _buildSectionCard(
+          //       title: 'Kebutuhan Benang',
+          //       icon: Icons.layers_outlined,
+          //       child: _buildYarnItems(true),
+          //     ),
+          //     _buildSectionCard(
+          //       title: 'Kebutuhan Loom Beam',
+          //       icon: Icons.inventory_2_outlined,
+          //       child: _buildLoomBeams(true),
+          //     ),
+          //     _buildSectionCard(
+          //       title: 'Catatan Order Greige',
+          //       icon: Icons.note_alt_outlined,
+          //       child: _buildNote(_mapValue(data['order_greige'])['notes']),
+          //     ),
+          //   ].separatedBy(CustomTheme().vGap('xl')),
+          // ),
         ].separatedBy(CustomTheme().vGap('xl')),
       ),
     );
@@ -776,7 +776,7 @@ class GreigeProcessDetailList extends StatelessWidget {
       return NoData();
     }
 
-    return _buildInfoGrid(rows);
+    return _buildWrapInfoGrid(rows, columns: 3);
   }
 
   Widget _buildBrokenYarns() {
@@ -799,19 +799,24 @@ class GreigeProcessDetailList extends StatelessWidget {
         )
         .toList();
 
-    return _buildWrapInfoGrid(rows);
+    return _buildWrapInfoGrid(rows, columns: 3);
   }
 
-  Widget _buildWrapInfoGrid(List<Map<String, dynamic>> items) {
+  Widget _buildWrapInfoGrid(
+    List<Map<String, dynamic>> items, {
+    int columns = 2,
+  }) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final itemWidth = (constraints.maxWidth - 16) / 2;
+        const spacing = 16.0;
+        final itemWidth =
+            (constraints.maxWidth - (spacing * (columns - 1))) / columns;
 
         return Wrap(
           alignment: WrapAlignment.start,
           runAlignment: WrapAlignment.start,
-          spacing: 16,
-          runSpacing: 16,
+          spacing: spacing,
+          runSpacing: spacing,
           crossAxisAlignment: WrapCrossAlignment.start,
           children: items.map((item) {
             return Container(
@@ -893,12 +898,12 @@ class GreigeProcessDetailList extends StatelessWidget {
             ),
             child: Row(
               children: [
-                if (showIcon)
-                  Icon(
-                    item['icon'] as IconData,
-                    size: 20,
-                    color: CustomTheme().colors('primary'),
-                  ),
+                // if (showIcon)
+                //   Icon(
+                //     item['icon'] as IconData,
+                //     size: 20,
+                //     color: CustomTheme().colors('primary'),
+                //   ),
                 Expanded(child: infoColumn),
               ].separatedBy(CustomTheme().hGap('md')),
             ),

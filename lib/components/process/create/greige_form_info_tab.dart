@@ -175,7 +175,7 @@ class _GreigeFormInfoTabState extends State<GreigeFormInfoTab> {
                 section: widget.section,
                 orderLabel: widget.orderLabel,
               ),
-              _buildGreigeOrderSummary(),
+              // _buildGreigeOrderSummary(),
             ].separatedBy(CustomTheme().vGap('2xl')),
           ),
         );

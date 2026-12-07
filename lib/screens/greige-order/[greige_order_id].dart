@@ -84,7 +84,7 @@ class _GreigeOrderDetailState extends State<GreigeOrderDetail> {
                   isScrollable: false,
                   tabs: [
                     Tab(text: 'Informasi'),
-                    Tab(text: 'Proses Produksi'),
+                    Tab(text: 'Proses Greige'),
                     Tab(text: 'Catatan'),
                   ],
                 ),
@@ -200,7 +200,9 @@ class _GreigeProcessCard extends StatelessWidget {
     final data = _listValue(item['data']);
     final first = data.isNotEmpty ? data.first : <String, dynamic>{};
     final label = item['label']?.toString() ?? _formatType(item['key']);
-    final status = first['status']?.toString() ?? '-';
+    final status = data.isEmpty
+        ? 'Belum Diproses'
+        : first['status']?.toString() ?? 'Belum Diproses';
     final number = first['${item['key']}_no'] ??
         first['process_no'] ??
         first['no'] ??

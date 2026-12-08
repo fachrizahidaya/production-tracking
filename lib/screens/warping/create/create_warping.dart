@@ -13,18 +13,11 @@ class CreateWarping extends StatelessWidget {
 
   Future<void> _submitToService(
       BuildContext context, Map<String, dynamic> form, isLoading) async {
-    final isSingle = form['warping_type'] == 'single_warping';
-
     final warping = Warping(
-      orderBeamId: int.tryParse(form['order_beam_id']?.toString() ?? ''),
-      machineId: int.tryParse(form['machine_id']?.toString() ?? ''),
+      orderBeamId: int.tryParse(
+        (form['order_beam_id'] ?? form['order_greige_id'])?.toString() ?? '',
+      ),
       notes: form['notes']?.toString() ?? '',
-      warpingType: form['warping_type']?.toString(),
-      yarnQty: num.tryParse(form['yarn_qty']?.toString() ?? ''),
-      beamQty:
-          isSingle ? num.tryParse(form['beam_qty']?.toString() ?? '') : null,
-      section:
-          !isSingle ? num.tryParse(form['section']?.toString() ?? '') : null,
       machine_ids: (form['machines'] as List?)
           ?.map((e) => int.tryParse(e['value'].toString()))
           .where((e) => e != null)

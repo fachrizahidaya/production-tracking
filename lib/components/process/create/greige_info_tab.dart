@@ -10,11 +10,13 @@ import 'package:textile_tracking/helpers/util/separated_column.dart';
 class GreigeInfoTab extends StatelessWidget {
   final Map<String, dynamic> data;
   final bool isLoading;
+  final bool isOrderBeam;
 
   const GreigeInfoTab({
     super.key,
     required this.data,
     this.isLoading = false,
+    this.isOrderBeam = false,
   });
 
   Map<String, dynamic> _mapValue(dynamic value) {
@@ -93,6 +95,12 @@ class GreigeInfoTab extends StatelessWidget {
     return _display(weightUnit['code'], fallback: 'KG');
   }
 
+  String _orderNumber() {
+    return _display(
+      isOrderBeam ? data['ob_no'] : (data['og_no'] ?? data['pp_no']),
+    );
+  }
+
   String _pasangText() {
     final design = _mapValue(data['design']);
     final pasangQty = design['pasang_qty'] ?? data['pasang_qty'];
@@ -130,7 +138,7 @@ class GreigeInfoTab extends StatelessWidget {
           //   child: _buildWorkOrderBox(),
           // ),
           TemplateCard(
-            title: 'Detail Order Greige',
+            title: isOrderBeam ? 'Detail Order Beam' : 'Detail Order Greige',
             icon: Icons.info_outline,
             child: _buildDetailGrid(),
           ),
@@ -189,7 +197,7 @@ class GreigeInfoTab extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      _display(data['og_no'] ?? data['pp_no']),
+                      _orderNumber(),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -225,8 +233,12 @@ class GreigeInfoTab extends StatelessWidget {
           Expanded(
             child: _buildQuickInfoItem(
               icon: Icons.calendar_month_outlined,
-              label: 'Tanggal OG',
-              value: _formatDate(data['og_date'] ?? data['pp_date']),
+              label: isOrderBeam ? 'Tanggal OB' : 'Tanggal OG',
+              value: _formatDate(
+                isOrderBeam
+                    ? (data['created_at'] ?? data['updated_at'])
+                    : (data['og_date'] ?? data['pp_date']),
+              ),
               isTablet: isTablet,
             ),
           ),
@@ -413,7 +425,10 @@ class GreigeInfoTab extends StatelessWidget {
   }
 
   Widget _buildDetailGrid() {
-    final user = _mapValue(data['user']);
+    if (isOrderBeam) {
+      return _buildOrderBeamDetailGrid();
+    }
+
     final design = _mapValue(data['design']);
     final items = [
       // _DetailItem('Tanggal', _formatDate(data['og_date'] ?? data['pp_date'])),
@@ -433,6 +448,71 @@ class GreigeInfoTab extends StatelessWidget {
       // _DetailItem('Dibuat oleh', _display(user['name'])),
     ];
 
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final itemWidth = (constraints.maxWidth - 32) / 3;
+
+        return Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          crossAxisAlignment: WrapCrossAlignment.start,
+          children: items
+              .map(
+                (item) => Container(
+                  width: itemWidth,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[50],
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Colors.grey[200]!),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.label,
+                        style: TextStyle(
+                          fontSize: CustomTheme().fontSize('sm'),
+                          color: Colors.grey[600],
+                        ),
+                      ),
+                      Text(
+                        item.value,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: CustomTheme().fontSize('base'),
+                          fontWeight: CustomTheme().fontWeight('bold'),
+                          color: Colors.grey[800],
+                        ),
+                      ),
+                    ].separatedBy(CustomTheme().vGap('xs')),
+                  ),
+                ),
+              )
+              .toList(),
+        );
+      },
+    );
+  }
+
+  Widget _buildOrderBeamDetailGrid() {
+    final items = [
+      _DetailItem('Desain', _display(data['design_name'])),
+      _DetailItem(
+        'Beam',
+        '${_display(data['beam_code'])}\n${_display(data['beam_name'])}',
+      ),
+      _DetailItem('Qty Order', _withUnit(data['qty'], 'PCS')),
+      _DetailItem('Berat Order', _withUnit(data['weight'], 'KG')),
+      _DetailItem('Proses Saat Ini', _formatType(data['current_process'])),
+      _DetailItem('Status', _display(data['status'])),
+    ];
+
+    return _buildDetailItemsGrid(items);
+  }
+
+  Widget _buildDetailItemsGrid(List<_DetailItem> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final itemWidth = (constraints.maxWidth - 32) / 3;

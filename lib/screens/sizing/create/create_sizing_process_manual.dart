@@ -33,7 +33,7 @@ class CreateSizingProcessManual extends StatelessWidget {
       processService: sizingService,
       idProcess: 'sizing_id',
       handleSubmit: handleSubmit,
-      fetchGreigeOrder: (service) => service.fetchSizingOptions(),
+      fetchGreigeOrder: (service) => service.fetchSizingOrderBeamOptions(),
       getGreigeOrderOptions: (service) => service.dataListOption,
       optionBadgeKey: 'warping_type',
       fetchMachine: (service) => service.fetchOptionsSizing(),

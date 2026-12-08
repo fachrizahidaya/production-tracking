@@ -105,10 +105,38 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
     }
   }
 
+  Future<Map<String, dynamic>> getOrderBeamDataView(dynamic id) async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('access_token');
+    if (token == null) throw Exception('Access token is missing');
+
+    final uri = Uri.parse('${dotenv.env['API_URL']}/order-beams/$id');
+
+    final response = await http.get(
+      uri,
+      headers: {'Authorization': 'Bearer $token'},
+    );
+
+    final decoded = jsonDecode(response.body);
+
+    if (response.statusCode != 200) {
+      throw decoded['message'] ?? 'Failed to load order beam';
+    }
+
+    final responseData = decoded['data'];
+    _dataView = responseData is Map<String, dynamic>
+        ? Map<String, dynamic>.from(responseData)
+        : Map<String, dynamic>.from(decoded);
+    notifyListeners();
+
+    return _dataView;
+  }
+
   Future<void> _fetchOptionsGeneric({
     bool isInitialLoad = false,
     String searchQuery = '',
     required String endpoint,
+    String resource = 'order-greige',
   }) async {
     if (_isLoading || (!_hasMoreData && !isInitialLoad)) return;
 
@@ -125,8 +153,9 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
       final token = prefs.getString('access_token');
       if (token == null) throw Exception('Access token is missing');
 
-      final uri =
-          Uri.parse('${dotenv.env['API_URL']}/order-greige/option').replace(
+      final uri = Uri.parse(
+        '${dotenv.env['API_URL']}/$resource/option',
+      ).replace(
         queryParameters: {
           'per_page': '100',
           'type': endpoint,
@@ -173,6 +202,17 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
         endpoint: 'warping',
       );
 
+  Future<void> fetchWarpingOrderBeamOptions({
+    bool isInitialLoad = false,
+    String searchQuery = '',
+  }) =>
+      _fetchOptionsGeneric(
+        isInitialLoad: isInitialLoad,
+        searchQuery: searchQuery,
+        endpoint: 'warping',
+        resource: 'order-beam',
+      );
+
   Future<void> fetchWarpingFinishOptions({
     bool isInitialLoad = false,
     String searchQuery = '',
@@ -181,6 +221,17 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
         isInitialLoad: isInitialLoad,
         searchQuery: searchQuery,
         endpoint: 'warping_finish',
+      );
+
+  Future<void> fetchWarpingOrderBeamFinishOptions({
+    bool isInitialLoad = false,
+    String searchQuery = '',
+  }) =>
+      _fetchOptionsGeneric(
+        isInitialLoad: isInitialLoad,
+        searchQuery: searchQuery,
+        endpoint: 'warping_finish',
+        resource: 'order-beam',
       );
 
   Future<void> fetchWeavingOptions({
@@ -211,6 +262,17 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
         searchQuery: searchQuery,
         endpoint: 'sizing',
       );
+
+  Future<void> fetchSizingOrderBeamOptions({
+    bool isInitialLoad = false,
+    String searchQuery = '',
+  }) =>
+      _fetchOptionsGeneric(
+        isInitialLoad: isInitialLoad,
+        searchQuery: searchQuery,
+        endpoint: 'sizing',
+        resource: 'order-beam',
+      );
   Future<void> fetchSizingFinishOptions({
     bool isInitialLoad = false,
     String searchQuery = '',
@@ -219,6 +281,17 @@ class OptionGreigeOrderService extends BaseService<OptionGreigeOrder> {
         isInitialLoad: isInitialLoad,
         searchQuery: searchQuery,
         endpoint: 'sizing_finish',
+      );
+
+  Future<void> fetchSizingOrderBeamFinishOptions({
+    bool isInitialLoad = false,
+    String searchQuery = '',
+  }) =>
+      _fetchOptionsGeneric(
+        isInitialLoad: isInitialLoad,
+        searchQuery: searchQuery,
+        endpoint: 'sizing_finish',
+        resource: 'order-beam',
       );
 
   Future<void> fetchShearingOptions({

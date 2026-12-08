@@ -107,7 +107,7 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
     try {
       final service =
           Provider.of<OptionGreigeOrderService>(context, listen: false);
-      await service.fetchSizingFinishOptions();
+      await service.fetchSizingOrderBeamFinishOptions();
 
       setState(() {
         workOrderOption = service.dataListOption;
@@ -129,7 +129,7 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
   }
 
   Future<void> _getWorkOrderView(dynamic id) async {
-    await _greigeOrderService.getDataView(id);
+    await _greigeOrderService.getOrderBeamDataView(id);
 
     setState(() {
       woData = _greigeOrderService.dataView;
@@ -200,9 +200,13 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
             _readWarpingType(woData) ??
             _readWarpingType(widget.form?['warping_type']);
         widget.form?['roll_length'] = processData['roll_length'];
-        widget.form?['order_greige_id'] = processData['order_greige_id'];
+        widget.form?['order_greige_id'] =
+            processData['order_greige_id'] ?? processData['order_beam_id'];
+        widget.form?['order_beam_id'] = processData['order_beam_id'];
         widget.form?['no_og'] =
-            processData['order_greige']?['og_no'] ?? widget.form?['no_og'];
+            processData['order_beam']?['ob_no'] ??
+                processData['order_greige']?['og_no'] ??
+                widget.form?['no_og'];
         widget.form?['notes'] = processData['notes']?.toString() ?? '';
         widget.form?['attachments'] = attachments;
         allAttachments = [
@@ -234,6 +238,7 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
 
         setState(() {
           widget.form?['order_greige_id'] = woId;
+          widget.form?['order_beam_id'] = woId;
           widget.form?['no_og'] = selected['label']?.toString() ?? '';
           widget.form?['warping_type'] = _readWarpingType(selected);
           widget.form?['process_id'] = selectedProcessId;
@@ -465,7 +470,9 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
 
   @override
   Widget build(BuildContext context) {
-    final isDisabled = widget.form?['order_greige_id'] == null ||
+    final selectedOrderId =
+        widget.form?['order_beam_id'] ?? widget.form?['order_greige_id'];
+    final isDisabled = selectedOrderId == null ||
         widget.form?['roll_length'] == null;
 
     return DefaultTabController(
@@ -489,7 +496,7 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
                       text: 'Form',
                     ),
                     Tab(
-                      text: 'Info Order Greige',
+                      text: 'Info Order Beam',
                     ),
                   ]),
                 ),
@@ -503,15 +510,13 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               TemplateCard(
-                                title: 'Order Greige',
+                                title: 'Order Beam',
                                 icon: Icons.assignment_outlined,
                                 child: SelectForm(
-                                  label: 'Order Greige',
+                                  label: 'Order Beam',
                                   onTap: _selectWorkOrder,
                                   selectedLabel: widget.form?['no_og'] ?? '',
-                                  selectedValue: widget.form?['order_greige_id']
-                                          ?.toString() ??
-                                      '',
+                                  selectedValue: selectedOrderId?.toString() ?? '',
                                   badge: _formatWarpingType(
                                     _readWarpingType(
                                             widget.form?['warping_type']) ??
@@ -521,7 +526,7 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
                                   required: true,
                                 ),
                               ),
-                              if (widget.form?['order_greige_id'] != null) ...[
+                              if (selectedOrderId != null) ...[
                                 TemplateCard(
                                   title: 'Mesin',
                                   icon: Icons.local_laundry_service_outlined,
@@ -562,7 +567,7 @@ class _FinishSizingProcessManualState extends State<FinishSizingProcessManual> {
                             ].separatedBy(CustomTheme().vGap('2xl')),
                           ),
                         ),
-                  GreigeInfoTab(data: woData)
+                  GreigeInfoTab(data: woData, isOrderBeam: true)
                 ])),
               ],
             ),

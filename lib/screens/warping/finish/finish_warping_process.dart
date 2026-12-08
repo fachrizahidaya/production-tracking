@@ -50,6 +50,7 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
 
   final Map<String, dynamic> _form = {
     'order_greige_id': null,
+    'order_beam_id': null,
     'machine_id': null,
     'yarn_qty': null,
     'notes': '',
@@ -79,7 +80,7 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
   Future<void> _handleFetchWorkOrder() async {
     final service =
         Provider.of<OptionGreigeOrderService>(context, listen: false);
-    await service.fetchWarpingFinishOptions();
+    await service.fetchWarpingOrderBeamFinishOptions();
 
     setState(() {
       workOrderOption = service.dataListOption;
@@ -98,6 +99,7 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
     required Map<String, dynamic> data,
   }) async {
     _form['order_greige_id'] = woId?.toString();
+    _form['order_beam_id'] = woId?.toString();
     _form['no_og'] = data['og_no']?.toString() ??
         data['label']?.toString() ??
         _form['no_og'] ??
@@ -158,7 +160,7 @@ class _FinishWarpingProcessState extends State<FinishWarpingProcess> {
       final woId = option['value']?.toString();
       final processId = option['warping_id']?.toString();
 
-      await _greigeOrderService.getDataView(woId);
+      await _greigeOrderService.getOrderBeamDataView(woId);
       final data = _greigeOrderService.dataView;
 
       await _openFinishForm(

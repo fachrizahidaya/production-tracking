@@ -119,7 +119,13 @@ class GreigeProcessDetailList extends StatelessWidget {
   }
 
   Widget _buildOrderGreigeInfo(BuildContext context, bool isTablet) {
-    final orderGreige = _mapValue(data['order_greige']);
+    final isOrderBeam = _isOrderBeamProcess;
+    final order = isOrderBeam ? _orderBeam : _mapValue(data['order_greige']);
+    final orderNumber =
+        isOrderBeam ? order['ob_no'] : (order['og_no'] ?? order['pp_no']);
+    final orderDate = isOrderBeam
+        ? (order['created_at'] ?? order['updated_at'])
+        : order['og_date'];
 
     return Padding(
       padding: CustomTheme().padding('content'),
@@ -148,7 +154,7 @@ class GreigeProcessDetailList extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'No. OG',
+              isOrderBeam ? 'No. OB' : 'No. OG',
               style: TextStyle(
                 fontSize: CustomTheme().fontSize('lg'),
                 fontWeight: CustomTheme().fontWeight('semibold'),
@@ -156,13 +162,15 @@ class GreigeProcessDetailList extends StatelessWidget {
               ),
             ),
             GestureDetector(
-              onTap: () => _openGreigeOrderDetail(context, orderGreige),
+              onTap: isOrderBeam
+                  ? null
+                  : () => _openGreigeOrderDetail(context, order),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Flexible(
                     child: Text(
-                      _display(orderGreige['og_no'] ?? orderGreige['pp_no']),
+                      _display(orderNumber),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -172,11 +180,12 @@ class GreigeProcessDetailList extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Icon(
-                    Icons.chevron_right,
-                    size: 24,
-                    color: Colors.white,
-                  ),
+                  if (!isOrderBeam)
+                    const Icon(
+                      Icons.chevron_right,
+                      size: 24,
+                      color: Colors.white,
+                    ),
                 ].separatedBy(CustomTheme().hGap('md')),
               ),
             ),
@@ -200,8 +209,8 @@ class GreigeProcessDetailList extends StatelessWidget {
                   Expanded(
                     child: _buildOrderInfoItem(
                       icon: Icons.calendar_today_outlined,
-                      label: 'Tanggal OG',
-                      value: _formatDate(orderGreige['og_date']),
+                      label: isOrderBeam ? 'Tanggal OB' : 'Tanggal OG',
+                      value: _formatDate(orderDate),
                       isTablet: isTablet,
                     ),
                   ),
@@ -252,6 +261,12 @@ class GreigeProcessDetailList extends StatelessWidget {
       child: Column(
         children: [
           _buildHeaderSection(false),
+          if (_isOrderBeamProcess)
+            _buildSectionCard(
+              title: 'Info Order Beam',
+              icon: Icons.inventory_2_outlined,
+              child: _buildOrderBeamInfo(),
+            ),
           if (withMultiMachine)
             _buildSectionCard(
               title: 'Informasi Mesin',
@@ -317,6 +332,12 @@ class GreigeProcessDetailList extends StatelessWidget {
       child: Column(
         children: [
           _buildHeaderSection(true),
+          if (_isOrderBeamProcess)
+            _buildSectionCard(
+              title: 'Info Order Beam',
+              icon: Icons.inventory_2_outlined,
+              child: _buildOrderBeamInfo(),
+            ),
           if (withMultiMachine)
             _buildSectionCard(
               title: 'Informasi Mesin',
@@ -434,6 +455,48 @@ class GreigeProcessDetailList extends StatelessWidget {
         ].separatedBy(CustomTheme().vGap('xl')),
       ),
     );
+  }
+
+  bool get _isOrderBeamProcess =>
+      processName == 'Warping' || processName == 'Sizing';
+
+  Map<String, dynamic> get _orderBeam => _mapValue(data['order_beam']);
+
+  Widget _buildOrderBeamInfo() {
+    final orderBeam = _orderBeam;
+    final items = [
+      {
+        'label': 'No. OB',
+        'value': _display(orderBeam['ob_no']),
+      },
+      {
+        'label': 'Desain',
+        'value': _display(orderBeam['design_name']),
+      },
+      {
+        'label': 'Beam',
+        'value':
+            '${_display(orderBeam['beam_code'])}\n${_display(orderBeam['beam_name'])}',
+      },
+      {
+        'label': 'Qty Order',
+        'value': _withUnit(orderBeam['qty'], 'PCS'),
+      },
+      {
+        'label': 'Berat Order',
+        'value': _withUnit(orderBeam['weight'], 'KG'),
+      },
+      {
+        'label': 'Proses Saat Ini',
+        'value': _formatType(orderBeam['current_process']),
+      },
+      {
+        'label': 'Status',
+        'value': _display(orderBeam['status']),
+      },
+    ];
+
+    return _buildWrapInfoGrid(items, columns: 3);
   }
 
   Widget _buildQuickInfoRow(bool isTablet) {
@@ -1275,6 +1338,8 @@ class GreigeProcessDetailList extends StatelessWidget {
 
   List<Map<String, dynamic>> _resultRows() {
     if (processName == 'Warping') {
+      final orderBeam = _mapValue(data['order_beam']);
+      final orderBeamPreparation = _mapValue(orderBeam['warping_preparation']);
       final orderGreige = _mapValue(data['order_greige']);
       final warpingPreparation = _mapValue(orderGreige['warping_preparation']);
 
@@ -1282,7 +1347,10 @@ class GreigeProcessDetailList extends StatelessWidget {
         {
           'label': 'Jenis Warping',
           'value': _formatType(
-            warpingPreparation['warping_type'] ?? orderGreige['warping_type'],
+            orderBeam['warping_type'] ??
+                orderBeamPreparation['warping_type'] ??
+                warpingPreparation['warping_type'] ??
+                orderGreige['warping_type'],
           ),
           'icon': Icons.category_outlined
         },

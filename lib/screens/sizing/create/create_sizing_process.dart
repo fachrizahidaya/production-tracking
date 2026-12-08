@@ -26,8 +26,10 @@ class CreateSizingProcess extends StatelessWidget {
       title: title,
       handleSubmitToService: handleSubmitToService,
       formPageBuilder: formPageBuilder,
-      fetchGreigeOrder: (service) => service.fetchSizingOptions(),
+      fetchGreigeOrder: (service) => service.fetchSizingOrderBeamOptions(),
       getGreigeOrderOptions: (service) => service.dataListOption,
+      fetchGreigeOrderDetail: (service, id) =>
+          service.getOrderBeamDataView(id),
     );
   }
 }

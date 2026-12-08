@@ -33,7 +33,7 @@ class CreateWarpingProcessManual extends StatelessWidget {
       processService: warpingService,
       idProcess: 'warping_id',
       handleSubmit: handleSubmit,
-      fetchGreigeOrder: (service) => service.fetchWarpingOptions(),
+      fetchGreigeOrder: (service) => service.fetchWarpingOrderBeamOptions(),
       getGreigeOrderOptions: (service) => service.dataListOption,
       optionBadgeKey: 'warping_type',
       fetchMachine: (service) => service.fetchOptionsWarping(),

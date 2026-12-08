@@ -55,6 +55,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'SPK Greige',
     'Persiapan Warping',
     'Informasi',
+    'Lacak Material'
   ];
 
   List<MenuItem> flattenMenus(List<MenuItem> menus) {

@@ -48,7 +48,7 @@ class Sizing {
   }
 
   Map<String, dynamic> toJson() {
-    return {
+    final data = <String, dynamic>{
       'id': id,
       'sizing_no': sizingNo,
       'machine_id': machineId,
@@ -61,6 +61,10 @@ class Sizing {
       'machines': machines,
       'machine_ids': machine_ids,
     };
+
+    data.removeWhere((key, value) => value == null);
+
+    return data;
   }
 }
 

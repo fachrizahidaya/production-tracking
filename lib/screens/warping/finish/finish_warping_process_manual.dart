@@ -120,7 +120,7 @@ class _FinishWarpingProcessManualState
     try {
       final service =
           Provider.of<OptionGreigeOrderService>(context, listen: false);
-      await service.fetchWarpingFinishOptions();
+      await service.fetchWarpingOrderBeamFinishOptions();
 
       setState(() {
         workOrderOption = service.dataListOption;
@@ -267,7 +267,7 @@ class _FinishWarpingProcessManualState
   }
 
   Future<void> _getWorkOrderView(dynamic id) async {
-    await _greigeOrderService.getDataView(id);
+    await _greigeOrderService.getOrderBeamDataView(id);
 
     final data = _greigeOrderService.dataView;
 
@@ -306,9 +306,13 @@ class _FinishWarpingProcessManualState
         widget.form?['yarn_qty'] = data['yarn_qty'];
         widget.form?['beam_qty'] = data['beam_qty'];
         widget.form?['section'] = data['section'];
-        widget.form?['order_greige_id'] = data['order_greige_id'];
+        widget.form?['order_greige_id'] =
+            data['order_greige_id'] ?? data['order_beam_id'];
+        widget.form?['order_beam_id'] = data['order_beam_id'];
         widget.form?['no_og'] =
-            data['order_greige']?['og_no'] ?? widget.form?['no_og'];
+            data['order_beam']?['ob_no'] ??
+                data['order_greige']?['og_no'] ??
+                widget.form?['no_og'];
         widget.form?['notes'] = data['notes']?.toString() ?? '';
         widget.form?['attachments'] = attachments;
         widget.form?['length'] = data['length'];
@@ -392,6 +396,7 @@ class _FinishWarpingProcessManualState
 
         setState(() {
           widget.form?['order_greige_id'] = woId;
+          widget.form?['order_beam_id'] = woId;
           widget.form?['no_og'] = selected['label']?.toString() ?? '';
           widget.form?['warping_type'] = _readWarpingType(selected);
           widget.form?['process_id'] = selectedProcessId;
@@ -638,7 +643,9 @@ class _FinishWarpingProcessManualState
 
   @override
   Widget build(BuildContext context) {
-    final isDisabled = widget.form?['order_greige_id'] == null
+    final selectedOrderId =
+        widget.form?['order_beam_id'] ?? widget.form?['order_greige_id'];
+    final isDisabled = selectedOrderId == null
         // ||
         // !_isAllMachineDone()
         // ||
@@ -674,7 +681,7 @@ class _FinishWarpingProcessManualState
                       text: 'Form',
                     ),
                     Tab(
-                      text: 'Info Order Greige',
+                      text: 'Info Order Beam',
                     ),
                   ]),
                 ),
@@ -688,15 +695,13 @@ class _FinishWarpingProcessManualState
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               TemplateCard(
-                                title: 'Order Greige',
+                                title: 'Order Beam',
                                 icon: Icons.assignment_outlined,
                                 child: SelectForm(
-                                  label: 'Order Greige',
+                                  label: 'Order Beam',
                                   onTap: _selectWorkOrder,
                                   selectedLabel: widget.form?['no_og'] ?? '',
-                                  selectedValue: widget.form?['order_greige_id']
-                                          ?.toString() ??
-                                      '',
+                                  selectedValue: selectedOrderId?.toString() ?? '',
                                   badge: _formatWarpingType(
                                     _readWarpingType(
                                             widget.form?['warping_type']) ??
@@ -706,7 +711,7 @@ class _FinishWarpingProcessManualState
                                   required: true,
                                 ),
                               ),
-                              if (widget.form?['order_greige_id'] != null) ...[
+                              if (selectedOrderId != null) ...[
                                 TemplateCard(
                                   title: 'Mesin',
                                   icon: Icons.local_laundry_service_outlined,
@@ -750,7 +755,7 @@ class _FinishWarpingProcessManualState
                             ].separatedBy(CustomTheme().vGap('2xl')),
                           ),
                         ),
-                  GreigeInfoTab(data: woData)
+                  GreigeInfoTab(data: woData, isOrderBeam: true)
                 ])),
               ],
             ),

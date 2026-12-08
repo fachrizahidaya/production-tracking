@@ -22,6 +22,7 @@ class CreateGreigeOrderProcess extends StatefulWidget {
   final handleSubmitToService;
   final fetchGreigeOrder;
   final getGreigeOrderOptions;
+  final fetchGreigeOrderDetail;
 
   const CreateGreigeOrderProcess({
     super.key,
@@ -30,6 +31,7 @@ class CreateGreigeOrderProcess extends StatefulWidget {
     this.handleSubmitToService,
     this.fetchGreigeOrder,
     this.getGreigeOrderOptions,
+    this.fetchGreigeOrderDetail,
   });
 
   @override
@@ -138,10 +140,27 @@ class _CreateGreigeOrderProcessState extends State<CreateGreigeOrderProcess> {
         return;
       }
 
-      final data = _normalizeGreigeOrderData(
+      var data = _normalizeGreigeOrderData(
         Map<String, dynamic>.from(selected),
       );
       final greigeOrderId = data['id']?.toString();
+
+      if (widget.fetchGreigeOrderDetail != null && greigeOrderId != null) {
+        final service =
+            Provider.of<OptionGreigeOrderService>(context, listen: false);
+        final detail = await widget.fetchGreigeOrderDetail!(
+          service,
+          greigeOrderId,
+        );
+
+        if (detail is Map) {
+          data = _normalizeGreigeOrderData({
+            ...data,
+            ...Map<String, dynamic>.from(detail),
+            'items': detail['items'] ?? data['items'],
+          });
+        }
+      }
 
       _form['order_greige_id'] = greigeOrderId;
       _form['no_greige_order'] = data['wo_no']?.toString() ?? greigeOrderNo;

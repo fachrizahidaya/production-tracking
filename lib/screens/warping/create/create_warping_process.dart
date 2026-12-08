@@ -26,8 +26,10 @@ class CreateWarpingProcess extends StatelessWidget {
       title: title,
       handleSubmitToService: handleSubmitToService,
       formPageBuilder: formPageBuilder,
-      fetchGreigeOrder: (service) => service.fetchWarpingOptions(),
+      fetchGreigeOrder: (service) => service.fetchWarpingOrderBeamOptions(),
       getGreigeOrderOptions: (service) => service.dataListOption,
+      fetchGreigeOrderDetail: (service, id) =>
+          service.getOrderBeamDataView(id),
     );
   }
 }

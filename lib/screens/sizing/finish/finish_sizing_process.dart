@@ -50,6 +50,7 @@ class _FinishSizingProcessState extends State<FinishSizingProcess> {
 
   final Map<String, dynamic> _form = {
     'order_greige_id': null,
+    'order_beam_id': null,
     'machine_id': null,
     'roll_length': null,
     'notes': '',
@@ -71,7 +72,7 @@ class _FinishSizingProcessState extends State<FinishSizingProcess> {
   Future<void> _handleFetchWorkOrder() async {
     final service =
         Provider.of<OptionGreigeOrderService>(context, listen: false);
-    await service.fetchSizingFinishOptions();
+    await service.fetchSizingOrderBeamFinishOptions();
 
     setState(() {
       workOrderOption = service.dataListOption;
@@ -90,6 +91,7 @@ class _FinishSizingProcessState extends State<FinishSizingProcess> {
     required Map<String, dynamic> data,
   }) async {
     _form['order_greige_id'] = woId?.toString();
+    _form['order_beam_id'] = woId?.toString();
     _form['no_og'] = data['og_no']?.toString() ??
         data['label']?.toString() ??
         _form['no_og'] ??
@@ -150,7 +152,7 @@ class _FinishSizingProcessState extends State<FinishSizingProcess> {
       final woId = option['value']?.toString();
       final processId = option['sizing_id']?.toString();
 
-      await _greigeOrderService.getDataView(woId);
+      await _greigeOrderService.getOrderBeamDataView(woId);
       final data = _greigeOrderService.dataView;
 
       await _openFinishForm(

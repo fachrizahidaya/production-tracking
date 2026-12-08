@@ -274,7 +274,11 @@ class _CreateGreigeOrderProcessManualState
         Provider.of<OptionGreigeOrderService>(context, listen: false);
 
     try {
-      await service.getDataView(id);
+      if (widget.label == 'Warping' || widget.label == 'Sizing') {
+        await service.getOrderBeamDataView(id);
+      } else {
+        await service.getDataView(id);
+      }
 
       final detailData = _normalizeGreigeOrderData({
         ...selectedData,

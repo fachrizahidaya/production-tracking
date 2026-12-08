@@ -148,7 +148,7 @@ class _MachineEditSectionState extends State<MachineEditSection> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Expanded(
                             child: widget.compactDisplay
@@ -175,9 +175,8 @@ class _MachineEditSectionState extends State<MachineEditSection> {
                           /// BADGE
                           if (widget.compactDisplay || status != 'Tersedia')
                             CustomBadge(
-                              status: status == 'Selesai'
-                                  ? 'Selesai'
-                                  : 'Diproses',
+                              status:
+                                  status == 'Selesai' ? 'Selesai' : 'Diproses',
                               title: status ?? 'Tersedia',
                             ),
 

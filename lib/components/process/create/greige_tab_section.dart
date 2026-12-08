@@ -213,10 +213,15 @@ class _GreigeTabSectionState extends State<GreigeTabSection> {
               children: [
                 Container(
                   color: Colors.white,
-                  child: const TabBar(
+                  child: TabBar(
                     tabs: [
                       Tab(text: 'Form'),
-                      Tab(text: 'Order Greige'),
+                      Tab(
+                        text: widget.label == 'Warping' ||
+                                widget.label == 'Sizing'
+                            ? 'Order Beam'
+                            : 'Order Greige',
+                      ),
                     ],
                   ),
                 ),
@@ -246,7 +251,11 @@ class _GreigeTabSectionState extends State<GreigeTabSection> {
                         section: widget.section,
                         orderLabel: widget.orderLabel,
                       ),
-                      GreigeInfoTab(data: widget.greigeOrderData)
+                      GreigeInfoTab(
+                        data: widget.greigeOrderData,
+                        isOrderBeam: widget.label == 'Warping' ||
+                            widget.label == 'Sizing',
+                      )
                     ],
                   ),
                 ),

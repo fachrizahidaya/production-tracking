@@ -17,7 +17,6 @@ class _AppDrawerState extends State<AppDrawer> {
 
   List<String> menuOrder = [
     'Dashboard',
-    'Work Order',
     'Warping',
     'Sizing',
     'Weaving',
@@ -35,6 +34,9 @@ class _AppDrawerState extends State<AppDrawer> {
     'Printing',
     'Sorting',
     'Packing',
+    'Order Beam',
+    'Order Greige',
+    'Work Order',
     'Laporan Produksi',
     'Evaluasi Rework',
     'Evaluasi BS',
@@ -48,7 +50,6 @@ class _AppDrawerState extends State<AppDrawer> {
     'Produksi',
     'Pesanan',
     'Laporan',
-    'Order Greige',
     'Anomali Data',
     'Desain',
     'PSBR',
@@ -92,6 +93,58 @@ class _AppDrawerState extends State<AppDrawer> {
     });
 
     return result;
+  }
+
+  IconData _menuIcon(String title) {
+    switch (title) {
+      case 'Dashboard':
+        return Icons.home_outlined;
+      case 'Warping':
+        return Icons.route_outlined;
+      case 'Sizing':
+      case 'Press':
+        return Icons.layers_outlined;
+      case 'Weaving':
+        return Icons.grid_on_outlined;
+      case 'Shearing':
+      case 'Long Hemming':
+      case 'Cross Cutting':
+        return Icons.content_cut_outlined;
+      case 'Persiapan Dyeing':
+      case 'Packing':
+        return Icons.inventory_2_outlined;
+      case 'Dyeing':
+      case 'Embroidery':
+        return Icons.palette_outlined;
+      case 'Tumbler':
+        return Icons.air_outlined;
+      case 'Stenter':
+        return Icons.fullscreen_outlined;
+      case 'Long Slitting':
+        return Icons.assignment_turned_in_outlined;
+      case 'Sewing':
+        return Icons.texture_outlined;
+      case 'Printing':
+        return Icons.print_outlined;
+      case 'Sorting':
+        return Icons.checklist_outlined;
+      case 'Laporan Produksi':
+        return Icons.table_chart_outlined;
+      case 'Evaluasi Rework':
+      case 'Evaluasi BS':
+      case 'Evaluasi GSM':
+        return Icons.assignment_outlined;
+      case 'Work Order':
+        return Icons.assignment_outlined;
+      case 'Order Beam':
+        return Icons.storage_outlined;
+      case 'Order Greige':
+        return Icons.inventory_2_outlined;
+      case 'Notifikasi':
+        return Icons.notifications_outlined;
+      default:
+        return Icons.menu;
+    }
   }
 
   @override
@@ -148,66 +201,7 @@ class _AppDrawerState extends State<AppDrawer> {
 
                         return ListTile(
                           title: Text(displayTitle),
-                          leading: Icon(
-                            item.title == 'Dyeing'
-                                ? Icons.invert_colors_on_outlined
-                                : item.title == 'Press'
-                                    ? Icons.dry_outlined
-                                    : item.title == 'Stenter'
-                                        ? Icons.air
-                                        : item.title == 'Long Slitting'
-                                            ? Icons.cut_outlined
-                                            : item.title == 'Long Hemming'
-                                                ? Icons.link_outlined
-                                                : item.title == 'Cross Cutting'
-                                                    ? Icons.cut_outlined
-                                                    : item.title == 'Sewing'
-                                                        ? Icons.link_outlined
-                                                        : item.title ==
-                                                                'Embroidery'
-                                                            ? Icons
-                                                                .link_outlined
-                                                            : item.title ==
-                                                                    'Printing'
-                                                                ? Icons
-                                                                    .print_rounded
-                                                                : item.title ==
-                                                                        'Sorting'
-                                                                    ? Icons
-                                                                        .sort_outlined
-                                                                    : item.title ==
-                                                                            'Dashboard'
-                                                                        ? Icons
-                                                                            .home_outlined
-                                                                        : item.title ==
-                                                                                'Packing'
-                                                                            ? Icons.layers_outlined
-                                                                            : item.title == 'Tumbler'
-                                                                                ? Icons.dry_cleaning_outlined
-                                                                                : item.title == 'Warping'
-                                                                                    ? Icons.join_inner_outlined
-                                                                                    : item.title == 'Sizing'
-                                                                                        ? Icons.straighten_outlined
-                                                                                        : item.title == 'Weaving'
-                                                                                            ? Icons.grid_on
-                                                                                            : item.title == 'Shearing'
-                                                                                                ? Icons.content_cut_outlined
-                                                                                                : item.title == 'Persiapan Dyeing'
-                                                                                                    ? Icons.format_color_fill_outlined
-                                                                                                    : item.title == 'Laporan Produksi'
-                                                                                                        ? Icons.file_copy_outlined
-                                                                                                        : item.title == 'Evaluasi Rework'
-                                                                                                            ? Icons.restart_alt_outlined
-                                                                                                            : item.title == 'Evaluasi BS'
-                                                                                                                ? Icons.production_quantity_limits_outlined
-                                                                                                                : item.title == 'Evaluasi GSM'
-                                                                                                                    ? Icons.inventory_outlined
-                                                                                                                    : item.title == 'Notifikasi'
-                                                                                                                        ? Icons.notifications_outlined
-                                                                                                                        : item.title == 'Work Order'
-                                                                                                                            ? Icons.article
-                                                                                                                            : Icons.menu,
-                          ),
+                          leading: Icon(_menuIcon(item.title)),
                           onTap: () {
                             Navigator.pop(context);
 

@@ -152,11 +152,11 @@ class GreigeInfoTab extends StatelessWidget {
           //   icon: Icons.inventory_2_outlined,
           //   child: _buildLoomBeamTable(loomBeams),
           // ),
-          TemplateCard(
-            title: 'Catatan',
-            icon: Icons.sticky_note_2_outlined,
-            child: _buildNotesSection(),
-          ),
+          // TemplateCard(
+          //   title: 'Catatan',
+          //   icon: Icons.sticky_note_2_outlined,
+          //   child: _buildNotesSection(),
+          // ),
         ].separatedBy(CustomTheme().vGap('2xl')),
       ),
     );
@@ -448,52 +448,7 @@ class GreigeInfoTab extends StatelessWidget {
       // _DetailItem('Dibuat oleh', _display(user['name'])),
     ];
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final itemWidth = (constraints.maxWidth - 32) / 3;
-
-        return Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          crossAxisAlignment: WrapCrossAlignment.start,
-          children: items
-              .map(
-                (item) => Container(
-                  width: itemWidth,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[50],
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey[200]!),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.label,
-                        style: TextStyle(
-                          fontSize: CustomTheme().fontSize('sm'),
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                      Text(
-                        item.value,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: CustomTheme().fontSize('base'),
-                          fontWeight: CustomTheme().fontWeight('bold'),
-                          color: Colors.grey[800],
-                        ),
-                      ),
-                    ].separatedBy(CustomTheme().vGap('xs')),
-                  ),
-                ),
-              )
-              .toList(),
-        );
-      },
-    );
+    return _buildDetailItemsGrid(items);
   }
 
   Widget _buildOrderBeamDetailGrid() {
@@ -515,7 +470,10 @@ class GreigeInfoTab extends StatelessWidget {
   Widget _buildDetailItemsGrid(List<_DetailItem> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final itemWidth = (constraints.maxWidth - 32) / 3;
+        final isMobile = constraints.maxWidth <= 600;
+        final itemWidth = isMobile
+            ? (constraints.maxWidth - 16) / 2
+            : (constraints.maxWidth - 32) / 3;
 
         return Wrap(
           spacing: 16,

@@ -23,17 +23,35 @@ class GreigeOrderDetail extends StatefulWidget {
   State<GreigeOrderDetail> createState() => _GreigeOrderDetailState();
 }
 
-class _GreigeOrderDetailState extends State<GreigeOrderDetail> {
+class _GreigeOrderDetailState extends State<GreigeOrderDetail>
+    with SingleTickerProviderStateMixin {
   final OptionGreigeOrderService _greigeOrderService =
       OptionGreigeOrderService();
+  late final TabController _tabController;
   bool _firstLoading = true;
   String? _errorMessage;
   Map<String, dynamic> data = {};
 
+  static const _tabs = [
+    'Informasi',
+    'Proses Greige',
+    'Catatan',
+  ];
+
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(length: _tabs.length, vsync: this);
+    _tabController.addListener(() {
+      if (mounted) setState(() {});
+    });
     _getDataView();
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
   }
 
   Future<void> _getDataView() async {
@@ -65,55 +83,103 @@ class _GreigeOrderDetailState extends State<GreigeOrderDetail> {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFf9fafc),
-        appBar: CustomAppBar(
-          title: 'Detail Order Greige',
-          onReturn: () {
-            Navigator.pop(context);
-          },
+    final isMobile = MediaQuery.sizeOf(context).width <= 600;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFf9fafc),
+      appBar: CustomAppBar(
+        title: 'Detail Order Greige',
+        onReturn: () {
+          Navigator.pop(context);
+        },
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            isMobile ? _buildMobileBadgeTabs() : _buildDesktopTabs(),
+            Expanded(
+              child: _errorMessage != null
+                  ? _ErrorView(
+                      message: _errorMessage!,
+                      onRetry: _getDataView,
+                    )
+                  : TabBarView(
+                      controller: _tabController,
+                      children: [
+                        GreigeInfoTab(
+                          data: data,
+                          isLoading: _firstLoading,
+                        ),
+                        _GreigeOrderProcessTab(
+                          data: data,
+                          isLoading: _firstLoading,
+                        ),
+                        _GreigeOrderNoteTab(
+                          data: data,
+                          isLoading: _firstLoading,
+                        ),
+                      ],
+                    ),
+            ),
+          ],
         ),
-        body: SafeArea(
-          child: Column(
-            children: [
-              Container(
-                color: Colors.white,
-                child: const TabBar(
-                  isScrollable: false,
-                  tabs: [
-                    Tab(text: 'Informasi'),
-                    Tab(text: 'Proses Greige'),
-                    Tab(text: 'Catatan'),
-                  ],
+      ),
+    );
+  }
+
+  Widget _buildDesktopTabs() {
+    return Container(
+      color: Colors.white,
+      child: TabBar(
+        controller: _tabController,
+        isScrollable: false,
+        tabs: _tabs.map((title) => Tab(text: title)).toList(),
+      ),
+    );
+  }
+
+  Widget _buildMobileBadgeTabs() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(0, 12, 0, 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            for (var index = 0; index < _tabs.length; index++) ...[
+              if (index > 0) const SizedBox(width: 8),
+              InkWell(
+                onTap: () => _tabController.animateTo(index),
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: _tabController.index == index
+                        ? Colors.blue.shade800
+                        : Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: _tabController.index == index
+                          ? Colors.blue.shade800
+                          : Colors.grey.shade300,
+                    ),
+                  ),
+                  child: Text(
+                    _tabs[index],
+                    style: TextStyle(
+                      color: _tabController.index == index
+                          ? Colors.white
+                          : Colors.grey.shade800,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
-              Expanded(
-                child: _errorMessage != null
-                    ? _ErrorView(
-                        message: _errorMessage!,
-                        onRetry: _getDataView,
-                      )
-                    : TabBarView(
-                        children: [
-                          GreigeInfoTab(
-                            data: data,
-                            isLoading: _firstLoading,
-                          ),
-                          _GreigeOrderProcessTab(
-                            data: data,
-                            isLoading: _firstLoading,
-                          ),
-                          _GreigeOrderNoteTab(
-                            data: data,
-                            isLoading: _firstLoading,
-                          ),
-                        ],
-                      ),
-              ),
             ],
-          ),
+          ],
         ),
       ),
     );
@@ -136,8 +202,11 @@ class _GreigeOrderProcessTab extends StatelessWidget {
     }
 
     final processes = _buildProcessItems(data);
+    final beamCode = data['beam_code']?.toString().trim() ?? '';
+    final beamName = data['beam_name']?.toString().trim() ?? '';
+    final hasBeam = beamCode.isNotEmpty || beamName.isNotEmpty;
 
-    if (processes.isEmpty) {
+    if (processes.isEmpty && !hasBeam) {
       return NoData();
     }
 
@@ -149,9 +218,17 @@ class _GreigeOrderProcessTab extends StatelessWidget {
         crossAxisSpacing: 16,
         childAspectRatio: 1.25,
       ),
-      itemCount: processes.length,
+      itemCount: processes.length + (hasBeam ? 1 : 0),
       itemBuilder: (context, index) {
-        return _GreigeProcessCard(item: processes[index]);
+        if (hasBeam && index == 0) {
+          return _GreigeBeamCard(
+            beamCode: beamCode.isEmpty ? '-' : beamCode,
+            beamName: beamName.isEmpty ? '-' : beamName,
+          );
+        }
+
+        final processIndex = hasBeam ? index - 1 : index;
+        return _GreigeProcessCard(item: processes[processIndex]);
       },
     );
   }
@@ -187,6 +264,83 @@ class _GreigeOrderProcessTab extends StatelessWidget {
         })
         .where((item) => (item['data'] as List).isNotEmpty)
         .toList();
+  }
+}
+
+class _GreigeBeamCard extends StatelessWidget {
+  final String beamCode;
+  final String beamName;
+
+  const _GreigeBeamCard({
+    required this.beamCode,
+    required this.beamName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: CustomTheme()
+                        .buttonColor('primary')
+                        .withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(
+                    Icons.inventory_2_outlined,
+                    color: CustomTheme().buttonColor('primary'),
+                  ),
+                ),
+                Text(
+                  'Beam',
+                  style: TextStyle(
+                    fontSize: CustomTheme().fontSize('lg'),
+                    fontWeight: CustomTheme().fontWeight('bold'),
+                    color: Colors.grey.shade800,
+                  ),
+                ),
+              ].separatedBy(CustomTheme().hGap('md')),
+            ),
+            const Divider(height: 28),
+            Text(
+              beamCode,
+              style: TextStyle(
+                fontSize: CustomTheme().fontSize('md'),
+                fontWeight: CustomTheme().fontWeight('semibold'),
+                color: Colors.grey.shade800,
+              ),
+            ),
+            Text(
+              beamName,
+              style: TextStyle(
+                fontSize: CustomTheme().fontSize('md'),
+                color: Colors.grey.shade700,
+              ),
+            ),
+          ].separatedBy(CustomTheme().vGap('md')),
+        ),
+      ),
+    );
   }
 }
 

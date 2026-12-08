@@ -46,10 +46,12 @@ import 'package:textile_tracking/screens/dyeing-preparation/list/index.dart';
 import 'package:textile_tracking/screens/dyeing-preparation/model/dyeing_preparation.dart';
 import 'package:textile_tracking/screens/dyeing/index.dart';
 import 'package:textile_tracking/screens/embroidery/index.dart';
+import 'package:textile_tracking/screens/greige-order/index.dart';
 import 'package:textile_tracking/screens/home/index.dart';
 import 'package:textile_tracking/screens/long-hemming/index.dart';
 import 'package:textile_tracking/screens/long-sitting/index.dart';
 import 'package:textile_tracking/screens/notification/index.dart';
+import 'package:textile_tracking/screens/order-beam/index.dart';
 import 'package:textile_tracking/screens/packing/index.dart';
 import 'package:textile_tracking/screens/press-tumbler/index.dart';
 import 'package:textile_tracking/screens/printing/index.dart';
@@ -220,6 +222,8 @@ class MyApp extends StatelessWidget {
         '/gsm-evaluations': (context) => GsmList(),
         '/gsm-anomalies': (context) => GsmAnomalyList(),
         '/stock-usage-anomalies': (context) => StockUsageList(),
+        '/order-beams': (context) => OrderBeam(),
+        '/order-greiges': (context) => OrderGreige(),
       },
     );
   }

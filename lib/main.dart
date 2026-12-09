@@ -208,7 +208,7 @@ class MyApp extends StatelessWidget {
         '/sizings': (context) => SizingScreen(),
         '/warpings': (context) => WarpingScreen(),
         '/shearings': (context) => ShearingScreen(),
-        '/dyeing-preparations': (context) => DyeingPreparationScreen(),
+        // '/dyeing-preparations': (context) => DyeingPreparationScreen(),
         '/account': (context) => Account(),
         '/eula': (context) => Eula(),
         '/privacy-policy': (context) => PrivacyPolicy(),

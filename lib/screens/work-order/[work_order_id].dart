@@ -74,7 +74,7 @@ class _WorkOrderDetailState extends State<WorkOrderDetail>
     return Scaffold(
       backgroundColor: const Color(0xFFf9fafc),
       appBar: CustomAppBar(
-        title: 'Work Order Detail',
+        title: 'Detail Work Order',
         onReturn: () {
           Navigator.pop(context);
         },

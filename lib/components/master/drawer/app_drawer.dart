@@ -55,6 +55,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'PSBR',
     'SPK Greige',
     'Persiapan Warping',
+    'Persiapan Dyeing',
     'Informasi',
     'Lacak Material'
   ];

@@ -212,9 +212,17 @@ class _FinishProcessManualState extends State<FinishProcessManual> {
     }
 
     await _handleFetchWorkOrder();
-    await _handleFetchItemGrade();
+
+    // Finish embroidery is identified by the label "Bordir" and does not
+    // use item-grade or defect options.
+    if (widget.label != 'Bordir' && widget.label != 'Embroidery') {
+      await _handleFetchItemGrade();
+    }
+
     await _handleFetchUnit();
-    await _handleFetchItemType();
+    if (widget.label != 'Bordir' && widget.label != 'Embroidery') {
+      await _handleFetchItemType();
+    }
 
     if (widget.label == 'Dyeing' && data['rework'] == true) {
       await _handleFetchReworkCategory();

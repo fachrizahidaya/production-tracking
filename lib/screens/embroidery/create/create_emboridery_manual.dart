@@ -28,7 +28,7 @@ class CreateEmborideryManual extends StatelessWidget {
     return CreateProcessManual(
       title: 'Mulai Bordir',
       id: id,
-      label: 'Embroidery',
+      label: 'Bordir',
       data: data,
       form: form,
       processId: processId,

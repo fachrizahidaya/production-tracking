@@ -69,7 +69,7 @@ class _FinishEmbroideryState extends State<FinishEmbroidery> {
   Widget build(BuildContext context) {
     return FinishProcess(
       title: 'Selesai Bordir',
-      label: 'Embroidery',
+      label: 'Bordir',
       fetchWorkOrder: (service) async =>
           await service.fetchEmbroideryFinishOptions(),
       getWorkOrderOptions: (service) => service.dataListOption,

@@ -30,7 +30,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'Long Hemming',
     'Cross Cutting',
     'Sewing',
-    'Embroidery',
+    'Bordir',
     'Printing',
     'Sorting',
     'Packing',
@@ -115,7 +115,7 @@ class _AppDrawerState extends State<AppDrawer> {
       case 'Packing':
         return Icons.inventory_2_outlined;
       case 'Dyeing':
-      case 'Embroidery':
+      case 'Bordir':
         return Icons.palette_outlined;
       case 'Tumbler':
         return Icons.air_outlined;

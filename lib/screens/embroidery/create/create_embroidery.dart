@@ -47,7 +47,7 @@ class CreateEmbroidery extends StatelessWidget {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       showAlertDialog(
           context: context,
-          title: 'Emroidery Dimulai',
+          title: 'Bordir Dimulai',
           child: buildBoldMessage(
             message: message,
             prefix: "EMB",

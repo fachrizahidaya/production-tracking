@@ -676,8 +676,7 @@ class _UpdateProcessState extends State<UpdateProcess>
           if (rawUsage is Map) {
             usages.add({
               'qty': rawUsage['qty'],
-              'wo_no': rawUsage['to_work_order']?['wo_no'] ??
-                  rawUsage['wo_no'],
+              'wo_no': rawUsage['to_work_order']?['wo_no'] ?? rawUsage['wo_no'],
               'packing_no': rawUsage['to_packing']?['packing_no'] ??
                   rawUsage['packing_no'],
               'source_packing_no': stock['from_packing']?['packing_no'],
@@ -750,8 +749,8 @@ class _UpdateProcessState extends State<UpdateProcess>
     for (final raw in formItems) {
       if (raw is! Map) continue;
 
-      final sameId = item['id'] != null &&
-          raw['id']?.toString() == item['id']?.toString();
+      final sameId =
+          item['id'] != null && raw['id']?.toString() == item['id']?.toString();
       final sameWoItem = item['wo_item_id'] != null &&
           raw['wo_item_id']?.toString() == item['wo_item_id']?.toString();
 
@@ -1391,7 +1390,7 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                                             ? '${widget.data['sewing_no']}'
                                                                                             : widget.label == 'Sorting'
                                                                                                 ? '${widget.data['sorting_no']}'
-                                                                                                : widget.label == 'Embroidery'
+                                                                                                : widget.label == 'Bordir'
                                                                                                     ? '${widget.data['emb_no']}'
                                                                                                     : widget.label == 'Printing'
                                                                                                         ? '${widget.data['print_no']}'
@@ -1673,15 +1672,19 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                     ),
                                                     child: Tab(
                                                       text: ((widget.data['items']
-                                                                  [index]['code'] ??
+                                                                      [index]
+                                                                  ['code'] ??
                                                               widget.data['items']
-                                                                  [index]['semifinished_product']?
-                                                                      ['code'] ??
+                                                                          [index]
+                                                                      ['semifinished_product']
+                                                                  ?['code'] ??
                                                               widget.data['items']
-                                                                  [index]['finished_product']?
-                                                                      ['code'] ??
+                                                                          [index]
+                                                                      ['finished_product']
+                                                                  ?['code'] ??
                                                               widget.data['items']
-                                                                  [index]['item_code'] ??
+                                                                      [index][
+                                                                  'item_code'] ??
                                                               'Item ${index + 1}')
                                                           .toString()),
                                                     ),
@@ -2026,11 +2029,11 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                   setState(() {
                                                                     item['weight_per_dozen'] =
                                                                         value;
-                                                                      _updatePackingFormItem(
-                                                                        item,
-                                                                        'weight_per_dozen',
-                                                                        value,
-                                                                      );
+                                                                    _updatePackingFormItem(
+                                                                      item,
+                                                                      'weight_per_dozen',
+                                                                      value,
+                                                                    );
 
                                                                     calculateGsm(
                                                                         item);
@@ -2043,7 +2046,8 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                     );
 
                                                                     final formItem =
-                                                                        _findPackingFormItem(item);
+                                                                        _findPackingFormItem(
+                                                                            item);
                                                                     if (formItem !=
                                                                         null) {
                                                                       calculateGsm(
@@ -2052,7 +2056,8 @@ class _UpdateProcessState extends State<UpdateProcess>
                                                                           formItem);
                                                                       calculateTotalBerat(
                                                                         formItem,
-                                                                        widget.data,
+                                                                        widget
+                                                                            .data,
                                                                       );
                                                                     }
                                                                   });

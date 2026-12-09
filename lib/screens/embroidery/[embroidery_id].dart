@@ -34,7 +34,7 @@ class _EmbroideryDetailState extends State<EmbroideryDetail> {
     return ProcessDetail<Embroidery>(
       id: widget.id,
       no: widget.no,
-      label: 'Embroidery',
+      label: 'Bordir',
       service: Provider.of<EmbroideryService>(context, listen: false),
       handleUpdateService: (context, id, item, isLoading) =>
           Provider.of<EmbroideryService>(context, listen: false)

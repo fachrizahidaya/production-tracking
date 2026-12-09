@@ -278,7 +278,7 @@ class _DetailListState extends State<DetailList> with TickerProviderStateMixin {
                 'Long Hemming',
                 'Cross Cutting',
                 'Sewing',
-                'Embroidery',
+                'Bordir',
                 'Printing'
               ].contains(widget.label)))
             _buildVerticalDivider(false),
@@ -286,7 +286,7 @@ class _DetailListState extends State<DetailList> with TickerProviderStateMixin {
               widget.label != 'Long Hemming' &&
               widget.label != 'Cross Cutting' &&
               widget.label != 'Sewing' &&
-              widget.label != 'Embroidery' &&
+              widget.label != 'Bordir' &&
               widget.label != 'Printing' &&
               widget.data['status'] == 'Selesai')
             Expanded(
@@ -2116,10 +2116,10 @@ Catatan WO
                               padding: EdgeInsets.symmetric(horizontal: 8),
                               child: Tab(
                                 text: (items[index]['code'] ??
-                                        items[index]['semifinished_product']?
-                                            ['code'] ??
-                                        items[index]['finished_product']?
-                                            ['code'] ??
+                                        items[index]['semifinished_product']
+                                            ?['code'] ??
+                                        items[index]['finished_product']
+                                            ?['code'] ??
                                         'Item ${index + 1}')
                                     .toString(),
                               ),
@@ -2243,7 +2243,7 @@ Catatan WO
             widget.label != 'Long Hemming' &&
             widget.label != 'Cross Cutting' &&
             widget.label != 'Sewing' &&
-            widget.label != 'Embroidery' &&
+            widget.label != 'Bordir' &&
             widget.label != 'Printing')
           _buildInfoCard(
             title: 'Informasi Proses',
@@ -2357,7 +2357,7 @@ Catatan WO
             widget.label != 'Long Hemming' &&
             widget.label != 'Cross Cutting' &&
             widget.label != 'Sewing' &&
-            widget.label != 'Embroidery' &&
+            widget.label != 'Bordir' &&
             widget.label != 'Printing')
           _buildInfoCard(
             title: 'Informasi Proses',

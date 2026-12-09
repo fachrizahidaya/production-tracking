@@ -1522,6 +1522,7 @@ class _FormItemsState extends State<FormItems>
                     widget.label != 'Cross Cutting' &&
                     widget.label != 'Sewing' &&
                     widget.label != 'Embroidery' &&
+                    widget.label != 'Bordir' &&
                     widget.label != 'Printing' &&
                     widget.label != 'Sorting' &&
                     widget.label != 'Packing'))
@@ -1564,6 +1565,7 @@ class _FormItemsState extends State<FormItems>
                 widget.label != 'Cross Cutting' &&
                 widget.label != 'Sewing' &&
                 widget.label != 'Embroidery' &&
+                widget.label != 'Bordir' &&
                 widget.label != 'Printing' &&
                 widget.label != 'Sorting' &&
                 widget.label != 'Packing')
@@ -1643,6 +1645,7 @@ class _FormItemsState extends State<FormItems>
                 widget.label != 'Stenter' &&
                 widget.label != 'Long Slitting' &&
                 widget.label != 'Embroidery' &&
+                widget.label != 'Bordir' &&
                 widget.label != 'Printing' &&
                 widget.label != 'Sorting')
               if (isLoadingSemiFinished)
@@ -1746,6 +1749,7 @@ class _FormItemsState extends State<FormItems>
                 widget.label != 'Stenter' &&
                 widget.label != 'Long Slitting' &&
                 widget.label != 'Embroidery' &&
+                widget.label != 'Bordir' &&
                 widget.label != 'Printing' &&
                 widget.label != 'Sorting' &&
                 widget.label != 'Packing')

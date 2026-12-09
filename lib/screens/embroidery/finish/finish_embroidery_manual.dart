@@ -54,7 +54,7 @@ class _FinishEmbroideryManualState extends State<FinishEmbroideryManual> {
     return FinishProcessManual(
       title: 'Selesai Bordir',
       id: widget.id,
-      label: 'Embroidery',
+      label: 'Bordir',
       data: widget.data,
       form: widget.form,
       handleSubmit: widget.handleSubmit,

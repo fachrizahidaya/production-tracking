@@ -91,9 +91,9 @@ class _EmbroideryScreenState extends State<EmbroideryScreen> {
     await _userMenu.handleLoadMenu();
 
     setState(() {
-      _canRead = _userMenu.checkMenu('Embroidery', 'read');
-      _canDelete = _userMenu.checkMenu('Embroidery', 'delete');
-      _canUpdate = _userMenu.checkMenu('Embroidery', 'update');
+      _canRead = _userMenu.checkMenu('Bordir', 'read');
+      _canDelete = _userMenu.checkMenu('Bordir', 'delete');
+      _canUpdate = _userMenu.checkMenu('Bordir', 'update');
     });
   }
 
@@ -225,7 +225,7 @@ class _EmbroideryScreenState extends State<EmbroideryScreen> {
 
           await showAlertDialog(
             context: context,
-            title: 'Embroidery Deleted',
+            title: 'Bordir Deleted',
             message: message,
           );
           _refetch();
@@ -260,7 +260,7 @@ class _EmbroideryScreenState extends State<EmbroideryScreen> {
       child: Scaffold(
         backgroundColor: Color(0xFFf9fafc),
         appBar: CustomAppBar(
-          title: 'Embroidery',
+          title: 'Bordir',
           onReturn: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -295,7 +295,7 @@ class _EmbroideryScreenState extends State<EmbroideryScreen> {
               canRead: _canRead,
               isLoadMore: _isLoadMore,
               itemBuilder: (item) => ItemProcessCard(
-                label: 'No. Embroidery',
+                label: 'No. Bordir',
                 item: item,
                 titleKey: 'emb_no',
                 subtitleKey: 'work_orders',

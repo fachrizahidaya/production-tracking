@@ -264,7 +264,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
     // Embroidery does not use machine, item-grade, or defect options on its
     // detail page, so skip all three option endpoints for this process.
-    if (widget.label != 'Embroidery') {
+    if (widget.label != 'Bordir') {
       await _handleFetchMachine();
 
       if (!mounted) return;

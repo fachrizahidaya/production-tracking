@@ -52,7 +52,7 @@ class _FinishEmbroideryManualState extends State<FinishEmbroideryManual> {
   @override
   Widget build(BuildContext context) {
     return FinishProcessManual(
-      title: 'Selesai Embroidery',
+      title: 'Selesai Bordir',
       id: widget.id,
       label: 'Embroidery',
       data: widget.data,

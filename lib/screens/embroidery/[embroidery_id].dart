@@ -70,7 +70,7 @@ class _EmbroideryDetailState extends State<EmbroideryDetail> {
           maklon_name: form['maklon_name']),
       canDelete: widget.canDelete,
       canUpdate: widget.canUpdate,
-      openUpdateOnStart: widget.openUpdateOnStart,
+      openUpdateOnStart: false,
       route: '/embroideries',
       withItemGrade: false,
       withQtyAndWeight: true,
@@ -114,7 +114,7 @@ class _EmbroideryDetailState extends State<EmbroideryDetail> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           showAlertDialog(
               context: context,
-              title: 'Embroidery Selesai',
+              title: 'Bordir Selesai',
               child: buildBoldMessage(
                 message: message,
                 prefix: "EMB",

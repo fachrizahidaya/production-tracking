@@ -201,7 +201,6 @@ class _DetailListState extends State<DetailList> with TickerProviderStateMixin {
                 widget.label != 'Cross Cutting' &&
                 widget.label != 'Sewing' &&
                 widget.label != 'Sorting' &&
-                widget.label != 'Embroidery' &&
                 widget.label != 'Printing' &&
                 widget.label != 'Packing')
               _buildQuickInfoRow(isTablet),
@@ -229,12 +228,13 @@ class _DetailListState extends State<DetailList> with TickerProviderStateMixin {
       ),
       child: Row(
         children: [
-          if (widget.data['maklon'] == true)
+          if (widget.data['maklon'] == true ||
+              widget.data['maklon']?.toString() == '1')
             Expanded(
               child: _buildQuickInfoItem(
                 icon: Icons.business_outlined,
                 label: 'Maklon',
-                value: widget.data['maklon_name'] ?? '-',
+                value: widget.data['maklon_name']?.toString() ?? '-',
                 isTablet: isTablet,
               ),
             ),

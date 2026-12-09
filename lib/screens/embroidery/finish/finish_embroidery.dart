@@ -68,7 +68,7 @@ class _FinishEmbroideryState extends State<FinishEmbroidery> {
   @override
   Widget build(BuildContext context) {
     return FinishProcess(
-      title: 'Selesai Embroidery',
+      title: 'Selesai Bordir',
       label: 'Embroidery',
       fetchWorkOrder: (service) async =>
           await service.fetchEmbroideryFinishOptions(),
@@ -120,7 +120,7 @@ class _FinishEmbroideryState extends State<FinishEmbroidery> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           showAlertDialog(
               context: context,
-              title: 'Embroidery Selesai',
+              title: 'Bordir Selesai',
               child: buildBoldMessage(
                 message: message,
                 prefix: "EMB",

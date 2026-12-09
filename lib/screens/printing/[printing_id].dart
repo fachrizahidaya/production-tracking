@@ -70,7 +70,7 @@ class _PrintingDetailState extends State<PrintingDetail> {
           maklon_name: form['maklon_name']),
       canDelete: widget.canDelete,
       canUpdate: widget.canUpdate,
-      openUpdateOnStart: widget.openUpdateOnStart,
+      openUpdateOnStart: false,
       route: '/printings',
       withItemGrade: false,
       withQtyAndWeight: true,

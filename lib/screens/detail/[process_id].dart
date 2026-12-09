@@ -262,17 +262,21 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
     if (!mounted) return;
 
-    await _handleFetchMachine();
+    // Embroidery does not use machine, item-grade, or defect options on its
+    // detail page, so skip all three option endpoints for this process.
+    if (widget.label != 'Embroidery') {
+      await _handleFetchMachine();
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    await _handleFetchItemGrade();
+      await _handleFetchItemGrade();
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    await _handleFetchItemType();
+      await _handleFetchItemType();
 
-    if (!mounted) return;
+      if (!mounted) return;
+    }
 
     if (widget.label == 'Dyeing' && data['rework'] == true) {
       await _handleFetchReworkCategory();
@@ -311,67 +315,77 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
 
   Future<void> _getDataView() async {
     setState(() => _firstLoading = true);
+    woData = {};
+    try {
+      await widget.service.getDataView(context, widget.id);
+      final fetched = Map<String, dynamic>.from(widget.service.dataView);
 
-    await widget.service.getDataView(context, widget.id);
-    final fetched = widget.service.dataView;
+      if (!mounted) return;
 
-    setState(() {
-      data = fetched;
-      _applyDataToControllers(fetched);
-    });
+      setState(() {
+        data = fetched;
+        _applyDataToControllers(fetched);
+        // The detail response already contains work_orders. Keep it as the
+        // update source and only fetch it separately for older responses.
+        if (fetched['work_orders'] is Map<String, dynamic>) {
+          woData = Map<String, dynamic>.from(fetched['work_orders']);
+        }
+      });
 
-    final woId = fetched?['wo_id'];
-    if (woId != null) {
-      await _getWoView(woId);
-    }
+      final woId = fetched['wo_id'];
+      if (woData.isEmpty && woId != null) {
+        await _getWoView(woId);
+      }
 
-    if (widget.label == 'Sorting') {
-      await _getWoGradeTotalView(woId);
-    }
+      if (widget.label == 'Sorting' && woId != null) {
+        await _getWoGradeTotalView(woId);
+      }
 
-    if (data['weight'] != null) {
-      _weightController.text = data['weight'].toString();
-      _form['weight'] = data['weight'];
-    }
+      if (data['weight'] != null) {
+        _weightController.text = data['weight'].toString();
+        _form['weight'] = data['weight'];
+      }
 
-    if (data['good_weight'] != null) {
-      _goodWeightController.text = data['good_weight'].toString();
-      _form['good_weight'] = data['good_weight'];
-    }
+      if (data['good_weight'] != null) {
+        _goodWeightController.text = data['good_weight'].toString();
+        _form['good_weight'] = data['good_weight'];
+      }
 
-    if (data['bs_weight'] != null) {
-      _defectWeightController.text = data['bs_weight'].toString();
-      _form['bs_weight'] = data['bs_weight'];
-    }
+      if (data['bs_weight'] != null) {
+        _defectWeightController.text = data['bs_weight'].toString();
+        _form['bs_weight'] = data['bs_weight'];
+      }
 
-    if (data['qty'] != null) {
-      _packingQtyController.text = data['qty'].toString();
-      _form['qty'] = data['qty']?.toString() ?? '0';
-    }
-    if (data['weight_per_dozen'] != null) {
-      _weightDozenController.text = data['weight_per_dozen'].toString();
-      _form['weight_per_dozen'] = data['weight_per_dozen']?.toString() ?? '0';
-    }
-    if (data['total_weight'] != null) {
-      _totalWeightController.text = data['total_weight'].toString();
-      _form['total_weight'] = data['total_weight']?.toString() ?? '0';
-    }
-    if (data['weight_grade_a'] != null) {
-      _weightGradeAController.text = data['weight_grade_a'].toString();
-      _form['weight_grade_a'] = data['weight_grade_a']?.toString() ?? '0';
-    }
+      if (data['qty'] != null) {
+        _packingQtyController.text = data['qty'].toString();
+        _form['qty'] = data['qty']?.toString() ?? '0';
+      }
+      if (data['weight_per_dozen'] != null) {
+        _weightDozenController.text = data['weight_per_dozen'].toString();
+        _form['weight_per_dozen'] = data['weight_per_dozen']?.toString() ?? '0';
+      }
+      if (data['total_weight'] != null) {
+        _totalWeightController.text = data['total_weight'].toString();
+        _form['total_weight'] = data['total_weight']?.toString() ?? '0';
+      }
+      if (data['weight_grade_a'] != null) {
+        _weightGradeAController.text = data['weight_grade_a'].toString();
+        _form['weight_grade_a'] = data['weight_grade_a']?.toString() ?? '0';
+      }
 
-    if (data['gsm'] != null) {
-      _gsmController.text = data['gsm'].toString();
-      _form['gsm'] = data['gsm']?.toString() ?? '0';
-    }
+      if (data['gsm'] != null) {
+        _gsmController.text = data['gsm'].toString();
+        _form['gsm'] = data['gsm']?.toString() ?? '0';
+      }
 
-    if (data['machine'] != null) {
-      _form['machine_id'] = data['machine']['id'].toString();
-      _form['nama_mesin'] =
-          '${data['machine']['code']} - ${data['machine']['name']}'.toString();
+      if (data['machine'] is Map<String, dynamic>) {
+        _form['machine_id'] = data['machine']['id'].toString();
+        _form['nama_mesin'] =
+            '${data['machine']['code']} - ${data['machine']['name']}';
+      }
+    } finally {
+      if (mounted) setState(() => _firstLoading = false);
     }
-    setState(() => _firstLoading = false);
   }
 
   Future<void> _getWoView(dynamic id) async {

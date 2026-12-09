@@ -58,7 +58,7 @@ class CreateEmbroidery extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CreateProcess(
-        title: 'Mulai Embroidery',
+        title: 'Mulai Bordir',
         handleSubmitToService: _submitToService,
         formPageBuilder: (context, id, processId, data, form, handleSubmit) {
           return CreateEmborideryManual(

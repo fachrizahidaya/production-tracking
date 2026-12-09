@@ -345,7 +345,7 @@ class _EmbroideryScreenState extends State<EmbroideryScreen> {
                         DialogActionItem(
                           icon: Icons.add,
                           iconColor: CustomTheme().buttonColor('primary'),
-                          title: 'Mulai Embroidery',
+                          title: 'Mulai Bordir',
                           onTap: () {
                             Navigator.of(context).push(
                               MaterialPageRoute(
@@ -357,7 +357,7 @@ class _EmbroideryScreenState extends State<EmbroideryScreen> {
                         DialogActionItem(
                           icon: Icons.task_alt_outlined,
                           iconColor: CustomTheme().buttonColor('warning'),
-                          title: 'Selesai Embroidery',
+                          title: 'Selesai Bordir',
                           onTap: () {
                             Navigator.of(context).push(
                               MaterialPageRoute(

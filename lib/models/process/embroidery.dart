@@ -82,7 +82,7 @@ class Embroidery {
       work_orders: json['work_orders'],
       start_by: json['start_by'],
       end_by: json['end_by'],
-      maklon: json['maklon'] as bool?,
+      maklon: json['maklon'] == true || json['maklon'] == 1,
       maklon_name: json['maklon_name'] ?? '',
       machine: json['machine'] ?? {},
     );

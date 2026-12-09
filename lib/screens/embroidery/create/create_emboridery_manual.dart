@@ -26,7 +26,7 @@ class CreateEmborideryManual extends StatelessWidget {
     final EmbroideryService embroideryService = EmbroideryService();
 
     return CreateProcessManual(
-      title: 'Mulai Embroidery',
+      title: 'Mulai Bordir',
       id: id,
       label: 'Embroidery',
       data: data,

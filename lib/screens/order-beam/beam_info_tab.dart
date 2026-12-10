@@ -97,7 +97,7 @@ class BeamInfoTab extends StatelessWidget {
 
   String _orderNumber() {
     return _display(
-      isOrderBeam ? data['ob_no'] : (data['og_no'] ?? data['pp_no']),
+      data['ob_no'],
     );
   }
 
@@ -233,11 +233,9 @@ class BeamInfoTab extends StatelessWidget {
           Expanded(
             child: _buildQuickInfoItem(
               icon: Icons.calendar_month_outlined,
-              label: isOrderBeam ? 'Tanggal OB' : 'Tanggal OG',
+              label: 'Tanggal OB',
               value: _formatDate(
-                isOrderBeam
-                    ? (data['created_at'] ?? data['updated_at'])
-                    : (data['og_date'] ?? data['pp_date']),
+                (data['created_at']),
               ),
               isTablet: isTablet,
             ),
@@ -425,18 +423,18 @@ class BeamInfoTab extends StatelessWidget {
     final design = _mapValue(data['design']);
     final items = [
       // _DetailItem('Tanggal', _formatDate(data['og_date'] ?? data['pp_date'])),
-      _DetailItem('No. SO', _display(data['so_no'])),
-      _DetailItem('No. OB', _display(data['ob_no'])),
-      _DetailItem('No. OP', _display(data['op_no'])),
-      _DetailItem('Nama Design', _display(data['design_name'])),
-      _DetailItem('Desain Warna', _display(data['design_color'])),
-      _DetailItem('Article', _productCode()),
-      _DetailItem(
-        'Tipe Warping',
-        _formatType(design['warping_type'] ?? data['warping_type']),
-      ),
-      _DetailItem('Pasang', _pasangText()),
-      _DetailItem('Qty Order', _withUnit(data['order_qty'], 'PCS')),
+      // _DetailItem('No. SO', _display(data['so_no'])),
+      // _DetailItem('No. OB', _display(data['ob_no'])),
+      // _DetailItem('No. OP', _display(data['op_no'])),
+      _DetailItem('Nama Desain', _display(data['design_name'])),
+      // _DetailItem('Desain Warna', _display(data['design_color'])),
+      // _DetailItem('Article', _productCode()),
+      // _DetailItem(
+      //   'Tipe Warping',
+      //   _formatType(design['warping_type'] ?? data['warping_type']),
+      // ),
+      // _DetailItem('Pasang', _pasangText()),
+      _DetailItem('Qty Order', _withUnit(data['qty'], 'PCS')),
       _DetailItem('Berat Order', _withUnit(data['weight'], _orderQtyUnit())),
       // _DetailItem('Dibuat oleh', _display(user['name'])),
     ];

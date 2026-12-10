@@ -6,7 +6,10 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/format_html.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
+import 'package:textile_tracking/models/option/option_greige_order.dart';
 import 'package:textile_tracking/screens/order-beam/beam_info_tab.dart';
+import 'package:textile_tracking/screens/order-beam/beam_note_tab.dart';
+import 'package:textile_tracking/screens/order-beam/beam_process_tab.dart';
 
 class OrderBeamById extends StatefulWidget {
   final id;
@@ -18,8 +21,8 @@ class OrderBeamById extends StatefulWidget {
 
 class _OrderBeamByIdState extends State<OrderBeamById>
     with SingleTickerProviderStateMixin {
-  // final OptionGreigeOrderService _greigeOrderService =
-  //     OptionGreigeOrderService();
+  final OptionGreigeOrderService _greigeOrderService =
+      OptionGreigeOrderService();
   late final TabController _tabController;
   bool _firstLoading = true;
   String? _errorMessage;
@@ -38,6 +41,7 @@ class _OrderBeamByIdState extends State<OrderBeamById>
     _tabController.addListener(() {
       if (mounted) setState(() {});
     });
+    _getDataView();
   }
 
   @override
@@ -53,12 +57,12 @@ class _OrderBeamByIdState extends State<OrderBeamById>
     });
 
     try {
-      // await _greigeOrderService.getDataView(widget.id);
+      await _greigeOrderService.getOrderBeamDataView(widget.id);
 
-      // if (!mounted) return;
-      // setState(() {
-      //   data = _greigeOrderService.dataView;
-      // });
+      if (!mounted) return;
+      setState(() {
+        data = _greigeOrderService.dataView;
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -97,11 +101,11 @@ class _OrderBeamByIdState extends State<OrderBeamById>
                     data: data,
                     isLoading: _firstLoading,
                   ),
-                  _GreigeOrderProcessTab(
+                  BeamOrderProcessTab(
                     data: data,
                     isLoading: _firstLoading,
                   ),
-                  _GreigeOrderNoteTab(
+                  BeamNoteTab(
                     data: data,
                     isLoading: _firstLoading,
                   ),

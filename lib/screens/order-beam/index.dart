@@ -9,6 +9,7 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/providers/api_client.dart';
 import 'package:textile_tracking/screens/order-beam/order_beam_list.dart';
+import 'package:textile_tracking/screens/order-beam/order_beam_by_id.dart';
 
 class OrderBeam extends StatefulWidget {
   const OrderBeam({super.key});
@@ -359,7 +360,16 @@ class _OrderBeamState extends State<OrderBeam> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
-          // onTap: () => _openDetail(item),
+          onTap: item.id == null
+              ? null
+              : () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => OrderBeamById(id: item.id),
+                    ),
+                  );
+                },
           borderRadius: BorderRadius.circular(12),
           child: Container(
             padding: const EdgeInsets.all(16),

@@ -467,18 +467,13 @@ class GreigeProcessDetailList extends StatelessWidget {
   Widget _buildOrderBeamInfo() {
     final orderBeam = _orderBeam;
     final items = [
-      {
-        'label': 'No. OB',
-        'value': _display(orderBeam['ob_no']),
-      },
+      // {
+      //   'label': 'No. OB',
+      //   'value': _display(orderBeam['ob_no']),
+      // },
       {
         'label': 'Desain',
         'value': _display(orderBeam['design_name']),
-      },
-      {
-        'label': 'Beam',
-        'value':
-            '${_display(orderBeam['beam_code'])}\n${_display(orderBeam['beam_name'])}',
       },
       {
         'label': 'Qty Order',
@@ -489,13 +484,18 @@ class GreigeProcessDetailList extends StatelessWidget {
         'value': _withUnit(orderBeam['weight'], 'KG'),
       },
       {
-        'label': 'Proses Saat Ini',
-        'value': _formatType(orderBeam['current_process']),
+        'label': 'Beam',
+        'value':
+            '${_display(orderBeam['beam_code'])}\n${_display(orderBeam['beam_name'])}',
       },
-      {
-        'label': 'Status',
-        'value': _display(orderBeam['status']),
-      },
+      // {
+      //   'label': 'Proses Saat Ini',
+      //   'value': _formatType(orderBeam['current_process']),
+      // },
+      // {
+      //   'label': 'Status',
+      //   'value': _display(orderBeam['status']),
+      // },
     ];
 
     return _buildWrapInfoGrid(items, columns: 3);

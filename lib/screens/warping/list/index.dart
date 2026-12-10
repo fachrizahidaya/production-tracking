@@ -321,8 +321,8 @@ class _WarpingScreenState extends State<WarpingScreen> {
                       label: 'No. Warping',
                       item: item,
                       titleKey: 'warping_no',
-                      subtitleKey: 'order_greige',
-                      subtitleField: 'og_no',
+                      subtitleKey: 'order_beam',
+                      subtitleField: 'ob_no',
                     ),
                     onItemTap: (context, item) {
                       Navigator.push(

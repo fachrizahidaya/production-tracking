@@ -3,6 +3,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
+import 'package:textile_tracking/components/master/card/custom_badge.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
@@ -202,11 +203,8 @@ class _GreigeOrderProcessTab extends StatelessWidget {
     }
 
     final processes = _buildProcessItems(data);
-    final beamCode = data['beam_code']?.toString().trim() ?? '';
-    final beamName = data['beam_name']?.toString().trim() ?? '';
-    final hasBeam = beamCode.isNotEmpty || beamName.isNotEmpty;
 
-    if (processes.isEmpty && !hasBeam) {
+    if (processes.isEmpty) {
       return NoData();
     }
 
@@ -218,17 +216,9 @@ class _GreigeOrderProcessTab extends StatelessWidget {
         crossAxisSpacing: 16,
         childAspectRatio: 1.25,
       ),
-      itemCount: processes.length + (hasBeam ? 1 : 0),
+      itemCount: processes.length,
       itemBuilder: (context, index) {
-        if (hasBeam && index == 0) {
-          return _GreigeBeamCard(
-            beamCode: beamCode.isEmpty ? '-' : beamCode,
-            beamName: beamName.isEmpty ? '-' : beamName,
-          );
-        }
-
-        final processIndex = hasBeam ? index - 1 : index;
-        return _GreigeProcessCard(item: processes[processIndex]);
+        return _GreigeProcessCard(item: processes[index]);
       },
     );
   }
@@ -264,83 +254,6 @@ class _GreigeOrderProcessTab extends StatelessWidget {
         })
         .where((item) => (item['data'] as List).isNotEmpty)
         .toList();
-  }
-}
-
-class _GreigeBeamCard extends StatelessWidget {
-  final String beamCode;
-  final String beamName;
-
-  const _GreigeBeamCard({
-    required this.beamCode,
-    required this.beamName,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade200),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: CustomTheme()
-                        .buttonColor('primary')
-                        .withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(
-                    Icons.inventory_2_outlined,
-                    color: CustomTheme().buttonColor('primary'),
-                  ),
-                ),
-                Text(
-                  'Beam',
-                  style: TextStyle(
-                    fontSize: CustomTheme().fontSize('lg'),
-                    fontWeight: CustomTheme().fontWeight('bold'),
-                    color: Colors.grey.shade800,
-                  ),
-                ),
-              ].separatedBy(CustomTheme().hGap('md')),
-            ),
-            const Divider(height: 28),
-            Text(
-              beamCode,
-              style: TextStyle(
-                fontSize: CustomTheme().fontSize('md'),
-                fontWeight: CustomTheme().fontWeight('semibold'),
-                color: Colors.grey.shade800,
-              ),
-            ),
-            Text(
-              beamName,
-              style: TextStyle(
-                fontSize: CustomTheme().fontSize('md'),
-                color: Colors.grey.shade700,
-              ),
-            ),
-          ].separatedBy(CustomTheme().vGap('md')),
-        ),
-      ),
-    );
   }
 }
 
@@ -504,24 +417,13 @@ class _StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDone = status.toLowerCase().contains('selesai');
-    final color = isDone ? Colors.green : CustomTheme().buttonColor('primary');
+    final normalizedStatus =
+        status.toLowerCase() == 'belum diproses' ? 'Menunggu Diproses' : status;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.withValues(alpha: 0.24)),
-      ),
-      child: Text(
-        status,
-        style: TextStyle(
-          color: color,
-          fontSize: CustomTheme().fontSize('xs'),
-          fontWeight: CustomTheme().fontWeight('bold'),
-        ),
-      ),
+    return CustomBadge(
+      title: normalizedStatus,
+      status: normalizedStatus,
+      withStatus: true,
     );
   }
 }

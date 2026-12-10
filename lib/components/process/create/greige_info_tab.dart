@@ -435,16 +435,20 @@ class GreigeInfoTab extends StatelessWidget {
       _DetailItem('No. SO', _display(data['so_no'])),
       _DetailItem('No. OB', _display(data['ob_no'])),
       _DetailItem('No. OP', _display(data['op_no'])),
-      _DetailItem('Nama Design', _display(data['design_name'])),
-      _DetailItem('Desain Warna', _display(data['design_color'])),
+      _DetailItem('Nama Desain', _display(data['design_name'])),
+      // _DetailItem('Desain Warna', _display(data['design_color'])),
       _DetailItem('Article', _productCode()),
-      _DetailItem(
-        'Tipe Warping',
-        _formatType(design['warping_type'] ?? data['warping_type']),
-      ),
-      _DetailItem('Pasang', _pasangText()),
+      // _DetailItem(
+      //   'Tipe Warping',
+      //   _formatType(design['warping_type'] ?? data['warping_type']),
+      // ),
+      // _DetailItem('Pasang', _pasangText()),
       _DetailItem('Qty Order', _withUnit(data['order_qty'], 'PCS')),
       _DetailItem('Berat Order', _withUnit(data['weight'], _orderQtyUnit())),
+      _DetailItem(
+        'Beam',
+        '${_display(data['beam_code'])}\n${_display(data['beam_name'])}',
+      ),
       // _DetailItem('Dibuat oleh', _display(user['name'])),
     ];
 
@@ -499,16 +503,42 @@ class GreigeInfoTab extends StatelessWidget {
                           color: Colors.grey[600],
                         ),
                       ),
-                      Text(
-                        item.value,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: CustomTheme().fontSize('base'),
-                          fontWeight: CustomTheme().fontWeight('bold'),
-                          color: Colors.grey[800],
-                        ),
-                      ),
+                      item.label == 'Beam'
+                          ? RichText(
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              text: TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: item.value.split('\n').first,
+                                    style: TextStyle(
+                                      fontSize: CustomTheme().fontSize('base'),
+                                      fontWeight:
+                                          CustomTheme().fontWeight('bold'),
+                                      color: Colors.grey[800],
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text:
+                                        '\n${item.value.split('\n').skip(1).join('\n')}',
+                                    style: TextStyle(
+                                      fontSize: CustomTheme().fontSize('sm'),
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : Text(
+                              item.value,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: CustomTheme().fontSize('base'),
+                                fontWeight: CustomTheme().fontWeight('bold'),
+                                color: Colors.grey[800],
+                              ),
+                            ),
                     ].separatedBy(CustomTheme().vGap('xs')),
                   ),
                 ),

@@ -151,7 +151,7 @@ class FcmService with WidgetsBindingObserver {
       final deviceId = await _getDeviceId();
       final platform = Platform.isIOS ? 'ios' : 'android';
       final response = await http.post(
-        Uri.parse('${dotenv.env['API_URL_DEV']}/device-tokens'),
+        Uri.parse('${dotenv.env['API_URL']}/device-tokens'),
         headers: {
           'Authorization': 'Bearer $accessToken',
           'Content-Type': 'application/json',

@@ -23,7 +23,7 @@ import 'package:textile_tracking/models/report/top_bs.dart';
 import 'package:textile_tracking/models/report/wo_list.dart';
 
 class ReportService {
-  final String baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+  final String baseUrl = dotenv.env['API_URL'] ?? '';
 
   String _formatDate(DateTime date) {
     return '${date.year.toString().padLeft(4, '0')}-'

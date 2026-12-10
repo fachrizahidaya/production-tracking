@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 class SpkService extends ChangeNotifier {
-  final String baseUrl = '${dotenv.env['API_URL_DEV']}/spk';
+  final String baseUrl = '${dotenv.env['API_URL']}/spk';
 
   Map<String, dynamic> _dataView = {};
 
@@ -95,7 +95,7 @@ class SpkService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('access_token');
 
-    final url = Uri.parse('${dotenv.env['API_URL_DEV']}/spk-items/$id');
+    final url = Uri.parse('${dotenv.env['API_URL']}/spk-items/$id');
 
     final response = await http.get(
       url,

@@ -45,7 +45,7 @@ class _CreateDyeingPreparationProcessManualState
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final WorkOrderService _workOrderService = WorkOrderService();
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
-  final String baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+  final String baseUrl = dotenv.env['API_URL'] ?? '';
   final TextEditingController _noteController = TextEditingController();
   late List<Map<String, dynamic>> allAttachments;
 

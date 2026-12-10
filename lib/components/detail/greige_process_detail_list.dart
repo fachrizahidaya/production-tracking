@@ -589,7 +589,7 @@ class GreigeProcessDetailList extends StatelessWidget {
     final attachments = _listValue(data['attachments']);
     if (attachments.isEmpty) return NoData();
 
-    final baseUrl = dotenv.env['IMAGE_URL_DEV'] ?? '';
+    final baseUrl = dotenv.env['IMAGE_URL'] ?? '';
 
     return Wrap(
       spacing: 16,

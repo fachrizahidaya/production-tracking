@@ -9,9 +9,9 @@ import 'package:textile_tracking/helpers/service/base_service.dart';
 import 'package:textile_tracking/providers/api_client.dart';
 
 class WorkOrderSummaryService extends BaseService {
-  final String baseUrl = '${dotenv.env['API_URL_DEV']}/dashboard/wo-summary';
+  final String baseUrl = '${dotenv.env['API_URL']}/dashboard/wo-summary';
   final String preWoBaseUrl =
-      '${dotenv.env['API_URL_DEV']}/dashboard/pre-wo-summary';
+      '${dotenv.env['API_URL']}/dashboard/pre-wo-summary';
 
   bool _isLoading = false;
   List<dynamic> _dataList = [];

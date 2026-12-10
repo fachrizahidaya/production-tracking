@@ -36,7 +36,7 @@ class Machine {
 }
 
 class MachineMasterService extends BaseService<Machine> {
-  final String baseUrl = '${dotenv.env['API_URL_DEV']}/machine';
+  final String baseUrl = '${dotenv.env['API_URL']}/machine';
 
   bool _isLoading = false;
   bool _hasMoreData = true;

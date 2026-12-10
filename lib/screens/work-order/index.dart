@@ -21,7 +21,7 @@ class _WorkOrderState extends State<WorkOrder> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
   final List<WorkOrderListItem> _items = [];
-  final String _baseUrl = '${dotenv.env['API_URL_DEV']}/work-orders';
+  final String _baseUrl = '${dotenv.env['API_URL']}/work-orders';
 
   Timer? _debounce;
   String _search = '';

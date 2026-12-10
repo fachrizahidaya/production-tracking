@@ -109,7 +109,7 @@ class _HomeState extends State<Home> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('access_token');
-      final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+      final baseUrl = dotenv.env['API_URL'] ?? '';
       final response = await http.get(
         Uri.parse('$baseUrl/dyeing-rework-evaluations/notifications'),
         headers: {
@@ -134,7 +134,7 @@ class _HomeState extends State<Home> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('access_token');
-      final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+      final baseUrl = dotenv.env['API_URL'] ?? '';
       final response = await http.get(
         Uri.parse('$baseUrl/bs-evaluations/notifications'),
         headers: {
@@ -159,7 +159,7 @@ class _HomeState extends State<Home> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('access_token');
-      final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+      final baseUrl = dotenv.env['API_URL'] ?? '';
       final response = await http.get(
         Uri.parse('$baseUrl/gsm-evaluations/notifications'),
         headers: {
@@ -214,7 +214,7 @@ class _HomeState extends State<Home> {
 
   Future<void> _fetchAnomalyNotificationCount() async {
     try {
-      final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+      final baseUrl = dotenv.env['API_URL'] ?? '';
       final response = await http.get(
         Uri.parse('$baseUrl/anomalies/count'),
         headers: await _authorizedHeaders(),
@@ -234,7 +234,7 @@ class _HomeState extends State<Home> {
 
   Future<void> _fetchAnomalySummary() async {
     try {
-      final baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+      final baseUrl = dotenv.env['API_URL'] ?? '';
       final response = await http.get(
         Uri.parse('$baseUrl/anomalies/summary'),
         headers: await _authorizedHeaders(),
@@ -446,7 +446,7 @@ class _HomeState extends State<Home> {
     BuildContext context,
     ValueNotifier<bool> isLoading,
   ) async {
-    String url = '${dotenv.env['API_URL_DEV']}/logout';
+    String url = '${dotenv.env['API_URL']}/logout';
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? token = prefs.getString('access_token');

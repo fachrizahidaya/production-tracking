@@ -36,7 +36,7 @@ class _EditDyeingPreparationScreenState
   final TextEditingController _yarnQtyController = TextEditingController();
   final TextEditingController _warpingTypeController = TextEditingController();
   final TextEditingController _notesController = TextEditingController();
-  final String baseUrl = dotenv.env['API_URL_DEV'] ?? '';
+  final String baseUrl = dotenv.env['API_URL'] ?? '';
 
   bool _isLoading = true;
   bool _isFetchingMachine = false;

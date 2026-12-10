@@ -86,7 +86,7 @@ class _DashboardState extends State<Dashboard> {
 
   void _applyMobileProcessParams() {
     final now = DateTime.now();
-    final processStartDate = DateTime(now.year, now.month - 2, now.day);
+    final processStartDate = DateTime(now.year, now.month - 2, 1);
     params = {
       'search': _search,
       'page': '0',
@@ -113,9 +113,9 @@ class _DashboardState extends State<Dashboard> {
     super.initState();
 
     final now = DateTime.now();
-    final firstDayOfMonth = DateTime(now.year, now.month, 1);
+    final firstDayTwoMonthsAgo = DateTime(now.year, now.month - 2, 1);
 
-    dariTanggalSummary = DateFormat('yyyy-MM-dd').format(firstDayOfMonth);
+    dariTanggalSummary = DateFormat('yyyy-MM-dd').format(firstDayTwoMonthsAgo);
     sampaiTanggalSummary = DateFormat('yyyy-MM-dd').format(now);
 
     params = {'search': _search, 'page': '0'};
@@ -382,13 +382,22 @@ class _DashboardState extends State<Dashboard> {
   }
 
   bool _checkIsFiltered() {
+    final now = DateTime.now();
+    final defaultStartDate = DateFormat(
+      'yyyy-MM-dd',
+    ).format(DateTime(now.year, now.month - 2, 1));
+    final defaultEndDate = DateFormat('yyyy-MM-dd').format(now);
+
     return params.keys.any(
       (key) {
         if (key == 'page' || key == 'search' || key == 'per_page') {
           return false;
         }
-        if (_isMobile && (key == 'start_date' || key == 'end_date')) {
-          return false;
+        if (key == 'start_date') {
+          return params[key] != defaultStartDate;
+        }
+        if (key == 'end_date') {
+          return params[key] != defaultEndDate;
         }
         return params[key]!.isNotEmpty;
       },
@@ -415,6 +424,30 @@ class _DashboardState extends State<Dashboard> {
     setState(() => isLoading = false);
   }
 
+  void _resetDashboardFilters() {
+    final now = DateTime.now();
+    final defaultStartDate = DateFormat(
+      'yyyy-MM-dd',
+    ).format(DateTime(now.year, now.month - 2, 1));
+    final defaultEndDate = DateFormat('yyyy-MM-dd').format(now);
+
+    setState(() {
+      dariTanggalSummary = defaultStartDate;
+      sampaiTanggalSummary = defaultEndDate;
+      summaryParams = {
+        'start_date': defaultStartDate,
+        'end_date': defaultEndDate,
+      };
+      params = {'search': _search, 'page': '0'};
+      if (_isMobile) {
+        _applyMobileProcessParams();
+      } else {
+        _applyTabletProcessParams();
+      }
+      _isFiltered = false;
+    });
+  }
+
   Future<void> _safeFetch(Future<void> Function() callback) async {
     try {
       await callback();
@@ -428,7 +461,10 @@ class _DashboardState extends State<Dashboard> {
   Future<void> _handleFetchStats() async {
     final service = context.read<WorkOrderStatsService>();
 
-    await service.getDataList();
+    await service.getDataList(
+      startDate: summaryParams['start_date'],
+      endDate: summaryParams['end_date'],
+    );
 
     if (!mounted) return;
 
@@ -541,6 +577,7 @@ class _DashboardState extends State<Dashboard> {
     });
 
     _handleFetchSummary();
+    _handleFetchStats();
   }
 
   void _handleSummaryDateRange(String startDate, String endDate) {
@@ -552,6 +589,7 @@ class _DashboardState extends State<Dashboard> {
     });
 
     _handleFetchSummary();
+    _handleFetchStats();
   }
 
   void _handleProcessFilter(String key, dynamic value) {
@@ -667,12 +705,14 @@ class _DashboardState extends State<Dashboard> {
     if (!mounted) return;
     setState(() {
       if (_isMobile) {
-        params['search'] = _search;
+        params = {'search': _search, 'page': '0'};
+        _applyMobileProcessParams();
         params['page'] = '0';
         params['per_page'] = '10';
       } else {
-        params = {'search': _search, 'page': '0'};
+        _applyTabletProcessParams();
       }
+      _isFiltered = false;
     });
     _loadMore();
   }
@@ -693,6 +733,7 @@ class _DashboardState extends State<Dashboard> {
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
+              _resetDashboardFilters();
               await _loadDashboardData();
               await widget.onRefreshReworkNotifications?.call();
             },

@@ -92,7 +92,7 @@ class _ProcessFilterState<T> extends State<ProcessFilter<T>> {
   Future<void> _selectDateRange() async {
     final now = DateTime.now();
     final start =
-        _parseDate(_startDate) ?? DateTime(now.year, now.month - 2, now.day);
+        _parseDate(_startDate) ?? DateTime(now.year, now.month - 2, 1);
     final end = _parseDate(_endDate) ?? now;
 
     final picked = await showDateRangePicker(
@@ -118,6 +118,22 @@ class _ProcessFilterState<T> extends State<ProcessFilter<T>> {
   @override
   void didUpdateWidget(covariant oldWidget) {
     super.didUpdateWidget(oldWidget);
+
+    final startDate = widget.params?['start_date']?.toString() ?? '';
+    final endDate = widget.params?['end_date']?.toString() ?? '';
+    final status = widget.params?['status']?.toString() ?? '';
+
+    if (startDate != _startDate || endDate != _endDate) {
+      _startDate = startDate;
+      _endDate = endDate;
+    }
+
+    selectedStatuses = status.isEmpty
+        ? []
+        : statusOption
+            .where((option) => status.split(',').contains(option['value']))
+            .map((option) => Map<String, dynamic>.from(option))
+            .toList();
   }
 
   @override

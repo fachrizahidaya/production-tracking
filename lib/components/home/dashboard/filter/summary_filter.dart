@@ -54,7 +54,7 @@ class _SummaryFilterState<T> extends State<SummaryFilter<T>> {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    final firstDayOfMonth = DateTime(now.year, now.month, 1);
+    final firstDayTwoMonthsAgo = DateTime(now.year, now.month - 2, 1);
 
     setState(() {
       dariTanggalInput.text = widget.params['start_date'] ?? '';
@@ -98,7 +98,7 @@ class _SummaryFilterState<T> extends State<SummaryFilter<T>> {
                               widget.onHandleFilter(
                                   'start_date',
                                   DateFormat('yyyy-MM-dd')
-                                      .format(firstDayOfMonth));
+                                      .format(firstDayTwoMonthsAgo));
                             });
                           },
                           withReset: true),

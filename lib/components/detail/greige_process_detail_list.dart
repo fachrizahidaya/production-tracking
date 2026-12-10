@@ -273,11 +273,11 @@ class GreigeProcessDetailList extends StatelessWidget {
               icon: Icons.local_laundry_service_outlined,
               child: _buildMachine(context, false),
             ),
-          _buildSectionCard(
-            title: 'Informasi Proses',
-            icon: Icons.info_outline,
-            child: _buildProcessInfo(),
-          ),
+          // _buildSectionCard(
+          //   title: 'Informasi Proses',
+          //   icon: Icons.info_outline,
+          //   child: _buildProcessInfo(),
+          // ),
           _buildSectionCard(
             title: 'Timeline Proses',
             icon: Icons.timeline_outlined,
@@ -292,6 +292,7 @@ class GreigeProcessDetailList extends StatelessWidget {
             _buildSectionCard(
               title: 'Benang Putus',
               icon: Icons.content_cut_outlined,
+              trailing: _buildBrokenYarnTotal(),
               child: _buildBrokenYarns(),
             ),
           if (withAttachments)
@@ -360,6 +361,7 @@ class GreigeProcessDetailList extends StatelessWidget {
                 _buildSectionCard(
                   title: 'Benang Putus',
                   icon: Icons.content_cut_outlined,
+                  trailing: _buildBrokenYarnTotal(),
                   child: _buildBrokenYarns(),
                 ),
               if (withAttachments)
@@ -792,10 +794,12 @@ class GreigeProcessDetailList extends StatelessWidget {
     required String title,
     required IconData icon,
     required Widget child,
+    Widget? trailing,
   }) {
     return TemplateCard(
       icon: icon,
       title: title,
+      trailing: trailing,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -863,6 +867,29 @@ class GreigeProcessDetailList extends StatelessWidget {
         .toList();
 
     return _buildWrapInfoGrid(rows, columns: 3);
+  }
+
+  Widget _buildBrokenYarnTotal() {
+    final total = _listValue(data['broken_yarns']).fold<num>(
+      0,
+      (sum, item) => sum + (num.tryParse(item['qty'].toString()) ?? 0),
+    );
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: CustomTheme().buttonColor('primary').withOpacity(0.1),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        'Total: ${formatNumber(total)}',
+        style: TextStyle(
+          fontSize: CustomTheme().fontSize('sm'),
+          fontWeight: CustomTheme().fontWeight('bold'),
+          color: CustomTheme().buttonColor('primary'),
+        ),
+      ),
+    );
   }
 
   Widget _buildWrapInfoGrid(

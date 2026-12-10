@@ -188,63 +188,81 @@ class _LoginState extends State<Login> {
       resizeToAvoidBottomInset: true,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        'assets/images/ic_launcher.png',
-                        height: isSmallMobile ? 42 : 48,
-                        width: isSmallMobile ? 42 : 48,
-                        fit: BoxFit.contain,
+                    SizedBox(
+                      height: isSmallMobile ? 150 : 190,
+                      child: Center(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Image.asset(
+                                'assets/images/ic_launcher.png',
+                                height: isSmallMobile ? 42 : 48,
+                                width: isSmallMobile ? 42 : 48,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              'Textile Tracking',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: isSmallMobile ? 22 : 26,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Text(
-                      'Textile Tracking',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: isSmallMobile ? 22 : 26,
-                        fontWeight: FontWeight.w700,
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: (constraints.maxHeight -
+                                (isSmallMobile ? 150 : 190))
+                            .clamp(0.0, double.infinity),
+                      ),
+                      child: Container(
+                        width: double.infinity,
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(32),
+                          ),
+                        ),
+                        child: SafeArea(
+                          top: false,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                            child: LoginForm(
+                              key: _key,
+                              username: _username,
+                              password: _password,
+                              isDisabled: !_isFormValid,
+                              isLoading: _isLoading,
+                              isMobile: true,
+                              isSmallMobile: isSmallMobile,
+                              handlePress: () {
+                                _handleSubmit(context);
+                              },
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-            Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(32),
-                ),
-              ),
-              child: SafeArea(
-                top: false,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-                  child: LoginForm(
-                    key: _key,
-                    username: _username,
-                    password: _password,
-                    isDisabled: !_isFormValid,
-                    isLoading: _isLoading,
-                    isMobile: true,
-                    isSmallMobile: isSmallMobile,
-                    handlePress: () {
-                      _handleSubmit(context);
-                    },
-                  ),
-                ),
-              ),
-            ),
-          ],
+            );
+          },
         ),
       ),
     );

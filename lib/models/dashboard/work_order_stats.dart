@@ -50,8 +50,13 @@ class WorkOrderStatsService extends BaseService {
     await fetchWorkOrderStats(isInitialLoad: true);
   }
 
-  Future<void> getDataList() async {
-    final url = Uri.parse(baseUrl);
+  Future<void> getDataList({String? startDate, String? endDate}) async {
+    final url = Uri.parse(baseUrl).replace(
+      queryParameters: {
+        if (startDate != null && startDate.isNotEmpty) 'start_date': startDate,
+        if (endDate != null && endDate.isNotEmpty) 'end_date': endDate,
+      },
+    );
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     String token = prefs.getString('access_token').toString();
 

@@ -97,7 +97,7 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
   Future<void> _selectDateRange(BuildContext sheetContext) async {
     final now = DateTime.now();
     final start =
-        _parseDate(widget.dariTanggal) ?? DateTime(now.year, now.month, 1);
+        _parseDate(widget.dariTanggal) ?? DateTime(now.year, now.month - 2, 1);
     final end = _parseDate(widget.sampaiTanggal) ?? now;
 
     final picked = await showDateRangePicker(
@@ -200,7 +200,7 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
 
   bool get _isDateFiltered {
     final now = DateTime.now();
-    final defaultStart = DateTime(now.year, now.month, 1);
+    final defaultStart = DateTime(now.year, now.month - 2, 1);
     final start = _parseDate(widget.dariTanggal);
     final end = _parseDate(widget.sampaiTanggal);
 
@@ -353,8 +353,8 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
   Widget _buildSwipeContent() {
     final isTablet = !widget.isMobile;
     final listHeight = isTablet
-        ? (_showProgress ? 220.0 : 150.0)
-        : (_showProgress ? 170.0 : 140.0);
+        ? (_showProgress ? 230.0 : 160.0)
+        : (_showProgress ? 185.0 : 150.0);
 
     if (widget.isFetching == true) {
       return SizedBox(

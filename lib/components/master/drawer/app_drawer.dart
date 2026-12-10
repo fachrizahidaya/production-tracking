@@ -34,7 +34,7 @@ class _AppDrawerState extends State<AppDrawer> {
     'Printing',
     'Sorting',
     'Packing',
-    'Order Beam',
+    // 'Order Beam',
     'Order Greige',
     'Work Order',
     'Laporan Produksi',

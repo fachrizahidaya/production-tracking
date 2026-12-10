@@ -8,12 +8,14 @@ class TemplateCard extends StatelessWidget {
   final String title;
   final IconData icon;
   final Widget child;
+  final Widget? trailing;
 
   const TemplateCard({
     super.key,
     required this.title,
     required this.icon,
     required this.child,
+    this.trailing,
   });
 
   @override
@@ -49,14 +51,17 @@ class TemplateCard extends StatelessWidget {
                     color: CustomTheme().buttonColor('primary'),
                   ),
                 ),
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: CustomTheme().fontSize('md'),
-                    fontWeight: CustomTheme().fontWeight('semibold'),
-                    color: Colors.grey[800],
+                Expanded(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: CustomTheme().fontSize('md'),
+                      fontWeight: CustomTheme().fontWeight('semibold'),
+                      color: Colors.grey[800],
+                    ),
                   ),
                 ),
+                if (trailing != null) trailing!,
               ].separatedBy(CustomTheme().hGap('xl')),
             ),
           ),

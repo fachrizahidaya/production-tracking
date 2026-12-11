@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
-import 'package:textile_tracking/components/work-order/item/process/card_content.dart';
-import 'package:textile_tracking/components/work-order/item/process/card_header.dart';
+import 'package:textile_tracking/screens/work-order/process/card_content.dart';
+import 'package:textile_tracking/screens/work-order/process/card_header.dart';
 
 class ProcessItem extends StatefulWidget {
   final dynamic item;
@@ -170,9 +170,7 @@ class _ProcessItemState extends State<ProcessItem> {
                 ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: isMobile
-                ? content
-                : SingleChildScrollView(child: content),
+            child: isMobile ? content : SingleChildScrollView(child: content),
           ),
         );
       },

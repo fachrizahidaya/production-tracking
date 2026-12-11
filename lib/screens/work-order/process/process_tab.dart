@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/work-order/item/process_item.dart';
+import 'package:textile_tracking/screens/work-order/process/process_item.dart';
 
 class ProcessTab extends StatefulWidget {
   final dynamic data;

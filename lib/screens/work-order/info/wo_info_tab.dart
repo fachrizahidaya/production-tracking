@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/work-order/list/list_info.dart';
+import 'package:textile_tracking/screens/work-order/info/list_info.dart';
 import 'package:textile_tracking/components/work-order/tab/attachment_tab.dart';
-import 'package:textile_tracking/components/work-order/tab/item_tab.dart';
+import 'package:textile_tracking/screens/work-order/item_tab.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 

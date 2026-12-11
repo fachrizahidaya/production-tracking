@@ -3,7 +3,7 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/components/process/create/note_item.dart';
 import 'package:textile_tracking/components/process/finish/work_order_item_tab.dart';
-import 'package:textile_tracking/components/work-order/tab/info_tab.dart';
+import 'package:textile_tracking/screens/work-order/info_tab.dart';
 import 'package:textile_tracking/components/work-order/tab/attachment_tab.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 import 'package:html/parser.dart' as html_parser;

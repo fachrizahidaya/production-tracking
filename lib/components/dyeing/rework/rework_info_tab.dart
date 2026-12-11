@@ -3,7 +3,7 @@ import 'package:textile_tracking/components/dyeing/rework/create_form.dart';
 import 'package:textile_tracking/components/dyeing/rework/wo_item_tab.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/components/process/create/note_item.dart';
-import 'package:textile_tracking/components/work-order/tab/info_tab.dart';
+import 'package:textile_tracking/screens/work-order/info_tab.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 
 class ReworkInfoTab extends StatefulWidget {

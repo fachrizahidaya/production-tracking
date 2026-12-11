@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
-import 'package:textile_tracking/components/work-order/item/greige-order/card_content.dart';
-import 'package:textile_tracking/components/work-order/item/greige-order/card_header.dart';
+import 'package:textile_tracking/screens/work-order/greige/card_content.dart';
+import 'package:textile_tracking/screens/work-order/greige/card_header.dart';
 
 class GreigeOrderItem extends StatefulWidget {
   final dynamic item;

@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/work-order/item/note/card_content.dart';
-import 'package:textile_tracking/components/work-order/item/note/card_header.dart';
+import 'package:textile_tracking/screens/work-order/note/card_content.dart';
+import 'package:textile_tracking/screens/work-order/note/card_header.dart';
 import 'package:textile_tracking/helpers/util/format_html.dart';
 
 class NoteItem extends StatefulWidget {

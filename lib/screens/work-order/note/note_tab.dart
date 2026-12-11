@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/work-order/item/note_item.dart';
+import 'package:textile_tracking/screens/work-order/note/note_item.dart';
 
 class NoteTab extends StatefulWidget {
   final data;

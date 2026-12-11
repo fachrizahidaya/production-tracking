@@ -2,10 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/work-order/tab/greige_order_tab.dart';
-import 'package:textile_tracking/components/work-order/tab/wo_info_tab.dart';
-import 'package:textile_tracking/components/work-order/tab/note_tab.dart';
-import 'package:textile_tracking/components/work-order/tab/process_tab.dart';
+import 'package:textile_tracking/screens/work-order/greige/greige_order_tab.dart';
+import 'package:textile_tracking/screens/work-order/info/wo_info_tab.dart';
+import 'package:textile_tracking/screens/work-order/note/note_tab.dart';
+import 'package:textile_tracking/screens/work-order/process/process_tab.dart';
 import 'package:textile_tracking/models/master/work_order.dart';
 
 class WorkOrderDetail extends StatefulWidget {

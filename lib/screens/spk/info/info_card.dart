@@ -4,176 +4,54 @@ import 'package:textile_tracking/components/master/card/custom_badge.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/work-order/tab/attachment_tab.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 
-class SpkInfoTab extends StatelessWidget {
-  final Map<String, dynamic> data;
-  final bool isLoading;
-
-  const SpkInfoTab({
-    super.key,
-    required this.data,
-    required this.isLoading,
-  });
+class InfoCard extends StatelessWidget {
+  final data;
+  const InfoCard({super.key, this.data});
 
   @override
   Widget build(BuildContext context) {
-    if (isLoading) {
-      return Center(
-        child: CircularProgressIndicator(),
-      );
-    }
-
-    if (data.isEmpty) {
-      return NoData();
-    }
-
-    return SingleChildScrollView(
-      padding: CustomTheme().padding('content'),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isTablet = constraints.maxWidth > 600;
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _SpkHeader(data: data, isTablet: isTablet),
-              _SpkDeadlineCard(data: data),
-              _SpkMaterialCard(data: data),
-              AttachmentTab(existingAttachment: data['attachments'] ?? []),
-            ].separatedBy(CustomTheme().vGap('2xl')),
-          );
-        },
-      ),
+    return Column(
+      children: [
+        _SpkDeadlineCard(data: data),
+        _SpkMaterialCard(data: data),
+      ],
     );
   }
 }
 
-class _SpkHeader extends StatelessWidget {
+class _SpkDeadlineCard extends StatelessWidget {
   final Map<String, dynamic> data;
-  final bool isTablet;
 
-  const _SpkHeader({
+  const _SpkDeadlineCard({
     required this.data,
-    required this.isTablet,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: CustomTheme().padding('card'),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            CustomTheme().buttonColor('primary'),
-            CustomTheme().buttonColor('primary').withValues(alpha: 0.85),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: CustomTheme().buttonColor('primary').withValues(alpha: 0.3),
-            blurRadius: 12,
-            offset: Offset(0, 4),
+    return TemplateCard(
+      title: 'Deadline',
+      icon: Icons.event_available_outlined,
+      child: Container(
+        width: double.infinity,
+        padding: CustomTheme().padding('card'),
+        decoration: BoxDecoration(
+          color: Colors.grey.shade50,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: Colors.grey.shade200,
           ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(
-                  data['spk_no']?.toString() ?? '-',
-                  style: TextStyle(
-                    fontSize: CustomTheme().fontSize(isTablet ? '2xl' : 'xl'),
-                    fontWeight: CustomTheme().fontWeight('bold'),
-                    color: Colors.white,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              CustomBadge(
-                title: data['status']?.toString() ?? '-',
-                withStatus: true,
-                status: data['status']?.toString() ?? '-',
-              ),
-            ].separatedBy(CustomTheme().hGap('xl')),
-          ),
-          _buildQuickInfo(),
-        ].separatedBy(CustomTheme().vGap('xl')),
-      ),
-    );
-  }
-
-  Widget _buildQuickInfo() {
-    final items = [
-      _QuickInfoData(
-        icon: Icons.calendar_month_outlined,
-        label: 'Tanggal SPK',
-        value: _formatDate(data['spk_date']),
-      ),
-      _QuickInfoData(
-        icon: Icons.business_outlined,
-        label: 'Pelanggan',
-        value: data['customer']?['name']?.toString() ?? '-',
-      ),
-      _QuickInfoData(
-        icon: Icons.person_outlined,
-        label: 'Dibuat Oleh',
-        value: data['user']?['name']?.toString() ?? '-',
-      ),
-    ];
-
-    return Container(
-      padding: CustomTheme().padding(isTablet ? 'content' : 'card'),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: isTablet
-          ? Row(children: _buildInfoRow(items))
-          : Column(
-              children: items
-                  .map((item) => _QuickInfoItem(item: item, isTablet: false))
-                  .toList()
-                  .separatedBy(CustomTheme().vGap('lg')),
-            ),
-    );
-  }
-
-  List<Widget> _buildInfoRow(List<_QuickInfoData> items) {
-    final widgets = <Widget>[];
-
-    for (var i = 0; i < items.length; i++) {
-      widgets.add(
-        Expanded(
-          child: _QuickInfoItem(item: items[i], isTablet: true),
         ),
-      );
-
-      if (i != items.length - 1) {
-        widgets.add(_buildVerticalDivider());
-      }
-    }
-
-    return widgets;
-  }
-
-  Widget _buildVerticalDivider() {
-    return Container(
-      width: 1,
-      height: 40,
-      margin: EdgeInsets.symmetric(horizontal: 8),
-      color: Colors.white.withValues(alpha: 0.2),
+        child: Text(
+          '${_formatDate(data['deadline_start'])} - ${_formatDate(data['deadline_end'])}',
+          style: TextStyle(
+            fontSize: CustomTheme().fontSize('xl'),
+            fontWeight: CustomTheme().fontWeight('bold'),
+          ),
+        ),
+      ),
     );
   }
 
@@ -181,96 +59,12 @@ class _SpkHeader extends StatelessWidget {
     if (value == null || value.toString().isEmpty) return '-';
 
     try {
-      final date = DateTime.parse(value.toString()).toLocal();
-
-      return DateFormat('dd MMM yyyy').format(date);
+      return DateFormat('dd MMM yyyy').format(
+        DateTime.parse(value.toString()),
+      );
     } catch (_) {
       return value.toString();
     }
-  }
-}
-
-class _QuickInfoData {
-  final IconData icon;
-  final String label;
-  final String value;
-
-  const _QuickInfoData({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-}
-
-class _QuickInfoItem extends StatelessWidget {
-  final _QuickInfoData item;
-  final bool isTablet;
-
-  const _QuickInfoItem({
-    required this.item,
-    required this.isTablet,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Icon(
-          item.icon,
-          size: CustomTheme().iconSize(isTablet ? 'xl' : 'lg'),
-          color: Colors.white,
-        ),
-        Text(
-          item.label,
-          style: TextStyle(
-            fontSize: CustomTheme().fontSize('lg'),
-            color: Colors.white.withValues(alpha: 0.7),
-          ),
-          textAlign: TextAlign.center,
-        ),
-        Text(
-          item.value,
-          style: TextStyle(
-            fontSize: CustomTheme().fontSize('md'),
-            fontWeight: CustomTheme().fontWeight('semibold'),
-            color: Colors.white,
-          ),
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ].separatedBy(CustomTheme().vGap('sm')),
-    );
-  }
-}
-
-class _SpkMaterialCard extends StatelessWidget {
-  final Map<String, dynamic> data;
-
-  const _SpkMaterialCard({required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    final items = (data['items'] ?? []) as List<dynamic>;
-
-    return TemplateCard(
-      title: 'Material',
-      icon: Icons.inventory_2_outlined,
-      child: items.isEmpty
-          ? NoData()
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  children: List.generate(items.length, (index) {
-                    return _SpkMaterialItem(
-                      item: items[index] as Map<String, dynamic>,
-                    );
-                  }).separatedBy(CustomTheme().vGap('xl')),
-                ),
-              ].separatedBy(CustomTheme().vGap('xl')),
-            ),
-    );
   }
 }
 
@@ -518,48 +312,32 @@ class _SpkMaterialItem extends StatelessWidget {
   }
 }
 
-class _SpkDeadlineCard extends StatelessWidget {
+class _SpkMaterialCard extends StatelessWidget {
   final Map<String, dynamic> data;
 
-  const _SpkDeadlineCard({
-    required this.data,
-  });
+  const _SpkMaterialCard({required this.data});
 
   @override
   Widget build(BuildContext context) {
+    final items = (data['items'] ?? []) as List<dynamic>;
+
     return TemplateCard(
-      title: 'Deadline',
-      icon: Icons.event_available_outlined,
-      child: Container(
-        width: double.infinity,
-        padding: CustomTheme().padding('card'),
-        decoration: BoxDecoration(
-          color: Colors.grey.shade50,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: Colors.grey.shade200,
-          ),
-        ),
-        child: Text(
-          '${_formatDate(data['deadline_start'])} - ${_formatDate(data['deadline_end'])}',
-          style: TextStyle(
-            fontSize: CustomTheme().fontSize('xl'),
-            fontWeight: CustomTheme().fontWeight('bold'),
-          ),
-        ),
-      ),
+      title: 'Material',
+      icon: Icons.inventory_2_outlined,
+      child: items.isEmpty
+          ? NoData()
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Column(
+                  children: List.generate(items.length, (index) {
+                    return _SpkMaterialItem(
+                      item: items[index] as Map<String, dynamic>,
+                    );
+                  }).separatedBy(CustomTheme().vGap('xl')),
+                ),
+              ].separatedBy(CustomTheme().vGap('xl')),
+            ),
     );
-  }
-
-  String _formatDate(dynamic value) {
-    if (value == null || value.toString().isEmpty) return '-';
-
-    try {
-      return DateFormat('dd MMM yyyy').format(
-        DateTime.parse(value.toString()),
-      );
-    } catch (_) {
-      return value.toString();
-    }
   }
 }

@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:textile_tracking/screens/report/bs/bs_by_id.dart';
 import 'package:textile_tracking/screens/report/gsm/gsm_by_id.dart';
 import 'package:textile_tracking/screens/report/rework/rework_by_id.dart';
+import 'package:textile_tracking/screens/report/rework/rework_list.dart';
 
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 

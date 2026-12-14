@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/master/text/no_data.dart';
-import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/models/report/rework.dart';
+import 'package:textile_tracking/screens/report/rework/list/item_list.dart';
 import 'package:textile_tracking/screens/report/rework/rework_by_id.dart';
+import 'package:textile_tracking/screens/report/rework/rework_edit.dart';
 import 'package:textile_tracking/screens/report/service.dart';
 
 class ReworkList extends StatefulWidget {
@@ -107,6 +107,19 @@ class _ReworkListState extends State<ReworkList> {
         await _loadReworkList();
       },
     );
+  }
+
+  void _clearSearch() {
+    _searchDebounce?.cancel();
+    _searchController.clear();
+    _search = '';
+    _loadReworkList();
+  }
+
+  Future<void> _changeStatus(String status) async {
+    if (_status == status) return;
+    setState(() => _status = status);
+    await _loadReworkList();
   }
 
   Future<void> _loadReworkList() async {
@@ -239,132 +252,6 @@ class _ReworkListState extends State<ReworkList> {
     }
   }
 
-  Future<void> _showFilter() async {
-    DateTime tempStartDate = _startDate;
-    DateTime tempEndDate = _endDate;
-    String tempSort = _sort;
-
-    final result = await showModalBottomSheet<Map<String, dynamic>>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setModalState) => Container(
-          padding: EdgeInsets.fromLTRB(
-            20,
-            20,
-            20,
-            MediaQuery.of(context).viewInsets.bottom + 20,
-          ),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-          ),
-          child: SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Expanded(
-                      child: Text('Filter Evaluasi Rework',
-                          style: TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.w600)),
-                    ),
-                    IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.close)),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                const Text('Periode Tanggal',
-                    style: TextStyle(fontWeight: FontWeight.w500)),
-                const SizedBox(height: 8),
-                InkWell(
-                  borderRadius: BorderRadius.circular(10),
-                  onTap: () async {
-                    final picked = await showDateRangePicker(
-                      context: context,
-                      firstDate: DateTime(2020),
-                      lastDate: DateTime.now(),
-                      initialDateRange:
-                          DateTimeRange(start: tempStartDate, end: tempEndDate),
-                    );
-                    if (picked != null) {
-                      setModalState(() {
-                        tempStartDate = picked.start;
-                        tempEndDate = picked.end;
-                      });
-                    }
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
-                        borderRadius: BorderRadius.circular(10)),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.date_range_outlined, size: 20),
-                        const SizedBox(width: 10),
-                        Text(
-                            '${_formatDateOnly(tempStartDate)} - ${_formatDateOnly(tempEndDate)}'),
-                        const Spacer(),
-                        const Icon(Icons.keyboard_arrow_down),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                const Text('Urutkan Berdasarkan',
-                    style: TextStyle(fontWeight: FontWeight.w500)),
-                RadioListTile<String>(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Terbaru dibuat'),
-                  value: 'created_at',
-                  groupValue: tempSort,
-                  onChanged: (value) {
-                    if (value != null) setModalState(() => tempSort = value);
-                  },
-                ),
-                RadioListTile<String>(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Terbaru selesai'),
-                  value: 'completed_at',
-                  groupValue: tempSort,
-                  onChanged: (value) {
-                    if (value != null) setModalState(() => tempSort = value);
-                  },
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.pop(context, {
-                      'start': tempStartDate,
-                      'end': tempEndDate,
-                      'sort': tempSort
-                    }),
-                    child: const Text('Terapkan'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-
-    if (!mounted || result == null) return;
-    setState(() {
-      _startDate = result['start'] as DateTime;
-      _endDate = result['end'] as DateTime;
-      _sort = result['sort'] as String;
-    });
-    await _loadReworkList();
-    await _loadPendingCount();
-  }
-
   Future<void> _refreshReworkList() async {
     await Future.wait([
       _loadReworkList(),
@@ -381,586 +268,27 @@ class _ReworkListState extends State<ReworkList> {
       ),
       backgroundColor: const Color(0xFFf9fafc),
       body: SafeArea(
-          child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            color: Colors.white,
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-            child: Column(
-              children: [
-                Container(
-                  decoration: CustomTheme().cardTheme(),
-                  child: TextField(
-                    controller: _searchController,
-                    textInputAction: TextInputAction.search,
-                    decoration: InputDecoration(
-                      hintText: 'Cari...',
-                      prefixIcon: const Icon(Icons.search),
-                      suffixIcon: _searchController.text.isNotEmpty
-                          ? IconButton(
-                              onPressed: () async {
-                                _searchController.clear();
-                                setState(() {
-                                  _search = '';
-                                });
-                                await _loadReworkList();
-                              },
-                              icon: const Icon(Icons.close),
-                            )
-                          : null,
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.all(12),
-                    ),
-                    onChanged: (value) {
-                      setState(() {});
-                      _onSearchChanged(value);
-                    },
-                  ),
-                ),
-                // const SizedBox(height: 12),
-                _buildStatusTabs(),
-              ],
-            ),
-          ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: _refreshReworkList,
-              child: _loading
-                  ? ListView(
-                      controller: _scrollController,
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      children: const [
-                        SizedBox(
-                          height: 240,
-                          child: Center(child: CircularProgressIndicator()),
-                        ),
-                      ],
-                    )
-                  : _items.isEmpty
-                      ? ListView(
-                          controller: _scrollController,
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          children: const [
-                            SizedBox(
-                              height: 600,
-                              child: NoData(),
-                            ),
-                          ],
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                          child: ListView.builder(
-                            controller: _scrollController,
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            itemCount: _items.length + (_loadingMore ? 1 : 0),
-                            padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                            itemBuilder: (context, index) {
-                              if (index >= _items.length) {
-                                return const Padding(
-                                  padding: EdgeInsets.all(16),
-                                  child: Center(
-                                    child: CircularProgressIndicator(),
-                                  ),
-                                );
-                              }
-
-                              return _buildReworkListCard(_items[index],
-                                  isFirst: index == 0);
-                            },
-                          ),
-                        ),
-            ),
-          ),
-          const SizedBox(height: 4),
-        ],
+          child: ItemList(
+        allCount: _allCount,
+        allCountLoading: _allCountLoading,
+        completedCount: _completedCount,
+        completedCountLoading: _completedCountLoading,
+        items: _items,
+        loadReworkList: _loadReworkList,
+        loading: _loading,
+        loadingMore: _loadingMore,
+        onSearchChanged: _onSearchChanged,
+        onSearchCleared: _clearSearch,
+        onStatusChanged: _changeStatus,
+        openReworkDetail: _openReworkDetail,
+        pendingCount: _pendingCount,
+        pendingCountLoading: _pendingCountLoading,
+        refreshReworkList: _refreshReworkList,
+        scrollController: _scrollController,
+        searchController: _searchController,
+        status: _status,
       )),
     );
-  }
-
-  Widget _buildStatusTabs() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(0, 12, 0, 0),
-      child: SizedBox(
-        width: double.infinity,
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _buildStatusTab(
-                label: 'Menunggu',
-                status: 'Menunggu',
-                count: _pendingCountLoading ? null : _pendingCount,
-              ),
-              const SizedBox(width: 8),
-              _buildStatusTab(
-                label: 'Direview',
-                status: 'Direview',
-                count: _completedCountLoading ? null : _completedCount,
-              ),
-              const SizedBox(width: 8),
-              _buildStatusTab(
-                label: 'Semua',
-                status: 'all',
-                count: _allCountLoading ? null : _allCount,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStatusTab({
-    required String label,
-    required String status,
-    int? count,
-  }) {
-    final selected = _status == status;
-    final color = CustomTheme().colors('primary');
-
-    return InkWell(
-      borderRadius: BorderRadius.circular(24),
-      onTap: selected
-          ? null
-          : () async {
-              setState(() => _status = status);
-              await _loadReworkList();
-            },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: selected ? color : Colors.grey.shade100,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                color: selected ? Colors.white : Colors.grey.shade700,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            if (count != null) ...[
-              const SizedBox(width: 6),
-              Text(
-                '($count)',
-                style: TextStyle(
-                  color: selected ? Colors.white : Colors.grey.shade700,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildReworkListCard(ReworkListItem item, {bool isFirst = false}) {
-    final status = _display(item.status);
-
-    return Padding(
-      padding: EdgeInsets.fromLTRB(0, isFirst ? 12 : 0, 0, 12),
-      child: InkWell(
-        onTap: () => _openReworkDetail(item),
-        child: Container(
-          decoration: CustomTheme().cardTheme().copyWith(
-                color: _getStatusColor(status),
-                border: Border.all(
-                  color: _getStatusBadgeColor(status).withOpacity(0.35),
-                  width: 1,
-                ),
-              ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(12, 12, 12, 0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        _workOrderNo(item),
-                        style: const TextStyle(
-                          color: Color(0xFF234393),
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    const Icon(
-                      Icons.chevron_right,
-                      color: Color(0xFF9AA1B2),
-                      size: 28,
-                    ),
-                  ],
-                ),
-              ),
-              Divider(height: 24, color: Colors.grey.shade300),
-              Padding(
-                padding: EdgeInsets.fromLTRB(12, 0, 12, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildReferenceLine(item),
-                    // const SizedBox(height: 8),
-                    // _buildLabelValue(
-                    //   'Kategori:',
-                    //   _categories(item),
-                    //   maxLines: 1,
-                    // ),
-                    const SizedBox(height: 12),
-                    _buildSubmittedByItem(
-                      name: _isWaitingStatus(status) ? '-' : _submittedBy(item),
-                      time: _isWaitingStatus(status)
-                          ? null
-                          : _formatDateTime(item.endDate),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Tanggal Rework',
-                                style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                _formatDateTime(item.startDate),
-                                style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        _buildStatusBadge(status),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildReferenceLine(ReworkListItem item) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildReferenceItem(
-          icon: Icons.replay_outlined,
-          label: 'Rework Dyeing',
-          value: _dyeingNo(item),
-          valueColor: const Color(0xFF234393),
-        ),
-        const SizedBox(height: 12),
-        _buildReferenceItem(
-          icon: Icons.link_outlined,
-          label: 'Referensi Dyeing',
-          value: _reworkReferenceNo(item),
-        ),
-        const SizedBox(height: 12),
-        _buildMaterialItem(item),
-      ],
-    );
-  }
-
-  Widget _buildMaterialItem(ReworkListItem item) {
-    final code = _itemCode(item);
-    final name = _itemName(item);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Material',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          code,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: Color(0xFF3E3F49),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        if (name != '-') ...[
-          const SizedBox(height: 2),
-          Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.grey.shade600,
-              fontSize: 13,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _buildReferenceItem({
-    required IconData icon,
-    required String label,
-    required String value,
-    Color? valueColor,
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Icon(
-        //   icon,
-        //   size: 19,
-        //   color: Colors.grey.shade500,
-        // ),
-        // const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  color: Colors.grey.shade600,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: valueColor ?? const Color(0xFF3E3F49),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSubmittedByItem({
-    required String name,
-    String? time,
-  }) {
-    final hasTime = time != null && time.trim().isNotEmpty && time != '-';
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Diisi oleh',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Row(
-          children: [
-            if (name != '-' || !hasTime)
-              Text(
-                name == '-' ? '-' : '$name${hasTime ? ', ' : ''}',
-                style: const TextStyle(
-                  color: Color(0xFF3E3F49),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            if (hasTime)
-              Text(
-                time,
-                style: TextStyle(
-                  color: Colors.grey.shade600,
-                  fontSize: 16,
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildLabelValue(
-    String label,
-    String value, {
-    int? maxLines,
-  }) {
-    return RichText(
-      maxLines: maxLines,
-      overflow: maxLines == null ? TextOverflow.clip : TextOverflow.ellipsis,
-      text: TextSpan(
-        style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
-        children: [
-          TextSpan(text: '$label '),
-          TextSpan(
-            text: value,
-            style: const TextStyle(color: Color(0xFF3E3F49)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _display(dynamic value) =>
-      value?.toString().trim().isNotEmpty == true ? value.toString() : '-';
-
-  Map<String, dynamic> _map(dynamic value) =>
-      value is Map ? Map<String, dynamic>.from(value) : {};
-
-  String _workOrderNo(ReworkListItem item) => _display(
-      _map(item.wo)['wo_no'] ?? _map(item.wo)['number'] ?? _map(item.wo)['no']);
-
-  String _reworkNo(ReworkListItem item) => _display(
-            item.reworkNo,
-          ) ==
-          '-'
-      ? _workOrderNo(item)
-      : _display(item.reworkNo);
-
-  String _dyeingNo(ReworkListItem item) =>
-      _display(_map(item.dyeing)['dyeing_no'] ?? _map(item.dyeing)['no']);
-
-  Map<String, dynamic> _materialItem(ReworkListItem item) {
-    final woItems = _map(item.wo)['items'];
-    if (woItems is List && woItems.isNotEmpty) {
-      return _map(woItems.first);
-    }
-    return _map(item.item);
-  }
-
-  String _itemCode(ReworkListItem item) =>
-      _display(_materialItem(item)['code']);
-
-  String _itemName(ReworkListItem item) =>
-      _display(_materialItem(item)['name']);
-
-  String _reworkReferenceNo(ReworkListItem item) {
-    final reference = _map(item.reworkReference).isNotEmpty
-        ? _map(item.reworkReference)
-        : _map(_map(item.dyeing)['rework_reference']);
-    return _display(reference['dyeing_no'] ??
-        reference['no'] ??
-        reference['reference_no'] ??
-        item.reworkReference);
-  }
-
-  String _categories(ReworkListItem item) {
-    final values = item.reworkCategories is List
-        ? item.reworkCategories.whereType<Map>().toList()
-        : <Map>[];
-    if (values.isEmpty) return _display(item.reason);
-
-    const repairTypes = {
-      'perbaikan_warna',
-      'perbaikan_noda',
-      'pelemas_ulang',
-    };
-    final isRepair = values.every(
-      (value) => repairTypes.contains(value['type']?.toString()),
-    );
-    final details = <String>[];
-
-    for (final value in values) {
-      final label = value['label']?.toString().trim();
-      if (label == null || label.isEmpty) continue;
-
-      final methods = value['methods'];
-      final methodLabels = methods is List
-          ? methods
-              .whereType<Map>()
-              .map((method) => method['label']?.toString().trim() ?? '')
-              .where((method) => method.isNotEmpty)
-              .toList()
-          : <String>[];
-      details.add(
-          methodLabels.isEmpty ? label : '$label (${methodLabels.join(', ')})');
-    }
-
-    if (details.isEmpty) return '-';
-    return isRepair ? 'Perbaikan · ${details.join(', ')}' : details.join(', ');
-  }
-
-  String _submittedBy(ReworkListItem item) {
-    final submitted = _map(item.submitted);
-    return _display(submitted['name'] ??
-        submitted['full_name'] ??
-        submitted['username'] ??
-        item.submitted);
-  }
-
-  String _formatDateTime(dynamic value) {
-    if (value == null || value.toString().isEmpty) return '-';
-    final parsed = DateTime.tryParse(value.toString());
-    if (parsed == null) return _display(value);
-
-    final local = parsed.toLocal();
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'Mei',
-      'Jun',
-      'Jul',
-      'Agu',
-      'Sep',
-      'Okt',
-      'Nov',
-      'Des',
-    ];
-    return '${local.day} ${months[local.month - 1]} ${local.year}, '
-        '${_twoDigits(local.hour)}.${_twoDigits(local.minute)}';
-  }
-
-  String _formatDateOnly(DateTime date) {
-    return '${_twoDigits(date.day)}-${_twoDigits(date.month)}-${date.year}';
-  }
-
-  String _twoDigits(int number) => number.toString().padLeft(2, '0');
-
-  bool _isCompleted(String status) {
-    final normalized = status.toLowerCase();
-    return normalized == 'direview' ||
-        normalized == 'reviewed' ||
-        normalized == 'selesai' ||
-        normalized == 'completed' ||
-        normalized == 'complete';
-  }
-
-  bool _isWaitingStatus(String status) {
-    final normalized = status.toLowerCase();
-    return normalized == 'menunggu' || normalized == 'waiting';
   }
 
   Future<void> _openReworkDetail(ReworkListItem item) async {
@@ -989,67 +317,106 @@ class _ReworkListState extends State<ReworkList> {
       message: message,
     );
   }
+}
 
-  Widget _buildStatusBadge(String status) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 5,
-      ),
-      decoration: BoxDecoration(
-        color: _getStatusBadgeColor(status),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        status,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: _getStatusBadgeTextColor(status),
+class ReworkDetailLoadingScreen extends StatefulWidget {
+  final dynamic id;
+  final bool returnToList;
+
+  const ReworkDetailLoadingScreen({
+    super.key,
+    required this.id,
+    this.returnToList = false,
+  });
+
+  @override
+  State<ReworkDetailLoadingScreen> createState() =>
+      _ReworkDetailLoadingScreenState();
+}
+
+class _ReworkDetailLoadingScreenState extends State<ReworkDetailLoadingScreen> {
+  final ReportService _reportService = ReportService();
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDetail();
+  }
+
+  Future<void> _loadDetail() async {
+    setState(() => _error = null);
+
+    try {
+      final data = await _reportService.getReworkDetail(widget.id);
+      if (!mounted) return;
+
+      final status = data['status']?.toString().toLowerCase() ?? '';
+      final isWaiting = status == 'menunggu' || status == 'waiting';
+
+      final message = await Navigator.push<String>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => isWaiting
+              ? ReworkEditScreen(data: data)
+              : ReworkDetailScreen(data: data),
+        ),
+      );
+
+      if (!mounted) return;
+      if (widget.returnToList) {
+        _replaceWithReworkList(message: message);
+      } else {
+        Navigator.pop(context, message);
+      }
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error);
+    }
+  }
+
+  void _replaceWithReworkList({String? message}) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ReworkList(
+          savedMessage: message,
         ),
       ),
     );
   }
 
-  Color _getStatusBadgeColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'direview':
-      case 'reviewed':
-      case 'selesai':
-      case 'completed':
-        return CustomTheme().colors('primary');
-      case 'menunggu':
-      case 'waiting':
-        return const Color(0xFFFFD54F);
-      default:
-        return Colors.grey.shade600;
-    }
-  }
-
-  Color _getStatusBadgeTextColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'menunggu':
-      case 'waiting':
-      default:
-        return Colors.white;
-    }
-  }
-
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'direview':
-      case 'reviewed':
-      case 'selesai':
-      case 'completed':
-        return const Color(0xFFF2F7FF);
-      case 'menunggu':
-      case 'waiting':
-        return const Color(0xFFFFFBEA);
-      case 'dilewati':
-      case 'skipped':
-        return Colors.grey;
-      default:
-        return Colors.grey;
-    }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: 'Detail Evaluasi Rework',
+        onReturn: widget.returnToList
+            ? _replaceWithReworkList
+            : () => Navigator.pop(context),
+      ),
+      backgroundColor: const Color(0xFFf9fafc),
+      body: Center(
+        child: _error == null
+            ? const CircularProgressIndicator()
+            : Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'Gagal mengambil detail rework',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: _loadDetail,
+                      child: const Text('Coba Lagi'),
+                    ),
+                  ],
+                ),
+              ),
+      ),
+    );
   }
 }

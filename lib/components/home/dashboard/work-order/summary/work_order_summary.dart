@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/components/home/dashboard/card/dashboard_card.dart';
 import 'package:textile_tracking/components/home/dashboard/work-order/summary/summary_card.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
@@ -281,6 +280,7 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
       'cross cutting': '/cross-cuttings',
       'sewing': '/sewings',
       'embroidery': '/embroideries',
+      'bordir': '/embroideries',
       'sorting': '/sortings',
       'packing': '/packings',
       'printing': '/printings',

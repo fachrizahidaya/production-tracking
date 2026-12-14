@@ -24,7 +24,7 @@ class WorkOrderSummaryService extends BaseService {
 
   void filterByProcessNames(Iterable<String> processNames) {
     final normalizedProcessNames = processNames
-        .map((name) => name.trim().toLowerCase())
+        .map(_normalizeProcessName)
         .where((name) => name.isNotEmpty)
         .toSet();
 
@@ -32,13 +32,22 @@ class WorkOrderSummaryService extends BaseService {
       if (item is! Map) return false;
 
       final processName =
-          (item['process_name'] ?? '').toString().trim().toLowerCase();
+          _normalizeProcessName(item['process_name']?.toString() ?? '');
       return normalizedProcessNames.contains(processName);
     }
 
     _dataList = _dataList.where(isAllowed).toList();
     _preDataList = _preDataList.where(isAllowed).toList();
     notifyListeners();
+  }
+
+  String _normalizeProcessName(String name) {
+    final normalized = name.trim().toLowerCase();
+    const aliases = {
+      'bordir': 'embroidery',
+      'long sitting': 'long slitting',
+    };
+    return aliases[normalized] ?? normalized;
   }
 
   @override

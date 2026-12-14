@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/screens/work-order/process/grade.dart';
-import 'package:textile_tracking/screens/work-order/process/info.dart';
-import 'package:textile_tracking/screens/work-order/process/production_item.dart';
-import 'package:textile_tracking/screens/work-order/process/rework.dart';
-import 'package:textile_tracking/screens/work-order/process/time.dart';
+import 'package:textile_tracking/screens/work-order/process/components/grade.dart';
+import 'package:textile_tracking/screens/work-order/process/components/info.dart';
+import 'package:textile_tracking/screens/work-order/process/components/production_item.dart';
+import 'package:textile_tracking/screens/work-order/process/components/rework.dart';
+import 'package:textile_tracking/screens/work-order/process/components/time.dart';
 
 class ItemList extends StatelessWidget {
   final mainData;
   final processNumber;
   final isExpandedRework;
+  final onToggleRework;
   final hasProductionItems;
   final processKey;
   final isTablet;
@@ -22,6 +23,7 @@ class ItemList extends StatelessWidget {
       this.mainData,
       this.processNumber,
       this.isExpandedRework,
+      this.onToggleRework,
       this.hasProductionItems,
       this.isTablet,
       this.processKey,
@@ -61,6 +63,7 @@ class ItemList extends StatelessWidget {
             Rework(
               allData: allData,
               isExpandedRework: isExpandedRework,
+              onToggle: onToggleRework,
               isTablet: isTablet,
               processKey: processKey,
             ),

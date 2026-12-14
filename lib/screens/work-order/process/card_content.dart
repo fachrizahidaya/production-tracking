@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/screens/work-order/process/item_list.dart';
+import 'package:textile_tracking/screens/work-order/process/components/item_list.dart';
 
 class CardContent extends StatefulWidget {
   final data;
@@ -33,6 +33,11 @@ class _CardContentState extends State<CardContent> {
       allData: allData,
       hasProductionItems: _hasProductionItems,
       isExpandedRework: isExpandedRework,
+      onToggleRework: () {
+        setState(() {
+          isExpandedRework = !isExpandedRework;
+        });
+      },
       isTablet: widget.isTablet,
       mainData: mainData,
       processKey: widget.processKey,

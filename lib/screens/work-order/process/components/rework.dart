@@ -3,38 +3,33 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 
-class Rework extends StatefulWidget {
+class Rework extends StatelessWidget {
   final allData;
   final isTablet;
   final processKey;
   final isExpandedRework;
+  final onToggle;
 
   const Rework(
       {super.key,
       this.allData,
       this.isTablet,
       this.processKey,
-      this.isExpandedRework});
-
-  @override
-  State<Rework> createState() => _ReworkState();
-}
-
-class _ReworkState extends State<Rework> {
-  bool isExpandedRework = false;
+      this.isExpandedRework,
+      this.onToggle});
 
   @override
   Widget build(BuildContext context) {
     List reworks = [];
 
-    if (widget.processKey == 'dyeing') {
-      for (var item in widget.allData) {
+    if (processKey == 'dyeing') {
+      for (var item in allData) {
         if (item['reworks'] != null) {
           reworks.addAll(item['reworks']);
         }
       }
-    } else if (['press', 'tumbler'].contains(widget.processKey)) {
-      for (var item in widget.allData) {
+    } else if (['press', 'tumbler'].contains(processKey)) {
+      for (var item in allData) {
         if ((item['cycle_no'] ?? 1) > 1) {
           reworks.add(item);
         }
@@ -50,22 +45,18 @@ class _ReworkState extends State<Rework> {
       children: [
         /// 🔹 HEADER
         GestureDetector(
-          onTap: () {
-            setState(() {
-              isExpandedRework = !widget.isExpandedRework;
-            });
-          },
+          onTap: onToggle,
           child: Row(
             children: [
               Expanded(
                 child: _buildSectionTitle(
                   icon: Icons.refresh,
                   title: 'Rework (${reworks.length})',
-                  isTablet: widget.isTablet,
+                  isTablet: isTablet,
                 ),
               ),
               Icon(
-                widget.isExpandedRework ? Icons.expand_less : Icons.expand_more,
+                isExpandedRework ? Icons.expand_less : Icons.expand_more,
               ),
             ],
           ),
@@ -74,7 +65,7 @@ class _ReworkState extends State<Rework> {
         /// 🔹 CONTENT
         AnimatedCrossFade(
           duration: Duration(milliseconds: 250),
-          crossFadeState: widget.isExpandedRework
+          crossFadeState: isExpandedRework
               ? CrossFadeState.showSecond
               : CrossFadeState.showFirst,
 
@@ -82,15 +73,14 @@ class _ReworkState extends State<Rework> {
           firstChild: Column(
             children: preview
                 .map<Widget>((rw) {
-                  return _buildReworkItem(
-                      rw, widget.isTablet, widget.processKey);
+                  return _buildReworkItem(rw, isTablet, processKey);
                 })
                 .toList()
                 .separatedBy(CustomTheme().vGap('xl')),
           ),
 
           /// EXPAND
-          secondChild: widget.isTablet
+          secondChild: isTablet
               ? SizedBox(
                   height: 300,
                   child: ListView.separated(
@@ -99,8 +89,8 @@ class _ReworkState extends State<Rework> {
                     itemBuilder: (context, i) {
                       return _buildReworkItem(
                         reworks[i],
-                        widget.isTablet,
-                        widget.processKey,
+                        isTablet,
+                        processKey,
                       );
                     },
                   ),
@@ -108,8 +98,7 @@ class _ReworkState extends State<Rework> {
               : Column(
                   children: reworks
                       .map<Widget>(
-                        (rw) => _buildReworkItem(
-                            rw, widget.isTablet, widget.processKey),
+                        (rw) => _buildReworkItem(rw, isTablet, processKey),
                       )
                       .toList()
                       .separatedBy(CustomTheme().vGap('xl')),

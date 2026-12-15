@@ -3,6 +3,8 @@ import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/screens/report/bs/bs_edit.dart';
+import 'package:textile_tracking/screens/report/bs/detail/category.dart';
+import 'package:textile_tracking/screens/report/bs/detail/info.dart';
 import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
 import 'package:textile_tracking/screens/report/bs/bs_list.dart';
 import 'package:textile_tracking/screens/report/service.dart';
@@ -174,12 +176,12 @@ class _BsDetailScreenState extends State<BsDetailScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: _buildOverviewCard(),
+                child: BsInfo(data: widget.data),
               ),
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: _buildCategoryCard(),
+                child: BsCategory(data: widget.data),
               ),
               const SizedBox(height: 16),
               _buildReadOnlyCard(
@@ -208,504 +210,6 @@ class _BsDetailScreenState extends State<BsDetailScreen> {
         ),
       ),
     );
-  }
-
-  Widget _buildOverviewCard() {
-    return Container(
-      decoration: CustomTheme().cardTheme(),
-      clipBehavior: Clip.antiAlias,
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            _value('woNo'),
-            style: const TextStyle(
-              color: Color(0xFF234393),
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          _buildOverviewItem(
-            label: 'No. Sortir',
-            value: _value('sortingNo'),
-            valueColor: const Color(0xFF234393),
-          ),
-          const SizedBox(height: 12),
-          _buildQtyBsItem(),
-          const SizedBox(height: 12),
-          _buildProcessTimeItem(
-            label: 'Mulai Sortir',
-            person: _sorting['start_by'],
-            time: _sorting['start_time']?.toString(),
-          ),
-          const SizedBox(height: 12),
-          _buildProcessTimeItem(
-            label: 'Selesai Sortir',
-            person: _sorting['end_by'],
-            time: _sorting['end_time']?.toString(),
-          ),
-          const SizedBox(height: 12),
-          _buildMaterialItem(),
-          if (_isCompleted) ...[
-            const SizedBox(height: 12),
-            _buildSubmittedByItem(),
-          ],
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerRight,
-            child: _buildStatusBadge(_value('status')),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQtyBsItem() {
-    final rate = _value('bsRate');
-    final hasRate = rate != '-' && rate.trim().isNotEmpty;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Qty BS',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Row(
-          children: [
-            Text(
-              '${_value('qtyBs')} PCS',
-              style: const TextStyle(
-                color: Color(0xFFB42318),
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            if (hasRate) ...[
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFEF3F2),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  '$rate %',
-                  style: const TextStyle(
-                    color: Color(0xFFB42318),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildOverviewItem({
-    required String label,
-    required String value,
-    Color? valueColor,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          value,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: valueColor ?? const Color(0xFF3E3F49),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSubmittedByItem() {
-    final name = _value('submittedBy');
-    final time = _formatDateTime(_value('completedAt'));
-    final hasTime = time.trim().isNotEmpty && time != '-';
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Diisi oleh',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Row(
-          children: [
-            if (name != '-' || !hasTime)
-              Text(
-                name == '-' ? '-' : '$name${hasTime ? ', ' : ''}',
-                style: const TextStyle(
-                  color: Color(0xFF3E3F49),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            if (hasTime)
-              Text(
-                time,
-                style: TextStyle(
-                  color: Colors.grey.shade600,
-                  fontSize: 16,
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMaterialItem() {
-    final code = _value('topMaterialCode');
-    final name = _value('topMaterialName');
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Material',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          code == '-' ? _value('material') : code,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: Color(0xFF3E3F49),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        if (name != '-') ...[
-          const SizedBox(height: 2),
-          Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.grey.shade600,
-              fontSize: 13,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-
-  String _value(String key) => widget.data[key]?.toString() ?? '-';
-
-  Widget _buildCategoryCard() {
-    final defects = _defects();
-
-    return Container(
-      decoration: CustomTheme().cardTheme(),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: CustomTheme().padding('card'),
-            decoration: BoxDecoration(
-              color: Colors.grey[50],
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(12),
-                topRight: Radius.circular(12),
-              ),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: CustomTheme().padding('process-content'),
-                  decoration: BoxDecoration(
-                    color:
-                        CustomTheme().buttonColor('primary').withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    Icons.local_offer_outlined,
-                    size: 18,
-                    color: CustomTheme().buttonColor('primary'),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  'Tipe BS',
-                  style: TextStyle(
-                    fontSize: CustomTheme().fontSize('md'),
-                    fontWeight: CustomTheme().fontWeight('semibold'),
-                    color: Colors.grey[800],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (defects.isEmpty)
-            Padding(
-              padding: CustomTheme().padding('item-detail'),
-              child: Text(
-                '-',
-                style: TextStyle(
-                  fontSize: CustomTheme().fontSize('md'),
-                  fontWeight: CustomTheme().fontWeight('semibold'),
-                  color: Colors.grey[800],
-                ),
-              ),
-            )
-          else
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-              child: Column(
-                children: [
-                  for (int i = 0; i < defects.length; i += 2) ...[
-                    if (i > 0) const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(child: _buildDefectItem(defects[i])),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: i + 1 < defects.length
-                              ? _buildDefectItem(defects[i + 1])
-                              : const SizedBox.shrink(),
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  List<Map<String, dynamic>> _defects() {
-    final raw = widget.data['defects'];
-    if (raw is! List) return [];
-    return raw
-        .whereType<Map>()
-        .map((item) => Map<String, dynamic>.from(item))
-        .toList();
-  }
-
-  Widget _buildDefectItem(Map<String, dynamic> defect) {
-    final name = defect['defect_name']?.toString() ?? '-';
-    final qty = defect['qty']?.toString() ?? '-';
-
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Color(0xFF292A2F),
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            qty,
-            style: TextStyle(
-              color: Colors.grey.shade700,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStatusBadge(String status) {
-    final backgroundColor = _getStatusColor(status);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 5,
-      ),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        status,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: _getStatusTextColor(status),
-        ),
-      ),
-    );
-  }
-
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'direview':
-      case 'reviewed':
-      case 'selesai':
-      case 'completed':
-        return const Color(0xFFF2F7FF);
-      case 'diproses':
-      case 'in_progress':
-        return Colors.orange;
-      case 'menunggu':
-      case 'waiting':
-        return const Color(0xFFFFFBEA);
-      case 'dilewati':
-      case 'skipped':
-        return Colors.grey;
-      default:
-        return Colors.grey;
-    }
-  }
-
-  Color _getStatusTextColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'direview':
-      case 'reviewed':
-      case 'selesai':
-      case 'completed':
-        return const Color(0xFF8697C6);
-      case 'menunggu':
-      case 'waiting':
-        return const Color(0xFF955B34);
-      default:
-        return _getStatusColor(status);
-    }
-  }
-
-  Map<String, dynamic> get _sorting {
-    final sorting = widget.data['sorting'];
-    return sorting is Map ? Map<String, dynamic>.from(sorting) : {};
-  }
-
-  Widget _buildProcessTimeItem({
-    required String label,
-    required dynamic person,
-    required String? time,
-  }) {
-    final name = _personName(person);
-    final formattedTime = _formatProcessTime(time);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Row(
-          children: [
-            if (name != '-' || formattedTime == null)
-              Text(
-                name == '-' ? '-' : '$name${formattedTime != null ? ', ' : ''}',
-                style: const TextStyle(
-                  color: Color(0xFF3E3F49),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            if (formattedTime != null)
-              Text(
-                formattedTime,
-                style: TextStyle(
-                  color: Colors.grey.shade600,
-                  fontSize: 16,
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  String _personName(dynamic person) {
-    if (person is Map) {
-      final name = person['name'] ?? person['full_name'];
-      if (name != null && name.toString().trim().isNotEmpty) {
-        return name.toString();
-      }
-    }
-    return '-';
-  }
-
-  String? _formatProcessTime(String? value) {
-    if (value == null || value.trim().isEmpty || value.trim() == '-') {
-      return null;
-    }
-    return _formatDateTime(value);
-  }
-
-  String _formatDateTime(String value) {
-    final date = DateTime.tryParse(value);
-    if (date == null) return value;
-    final local = date.toLocal();
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'Mei',
-      'Jun',
-      'Jul',
-      'Agu',
-      'Sep',
-      'Okt',
-      'Nov',
-      'Des',
-    ];
-    return '${local.day} ${months[local.month - 1]} ${local.year}, '
-        '${local.hour.toString().padLeft(2, '0')}.${local.minute.toString().padLeft(2, '0')}';
   }
 
   Widget _buildReadOnlyCard(
@@ -853,6 +357,37 @@ class _BsDetailScreenState extends State<BsDetailScreen> {
       });
     }
     return versions;
+  }
+
+  String _personName(dynamic person) {
+    if (person is Map) {
+      final name = person['name'] ?? person['full_name'];
+      if (name != null && name.toString().trim().isNotEmpty)
+        return name.toString();
+    }
+    return '-';
+  }
+
+  String _formatDateTime(String value) {
+    final date = DateTime.tryParse(value);
+    if (date == null) return value;
+    final local = date.toLocal();
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Agu',
+      'Sep',
+      'Okt',
+      'Nov',
+      'Des'
+    ];
+    return '${local.day} ${months[local.month - 1]} ${local.year}, '
+        '${local.hour.toString().padLeft(2, '0')}.${local.minute.toString().padLeft(2, '0')}';
   }
 
   String _historyActorMeta(Map<String, dynamic> version) {

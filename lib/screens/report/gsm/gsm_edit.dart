@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/master/container/template.dart';
-import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/evaluation_draft.dart';
-import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
+import 'package:textile_tracking/screens/report/gsm/detail/info.dart';
+import 'package:textile_tracking/screens/report/gsm/edit/action_button.dart';
+import 'package:textile_tracking/screens/report/gsm/edit/edit_form.dart';
 import 'package:textile_tracking/screens/report/service.dart';
 
 class GsmEditScreen extends StatefulWidget {
@@ -183,12 +183,12 @@ class _GsmEditScreenState extends State<GsmEditScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: _buildOverviewCard(),
+                child: GsmInfo(data: widget.data),
               ),
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: _buildEditorForm(
+                child: GsmEditForm(
                   label: 'Alasan dan Penyebab',
                   controller: _reasonController,
                 ),
@@ -197,7 +197,7 @@ class _GsmEditScreenState extends State<GsmEditScreen> {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                  child: _buildEditorForm(
+                  child: GsmEditForm(
                     label: 'Rencana Pencegahan',
                     controller: _preventivePlanController,
                   ),
@@ -220,380 +220,15 @@ class _GsmEditScreenState extends State<GsmEditScreen> {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                  child: _buildNextButton(),
+                  child: GsmNextButton(enabled: _canGoNext, onPressed: _goNext),
                 ),
               ],
             ],
           ),
         ),
       ),
-      bottomNavigationBar: _buildSaveBar(),
+      bottomNavigationBar:
+          GsmSaveBar(enabled: _canSave, saving: _saving, onPressed: _save),
     );
-  }
-
-  Widget _buildSaveBar() {
-    return SafeArea(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 8,
-              offset: const Offset(0, -2),
-            ),
-          ],
-        ),
-        child: SizedBox(
-          width: double.infinity,
-          height: 48,
-          child: ElevatedButton(
-            onPressed: _canSave && !_saving ? _save : null,
-            style: _primaryActionButtonStyle,
-            child: _saving
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                : const Text('Simpan'),
-          ),
-        ),
-      ),
-    );
-  }
-
-  ButtonStyle get _primaryActionButtonStyle => ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF4561DB),
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: Colors.grey.shade300,
-        disabledForegroundColor: Colors.grey.shade600,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-      );
-
-  Widget _buildFormCard({required String label, required Widget child}) {
-    return TemplateCard(
-      title: label,
-      icon: Icons.description_outlined,
-      child: child,
-    );
-  }
-
-  Widget _buildEditorForm({
-    required String label,
-    required TextEditingController controller,
-  }) {
-    return _buildFormCard(
-      label: label,
-      child: TextField(
-        controller: controller,
-        minLines: 6,
-        maxLines: 12,
-        decoration: CustomTheme().inputDecoration('Masukkan $label'),
-      ),
-    );
-  }
-
-  Widget _buildNextButton() {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: _canGoNext ? _goNext : null,
-        style: _primaryActionButtonStyle.copyWith(
-          minimumSize: const WidgetStatePropertyAll(Size.fromHeight(48)),
-        ),
-        child: const Text(
-          'Selanjutnya',
-          textAlign: TextAlign.center,
-        ),
-      ),
-    );
-  }
-
-  String _value(String key) => widget.data[key]?.toString() ?? '-';
-
-  dynamic _raw(String key) => widget.data[key];
-
-  String _formatGsmNumber(dynamic value) {
-    if (value == null || value.toString().trim().isEmpty || value == '-') {
-      return '-';
-    }
-    final parsed = num.tryParse(value.toString().replaceAll(',', '.'));
-    if (parsed == null) return value.toString();
-    return formatNumber(parsed);
-  }
-
-  Widget _buildOverviewCard() {
-    return Container(
-      decoration: CustomTheme().cardTheme(),
-      clipBehavior: Clip.antiAlias,
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            _value('woNo'),
-            style: const TextStyle(
-              color: Color(0xFF234393),
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          _buildOverviewItem(
-            label: 'No. Packing',
-            value: _value('packingNo'),
-            valueColor: const Color(0xFF234393),
-          ),
-          const SizedBox(height: 12),
-          _buildOverviewItem(
-            label: 'Packing GSM',
-            value: _formatGsmNumber(_raw('packingGsm')),
-            valueColor: const Color(0xFFB42318),
-          ),
-          const SizedBox(height: 12),
-          _buildProcessTimeItem(
-            label: 'Mulai Packing',
-            person: _packing['start_by'],
-            time: _packing['start_time']?.toString(),
-          ),
-          const SizedBox(height: 12),
-          _buildProcessTimeItem(
-            label: 'Selesai Packing',
-            person: _packing['end_by'],
-            time: _packing['end_time']?.toString(),
-          ),
-          const SizedBox(height: 12),
-          _buildMaterialItem(),
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerRight,
-            child: _buildStatusBadge(_value('status')),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOverviewItem({
-    required String label,
-    required String value,
-    Color? valueColor,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          value,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: valueColor ?? const Color(0xFF3E3F49),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMaterialItem() {
-    final code = _value('topMaterialCode');
-    final name = _value('topMaterialName');
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Material',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          code == '-' ? _value('material') : code,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: Color(0xFF3E3F49),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        if (name != '-') ...[
-          const SizedBox(height: 2),
-          Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.grey.shade600,
-              fontSize: 13,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _buildStatusBadge(String status) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: _getStatusColor(status),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        status,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: _getStatusTextColor(status),
-        ),
-      ),
-    );
-  }
-
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'direview':
-      case 'reviewed':
-      case 'selesai':
-      case 'completed':
-        return const Color(0xFFF2F7FF);
-      case 'diproses':
-      case 'in_progress':
-        return Colors.orange;
-      case 'menunggu':
-      case 'waiting':
-        return const Color(0xFFFFFBEA);
-      case 'dilewati':
-      case 'skipped':
-        return Colors.grey;
-      default:
-        return Colors.grey;
-    }
-  }
-
-  Color _getStatusTextColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'direview':
-      case 'reviewed':
-      case 'selesai':
-      case 'completed':
-        return const Color(0xFF8697C6);
-      case 'menunggu':
-      case 'waiting':
-        return const Color(0xFF955B34);
-      default:
-        return _getStatusColor(status);
-    }
-  }
-
-  Map<String, dynamic> get _packing {
-    final packing = widget.data['packing'];
-    return packing is Map ? Map<String, dynamic>.from(packing) : {};
-  }
-
-  Widget _buildProcessTimeItem({
-    required String label,
-    required dynamic person,
-    required String? time,
-  }) {
-    final name = _personName(person);
-    final formattedTime = _formatProcessTime(time);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Row(
-          children: [
-            if (name != '-' || formattedTime == null)
-              Text(
-                name == '-' ? '-' : '$name${formattedTime != null ? ', ' : ''}',
-                style: const TextStyle(
-                  color: Color(0xFF3E3F49),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            if (formattedTime != null)
-              Text(
-                formattedTime,
-                style: TextStyle(
-                  color: Colors.grey.shade600,
-                  fontSize: 16,
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  String _personName(dynamic person) {
-    if (person is Map) {
-      final name = person['name'] ?? person['full_name'];
-      if (name != null && name.toString().trim().isNotEmpty) {
-        return name.toString();
-      }
-    }
-    return '-';
-  }
-
-  String? _formatProcessTime(String? value) {
-    if (value == null || value.trim().isEmpty || value.trim() == '-') {
-      return null;
-    }
-    return _formatDateTime(value);
-  }
-
-  String _formatDateTime(String value) {
-    final date = DateTime.tryParse(value);
-    if (date == null) return value;
-    final local = date.toLocal();
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'Mei',
-      'Jun',
-      'Jul',
-      'Agu',
-      'Sep',
-      'Okt',
-      'Nov',
-      'Des',
-    ];
-    return '${local.day} ${months[local.month - 1]} ${local.year}, '
-        '${local.hour.toString().padLeft(2, '0')}.${local.minute.toString().padLeft(2, '0')}';
   }
 }

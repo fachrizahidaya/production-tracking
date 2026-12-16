@@ -3,8 +3,8 @@ import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/form/multi_select_form.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/evaluation_draft.dart';
-import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
-import 'package:textile_tracking/screens/report/rework/edit/reason_form.dart';
+import 'package:textile_tracking/screens/evaluation/evaluation_attachments.dart';
+import 'package:textile_tracking/screens/evaluation/rework/edit/reason_form.dart';
 
 class EditForm extends StatefulWidget {
   final TextEditingController preventivePlanController;

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
-import 'package:textile_tracking/screens/report/rework/detail/category.dart';
-import 'package:textile_tracking/screens/report/rework/detail/info.dart';
-import 'package:textile_tracking/screens/report/rework/rework_edit.dart';
+import 'package:textile_tracking/screens/evaluation/evaluation_attachments.dart';
+import 'package:textile_tracking/screens/evaluation/rework/detail/category.dart';
+import 'package:textile_tracking/screens/evaluation/rework/detail/info.dart';
+import 'package:textile_tracking/screens/evaluation/rework/rework_edit.dart';
 
 class ReworkDetailScreen extends StatefulWidget {
   final Map<String, dynamic> data;

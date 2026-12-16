@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/models/report/rework.dart';
-import 'package:textile_tracking/screens/report/rework/list/item_list.dart';
-import 'package:textile_tracking/screens/report/rework/rework_by_id.dart';
-import 'package:textile_tracking/screens/report/rework/rework_edit.dart';
-import 'package:textile_tracking/screens/report/service.dart';
+import 'package:textile_tracking/screens/evaluation/rework/list/item_list.dart';
+import 'package:textile_tracking/screens/evaluation/rework/rework_by_id.dart';
+import 'package:textile_tracking/screens/evaluation/rework/rework_edit.dart';
+import 'package:textile_tracking/services/report_service.dart';
 
 class ReworkList extends StatefulWidget {
   final DateTime? startDate;

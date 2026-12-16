@@ -10,10 +10,10 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:textile_tracking/screens/report/bs/bs_by_id.dart';
-import 'package:textile_tracking/screens/report/gsm/gsm_by_id.dart';
-import 'package:textile_tracking/screens/report/rework/rework_by_id.dart';
-import 'package:textile_tracking/screens/report/rework/rework_list.dart';
+import 'package:textile_tracking/screens/evaluation/bs/bs_by_id.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/gsm_by_id.dart';
+import 'package:textile_tracking/screens/evaluation/rework/rework_by_id.dart';
+import 'package:textile_tracking/screens/evaluation/rework/rework_list.dart';
 
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 

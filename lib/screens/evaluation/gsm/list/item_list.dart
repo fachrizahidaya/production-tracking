@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/gsm.dart';
-import 'package:textile_tracking/screens/report/gsm/list/item_card.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/list/item_card.dart';
 
 class GsmItemList extends StatefulWidget {
   final TextEditingController searchController;

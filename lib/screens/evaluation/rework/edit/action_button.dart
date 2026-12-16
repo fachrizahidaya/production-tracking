@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/evaluation_draft.dart';
-import 'package:textile_tracking/screens/report/service.dart';
+import 'package:textile_tracking/services/report_service.dart';
 
 class ActionButton extends StatefulWidget {
   final List<Map<String, dynamic>> selectedReasons;

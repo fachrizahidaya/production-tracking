@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/screens/report/bs/bs_edit.dart';
-import 'package:textile_tracking/screens/report/bs/detail/category.dart';
-import 'package:textile_tracking/screens/report/bs/detail/info.dart';
-import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
-import 'package:textile_tracking/screens/report/bs/bs_list.dart';
-import 'package:textile_tracking/screens/report/service.dart';
+import 'package:textile_tracking/screens/evaluation/bs/bs_edit.dart';
+import 'package:textile_tracking/screens/evaluation/bs/detail/category.dart';
+import 'package:textile_tracking/screens/evaluation/bs/detail/info.dart';
+import 'package:textile_tracking/screens/evaluation/evaluation_attachments.dart';
+import 'package:textile_tracking/screens/evaluation/bs/bs_list.dart';
+import 'package:textile_tracking/services/report_service.dart';
 
 class BsDetailLoadingScreen extends StatefulWidget {
   final dynamic id;

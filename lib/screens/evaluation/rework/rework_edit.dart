@@ -3,12 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/helpers/util/evaluation_draft.dart';
-import 'package:textile_tracking/screens/report/rework/edit/action_button.dart';
-import 'package:textile_tracking/screens/report/rework/edit/category.dart';
-import 'package:textile_tracking/screens/report/rework/edit/edit_form.dart';
-import 'package:textile_tracking/screens/report/rework/edit/info.dart';
-import 'package:textile_tracking/screens/report/service.dart';
-import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
+import 'package:textile_tracking/screens/evaluation/rework/edit/action_button.dart';
+import 'package:textile_tracking/screens/evaluation/rework/edit/category.dart';
+import 'package:textile_tracking/screens/evaluation/rework/edit/edit_form.dart';
+import 'package:textile_tracking/screens/evaluation/rework/edit/info.dart';
+import 'package:textile_tracking/services/report_service.dart';
+import 'package:textile_tracking/screens/evaluation/evaluation_attachments.dart';
 
 class ReworkEditScreen extends StatefulWidget {
   final Map<String, dynamic> data;

@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-import 'package:textile_tracking/models/report/bs.dart';
-import 'package:textile_tracking/screens/report/bs/bs_by_id.dart';
-import 'package:textile_tracking/screens/report/bs/list/item_list.dart';
-import 'package:textile_tracking/screens/report/service.dart';
+import 'package:textile_tracking/models/report/gsm.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/gsm_by_id.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/list/item_list.dart';
+import 'package:textile_tracking/services/report_service.dart';
 
-class BsList extends StatefulWidget {
+class GsmList extends StatefulWidget {
   final DateTime? startDate;
   final DateTime? endDate;
   final String sort;
@@ -16,7 +16,7 @@ class BsList extends StatefulWidget {
   final String status;
   final String? savedMessage;
 
-  const BsList(
+  const GsmList(
       {super.key,
       this.startDate,
       this.endDate,
@@ -26,14 +26,14 @@ class BsList extends StatefulWidget {
       this.savedMessage});
 
   @override
-  State<BsList> createState() => _BsListState();
+  State<GsmList> createState() => _GsmListState();
 }
 
-class _BsListState extends State<BsList> {
+class _GsmListState extends State<GsmList> {
   final ReportService _reportService = ReportService();
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
-  final List<BsListItem> _items = [];
+  final List<GsmListItem> _items = [];
 
   Timer? _searchDebounce;
   late DateTime _startDate;
@@ -67,7 +67,7 @@ class _BsListState extends State<BsList> {
     _searchController.text = widget.search;
 
     _scrollController.addListener(_onScroll);
-    _loadBsList();
+    _loadGsmList();
     _loadPendingCount();
   }
 
@@ -85,7 +85,7 @@ class _BsListState extends State<BsList> {
     final position = _scrollController.position;
 
     if (position.pixels >= position.maxScrollExtent - 100) {
-      _loadMoreBsList();
+      _loadMoreGsmList();
     }
   }
 
@@ -103,12 +103,12 @@ class _BsListState extends State<BsList> {
 
         _search = search;
 
-        await _loadBsList();
+        await _loadGsmList();
       },
     );
   }
 
-  Future<void> _loadBsList() async {
+  Future<void> _loadGsmList() async {
     final requestId = ++_requestId;
 
     if (!mounted) return;
@@ -120,7 +120,7 @@ class _BsListState extends State<BsList> {
     });
 
     try {
-      final result = await _reportService.getBsList(
+      final result = await _reportService.getGsmList(
           startDate: _startDate,
           endDate: _endDate,
           page: 1,
@@ -152,7 +152,7 @@ class _BsListState extends State<BsList> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal mengambil data BS: $e')),
+        SnackBar(content: Text('Gagal mengambil data GSM: $e')),
       );
     }
   }
@@ -167,7 +167,7 @@ class _BsListState extends State<BsList> {
     }
 
     try {
-      final counts = await _reportService.getBsStatusCounts();
+      final counts = await _reportService.getGsmStatusCounts();
       if (!mounted) return;
       setState(() {
         _pendingCount = counts['pending'];
@@ -192,7 +192,7 @@ class _BsListState extends State<BsList> {
     }
   }
 
-  Future<void> _loadMoreBsList() async {
+  Future<void> _loadMoreGsmList() async {
     if (_loading || _loadingMore || !_hasMore) {
       return;
     }
@@ -204,7 +204,7 @@ class _BsListState extends State<BsList> {
     try {
       final nextPage = _page + 1;
 
-      final result = await _reportService.getBsList(
+      final result = await _reportService.getGsmList(
           startDate: _startDate,
           endDate: _endDate,
           page: nextPage,
@@ -238,9 +238,9 @@ class _BsListState extends State<BsList> {
     }
   }
 
-  Future<void> _refreshBsList() async {
+  Future<void> _refreshGsmList() async {
     await Future.wait([
-      _loadBsList(),
+      _loadGsmList(),
       _loadPendingCount(),
     ]);
   }
@@ -249,23 +249,23 @@ class _BsListState extends State<BsList> {
     _searchDebounce?.cancel();
     _searchController.clear();
     _search = '';
-    _loadBsList();
+    _loadGsmList();
   }
 
   Future<void> _changeStatus(String status) async {
     if (_status == status) return;
     setState(() => _status = status);
-    await _loadBsList();
+    await _loadGsmList();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-          title: 'Evaluasi BS', onReturn: () => Navigator.pop(context)),
+          title: 'Evaluasi GSM', onReturn: () => Navigator.pop(context)),
       backgroundColor: const Color(0xFFf9fafc),
       body: SafeArea(
-        child: BsItemList(
+        child: GsmItemList(
           searchController: _searchController,
           scrollController: _scrollController,
           status: _status,
@@ -281,25 +281,25 @@ class _BsListState extends State<BsList> {
           onSearchChanged: _onSearchChanged,
           onSearchCleared: _clearSearch,
           onStatusChanged: _changeStatus,
-          onRefresh: _refreshBsList,
-          onItemTap: _openBsDetail,
+          onRefresh: _refreshGsmList,
+          onItemTap: _openGsmDetail,
         ),
       ),
     );
   }
 
-  Future<void> _openBsDetail(BsListItem item) async {
+  Future<void> _openGsmDetail(GsmListItem item) async {
     if (item.id == null || item.id.toString().trim().isEmpty) return;
 
     final message = await Navigator.push<String>(
       context,
       MaterialPageRoute(
-        builder: (context) => BsDetailLoadingScreen(id: item.id),
+        builder: (context) => GsmDetailLoadingScreen(id: item.id),
       ),
     );
 
     if (message != null && message.trim().isNotEmpty && mounted) {
-      await _loadBsList();
+      await _loadGsmList();
       await _loadPendingCount();
       if (mounted) {
         await _showSavedDialog(message);

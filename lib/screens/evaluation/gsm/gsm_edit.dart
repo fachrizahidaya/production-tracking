@@ -4,23 +4,22 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/evaluation_draft.dart';
-import 'package:textile_tracking/screens/report/evaluation_attachments.dart';
-import 'package:textile_tracking/screens/report/bs/detail/category.dart';
-import 'package:textile_tracking/screens/report/bs/detail/info.dart';
-import 'package:textile_tracking/screens/report/bs/edit/action_button.dart';
-import 'package:textile_tracking/screens/report/bs/edit/edit_form.dart';
-import 'package:textile_tracking/screens/report/service.dart';
+import 'package:textile_tracking/screens/evaluation/evaluation_attachments.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/detail/info.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/edit/action_button.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/edit/edit_form.dart';
+import 'package:textile_tracking/services/report_service.dart';
 
-class BsEditScreen extends StatefulWidget {
+class GsmEditScreen extends StatefulWidget {
   final Map<String, dynamic> data;
 
-  const BsEditScreen({super.key, required this.data});
+  const GsmEditScreen({super.key, required this.data});
 
   @override
-  State<BsEditScreen> createState() => _BsEditScreenState();
+  State<GsmEditScreen> createState() => _GsmEditScreenState();
 }
 
-class _BsEditScreenState extends State<BsEditScreen> {
+class _GsmEditScreenState extends State<GsmEditScreen> {
   final ReportService _reportService = ReportService();
   final TextEditingController _reasonController = TextEditingController();
   final TextEditingController _preventivePlanController =
@@ -29,7 +28,7 @@ class _BsEditScreenState extends State<BsEditScreen> {
   int _visibleStep = 1;
   List<Map<String, dynamic>> _attachments = [];
 
-  String get _draftType => 'bs';
+  String get _draftType => 'gsm';
 
   @override
   void initState() {
@@ -120,7 +119,7 @@ class _BsEditScreenState extends State<BsEditScreen> {
     setState(() => _saving = true);
 
     try {
-      final message = await _reportService.updateBsDetail(
+      final message = await _reportService.updateGsmDetail(
         id: widget.data['id'],
         reason: _reasonController.text,
         actionPlan: '',
@@ -173,7 +172,7 @@ class _BsEditScreenState extends State<BsEditScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Edit Evaluasi BS',
+        title: 'Edit Evaluasi GSM',
         onReturn: () => Navigator.pop(context),
       ),
       backgroundColor: const Color(0xFFf9fafc),
@@ -184,17 +183,12 @@ class _BsEditScreenState extends State<BsEditScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: BsInfo(data: widget.data),
+                child: GsmInfo(data: widget.data),
               ),
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: BsCategory(data: widget.data),
-              ),
-              const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: BsEditForm(
+                child: GsmEditForm(
                   label: 'Alasan dan Penyebab',
                   controller: _reasonController,
                 ),
@@ -203,7 +197,7 @@ class _BsEditScreenState extends State<BsEditScreen> {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                  child: BsEditForm(
+                  child: GsmEditForm(
                     label: 'Rencana Pencegahan',
                     controller: _preventivePlanController,
                   ),
@@ -226,7 +220,7 @@ class _BsEditScreenState extends State<BsEditScreen> {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                  child: BsNextButton(enabled: _canGoNext, onPressed: _goNext),
+                  child: GsmNextButton(enabled: _canGoNext, onPressed: _goNext),
                 ),
               ],
             ],
@@ -234,7 +228,7 @@ class _BsEditScreenState extends State<BsEditScreen> {
         ),
       ),
       bottomNavigationBar:
-          BsSaveBar(enabled: _canSave, saving: _saving, onPressed: _save),
+          GsmSaveBar(enabled: _canSave, saving: _saving, onPressed: _save),
     );
   }
 }

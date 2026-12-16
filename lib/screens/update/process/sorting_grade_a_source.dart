@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/dialog/select_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
@@ -9,8 +12,6 @@ import 'package:textile_tracking/components/master/form/text_form.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/screens/env_config.dart';
-import 'package:textile_tracking/screens/http_client.dart';
 
 class SortingGradeASourceSection extends StatefulWidget {
   final List<Map<String, dynamic>> initialTransfers;
@@ -266,10 +267,18 @@ class _SortingGradeASourceSectionState
     }
 
     final uri = Uri.parse(widget.isPacking
-            ? '${EnvConfig.apiUrl}/packings/grade-a-stock-sources'
-            : '${EnvConfig.apiUrl}/sortings/grade-a-sources')
+            ? '${dotenv.env['API_URL_DEV']}/packings/grade-a-stock-sources'
+            : '${dotenv.env['API_URL_DEV']}/sortings/grade-a-sources')
         .replace(queryParameters: query);
-    final response = await HttpClient.get(uri);
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('access_token');
+    final response = await http.get(
+      uri,
+      headers: {
+        'Authorization': 'Bearer $token',
+        'Accept': 'application/json',
+      },
+    );
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception('Gagal mengambil sumber Grade A');
     }
@@ -469,10 +478,16 @@ class _SortingGradeASourceSectionState
 
     _deleteLoading.value = true;
     try {
-      final response = await HttpClient.delete(
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('access_token');
+      final response = await http.delete(
         Uri.parse(
-          '${EnvConfig.apiUrl}/sortings/$sortingId/grade-a-transfers/$transferId',
+          '${dotenv.env['API_URL_DEV']}/sortings/$sortingId/grade-a-transfers/$transferId',
         ),
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Accept': 'application/json',
+        },
       );
       if (response.statusCode < 200 || response.statusCode >= 300) {
         String message = 'Gagal menghapus qty yang diambil';

@@ -7,7 +7,7 @@ import 'package:textile_tracking/components/process/finish/work_order_info_tab.d
 import 'package:textile_tracking/components/process/finish/finish_form_tab.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/spk/tab/note_attachment_spk.dart';
+import 'package:textile_tracking/components/tab/spk/note_attachment_spk.dart';
 import 'package:textile_tracking/helpers/result/safe_to_api.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';

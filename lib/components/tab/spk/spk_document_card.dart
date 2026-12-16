@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/spk/tab/attachment_section.dart';
-import 'package:textile_tracking/components/spk/tab/spk_card_content.dart';
+import 'package:textile_tracking/components/tab/spk/attachment_section.dart';
+import 'package:textile_tracking/components/tab/spk/spk_card_content.dart';
 
 class SpkDocumentCard extends StatefulWidget {
   final Map<String, dynamic> item;

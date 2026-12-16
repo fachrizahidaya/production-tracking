@@ -6,7 +6,7 @@ import 'package:textile_tracking/components/master/button/form_button.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/process/create/form_info_tab.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/spk/tab/note_attachment_spk.dart';
+import 'package:textile_tracking/components/tab/spk/note_attachment_spk.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 

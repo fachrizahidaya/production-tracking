@@ -3,10 +3,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/screens/env_config.dart';
 
 class AttachmentPicker extends StatelessWidget {
   final List attachments;
@@ -56,7 +56,7 @@ class AttachmentPicker extends StatelessWidget {
       return path;
     }
 
-    final baseUrl = EnvConfig.apiUrl;
+    final baseUrl = dotenv.env['API_URL_DEV'];
     if (path.startsWith('/')) return '$baseUrl$path';
     return '$baseUrl/$path';
   }

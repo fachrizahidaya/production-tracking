@@ -78,53 +78,6 @@ class _SortingResultCompState extends State<SortingResultComp> {
               SizedBox(
                 height: 8,
               ),
-              // Row(
-              //   children: [
-              //     Expanded(
-              //         flex: 5,
-              //         child: Container(
-              //           decoration: CustomTheme().cardTheme(),
-              //           child: TextField(
-              //               controller: widget.searchController,
-              //               textInputAction: TextInputAction.search,
-              //               decoration: InputDecoration(
-              //                 hintText: 'Cari...',
-              //                 prefixIcon: Icon(Icons.search),
-              //                 suffixIcon:
-              //                     widget.searchController.text.isNotEmpty
-              //                         ? IconButton(
-              //                             onPressed: widget.onClearSearch,
-              //                             icon: const Icon(Icons.close),
-              //                           )
-              //                         : null,
-              //                 border: InputBorder.none,
-              //                 contentPadding: EdgeInsets.all(12),
-              //               ),
-              //               onChanged: widget.onSearchChaged),
-              //         )),
-              //     SizedBox(
-              //       width: 8,
-              //     ),
-              //     Expanded(
-              //       child: InkWell(
-              //         onTap: widget.showFilter,
-              //         child: Container(
-              //           decoration: CustomTheme().cardTheme(),
-              //           child: Padding(
-              //             padding: EdgeInsets.all(12),
-              //             child: Icon(
-              //               Icons.tune_outlined,
-              //               size: 18,
-              //             ),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //   ],
-              // ),
-              // SizedBox(
-              //   height: 8,
-              // ),
               SizedBox(
                 height:
                     widget.loading || widget.items.isEmpty ? 120 : listHeight,

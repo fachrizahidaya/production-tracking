@@ -5,7 +5,6 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/models/report/production_summary.dart';
 import 'package:textile_tracking/models/report/production_trend.dart';
 import 'package:textile_tracking/models/report/rework_comparison.dart';
@@ -14,14 +13,16 @@ import 'package:textile_tracking/models/report/spk_list.dart';
 import 'package:textile_tracking/models/report/spk_summary.dart';
 import 'package:textile_tracking/models/report/top_bs.dart';
 import 'package:textile_tracking/models/report/wo_list.dart';
-import 'package:textile_tracking/screens/report/detail/spk_list.dart';
-import 'package:textile_tracking/screens/report/detail/wo_list.dart';
+import 'package:textile_tracking/screens/report/spk-list/spk-detail-list/spk_list.dart';
+import 'package:textile_tracking/screens/report/wo-list/wo-detail-list/wo_list.dart';
 import 'package:textile_tracking/screens/report/normal-rework/normal_rework.dart';
 import 'package:textile_tracking/screens/report/production-trend/production_trend.dart';
-import 'package:textile_tracking/screens/report/rework/rework_list.dart';
-import 'package:textile_tracking/screens/report/service.dart';
+import 'package:textile_tracking/services/report_service.dart';
 import 'package:textile_tracking/screens/report/sorting-detail/sorting_detail.dart';
-import 'package:textile_tracking/screens/report/detail/sorting_result.dart';
+import 'package:textile_tracking/screens/report/sorting-result/list/sorting_result_list.dart';
+import 'package:textile_tracking/screens/report/filter/sorting_filter.dart';
+import 'package:textile_tracking/screens/report/filter/wo_filter.dart';
+import 'package:textile_tracking/screens/report/widget_setting.dart';
 import 'package:textile_tracking/screens/report/sorting-result/sorting_result.dart';
 import 'package:textile_tracking/screens/report/spk-list/spk_list.dart';
 import 'package:textile_tracking/screens/report/spk-summary/spk_summary.dart';
@@ -124,6 +125,7 @@ class _ReportScreenState extends State<ReportScreen> {
   final List<SpkListItem> _spkItems = [];
 
   bool _sortingLoading = false;
+  int _sortingRequestId = 0;
   String sortingSort = 'wo_date';
   String sortingSearch = '';
   bool _topBsLoading = false;
@@ -131,6 +133,7 @@ class _ReportScreenState extends State<ReportScreen> {
   bool _reworkComparisonLoading = false;
   int _woPage = 1;
   bool _woLoading = false;
+  int _woRequestId = 0;
   bool _woLoadingMore = false;
   bool _woHasMore = false;
   String woSort = 'wo_date';
@@ -268,7 +271,7 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> _loadSortingResult() async {
-    if (_sortingLoading) return;
+    final requestId = ++_sortingRequestId;
 
     setState(() {
       _sortingLoading = true;
@@ -284,7 +287,7 @@ class _ReportScreenState extends State<ReportScreen> {
           sort: sortingSort,
           search: sortingSearch);
 
-      if (!mounted) return;
+      if (!mounted || requestId != _sortingRequestId) return;
 
       setState(() {
         sortingResult = result;
@@ -292,7 +295,7 @@ class _ReportScreenState extends State<ReportScreen> {
         _sortingLoading = false;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || requestId != _sortingRequestId) return;
 
       setState(() {
         _sortingLoading = false;
@@ -450,7 +453,7 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> _loadWoList() async {
-    if (_woLoading) return;
+    final requestId = ++_woRequestId;
 
     setState(() {
       _woLoading = true;
@@ -467,7 +470,7 @@ class _ReportScreenState extends State<ReportScreen> {
           sort: woSort,
           search: woSearch);
 
-      if (!mounted) return;
+      if (!mounted || requestId != _woRequestId) return;
 
       setState(() {
         woList = result;
@@ -476,7 +479,7 @@ class _ReportScreenState extends State<ReportScreen> {
         _woLoading = false;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || requestId != _woRequestId) return;
 
       setState(() {
         _woLoading = false;
@@ -525,415 +528,49 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> _showSortingFilter() async {
-    DateTime? tempStartDate = sortingStartDate ?? startDate;
-    DateTime? tempEndDate = sortingEndDate ?? endDate;
-
-    String tempSort = sortingSort;
-
     final result = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Container(
-              padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: 20,
-                bottom: MediaQuery.of(context).viewInsets.bottom + 20,
-              ),
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(20),
-                ),
-              ),
-              child: SafeArea(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Expanded(
-                          child: Text(
-                            'Filter Hasil Sortir',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                          icon: const Icon(Icons.close),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Periode Tanggal',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    InkWell(
-                      onTap: () async {
-                        final picked = await showDateRangePicker(
-                          context: context,
-                          firstDate: DateTime(2020),
-                          lastDate: DateTime.now(),
-                          initialDateRange:
-                              tempStartDate != null && tempEndDate != null
-                                  ? DateTimeRange(
-                                      start: tempStartDate!,
-                                      end: tempEndDate!,
-                                    )
-                                  : null,
-                        );
-
-                        if (picked != null) {
-                          setModalState(() {
-                            tempStartDate = picked.start;
-                            tempEndDate = picked.end;
-                          });
-                        }
-                      },
-                      borderRadius: BorderRadius.circular(10),
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 14,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Colors.grey.shade300,
-                          ),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.date_range_outlined,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    'Tanggal',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    '${DateFormat('dd MMM yyyy').format(tempStartDate!)}'
-                                    ' - '
-                                    '${DateFormat('dd MMM yyyy').format(tempEndDate!)}',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Icon(
-                              Icons.keyboard_arrow_down,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Urutkan Berdasarkan',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: Colors.grey.shade300,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Column(
-                        children: [
-                          RadioListTile<String>(
-                            value: 'wo_date',
-                            groupValue: tempSort,
-                            title: const Text(
-                              'Tanggal WO',
-                            ),
-                            subtitle: const Text(
-                              'Urutan default',
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                            ),
-                            onChanged: (value) {
-                              if (value == null) return;
-
-                              setModalState(() {
-                                tempSort = value;
-                              });
-                            },
-                          ),
-                          const Divider(
-                            height: 1,
-                          ),
-                          RadioListTile<String>(
-                            value: 'diff_qty_abs',
-                            groupValue: tempSort,
-                            title: const Text(
-                              'Minus Qty Terbanyak',
-                            ),
-                            subtitle: const Text(
-                              'Selisih qty terbesar terlebih dahulu',
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                            ),
-                            onChanged: (value) {
-                              if (value == null) return;
-
-                              setModalState(() {
-                                tempSort = value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(
-                            context,
-                            {
-                              'start': tempStartDate,
-                              'end': tempEndDate,
-                              'sort': tempSort,
-                            },
-                          );
-                        },
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 12,
-                          ),
-                          child: Text('Terapkan'),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
+      builder: (_) => SortingFilter(
+        startDate: sortingStartDate ?? startDate,
+        endDate: sortingEndDate ?? endDate,
+        sort: sortingSort,
+      ),
     );
 
-    if (result == null) return;
-
+    if (result == null || !mounted) return;
     setState(() {
-      sortingStartDate = result['start'];
-      sortingEndDate = result['end'];
-      sortingSort = result['sort'];
+      sortingStartDate = result['start'] as DateTime;
+      sortingEndDate = result['end'] as DateTime;
+      sortingSort = result['sort'] as String;
     });
-
     await _loadSortingResult();
   }
 
   Future<void> _showWoFilter() async {
-    DateTime? tempStartDate = woListStartDate ?? startDate;
-    DateTime? tempEndDate = woListEndDate ?? endDate;
-
-    String tempSort = woSort;
-
     final result = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Container(
-              padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: 20,
-                bottom: MediaQuery.of(context).viewInsets.bottom + 20,
-              ),
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(20),
-                ),
-              ),
-              child: SafeArea(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Expanded(
-                          child: Text(
-                            'Filter Hasil Sortir',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                          icon: const Icon(Icons.close),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Periode Tanggal',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    InkWell(
-                      onTap: () async {
-                        final picked = await showDateRangePicker(
-                          context: context,
-                          firstDate: DateTime(2020),
-                          lastDate: DateTime.now(),
-                          initialDateRange:
-                              tempStartDate != null && tempEndDate != null
-                                  ? DateTimeRange(
-                                      start: tempStartDate!,
-                                      end: tempEndDate!,
-                                    )
-                                  : null,
-                        );
-
-                        if (picked != null) {
-                          setModalState(() {
-                            tempStartDate = picked.start;
-                            tempEndDate = picked.end;
-                          });
-                        }
-                      },
-                      borderRadius: BorderRadius.circular(10),
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 14,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Colors.grey.shade300,
-                          ),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.date_range_outlined,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    'Tanggal',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    '${DateFormat('dd MMM yyyy').format(tempStartDate!)}'
-                                    ' - '
-                                    '${DateFormat('dd MMM yyyy').format(tempEndDate!)}',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Icon(
-                              Icons.keyboard_arrow_down,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(
-                            context,
-                            {
-                              'start': tempStartDate,
-                              'end': tempEndDate,
-                              'sort': tempSort,
-                            },
-                          );
-                        },
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 12,
-                          ),
-                          child: Text('Terapkan'),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
+      builder: (_) => WoFilter(
+        startDate: woListStartDate,
+        endDate: woListEndDate,
+        sort: woSort,
+      ),
     );
 
-    if (result == null) return;
-
+    if (result == null || !mounted) return;
     setState(() {
-      woListStartDate = result['start'];
-      woListEndDate = result['end'];
-      woSort = result['sort'];
+      woListStartDate = result['start'] as DateTime;
+      woListEndDate = result['end'] as DateTime;
+      woSort = result['sort'] as String;
     });
-
     await _loadWoList();
   }
 
   void _showReportWidgetSettings() {
-    const widgets = {
-      // 'sortingDetail': 'Ringkasan Produksi',
+    const widgets = <String, String>{
       'sortingResult': 'Hasil Sortir per WO',
       'topBs': 'WO / Lot BS Tertinggi',
       'woList': 'Work Order',
@@ -947,48 +584,13 @@ class _ReportScreenState extends State<ReportScreen> {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return SafeArea(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          'Widget Laporan',
-                          style: TextStyle(
-                            fontSize: CustomTheme().fontSize('lg'),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      ...widgets.entries.map((entry) {
-                        return SwitchListTile(
-                          title: Text(entry.value),
-                          value: _reportWidgets[entry.key] ?? true,
-                          onChanged: (value) {
-                            setState(() {
-                              _reportWidgets[entry.key] = value;
-                            });
-                            setModalState(() {});
-                          },
-                        );
-                      }),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
-        );
-      },
+      builder: (_) => WidgetSetting(
+        widgets: widgets,
+        reportWidgets: _reportWidgets,
+        onChanged: (key, value) {
+          setState(() => _reportWidgets[key] = value);
+        },
+      ),
     );
   }
 
@@ -1121,7 +723,7 @@ class _ReportScreenState extends State<ReportScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => SortingResultDetailScreen(
+            builder: (context) => SortingResultListScreen(
               startDate: sortingStartDate ?? startDate,
               endDate: sortingEndDate ?? endDate,
               sort: sortingSort,

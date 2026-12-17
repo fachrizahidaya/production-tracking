@@ -9,20 +9,14 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:textile_tracking/components/home/dashboard/filter/process_filter.dart';
-import 'package:textile_tracking/components/home/dashboard/filter/summary_filter.dart';
-import 'package:textile_tracking/components/home/dashboard/machine/active_machine.dart';
-import 'package:textile_tracking/components/home/dashboard/work-order/process/work_order_process.dart';
-import 'package:textile_tracking/components/home/dashboard/work-order/work_order_stats.dart';
-import 'package:textile_tracking/components/home/dashboard/work-order/summary/work_order_summary.dart';
-import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/helpers/util/separated_column.dart';
 import 'package:textile_tracking/models/dashboard/machine.dart';
 import 'package:textile_tracking/models/dashboard/work_order_chart.dart';
 import 'package:textile_tracking/models/dashboard/work_order_process.dart';
 import 'package:textile_tracking/models/dashboard/work_order_stats.dart';
 import 'package:textile_tracking/models/dashboard/work_order_summary.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
+import 'package:textile_tracking/screens/dashboard/dashboard_widget.dart';
+import 'package:textile_tracking/screens/dashboard/item_list.dart';
 
 class Dashboard extends StatefulWidget {
   final bool isMobile;
@@ -52,7 +46,6 @@ class _DashboardState extends State<Dashboard> {
   };
   List<Map<String, dynamic>> _dashboardWidgetOptions = [];
   bool _isDashboardWidgetsLoading = true;
-  bool _isDashboardWidgetsUpdating = false;
 
   List<dynamic> statsList = [];
   List<dynamic> chartList = [];
@@ -256,6 +249,10 @@ class _DashboardState extends State<Dashboard> {
             : 'Gagal mengubah widget dashboard',
       );
     }
+
+    if (mounted) {
+      setState(() => _dashboardWidgets[widgetValue] = isVisible);
+    }
   }
 
   void _showDashboardWidgetSettings() {
@@ -267,65 +264,10 @@ class _DashboardState extends State<Dashboard> {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      builder: (modalContext) => StatefulBuilder(
-        builder: (modalContext, setModalState) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    'Widget Dashboard',
-                    style: TextStyle(
-                      fontSize: CustomTheme().fontSize('lg'),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ..._dashboardWidgetOptions.map((option) {
-                  final value = option['value']?.toString() ?? '';
-                  return SwitchListTile(
-                    title: Text(option['label']?.toString() ?? ''),
-                    value: _dashboardWidgets[value] ?? false,
-                    onChanged: _isDashboardWidgetsUpdating
-                        ? null
-                        : (isVisible) async {
-                            final previousValue =
-                                _dashboardWidgets[value] ?? false;
-                            setState(() {
-                              _dashboardWidgets[value] = isVisible;
-                              _isDashboardWidgetsUpdating = true;
-                            });
-                            setModalState(() {});
-                            try {
-                              await _updateDashboardWidget(value, isVisible);
-                            } catch (e) {
-                              if (!mounted) return;
-                              setState(
-                                () => _dashboardWidgets[value] = previousValue,
-                              );
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(e.toString())),
-                              );
-                            } finally {
-                              if (mounted) {
-                                setState(
-                                  () => _isDashboardWidgetsUpdating = false,
-                                );
-                                if (modalContext.mounted) setModalState(() {});
-                              }
-                            }
-                          },
-                  );
-                }),
-              ],
-            ),
-          ),
-        ),
+      builder: (_) => DashboardWidget(
+        dashboardWidgetOptions: _dashboardWidgetOptions,
+        dashboardWidgets: _dashboardWidgets,
+        updateDashboardWidget: _updateDashboardWidget,
       ),
     );
   }
@@ -696,117 +638,40 @@ class _DashboardState extends State<Dashboard> {
               await _loadDashboardData();
               await widget.onRefreshReworkNotifications?.call();
             },
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverPadding(
-                  padding: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 0),
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate(
-                      [
-                        _buildDashboardSettingsButton(),
-                        WorkOrderStats(
-                          data: statsList,
-                          isFetching: isStatsLoading,
-                          isMobile: _isMobile,
-                        ),
-                        if (_dashboardWidgets['process_summary'] ?? false)
-                          WorkOrderSummary(
-                            data: summaryList,
-                            greigeData: greigeSummaryList,
-                            handleRefetch: _handleFetchSummary,
-                            isFetching: isSummaryLoading,
-                            isMobile: _isMobile,
-                            dariTanggal: summaryParams['start_date'] ??
-                                dariTanggalSummary,
-                            sampaiTanggal: summaryParams['end_date'] ??
-                                sampaiTanggalSummary,
-                            onDateRangeSelected:
-                                _isMobile ? _handleSummaryDateRange : null,
-                            filterWidget: SummaryFilter(
-                              dariTanggal: dariTanggalSummary,
-                              sampaiTanggal: sampaiTanggalSummary,
-                              onHandleFilter: _handleSummaryFilter,
-                              params: summaryParams,
-                            ),
-                          ),
-                        if ((_dashboardWidgets['machine_status'] ?? false) &&
-                            !shouldHideActiveMachine)
-                          ActiveMachine(
-                            data: machineList,
-                            available: machineList['available'],
-                            unavailable: machineList['unavailable'],
-                            handleRefetch: _handleFetchMachine,
-                            isFetching: isMachineLoading,
-                            processNames: menuProcessNames,
-                            isMobile: _isMobile,
-                          ),
-                        if (_dashboardWidgets['wo_list'] ?? false)
-                          WorkOrderProcessScreen(
-                            data: _dataList,
-                            search: _search,
-                            handleSearch: _handleSearch,
-                            firstLoading: _firstLoading,
-                            hasMore: _hasMore,
-                            handleLoadMore: _loadMore,
-                            handleRefetch: _refetch,
-                            isLoadMore: _isLoadMore,
-                            isMobile: _isMobile,
-                            filterWidget: ProcessFilter(
-                              params: params,
-                              onHandleFilter: _handleProcessFilter,
-                              onDateRangeSelected:
-                                  _isMobile ? _handleProcessDateRange : null,
-                            ),
-                            handleFetchData: (params) async {
-                              final service =
-                                  Provider.of<WorkOrderProcessService>(
-                                context,
-                                listen: false,
-                              );
-                              await service.getDataList(context, params);
-                              return service.items;
-                            },
-                            service: WorkOrderProcessService(),
-                            isFiltered: _isFiltered,
-                          ),
-                      ].separatedBy(CustomTheme().vGap('2xl')),
-                    ),
-                  ),
-                ),
-              ],
+            child: ItemList(
+              dariTanggalSummary: dariTanggalSummary,
+              dashboardWidgets: _dashboardWidgets,
+              dataList: _dataList,
+              firstLoading: _firstLoading,
+              greigeSummaryList: greigeSummaryList,
+              handleFetchMachine: _handleFetchMachine,
+              handleFetchSummary: _handleFetchSummary,
+              handleProcessDateRange: _handleProcessDateRange,
+              handleProcessFilter: _handleProcessFilter,
+              handleSearch: _handleSearch,
+              handleSummaryDateRange: _handleSummaryDateRange,
+              handleSummaryFilter: _handleSummaryFilter,
+              hasMore: _hasMore,
+              isDashboardWidgetsLoading: _isDashboardWidgetsLoading,
+              onShowDashboardWidgetSettings: _showDashboardWidgetSettings,
+              isFiltered: _isFiltered,
+              isLoadMore: _isLoadMore,
+              isMachineLoading: isMachineLoading,
+              isMobile: _isMobile,
+              isStatsLoading: isStatsLoading,
+              isSummaryLoading: isSummaryLoading,
+              loadMore: _loadMore,
+              machineList: machineList,
+              menuProcessNames: menuProcessNames,
+              params: params,
+              refetch: _refetch,
+              sampaiTanggalSummary: sampaiTanggalSummary,
+              search: _search,
+              shouldHideActiveMachine: shouldHideActiveMachine,
+              statsList: statsList,
+              summaryList: summaryList,
+              summaryParams: summaryParams,
             ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDashboardSettingsButton() {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: _isDashboardWidgetsLoading ? null : _showDashboardWidgetSettings,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: CustomTheme().cardTheme(),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Widget Dashboard',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                ),
-              ),
-              _isDashboardWidgetsLoading
-                  ? SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Icon(Icons.dashboard_customize_outlined),
-            ],
           ),
         ),
       ),

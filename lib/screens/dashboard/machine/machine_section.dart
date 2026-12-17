@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/components/home/dashboard/machine/machine_card.dart';
+import 'package:textile_tracking/screens/dashboard/machine/machine_card.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 
 class MachineSection extends StatelessWidget {

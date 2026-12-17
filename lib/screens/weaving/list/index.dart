@@ -6,17 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/master/button/custom_floating_button.dart';
-import 'package:textile_tracking/components/master/card/item_process_card.dart';
+import 'package:textile_tracking/screens/item_process_card.dart';
 import 'package:textile_tracking/components/master/dialog/action_dialog.dart';
-import 'package:textile_tracking/components/master/filter/list_filter.dart';
+import 'package:textile_tracking/screens/list_action_button.dart';
+import 'package:textile_tracking/screens/list_filter.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/process/process_list.dart';
-import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
+import 'package:textile_tracking/screens/process_list.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 import 'package:textile_tracking/screens/weaving/create/create_weaving.dart';
-import 'package:textile_tracking/screens/weaving/detail/edit_weaving.dart';
 import 'package:textile_tracking/screens/weaving/detail/weaving_by_id.dart';
 import 'package:textile_tracking/screens/weaving/finish/finish_weaving.dart';
 import 'package:textile_tracking/screens/weaving/model/weaving.dart';
@@ -41,8 +38,6 @@ class _WeavingScreenState extends State<WeavingScreen> {
   bool _isLoadMore = false;
   bool _showFab = true;
   bool _menuLoaded = false;
-
-  final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
 
   final List<dynamic> _dataList = [];
   String _search = '';
@@ -183,85 +178,6 @@ class _WeavingScreenState extends State<WeavingScreen> {
     _loadMore();
   }
 
-  Future<void> _openProcessDetail(
-    dynamic item, {
-    bool openUpdateOnStart = false,
-  }) async {
-    final status = item['status']?.toString().toLowerCase() ?? '';
-    final isInProgress = status == 'diproses' || status.contains('diproses');
-
-    final value = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) {
-          if (isInProgress) {
-            return EditWeavingScreen(id: item['id'].toString());
-          }
-
-          return WeavingDetailScreen(
-            id: item['id'].toString(),
-            no: item['weaving_no'].toString(),
-            canDelete: _canDelete,
-            canUpdate: _canUpdate,
-            openUpdateOnStart: openUpdateOnStart,
-          );
-        },
-      ),
-    );
-
-    if (value == true) {
-      _refetch();
-    }
-  }
-
-  Future<void> _handleDeleteItem(dynamic item) async {
-    if (item['can_delete'] == false) {
-      await showAlertDialog(
-        context: context,
-        title: 'Tidak Bisa Hapus',
-        message:
-            'Proses tidak bisa dihapus karena sudah diproses di proses selanjutnya.',
-      );
-      return;
-    }
-
-    showConfirmationDialog(
-      context: context,
-      title: 'Hapus Data',
-      message: 'Apakah Anda yakin ingin menghapus proses?',
-      isLoading: _deleteLoading,
-      buttonBackground: CustomTheme().buttonColor('danger'),
-      onConfirm: () async {
-        try {
-          final message =
-              await Provider.of<WeavingService>(context, listen: false)
-                  .deleteItem(context, item['id'].toString(), _deleteLoading);
-
-          if (Navigator.canPop(context)) {
-            Navigator.pop(context);
-          }
-
-          await showAlertDialog(
-            context: context,
-            title: 'Weaving Dihapus',
-            message: message,
-          );
-          _refetch();
-        } catch (e) {
-          if (Navigator.canPop(context)) {
-            Navigator.pop(context);
-          }
-
-          await showAlertDialog(
-            context: context,
-            title: 'Error',
-            message: e.toString(),
-          );
-        }
-      },
-    );
-  }
-
   @override
   void dispose() {
     super.dispose();
@@ -363,49 +279,34 @@ class _WeavingScreenState extends State<WeavingScreen> {
         floatingActionButton: AnimatedSlide(
           duration: Duration(milliseconds: 200),
           offset: _showFab ? Offset.zero : Offset(0, 1),
-          child: AnimatedOpacity(
-            duration: Duration(milliseconds: 200),
-            opacity: _showFab ? 1 : 0,
-            child: CustomFloatingButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      final actions = [
-                        DialogActionItem(
-                          icon: Icons.add,
-                          iconColor: CustomTheme().buttonColor('primary'),
-                          title: 'Mulai Weaving',
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (context) => CreateWeavng(),
-                              ),
-                            );
-                          },
-                        ),
-                        DialogActionItem(
-                          icon: Icons.task_alt_outlined,
-                          iconColor: CustomTheme().buttonColor('warning'),
-                          title: 'Selesai Weaving',
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (context) => FinishWeaving(),
-                              ),
-                            );
-                          },
-                        ),
-                      ];
-                      return ActionDialog(actions: actions);
-                    },
+          child: ListActionButton(
+            showFab: _showFab,
+            actions: [
+              DialogActionItem(
+                icon: Icons.add,
+                iconColor: CustomTheme().buttonColor('primary'),
+                title: 'Mulai Weaving',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => CreateWeavng(),
+                    ),
                   );
                 },
-                icon: Icon(
-                  Icons.add,
-                  color: Colors.white,
-                  size: 72,
-                )),
+              ),
+              DialogActionItem(
+                icon: Icons.task_alt_outlined,
+                iconColor: CustomTheme().buttonColor('warning'),
+                title: 'Selesai Weaving',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => FinishWeaving(),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),

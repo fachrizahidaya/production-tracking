@@ -3,10 +3,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:textile_tracking/components/master/drawer/app_drawer.dart';
-import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
@@ -16,7 +13,10 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:textile_tracking/helpers/layout/app_layout.dart';
-import 'package:textile_tracking/screens/dashboard/index.dart';
+import 'package:textile_tracking/screens/home/home_layout.dart';
+import 'package:textile_tracking/screens/home/item/menu.dart';
+import 'package:textile_tracking/screens/home/options/evaluation.dart';
+import 'package:textile_tracking/screens/home/options/notification.dart';
 import 'package:textile_tracking/services/fcm_service.dart';
 
 class Home extends StatefulWidget {
@@ -310,107 +310,34 @@ class _HomeState extends State<Home> {
   }
 
   Future<void> _showNotificationChooser() async {
-    await showModalBottomSheet<void>(
+    final selected = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text(
-                  'Jenis Anomali',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.warning_amber_outlined),
-                title: const Text('BS melebihi 3%'),
-                trailing: _buildWaitingCountBadge(_bsRateAnomalyCount),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pushNamed(context, '/bs-anomalies');
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.straighten_outlined),
-                title: const Text('GSM Packing'),
-                trailing: _buildWaitingCountBadge(_packingGsmAnomalyCount),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pushNamed(context, '/gsm-anomalies');
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.input_outlined),
-                title: const Text('Input Proses'),
-                trailing: _buildWaitingCountBadge(_processInputAnomalyCount),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pushNamed(context, '/process-anomalies');
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.input_outlined),
-                title: const Text('Stok Packing dipakai'),
-                trailing: _buildWaitingCountBadge(_stockPackingAnomalyCount),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pushNamed(context, '/stock-usage-anomalies');
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
+      builder: (_) => NotificationOption(
+        bsRateAnomalyCount: _bsRateAnomalyCount,
+        packingGsmAnomalyCount: _packingGsmAnomalyCount,
+        processInputAnomalyCount: _processInputAnomalyCount,
+        stockPackingAnomalyCount: _stockPackingAnomalyCount,
+      ),
     );
+
+    if (!mounted || selected == null) return;
+    Navigator.pushNamed(context, selected);
   }
 
   Future<void> _showEvaluationChooser() async {
     final selected = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
-      builder: (sheetContext) {
+      builder: (_) {
         return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text(
-                  'Pilih Evaluasi',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-              ),
-              if (_canViewReworkEvaluation)
-                ListTile(
-                  leading: const Icon(Icons.restart_alt_outlined),
-                  title: const Text('Evaluasi Rework'),
-                  trailing: _buildWaitingCountBadge(_reworkNotificationCount),
-                  onTap: () =>
-                      Navigator.pop(sheetContext, '/dyeing-rework-evaluations'),
-                ),
-              if (_canViewBsEvaluation)
-                ListTile(
-                  leading: const Icon(Icons.report_gmailerrorred_outlined),
-                  title: const Text('Evaluasi BS'),
-                  trailing: _buildWaitingCountBadge(_bsNotificationCount),
-                  onTap: () => Navigator.pop(sheetContext, '/bs-evaluations'),
-                ),
-              if (_canViewGsmEvaluation)
-                ListTile(
-                  leading: const Icon(Icons.straighten_outlined),
-                  title: const Text('Evaluasi GSM'),
-                  trailing: _buildWaitingCountBadge(_gsmNotificationCount),
-                  onTap: () => Navigator.pop(sheetContext, '/gsm-evaluations'),
-                ),
-              const SizedBox(height: 8),
-            ],
+          child: Evaluation(
+            bsNotificationCount: _bsNotificationCount,
+            canViewBsEvaluation: _canViewBsEvaluation,
+            canViewGsmEvaluation: _canViewGsmEvaluation,
+            canViewReworkEvaluation: _canViewReworkEvaluation,
+            gsmNotificationCount: _gsmNotificationCount,
+            reworkNotificationCount: _reworkNotificationCount,
           ),
         );
       },
@@ -418,28 +345,6 @@ class _HomeState extends State<Home> {
 
     if (!mounted || selected == null) return;
     Navigator.pushNamed(context, selected);
-  }
-
-  Widget? _buildWaitingCountBadge(int count) {
-    if (count <= 0) return null;
-
-    return UnconstrainedBox(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: Colors.red,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          count > 99 ? '99+' : count.toString(),
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    );
   }
 
   Future<void> _handleExit(
@@ -572,88 +477,22 @@ class _HomeState extends State<Home> {
 
         final isMobile = AppLayout.resolveIsMobile(context);
 
-        return AppLayout(
+        return HomeLayout(
+          anomalyNotificationCount: _anomalyNotificationCount,
+          canViewNotifications: _canViewNotifications,
+          evaluationNotificationCount: _evaluationNotificationCount,
+          handleFetchMenu: _handleFetchMenu,
+          handleLogout: _handleLogout,
+          hasEvaluationAccess: _hasEvaluationAccess,
           isMobile: isMobile,
-          child: PopScope(
-            canPop: false,
-            onPopInvokedWithResult: (didPop, result) {
-              if (!didPop) {
-                SystemNavigator.pop();
-              }
-            },
-            child: Scaffold(
-              appBar: CustomAppBar(
-                title: 'TexTrack',
-                isWithNotification: _hasEvaluationAccess,
-                notificationCount: _evaluationNotificationCount,
-                notificationTooltip: _singleEvaluationTooltip,
-                onNotifications: _onEvaluationNotificationsTap,
-                isWithAnomalyNotification: _canViewNotifications,
-                anomalyNotificationCount: _anomalyNotificationCount,
-                onAnomalyNotifications: _showNotificationChooser,
-                handleLogout: () => _handleLogout(context),
-                isWithAccount: true,
-                user: user,
-                name: name,
-                showAvatar: !isMobile,
-                showNameWithAvatar: !isMobile,
-              ),
-              drawer: AppDrawer(
-                handleLogout: () => _handleLogout(context),
-                handleFetchMenu: () => _handleFetchMenu(),
-              ),
-              body: SafeArea(
-                child: Dashboard(
-                  isMobile: isMobile,
-                  onRefreshReworkNotifications: _refreshEvaluationNotifications,
-                ),
-              ),
-            ),
-          ),
+          name: name,
+          onEvaluationNotificationsTap: _onEvaluationNotificationsTap,
+          refreshEvaluationNotifications: _refreshEvaluationNotifications,
+          showNotificationChooser: _showNotificationChooser,
+          singleEvaluationTooltip: _singleEvaluationTooltip,
+          user: user,
         );
       },
-    );
-  }
-}
-
-class MenuItem {
-  final String title;
-  final String? route;
-  final List<SubMenuItem> subMenuItems;
-  final bool allowMobile;
-
-  MenuItem({
-    required this.title,
-    this.route,
-    this.subMenuItems = const [],
-    required this.allowMobile,
-  });
-
-  factory MenuItem.fromJson(Map<String, dynamic> json) {
-    final children = json['children'] as List<dynamic>? ?? [];
-
-    return MenuItem(
-      title: json['name'] ?? '',
-      route: json['url'],
-      allowMobile: json['allow_mobile'] ?? false,
-      subMenuItems:
-          children.map((child) => SubMenuItem.fromJson(child)).toList(),
-    );
-  }
-}
-
-class SubMenuItem {
-  final String title;
-  final String? route;
-  final bool allowMobile;
-
-  SubMenuItem({required this.title, this.route, required this.allowMobile});
-
-  factory SubMenuItem.fromJson(Map<String, dynamic> json) {
-    return SubMenuItem(
-      title: json['name'] ?? '',
-      route: json['url'],
-      allowMobile: json['allow_mobile'] ?? false,
     );
   }
 }

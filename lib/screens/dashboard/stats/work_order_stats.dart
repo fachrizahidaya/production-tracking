@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/components/home/dashboard/card/stats_card.dart';
+import 'package:textile_tracking/screens/dashboard/stats/stats_card.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 
 class WorkOrderStats extends StatefulWidget {

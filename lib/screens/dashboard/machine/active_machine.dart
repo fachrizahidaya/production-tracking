@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/home/dashboard/card/dashboard_card.dart';
-import 'package:textile_tracking/components/home/dashboard/machine/machine_section.dart';
+import 'package:textile_tracking/screens/dashboard/machine/machine_section.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 
 class ActiveMachine extends StatefulWidget {

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/components/home/dashboard/card/dashboard_card.dart';
-import 'package:textile_tracking/components/home/dashboard/work-order/summary/summary_card.dart';
-import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
+import 'package:textile_tracking/screens/dashboard/summary/category.dart';
+import 'package:textile_tracking/screens/dashboard/summary/content.dart';
+import 'package:textile_tracking/screens/dashboard/summary/header.dart';
 
 class WorkOrderSummary extends StatefulWidget {
   final data;
@@ -220,24 +220,6 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
     return data is List ? data : [];
   }
 
-  Widget _buildHeaderIconButton({
-    required Widget icon,
-    required VoidCallback? onPressed,
-    required bool isMobile,
-  }) {
-    return IconButton(
-      onPressed: onPressed,
-      icon: icon,
-      iconSize: isMobile ? 20 : 24,
-      padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(
-        minWidth: 32,
-        minHeight: 32,
-      ),
-      visualDensity: VisualDensity.compact,
-    );
-  }
-
   bool get _showProgress {
     final filter = processFilters[selectedIndex];
     return filter == 'Semua';
@@ -350,76 +332,6 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
     return DateTime.tryParse(date.toString());
   }
 
-  Widget _buildSwipeContent() {
-    final isTablet = !widget.isMobile;
-    final listHeight = isTablet
-        ? (_showProgress ? 220.0 : 150.0)
-        : (_showProgress ? 170.0 : 140.0);
-
-    if (widget.isFetching == true) {
-      return SizedBox(
-        height: 120,
-        child: Center(
-          child: Padding(
-            padding: CustomTheme().padding('content'),
-            child: CircularProgressIndicator(),
-          ),
-        ),
-      );
-    }
-
-    if (_activeData.isEmpty) {
-      return const SizedBox(
-        height: 120,
-        child: NoData(),
-      );
-    }
-
-    return SizedBox(
-      height: listHeight,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final cardWidth = (constraints.maxWidth * (isTablet ? 0.55 : 0.68))
-              .clamp(
-                isTablet ? 360.0 : 220.0,
-                isTablet ? 440.0 : 260.0,
-              )
-              .toDouble();
-
-          return ListView.builder(
-            scrollDirection: Axis.horizontal,
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemCount: _activeData.length,
-            itemBuilder: (context, index) {
-              final mappedItem = _mapApiToSummaryCard(_activeData[index]);
-              final isLast = index == _activeData.length - 1;
-
-              return SizedBox(
-                width: cardWidth,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(16, 0, isLast ? 16 : 0, 0),
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: SummaryCard(
-                      data: mappedItem,
-                      showProgress: _showProgress,
-                      filter: processFilters[selectedIndex],
-                      isGreige: _isGreigeActive,
-                      onTap: () => _navigateToProcess(
-                        context,
-                        mappedItem['name']?.toString(),
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -427,12 +339,30 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader(isMobile: widget.isMobile),
-            _buildCategoryTabs(),
+            Header(
+              isMobile: widget.isMobile,
+              handleRefetch: widget.handleRefetch,
+              isDateFiltered: _isDateFiltered,
+              isGreigeActive: _isGreigeActive,
+              openDateFilterSheet: _openDateFilterSheet,
+              openFilter: _openFilter,
+            ),
+            Category(
+              selectedCategory: selectedCategory,
+            ),
           ],
         ),
         const SizedBox(height: 12),
-        _buildSwipeContent(),
+        Content(
+          activeData: _activeData,
+          isFetching: widget.isFetching,
+          isGreigeActive: _isGreigeActive,
+          mapApiToSummaryCard: _mapApiToSummaryCard,
+          navigateToProcess: _navigateToProcess,
+          processFilters: processFilters,
+          selectedIndex: selectedIndex,
+          showProgress: _showProgress,
+        ),
       ],
     );
   }
@@ -451,215 +381,6 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
       builder: (BuildContext context) {
         return widget.filterWidget!;
       },
-    );
-  }
-
-  Widget _buildHeader({required bool isMobile}) {
-    if (!isMobile) {
-      return Padding(
-        padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Perkembangan Proses Produksi',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: CustomTheme().fontWeight('bold'),
-                      color: CustomTheme().colors('text-primary'),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                _buildTabletActionButtons(),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(
-              !_isGreigeActive
-                  ? 'Status tahapan work order'
-                  : 'Status tahapan order greige',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14,
-                color: CustomTheme().colors('text-secondary'),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Perkembangan Proses Produksi',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: CustomTheme().fontWeight('bold'),
-                  color: CustomTheme().colors('text-primary'),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                !_isGreigeActive
-                    ? 'Status tahapan work order'
-                    : 'Status tahapan order greige',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: CustomTheme().colors('text-secondary'),
-                ),
-              ),
-            ],
-          ),
-          Row(
-            children: [
-              _buildHeaderIconButton(
-                isMobile: true,
-                onPressed: _openDateFilterSheet,
-                icon: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    const Icon(Icons.tune_outlined),
-                    if (_isDateFiltered)
-                      Positioned(
-                        right: -2,
-                        top: -2,
-                        child: Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: CustomTheme().buttonColor('danger'),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              _buildHeaderIconButton(
-                isMobile: true,
-                onPressed: widget.handleRefetch,
-                icon: const Icon(Icons.refresh_outlined),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTabletActionButtons() {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          height: 40,
-          child: OutlinedButton.icon(
-            onPressed: _openFilter,
-            icon: const Icon(Icons.tune_outlined, size: 20),
-            label: const Text('Filter', style: TextStyle(fontSize: 14)),
-            style: OutlinedButton.styleFrom(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              side: BorderSide(color: Colors.grey.shade300),
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        SizedBox(
-          height: 40,
-          child: OutlinedButton.icon(
-            onPressed: widget.handleRefetch,
-            icon: const Icon(Icons.refresh_outlined, size: 20),
-            label: const Text('Refresh', style: TextStyle(fontSize: 14)),
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              side: BorderSide(color: Colors.grey.shade300),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCategoryTabs() {
-    return SizedBox(
-      width: double.infinity,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-          child: Row(
-            children: [
-              _buildCategoryTab(
-                label: 'Produksi',
-                value: 'production',
-              ),
-              const SizedBox(width: 8),
-              _buildCategoryTab(
-                label: 'Greige',
-                value: 'greige',
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCategoryTab({
-    required String label,
-    required String value,
-  }) {
-    final selected = selectedCategory == value;
-    final color = CustomTheme().colors('primary');
-
-    return InkWell(
-      borderRadius: BorderRadius.circular(24),
-      onTap: selected
-          ? null
-          : () {
-              setState(() {
-                selectedCategory = value;
-              });
-            },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: selected ? color : Colors.white,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: selected ? Colors.white : Colors.grey.shade700,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
     );
   }
 }

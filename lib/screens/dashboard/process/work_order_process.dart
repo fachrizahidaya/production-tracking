@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/home/dashboard/card/custom_search_bar.dart';
 import 'package:textile_tracking/components/home/dashboard/card/dashboard_card.dart';
-import 'package:textile_tracking/components/home/dashboard/work-order/process/process_list.dart';
+import 'package:textile_tracking/screens/dashboard/process/process_list.dart';
 import 'package:textile_tracking/helpers/service/base_crud_service.dart';
 import 'package:textile_tracking/screens/work-order/%5Bwork_order_id%5D.dart';
 

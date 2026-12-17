@@ -18,7 +18,7 @@ import 'package:textile_tracking/components/master/form/packing_number_form.dart
 import 'package:textile_tracking/components/master/form/select_form.dart';
 import 'package:textile_tracking/components/master/form/text_form.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/update/detail_work_order.dart';
+import 'package:textile_tracking/components/tab/detail_work_order.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/format_idr.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';

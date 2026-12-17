@@ -6,17 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/components/master/button/custom_floating_button.dart';
-import 'package:textile_tracking/components/master/card/item_process_card.dart';
+import 'package:textile_tracking/screens/item_process_card.dart';
 import 'package:textile_tracking/components/master/dialog/action_dialog.dart';
-import 'package:textile_tracking/components/master/filter/list_filter.dart';
+import 'package:textile_tracking/screens/list_action_button.dart';
+import 'package:textile_tracking/screens/list_filter.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/components/process/process_list.dart';
-import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
+import 'package:textile_tracking/screens/process_list.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 import 'package:textile_tracking/screens/warping/create/create_warping.dart';
-import 'package:textile_tracking/screens/warping/detail/edit_warping.dart';
 import 'package:textile_tracking/screens/warping/detail/warping_by_id.dart';
 import 'package:textile_tracking/screens/warping/finish/finish_warping.dart';
 import 'package:textile_tracking/screens/warping/model/warping.dart';
@@ -41,8 +38,6 @@ class _WarpingScreenState extends State<WarpingScreen> {
   bool _isLoadMore = false;
   bool _showFab = true;
   bool _menuLoaded = false;
-
-  final ValueNotifier<bool> _deleteLoading = ValueNotifier(false);
 
   final List<dynamic> _dataList = [];
   String _search = '';
@@ -183,85 +178,6 @@ class _WarpingScreenState extends State<WarpingScreen> {
     _loadMore();
   }
 
-  Future<void> _openProcessDetail(
-    dynamic item, {
-    bool openUpdateOnStart = false,
-  }) async {
-    final status = item['status']?.toString().toLowerCase() ?? '';
-    final isInProgress = status == 'diproses' || status.contains('diproses');
-
-    final value = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) {
-          if (isInProgress) {
-            return EditWarpingScreen(id: item['id'].toString());
-          }
-
-          return WarpingDetailScreen(
-            id: item['id'].toString(),
-            no: item['warping_no'].toString(),
-            canDelete: _canDelete,
-            canUpdate: _canUpdate,
-            openUpdateOnStart: openUpdateOnStart,
-          );
-        },
-      ),
-    );
-
-    if (value == true) {
-      _refetch();
-    }
-  }
-
-  Future<void> _handleDeleteItem(dynamic item) async {
-    if (item['can_delete'] == false) {
-      await showAlertDialog(
-        context: context,
-        title: 'Tidak Bisa Hapus',
-        message:
-            'Proses tidak bisa dihapus karena sudah diproses di proses selanjutnya.',
-      );
-      return;
-    }
-
-    showConfirmationDialog(
-      context: context,
-      title: 'Hapus Data',
-      message: 'Apakah Anda yakin ingin menghapus proses?',
-      isLoading: _deleteLoading,
-      buttonBackground: CustomTheme().buttonColor('danger'),
-      onConfirm: () async {
-        try {
-          final message =
-              await Provider.of<WarpingService>(context, listen: false)
-                  .deleteItem(context, item['id'].toString(), _deleteLoading);
-
-          if (Navigator.canPop(context)) {
-            Navigator.pop(context);
-          }
-
-          await showAlertDialog(
-            context: context,
-            title: 'Warping Dihapus',
-            message: message,
-          );
-          _refetch();
-        } catch (e) {
-          if (Navigator.canPop(context)) {
-            Navigator.pop(context);
-          }
-
-          await showAlertDialog(
-            context: context,
-            title: 'Error',
-            message: e.toString(),
-          );
-        }
-      },
-    );
-  }
-
   @override
   void dispose() {
     super.dispose();
@@ -361,49 +277,34 @@ class _WarpingScreenState extends State<WarpingScreen> {
         floatingActionButton: AnimatedSlide(
           duration: Duration(milliseconds: 200),
           offset: _showFab ? Offset.zero : Offset(0, 1),
-          child: AnimatedOpacity(
-            duration: Duration(milliseconds: 200),
-            opacity: _showFab ? 1 : 0,
-            child: CustomFloatingButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      final actions = [
-                        DialogActionItem(
-                          icon: Icons.add,
-                          iconColor: CustomTheme().buttonColor('primary'),
-                          title: 'Mulai Warping',
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (context) => CreateWarping(),
-                              ),
-                            );
-                          },
-                        ),
-                        DialogActionItem(
-                          icon: Icons.task_alt_outlined,
-                          iconColor: CustomTheme().buttonColor('warning'),
-                          title: 'Selesai Warping',
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (context) => FinishWarping(),
-                              ),
-                            );
-                          },
-                        ),
-                      ];
-                      return ActionDialog(actions: actions);
-                    },
+          child: ListActionButton(
+            showFab: _showFab,
+            actions: [
+              DialogActionItem(
+                icon: Icons.add,
+                iconColor: CustomTheme().buttonColor('primary'),
+                title: 'Mulai Warping',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => CreateWarping(),
+                    ),
                   );
                 },
-                icon: Icon(
-                  Icons.add,
-                  color: Colors.white,
-                  size: 72,
-                )),
+              ),
+              DialogActionItem(
+                icon: Icons.task_alt_outlined,
+                iconColor: CustomTheme().buttonColor('warning'),
+                title: 'Selesai Warping',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => FinishWarping(),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/screens/spk/tabs/spk_info_tab.dart';
 import 'package:textile_tracking/screens/spk/tabs/spk_note_tab.dart';
-import 'package:textile_tracking/models/master/spk.dart';
+import 'package:textile_tracking/services/spk.dart';
 
 class SpkDetail extends StatefulWidget {
   final String id;

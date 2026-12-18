@@ -6,7 +6,7 @@ import 'package:textile_tracking/screens/work-order/greige/greige_order_tab.dart
 import 'package:textile_tracking/screens/work-order/info/wo_info_tab.dart';
 import 'package:textile_tracking/screens/work-order/note/note_tab.dart';
 import 'package:textile_tracking/screens/work-order/process/process_tab.dart';
-import 'package:textile_tracking/models/master/work_order.dart';
+import 'package:textile_tracking/services/work_order.dart';
 
 class WorkOrderDetail extends StatefulWidget {
   final String id;

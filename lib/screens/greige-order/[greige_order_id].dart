@@ -9,7 +9,7 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/components/process/create/greige_info_tab.dart';
 import 'package:textile_tracking/helpers/util/format_html.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/models/option/option_greige_order.dart';
+import 'package:textile_tracking/services/option_greige_order.dart';
 
 class GreigeOrderDetail extends StatefulWidget {
   final String id;

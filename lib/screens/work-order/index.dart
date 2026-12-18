@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/models/master/work_order_list.dart';
+import 'package:textile_tracking/screens/work-order/model/work_order_list.dart';
 import 'package:textile_tracking/providers/api_client.dart';
 import 'package:textile_tracking/screens/work-order/item_list.dart';
 

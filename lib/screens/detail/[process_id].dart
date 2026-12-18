@@ -3,19 +3,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:textile_tracking/components/detail/detail.dart';
-import 'package:textile_tracking/components/master/dialog/select_dialog.dart';
+import 'package:textile_tracking/screens/detail/detail.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
-import 'package:textile_tracking/helpers/result/show_select_dialog.dart';
-import 'package:textile_tracking/models/master/machine.dart';
-import 'package:textile_tracking/models/master/work_order.dart';
-import 'package:textile_tracking/models/option/option_item.dart';
-import 'package:textile_tracking/models/option/option_item_type.dart';
-import 'package:textile_tracking/models/option/option_machine.dart';
-import 'package:textile_tracking/models/option/option_master_item_grade.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/services/work_order.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:textile_tracking/screens/update/%5Bupdate_process_id%5D.dart';
 
 class ProcessDetail<T> extends StatefulWidget {
@@ -103,14 +96,11 @@ class ProcessDetail<T> extends StatefulWidget {
 
 class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
   bool _firstLoading = true;
-  bool _isFetchingMachine = false;
 
   final WorkOrderService _workOrderService = WorkOrderService();
   final ValueNotifier<bool> _processLoading = ValueNotifier(false);
-  final ValueNotifier<bool> _firstSubmitting = ValueNotifier(false);
   final ValueNotifier<bool> _isLoading = ValueNotifier(false);
   final ValueNotifier<bool> _isSubmitting = ValueNotifier(false);
-  bool _hasOpenedInitialUpdate = false;
 
   final TextEditingController _weightController = TextEditingController();
   final TextEditingController _lengthController = TextEditingController();
@@ -129,13 +119,8 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
   final TextEditingController _gsmController = TextEditingController();
   final TextEditingController _totalWeightController = TextEditingController();
   final TextEditingController _weightGradeAController = TextEditingController();
-  final TextEditingController _totalSortingController = TextEditingController();
-  final List<TextEditingController> _qtyControllers = [];
-  final List<TextEditingController> _notesControllers = [];
-  final List<TextEditingController> _defectQtyControllers = [];
 
   late List<dynamic> itemGradeOption = [];
-  late List<dynamic> machineOption = [];
   late List<dynamic> itemTypeOption = [];
   late List<dynamic> finishedItemGrb = [];
   late List<dynamic> finishedItemGood = [];
@@ -189,11 +174,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     'rework_method': [],
   };
 
-  final fieldConfigs = [
-    {'name': 'weight', 'label': 'Berat'},
-    {'name': 'notes', 'label': 'Catatan'},
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -204,109 +184,14 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
         .map<Map<String, dynamic>>((e) => Map<String, dynamic>.from(e))
         .toList();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _postInit();
+      _getDataView();
     });
-  }
-
-  void _syncGradesWithOptions() {
-    final List<Map<String, dynamic>> updated = [];
-
-    for (var grade in itemGradeOption) {
-      final existing = _grades.firstWhere(
-        (g) => g['item_grade_id'].toString() == grade['id'].toString(),
-        orElse: () => <String, dynamic>{},
-      );
-
-      updated.add({
-        'item_grade_id': grade['id'],
-        'unit_id': existing['unit_id'] ?? 1,
-        'qty': existing['qty'] ?? '0',
-        'notes': existing['notes'] ?? '',
-        'greige_item_id': existing['greige_item_id'],
-      });
-    }
-
-    _grades = updated;
-    _handleChangeInput('grades', _grades);
-  }
-
-  void _syncDefectsWithOptions() {
-    final List<Map<String, dynamic>> updated = [];
-
-    for (var defect in _defects) {
-      // Extract defect type ID from nested structure or from flat structure
-      final defectTypeId =
-          defect['type']?['id'] ?? defect['defect_type_id'] ?? defect['id'];
-
-      // Check if this defect type exists in master data
-      final exists = (itemTypeOption).firstWhere(
-        (type) => type['id'].toString() == defectTypeId.toString(),
-        orElse: () => <String, dynamic>{},
-      );
-
-      // Only keep if exists in master data
-      if (exists.isNotEmpty) {
-        updated.add({
-          'defect_type_id': defectTypeId,
-          'qty': defect['qty'] ?? '0',
-        });
-      }
-    }
-
-    _defects = updated;
-    _handleChangeInput('defects', _defects);
-  }
-
-  Future<void> _postInit() async {
-    await _getDataView();
-
-    if (!mounted) return;
-
-    await _handleFetchMachine();
-
-    if (!mounted) return;
-
-    await _handleFetchItemGrade();
-
-    if (!mounted) return;
-
-    await _handleFetchItemType();
-
-    if (!mounted) return;
-
-    if (widget.label == 'Dyeing' && data['rework'] == true) {
-      await _handleFetchReworkCategory();
-
-      if (!mounted) return;
-
-      setState(() {
-        _mapExistingDyeingRework(data);
-      });
-    }
-
-    _syncGradesWithOptions();
-    _syncDefectsWithOptions();
   }
 
   void _handleChangeInput(String fieldName, dynamic value) {
     setState(() {
       _form[fieldName] = value;
     });
-  }
-
-  Future<void> _handleSubmit(String id) async {
-    try {
-      if (widget.handleSubmitToService != null) {
-        await widget.handleSubmitToService!(
-            context, id, _form, _firstSubmitting);
-      }
-    } catch (e) {
-      await showAlertDialog(
-        context: context,
-        title: 'Error',
-        message: e.toString(),
-      );
-    }
   }
 
   Future<void> _getDataView() async {
@@ -325,52 +210,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
       await _getWoView(woId);
     }
 
-    if (widget.label == 'Sorting') {
-      await _getWoGradeTotalView(woId);
-    }
-
-    if (data['weight'] != null) {
-      _weightController.text = data['weight'].toString();
-      _form['weight'] = data['weight'];
-    }
-
-    if (data['good_weight'] != null) {
-      _goodWeightController.text = data['good_weight'].toString();
-      _form['good_weight'] = data['good_weight'];
-    }
-
-    if (data['bs_weight'] != null) {
-      _defectWeightController.text = data['bs_weight'].toString();
-      _form['bs_weight'] = data['bs_weight'];
-    }
-
-    if (data['qty'] != null) {
-      _packingQtyController.text = data['qty'].toString();
-      _form['qty'] = data['qty']?.toString() ?? '0';
-    }
-    if (data['weight_per_dozen'] != null) {
-      _weightDozenController.text = data['weight_per_dozen'].toString();
-      _form['weight_per_dozen'] = data['weight_per_dozen']?.toString() ?? '0';
-    }
-    if (data['total_weight'] != null) {
-      _totalWeightController.text = data['total_weight'].toString();
-      _form['total_weight'] = data['total_weight']?.toString() ?? '0';
-    }
-    if (data['weight_grade_a'] != null) {
-      _weightGradeAController.text = data['weight_grade_a'].toString();
-      _form['weight_grade_a'] = data['weight_grade_a']?.toString() ?? '0';
-    }
-
-    if (data['gsm'] != null) {
-      _gsmController.text = data['gsm'].toString();
-      _form['gsm'] = data['gsm']?.toString() ?? '0';
-    }
-
-    if (data['machine'] != null) {
-      _form['machine_id'] = data['machine']['id'].toString();
-      _form['nama_mesin'] =
-          '${data['machine']['code']} - ${data['machine']['name']}'.toString();
-    }
     setState(() => _firstLoading = false);
   }
 
@@ -412,7 +251,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     _form['attachments'] = List.from(d['attachments'] ?? []);
     _form['machines'] = List.from(d['machines'] ?? []);
     _form['machine_ids'] = List.from(d['machine_ids'] ?? []);
-    _mapExistingDyeingRework(d);
 
     _form['semifinished_products'] =
         List.from(d['semifinished_products'] ?? []);
@@ -456,26 +294,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     _defects = (_form['defects'] ?? [])
         .map<Map<String, dynamic>>((e) => Map<String, dynamic>.from(e))
         .toList();
-
-    for (var controller in _qtyControllers) {
-      controller.dispose();
-    }
-    _qtyControllers.clear();
-    for (var grade in _grades) {
-      _qtyControllers.add(
-        TextEditingController(text: grade['qty']?.toString() ?? '0'),
-      );
-    }
-
-    for (var controller in _defectQtyControllers) {
-      controller.dispose();
-    }
-    _defectQtyControllers.clear();
-    for (var defect in _defects) {
-      _defectQtyControllers.add(
-        TextEditingController(text: defect['qty']?.toString() ?? '0'),
-      );
-    }
   }
 
   Future<void> _handleUpdate(String id) async {
@@ -525,7 +343,9 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
           form: _form,
           data: data,
           handleUpdate: _handleUpdate,
-          handleSelectMachine: _selectMachine,
+          service: widget.service,
+          fetchMachine: widget.fetchMachine,
+          getMachineOptions: widget.getMachineOptions,
           withMaklon: widget.withMaklon,
           maklon: _maklonNameController,
           handleChangeInput: _handleChangeInput,
@@ -535,10 +355,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
           weight: _weightController,
           isSubmitting: _isSubmitting,
           grades: _grades,
-          getMachineStatus: getMachineStatus,
-          qty: _qtyControllers,
           note: _noteController,
-          defectQty: _defectQtyControllers,
           itemGradeOption: itemGradeOption,
           itemTypeOption: itemTypeOption,
           defects: _defects,
@@ -554,7 +371,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
           weightGradeA: _weightGradeAController,
           finishedItemGrb: finishedItemGrb,
           finishedItemGood: finishedItemGood,
-          handleSelectReworkCategory: _selectReworkCategory,
           reworkCategoryOption: reworkCategoryOption,
         ),
       ),
@@ -600,197 +416,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     );
   }
 
-  void _syncMachineStatusWithOptions() {
-    final selectedMachines = List<Map<String, dynamic>>.from(
-      data['machines'] ?? [],
-    );
-
-    final updated = selectedMachines.map((m) {
-      final latest = machineOption.firstWhere(
-        (opt) => opt['id'] == m['id'],
-        orElse: () => m,
-      );
-
-      return {
-        ...m,
-        'status': latest['status'],
-      };
-    }).toList();
-
-    setState(() {
-      data['machines'] = updated;
-      _form['machines'] = updated;
-    });
-  }
-
-  Future<void> _handleFetchMachine() async {
-    setState(() {
-      _isFetchingMachine = true;
-    });
-
-    final service = Provider.of<OptionMachineService>(context, listen: false);
-
-    try {
-      final currentMachineIds =
-          (data['machines'] as List<dynamic>?)?.map((m) => m['id']).toList() ??
-              [];
-
-      if (widget.fetchMachine != null) {
-        if (widget.isMultiMachine == true) {
-          await widget.fetchMachine!(service, currentMachineIds);
-        } else {
-          await widget.fetchMachine!(service, null);
-        }
-      } else {
-        await service.fetchOptions();
-      }
-
-      final machineData = widget.getMachineOptions != null
-          ? widget.getMachineOptions!(service)
-          : service.dataListOption;
-
-      setState(() {
-        machineOption = machineData;
-      });
-
-      _syncMachineStatusWithOptions();
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("$e")),
-      );
-    } finally {
-      setState(() {
-        _isFetchingMachine = false;
-      });
-    }
-  }
-
-  String getMachineStatus(dynamic machineId) {
-    final foundInOption = machineOption.firstWhere(
-      (opt) => opt['value'] == machineId,
-      orElse: () => null,
-    );
-
-    if (foundInOption != null && foundInOption['status'] != null) {
-      return foundInOption['status'];
-    }
-
-    try {
-      final machineService =
-          Provider.of<MachineMasterService>(context, listen: false);
-      final foundInMaster = machineService.items.firstWhere(
-        (machine) => machine.id == machineId,
-      );
-
-      if (foundInMaster.status != null) {
-        return foundInMaster.status!;
-      }
-    } catch (e) {}
-
-    return 'Tersedia';
-  }
-
-  Future<void> _handleFetchItemGrade({String search = ''}) async {
-    final service = context.read<OptionMasterItemGradeService>();
-
-    try {
-      await service.fetchOptions(
-        isInitialLoad: true,
-        searchQuery: search,
-      );
-      setState(() {
-        itemGradeOption = service.dataListOption;
-      });
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("$e")),
-      );
-    }
-  }
-
-  Future<void> _handleFetchItemType({String search = ''}) async {
-    final service = context.read<OptionItemTypeService>();
-
-    try {
-      await service.fetchOptions(
-        isInitialLoad: true,
-        searchQuery: search,
-      );
-
-      setState(() {
-        itemTypeOption = service.dataListOption;
-      });
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("$e")),
-      );
-    }
-  }
-
-  Future<void> _handleFetchFinishedGrbMaterial() async {
-    final service = Provider.of<OptionItemService>(context, listen: false);
-
-    try {
-      String baseCode = '';
-
-      final itemCode = woData['items']?[0]?['item_code'] ?? '';
-
-      if (itemCode.isNotEmpty) {
-        final parts = itemCode.split('-');
-        baseCode = parts.first;
-      }
-
-      await service.fetchOptions(
-        process: 'sorting',
-        baseCode: baseCode,
-        colorCode: 'grb',
-      );
-
-      final data = service.dataListOption;
-
-      setState(() {
-        finishedItemGrb = data;
-      });
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("$e")),
-      );
-    }
-  }
-
-  Future<void> _handleFetchFinishedGoodMaterial() async {
-    final service = Provider.of<OptionItemService>(context, listen: false);
-
-    try {
-      String baseCode = '';
-      String colorCode = '';
-
-      final itemCode = woData['items']?[0]?['item_code'] ?? '';
-
-      if (itemCode.isNotEmpty) {
-        final parts = itemCode.split('-');
-        baseCode = parts.first;
-        colorCode = parts.last;
-      }
-
-      await service.fetchOptions(
-        process: 'packing',
-        baseCode: baseCode,
-        colorCode: colorCode,
-      );
-
-      final data = service.dataListOption;
-
-      setState(() {
-        finishedItemGood = data;
-      });
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("$e")),
-      );
-    }
-  }
-
   @override
   void dispose() {
     _form.clear();
@@ -807,296 +432,7 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     _goodWeightController.dispose();
     _defectWeightController.dispose();
     _weightDozenController.dispose();
-    for (var controller in _qtyControllers) {
-      controller.dispose();
-    }
-
-    for (var controller in _defectQtyControllers) {
-      controller.dispose();
-    }
     super.dispose();
-  }
-
-  Future<Map<String, dynamic>?> _selectMachine() async {
-    if (widget.label == 'Dyeing' ||
-        widget.label == 'Press' ||
-        widget.label == 'Tumbler' ||
-        widget.label == 'Long Slitting' ||
-        widget.label == 'Long Hemming' ||
-        widget.label == 'Cross Cutting' ||
-        widget.label == 'Sewing') {
-      Map<String, dynamic>? result;
-
-      await showSelectDialog(
-        context: context,
-        title: 'Mesin',
-        isFetching: _isFetchingMachine,
-        option: machineOption,
-        handleChangeValue: (selected) {
-          result = {
-            'id': selected['value'],
-            'name': selected['label'],
-            'code': selected['code'],
-            'status': selected['status'] ?? 'Tersedia',
-          };
-        },
-        selected: '',
-      );
-
-      return result;
-    }
-
-    /// SINGLE SELECT
-    showSelectDialog(
-      context: context,
-      title: 'Mesin',
-      isFetching: _isFetchingMachine,
-      option: machineOption,
-      handleChangeValue: (selected) {
-        setState(() {
-          _form['machine_id'] = selected['value'].toString();
-          _form['nama_mesin'] = selected['label'].toString();
-        });
-      },
-      selected: _form['machine_id']?.toString() ?? '',
-    );
-
-    return null;
-  }
-
-  void _selectReworkCategory() {
-    if (reworkCategoryOption.isEmpty) {
-      showAlertDialog(
-        context: context,
-        title: 'Kategori Rework Tidak Tersedia',
-        message: 'Saat ini tidak ada kategori rework yang tersedia.',
-      );
-      return;
-    }
-
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      useSafeArea: true,
-      builder: (context) {
-        return SelectDialog(
-          label: 'Kategori Rework',
-          options: reworkCategoryOption.toList(),
-          selected: _form['rework_category']?.toString() ?? '',
-          handleChangeValue: (e) {
-            final value = e['value']?.toString();
-
-            setState(() {
-              _form['rework_category'] = value;
-
-              // Category berubah → reset dependent fields.
-              _form['rework_type'] = [];
-              _form['rework_method'] = [];
-            });
-          },
-        );
-      },
-    );
-  }
-
-  double _calculateTotalSortingFromWo() {
-    final processes = woData['processes'];
-
-    if (processes == null || processes is! List || processes.isEmpty) {
-      return 0;
-    }
-
-    if (processes.length <= 10) {
-      return 0;
-    }
-
-    final dataList = processes[10]['data'];
-
-    if (dataList == null || dataList is! List || dataList.isEmpty) {
-      return 0;
-    }
-
-    final processData = woData['processes']?[10]?['data']?[0];
-
-    if (processData == null) return 0;
-
-    final rework = double.tryParse(
-          processData['rework_long_hemming']?.toString() ?? '0',
-        ) ??
-        0;
-
-    final combing = double.tryParse(
-          processData['combing']?.toString() ?? '0',
-        ) ??
-        0;
-
-    final spraying = double.tryParse(
-          processData['spraying']?.toString() ?? '0',
-        ) ??
-        0;
-
-    final gradesList = processData['grades'] ?? [];
-
-    double totalGrades = 0;
-    for (var grade in gradesList) {
-      final qty = double.tryParse(grade['qty']?.toString() ?? '0') ?? 0;
-      totalGrades += qty;
-    }
-
-    return rework + combing + spraying + totalGrades;
-  }
-
-  Future<void> _getWoGradeTotalView(dynamic id) async {
-    await _workOrderService.getDataView(id);
-
-    setState(() {
-      woData = _workOrderService.dataView;
-    });
-
-    final totalSorting = _calculateTotalSortingFromWo();
-
-    setState(() {
-      _totalSortingController.text = totalSorting.toStringAsFixed(0);
-      _form['total_sorting'] = totalSorting.toString();
-    });
-  }
-
-  Future<void> _handleFetchReworkCategory() async {
-    if (widget.label != 'Dyeing') return;
-
-    try {
-      final dyeingService = DyeingService();
-
-      final result = await dyeingService.fetchReworkCategoryOptions(context);
-
-      if (!mounted) return;
-
-      setState(() {
-        reworkCategoryOption = result;
-      });
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('$e'),
-        ),
-      );
-    }
-  }
-
-  void _mapExistingDyeingRework(Map<String, dynamic> d) {
-    if (widget.label != 'Dyeing' || d['rework'] != true) {
-      return;
-    }
-
-    final categories = List<Map<String, dynamic>>.from(
-      d['rework_categories'] ?? [],
-    );
-
-    _form['rework'] = true;
-
-    final categoryTypes = categories
-        .map((e) => e['type']?.toString())
-        .whereType<String>()
-        .toList();
-    final existingParentCategory = d['rework_category']?.toString();
-    final inferredParentCategory =
-        existingParentCategory != null && existingParentCategory.isNotEmpty
-            ? existingParentCategory
-            : _findReworkCategoryFromResponseTypes(categoryTypes);
-    final isParentCategoryFromResponse = inferredParentCategory != null &&
-        categoryTypes.contains(inferredParentCategory);
-    final existingTypes =
-        isParentCategoryFromResponse ? <String>[] : categoryTypes;
-
-    final existingMethods = categories
-        .expand(
-          (e) => List<dynamic>.from(e['methods'] ?? []),
-        )
-        .map((e) => e is Map ? e['value']?.toString() : e.toString())
-        .whereType<String>()
-        .toList();
-
-    _form['rework_type'] = existingTypes.isNotEmpty
-        ? existingTypes
-        : List<String>.from(d['rework_type'] ?? []);
-
-    _form['rework_method'] = existingMethods.isNotEmpty
-        ? existingMethods
-        : List<String>.from(d['rework_method'] ?? []);
-
-    _form['rework_category'] = inferredParentCategory;
-
-    if (_form['rework_category'] == null &&
-        (_form['rework_type'] as List).isNotEmpty) {
-      _form['rework_category'] = _findParentReworkCategory(
-        _form['rework_type'],
-      );
-    }
-
-    if (_form['rework_category'] == null && categories.isNotEmpty) {
-      _form['rework_category'] = 'perbaikan';
-    }
-
-    if (_form['rework_category'] != 'perbaikan') {
-      _form['rework_type'] = [];
-      _form['rework_method'] = [];
-    }
-  }
-
-  String? _findReworkCategoryFromResponseTypes(List<String> types) {
-    if (types.isEmpty) {
-      return null;
-    }
-
-    final options = List<Map<String, dynamic>>.from(
-      reworkCategoryOption,
-    );
-
-    for (final option in options) {
-      final value = option['value']?.toString();
-
-      if (value != null && types.contains(value)) {
-        return value;
-      }
-    }
-
-    if (types.contains('toping')) {
-      return 'toping';
-    }
-
-    if (types.contains('perbaikan')) {
-      return 'perbaikan';
-    }
-
-    return null;
-  }
-
-  String? _findParentReworkCategory(
-    List<String> types,
-  ) {
-    final options = List<Map<String, dynamic>>.from(
-      reworkCategoryOption,
-    );
-
-    for (final category in options) {
-      final children = List<Map<String, dynamic>>.from(
-        category['children'] ?? [],
-      );
-
-      final found = children.any(
-        (child) => types.contains(
-          child['value']?.toString(),
-        ),
-      );
-
-      if (found) {
-        return category['value']?.toString();
-      }
-    }
-
-    return null;
   }
 
   @override
@@ -1115,24 +451,11 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
     return Detail(
       data: data,
       isLoading: _firstLoading,
-      handleChangeInput: _handleChangeInput,
-      weight: _weightController,
-      length: _lengthController,
-      width: _widthController,
-      note: _noteController,
       form: _form,
       refetch: _getDataView,
-      fieldConfigs: fieldConfigs,
-      fieldControllers: {
-        'weight': _weightController,
-        'notes': _noteController,
-      },
       no: widget.no,
       withItemGrade: widget.withItemGrade,
-      qty: _qtyControllers,
-      notes: _notesControllers,
       withQtyAndWeight: widget.withQtyAndWeight,
-      qtyItem: _qtyItemController,
       maklon: _maklonNameController,
       label: widget.label,
       forDyeing: widget.forDyeing,
@@ -1144,7 +467,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
       processService: widget.processService,
       forPacking: widget.forPacking,
       fetchFinish: widget.fetchFinish,
-      handleSubmit: _handleSubmit,
       itemGradeOption: itemGradeOption,
       fetchItemGrade: widget.fetchItemGrade,
       getItemGradeOptions: widget.getItemGradeOptions,

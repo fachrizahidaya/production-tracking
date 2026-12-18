@@ -6,8 +6,8 @@ import 'package:textile_tracking/components/master/dialog/select_dialog.dart';
 import 'package:textile_tracking/components/process/create/greige_tab_section.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_select_dialog.dart';
-import 'package:textile_tracking/models/option/option_greige_order.dart';
-import 'package:textile_tracking/models/option/option_machine.dart';
+import 'package:textile_tracking/services/option_greige_order.dart';
+import 'package:textile_tracking/services/option_machine.dart';
 
 class CreateGreigeOrderProcessManual extends StatefulWidget {
   final String title;

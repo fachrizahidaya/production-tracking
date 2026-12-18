@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/process/finish/finish_submit_section.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-import 'package:textile_tracking/models/option/option_greige_order.dart';
+import 'package:textile_tracking/services/option_greige_order.dart';
 import 'package:textile_tracking/providers/user_provider.dart';
 
 class FinishShearingProcess extends StatefulWidget {

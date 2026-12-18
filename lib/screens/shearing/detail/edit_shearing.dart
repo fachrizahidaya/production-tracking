@@ -10,7 +10,7 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_select_dialog.dart';
-import 'package:textile_tracking/models/option/option_machine.dart';
+import 'package:textile_tracking/services/option_machine.dart';
 import 'package:textile_tracking/screens/shearing/model/shearing.dart';
 import 'package:textile_tracking/screens/update/process/machine.dart';
 

@@ -9,7 +9,7 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
-import 'package:textile_tracking/models/option/option_greige_order.dart';
+import 'package:textile_tracking/services/option_greige_order.dart';
 import 'package:textile_tracking/screens/weaving/detail/edit_weaving.dart';
 import 'package:textile_tracking/screens/weaving/model/weaving.dart';
 

@@ -6,8 +6,8 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/process/create/create_submit_section.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-import 'package:textile_tracking/models/master/work_order.dart';
-import 'package:textile_tracking/models/option/option_work_order.dart';
+import 'package:textile_tracking/services/work_order.dart';
+import 'package:textile_tracking/services/option_work_order.dart';
 
 class CreateDyeingPreparationProcess extends StatefulWidget {
   final String title;

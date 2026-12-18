@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/sorting_result.dart';
+import 'package:textile_tracking/screens/report/sorting-result/model/sorting_result.dart';
 import 'package:textile_tracking/services/report_service.dart';
 import 'package:textile_tracking/screens/report/sorting-result/list/sorting_result_list_card.dart';
 import 'package:textile_tracking/screens/report/sorting-result/list/sorting_result_list_filter.dart';

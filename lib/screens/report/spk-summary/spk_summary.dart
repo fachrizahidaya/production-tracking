@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/spk_summary.dart';
+import 'package:textile_tracking/screens/report/spk-summary/model/spk_summary.dart';
 
 class SpkSummaryComp extends StatelessWidget {
   final SpkSummary? data;

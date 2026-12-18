@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/top_bs.dart';
+import 'package:textile_tracking/screens/report/top-bs/model/top_bs.dart';
 
 class TopBsComp extends StatelessWidget {
   final List<TopBsItem> items;

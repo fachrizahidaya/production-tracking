@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/production_summary.dart';
+import 'package:textile_tracking/screens/report/sorting-detail/model/production_summary.dart';
 
 class SortingDetailComp extends StatelessWidget {
   final ProductionSummary? data;

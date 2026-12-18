@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/spk_list.dart';
+import 'package:textile_tracking/screens/report/spk-list/model/spk_list.dart';
 
 class SpkListComp extends StatelessWidget {
   final List<SpkListItem> items;

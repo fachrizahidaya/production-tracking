@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/sorting_result.dart';
+import 'package:textile_tracking/screens/report/sorting-result/model/sorting_result.dart';
 
 class SortingResultComp extends StatefulWidget {
   final formatNumber;

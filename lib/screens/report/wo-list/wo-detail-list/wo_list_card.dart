@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/wo_list.dart';
+import 'package:textile_tracking/screens/report/wo-list/model/wo_list.dart';
 import 'package:textile_tracking/screens/work-order/%5Bwork_order_id%5D.dart';
 
 class WoListCard extends StatefulWidget {

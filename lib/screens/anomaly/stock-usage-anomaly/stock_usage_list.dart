@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
-import 'package:textile_tracking/models/report/stock_usage_anomaly.dart';
+import 'package:textile_tracking/screens/anomaly/stock-usage-anomaly/model/stock_usage_anomaly.dart';
 import 'package:textile_tracking/screens/anomaly/stock-usage-anomaly/stock_usage_card.dart';
 import 'package:textile_tracking/services/report_service.dart';
 

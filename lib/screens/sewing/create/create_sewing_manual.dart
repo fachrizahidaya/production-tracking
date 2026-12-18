@@ -1,7 +1,7 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers
 
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/sewing.dart';
+import 'package:textile_tracking/screens/sewing/model/sewing.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateSewingManual extends StatelessWidget {

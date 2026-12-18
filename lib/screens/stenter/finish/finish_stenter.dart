@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/finish/index.dart';
-import 'package:textile_tracking/models/process/stenter.dart';
+import 'package:textile_tracking/screens/stenter/model/stenter.dart';
 import 'package:textile_tracking/providers/user_provider.dart';
 import 'package:textile_tracking/screens/stenter/finish/finish_stenter_manual.dart';
 

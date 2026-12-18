@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/screens/finish/%5Bfinish_process_id%5D.dart';
-import 'package:textile_tracking/models/process/long_sitting.dart';
+import 'package:textile_tracking/screens/long-sitting/model/long_sitting.dart';
 
 class FinishLongSittingManual extends StatefulWidget {
   final id;

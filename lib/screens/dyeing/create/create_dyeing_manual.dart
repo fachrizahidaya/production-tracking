@@ -1,7 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateDyeingManual extends StatelessWidget {

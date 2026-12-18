@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/screens/finish/%5Bfinish_process_id%5D.dart';
-import 'package:textile_tracking/models/process/long_hemming.dart';
+import 'package:textile_tracking/screens/long-hemming/model/long_hemming.dart';
 
 class FinishLongHemmingManual extends StatefulWidget {
   final id;

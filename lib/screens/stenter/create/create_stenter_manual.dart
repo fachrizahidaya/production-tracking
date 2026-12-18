@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/stenter.dart';
+import 'package:textile_tracking/screens/stenter/model/stenter.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateStenterManual extends StatelessWidget {

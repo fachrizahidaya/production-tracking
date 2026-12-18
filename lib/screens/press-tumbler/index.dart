@@ -12,7 +12,7 @@ import 'package:textile_tracking/screens/process_list.dart';
 import 'package:textile_tracking/screens/list_action_button.dart';
 import 'package:textile_tracking/components/master/dialog/action_dialog.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/process/press_tumbler.dart';
+import 'package:textile_tracking/screens/press-tumbler/model/press_tumbler.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 import 'package:textile_tracking/screens/press-tumbler/%5Bpress_tumbler_id%5D.dart';
 import 'package:textile_tracking/screens/press-tumbler/create/create_press_tumbler.dart';
@@ -286,13 +286,15 @@ class _PressTumblerScreenState extends State<PressTumblerScreen> {
                 icon: Icons.add,
                 iconColor: CustomTheme().buttonColor('primary'),
                 title: 'Mulai Press',
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CreatePressTumbler())),
+                onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => CreatePressTumbler())),
               ),
               DialogActionItem(
                 icon: Icons.task_alt_outlined,
                 iconColor: CustomTheme().buttonColor('warning'),
                 title: 'Selesai Press',
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => FinishPressTumbler())),
+                onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => FinishPressTumbler())),
               ),
             ],
           ),

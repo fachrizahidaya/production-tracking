@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/screens/finish/%5Bfinish_process_id%5D.dart';
-import 'package:textile_tracking/models/process/tumbler.dart';
+import 'package:textile_tracking/screens/tumbler/model/tumbler.dart';
 
 class FinishTumblerManual extends StatefulWidget {
   final id;

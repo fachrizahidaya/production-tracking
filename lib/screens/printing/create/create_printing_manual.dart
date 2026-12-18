@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/printing.dart';
+import 'package:textile_tracking/screens/printing/model/printing.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreatePrintingManual extends StatelessWidget {

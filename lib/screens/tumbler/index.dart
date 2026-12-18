@@ -12,7 +12,7 @@ import 'package:textile_tracking/screens/item_process_card.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/screens/process_list.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/process/tumbler.dart';
+import 'package:textile_tracking/screens/tumbler/model/tumbler.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 import 'package:textile_tracking/screens/tumbler/%5Btumbler_id%5D.dart';
 import 'package:textile_tracking/screens/tumbler/create/create_tumbler.dart';

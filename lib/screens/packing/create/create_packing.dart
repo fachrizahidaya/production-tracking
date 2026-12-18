@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/create/index.dart';
-import 'package:textile_tracking/models/process/packing.dart';
+import 'package:textile_tracking/screens/packing/model/packing.dart';
 import 'package:textile_tracking/screens/packing/create/create_packing_manual.dart';
 
 class CreatePacking extends StatelessWidget {

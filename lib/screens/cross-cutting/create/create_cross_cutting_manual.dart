@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/cross_cutting.dart';
+import 'package:textile_tracking/screens/cross-cutting/model/cross_cutting.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateCrossCuttingManual extends StatelessWidget {

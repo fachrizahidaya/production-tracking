@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/screens/finish/%5Bfinish_process_id%5D.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 
 class FinishDyeingManual extends StatefulWidget {
   final id;

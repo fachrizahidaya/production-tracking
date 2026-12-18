@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/finish/index.dart';
-import 'package:textile_tracking/models/process/embroidery.dart';
+import 'package:textile_tracking/screens/embroidery/model/embroidery.dart';
 import 'package:textile_tracking/providers/user_provider.dart';
 import 'package:textile_tracking/screens/embroidery/finish/finish_embroidery_manual.dart';
 

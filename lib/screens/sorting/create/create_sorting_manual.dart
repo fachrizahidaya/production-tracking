@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/sorting.dart';
+import 'package:textile_tracking/screens/sorting/model/sorting.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateSortingManual extends StatelessWidget {

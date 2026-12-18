@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/screens/finish/%5Bfinish_process_id%5D.dart';
-import 'package:textile_tracking/models/process/printing.dart';
+import 'package:textile_tracking/screens/printing/model/printing.dart';
 
 class FinishPrintingManual extends StatefulWidget {
   final id;

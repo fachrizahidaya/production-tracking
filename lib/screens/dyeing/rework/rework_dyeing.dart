@@ -8,12 +8,12 @@ import 'package:textile_tracking/components/dyeing/rework/submit_section.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/helpers/util/extract_semi_finished.dart';
-import 'package:textile_tracking/models/option/option_item_semi_finished.dart';
-import 'package:textile_tracking/models/option/option_work_order.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/services/option_item_semi_finished.dart';
+import 'package:textile_tracking/services/option_work_order.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:textile_tracking/providers/user_provider.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
-import 'package:textile_tracking/models/master/work_order.dart';
+import 'package:textile_tracking/services/work_order.dart';
 import 'package:textile_tracking/screens/dyeing/rework/rework_dyeing_manual.dart';
 
 class ReworkDyeing extends StatefulWidget {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/long_hemming.dart';
+import 'package:textile_tracking/screens/long-hemming/model/long_hemming.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateLongHemmingManual extends StatelessWidget {

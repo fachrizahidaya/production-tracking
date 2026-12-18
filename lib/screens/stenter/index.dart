@@ -13,7 +13,7 @@ import 'package:textile_tracking/screens/item_process_card.dart';
 import 'package:textile_tracking/screens/process_list.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/item_field.dart';
-import 'package:textile_tracking/models/process/stenter.dart';
+import 'package:textile_tracking/screens/stenter/model/stenter.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 import 'package:textile_tracking/screens/stenter/%5Bstenter_id%5D.dart';
 import 'package:textile_tracking/screens/stenter/create/create_stenter.dart';

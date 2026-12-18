@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/embroidery.dart';
+import 'package:textile_tracking/screens/embroidery/model/embroidery.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateEmborideryManual extends StatelessWidget {

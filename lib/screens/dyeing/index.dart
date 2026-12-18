@@ -11,7 +11,7 @@ import 'package:textile_tracking/screens/item_process_card.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/screens/list_action_button.dart';
 import 'package:textile_tracking/screens/process_list.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/screens/dyeing/%5Bdyeing_id%5D.dart';
@@ -289,19 +289,22 @@ class _DyeingScreenState extends State<DyeingScreen> {
                 icon: Icons.add_outlined,
                 iconColor: CustomTheme().buttonColor('primary'),
                 title: 'Mulai Dyeing',
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CreateDyeing())),
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => CreateDyeing())),
               ),
               DialogActionItem(
                 icon: Icons.task_alt_outlined,
                 iconColor: CustomTheme().buttonColor('warning'),
                 title: 'Selesai Dyeing',
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => FinishDyeing())),
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => FinishDyeing())),
               ),
               DialogActionItem(
                 icon: Icons.replay_outlined,
                 iconColor: CustomTheme().buttonColor('danger'),
                 title: 'Rework Dyeing',
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ReworkDyeing())),
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => ReworkDyeing())),
               ),
             ],
           ),

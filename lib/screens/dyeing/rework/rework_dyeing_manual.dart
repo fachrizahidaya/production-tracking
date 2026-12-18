@@ -12,12 +12,12 @@ import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/extract_semi_finished.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/models/master/work_order.dart';
-import 'package:textile_tracking/models/option/option_item_semi_finished.dart';
-import 'package:textile_tracking/models/option/option_machine.dart';
-import 'package:textile_tracking/models/option/option_unit.dart';
-import 'package:textile_tracking/models/option/option_work_order.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/services/work_order.dart';
+import 'package:textile_tracking/services/option_item_semi_finished.dart';
+import 'package:textile_tracking/services/option_machine.dart';
+import 'package:textile_tracking/services/option_unit.dart';
+import 'package:textile_tracking/services/option_work_order.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 
 class ReworkDyeingManual extends StatefulWidget {
   final id;

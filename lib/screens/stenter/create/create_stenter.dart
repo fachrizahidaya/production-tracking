@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/create/index.dart';
-import 'package:textile_tracking/models/process/stenter.dart';
+import 'package:textile_tracking/screens/stenter/model/stenter.dart';
 import 'package:textile_tracking/screens/stenter/create/create_stenter_manual.dart';
 
 class CreateStenter extends StatelessWidget {

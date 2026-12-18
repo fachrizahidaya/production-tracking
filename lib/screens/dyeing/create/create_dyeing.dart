@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/create/index.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:textile_tracking/screens/dyeing/create/create_dyeing_manual.dart';
 
 class CreateDyeing extends StatelessWidget {

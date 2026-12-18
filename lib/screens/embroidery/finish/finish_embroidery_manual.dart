@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/screens/finish/%5Bfinish_process_id%5D.dart';
-import 'package:textile_tracking/models/process/embroidery.dart';
+import 'package:textile_tracking/screens/embroidery/model/embroidery.dart';
 
 class FinishEmbroideryManual extends StatefulWidget {
   final id;

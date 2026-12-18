@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/create/index.dart';
-import 'package:textile_tracking/models/process/tumbler.dart';
+import 'package:textile_tracking/screens/tumbler/model/tumbler.dart';
 import 'package:textile_tracking/screens/tumbler/create/create_tumbler_manual.dart';
 
 class CreateTumbler extends StatelessWidget {

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
-import 'package:textile_tracking/models/process/printing.dart';
+import 'package:textile_tracking/screens/printing/model/printing.dart';
 import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
 
 class PrintingDetail extends StatefulWidget {

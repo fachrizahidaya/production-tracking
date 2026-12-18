@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/create/index.dart';
-import 'package:textile_tracking/models/process/sorting.dart';
+import 'package:textile_tracking/screens/sorting/model/sorting.dart';
 import 'package:textile_tracking/screens/sorting/create/create_sorting_manual.dart';
 
 class CreateSorting extends StatelessWidget {

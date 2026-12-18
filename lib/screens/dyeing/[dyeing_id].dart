@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
 

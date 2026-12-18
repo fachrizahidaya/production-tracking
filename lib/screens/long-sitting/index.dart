@@ -12,7 +12,7 @@ import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/screens/item_process_card.dart';
 import 'package:textile_tracking/screens/process_list.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/process/long_sitting.dart';
+import 'package:textile_tracking/screens/long-sitting/model/long_sitting.dart';
 import 'package:textile_tracking/screens/auth/user_menu.dart';
 import 'package:textile_tracking/screens/long-sitting/%5Blong_sitting_id%5D.dart';
 import 'package:textile_tracking/screens/long-sitting/create/create_long_sitting.dart';

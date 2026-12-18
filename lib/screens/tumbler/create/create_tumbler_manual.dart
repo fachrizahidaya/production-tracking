@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/models/process/tumbler.dart';
+import 'package:textile_tracking/screens/tumbler/model/tumbler.dart';
 import 'package:textile_tracking/screens/create/create_process_manual.dart';
 
 class CreateTumblerManual extends StatelessWidget {

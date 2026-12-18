@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/create/index.dart';
-import 'package:textile_tracking/models/process/printing.dart';
+import 'package:textile_tracking/screens/printing/model/printing.dart';
 import 'package:textile_tracking/screens/printing/create/create_printing_manual.dart';
 
 class CreatePrinting extends StatelessWidget {

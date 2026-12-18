@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/card/item_process.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/helpers/service/base_crud_service.dart';
+import 'package:textile_tracking/services/master/base_crud_service.dart';
 
 class ProcessList<T> extends StatefulWidget {
   final BaseCrudService<T> service;

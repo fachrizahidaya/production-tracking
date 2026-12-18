@@ -8,7 +8,7 @@ import 'package:textile_tracking/screens/dashboard/summary/work_order_summary.da
 import 'package:textile_tracking/screens/dashboard/stats/work_order_stats.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/models/dashboard/work_order_process.dart';
+import 'package:textile_tracking/services/dashboard/work_order_process.dart';
 
 class ItemList extends StatefulWidget {
   final statsList;

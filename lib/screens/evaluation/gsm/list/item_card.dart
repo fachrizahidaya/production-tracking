@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
-import 'package:textile_tracking/models/report/gsm.dart';
+import 'package:textile_tracking/screens/evaluation/gsm/model/gsm.dart';
 
 class GsmItemCard extends StatelessWidget {
   final GsmListItem item;

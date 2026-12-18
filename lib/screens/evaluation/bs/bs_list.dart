@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/appbar/custom_app_bar.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
-import 'package:textile_tracking/models/report/bs.dart';
+import 'package:textile_tracking/screens/evaluation/bs/model/bs.dart';
 import 'package:textile_tracking/screens/evaluation/bs/bs_by_id.dart';
 import 'package:textile_tracking/screens/evaluation/bs/list/item_list.dart';
 import 'package:textile_tracking/services/report_service.dart';

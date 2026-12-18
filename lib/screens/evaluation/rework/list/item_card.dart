@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/rework.dart';
+import 'package:textile_tracking/screens/evaluation/rework/model/rework.dart';
 
 class ItemCard extends StatelessWidget {
   final openReworkDetail;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
-import 'package:textile_tracking/models/report/bs.dart';
+import 'package:textile_tracking/screens/evaluation/bs/model/bs.dart';
 import 'package:textile_tracking/screens/evaluation/bs/list/item_card.dart';
 
 class BsItemList extends StatefulWidget {

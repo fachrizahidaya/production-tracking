@@ -6,7 +6,7 @@ import 'package:textile_tracking/components/master/card/custom_badge.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/models/master/machine.dart';
+import 'package:textile_tracking/services/machine.dart';
 
 class MachineEditSection extends StatefulWidget {
   final dynamic data;

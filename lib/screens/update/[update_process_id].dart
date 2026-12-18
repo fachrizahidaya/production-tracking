@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -13,6 +14,7 @@ import 'package:textile_tracking/components/master/button/cancel_button.dart';
 import 'package:textile_tracking/components/master/button/form_button.dart';
 import 'package:textile_tracking/components/master/card/custom_badge.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
+import 'package:textile_tracking/components/master/dialog/select_dialog.dart';
 import 'package:textile_tracking/components/master/form/group_form.dart';
 import 'package:textile_tracking/components/master/form/packing_number_form.dart';
 import 'package:textile_tracking/components/master/form/select_form.dart';
@@ -23,6 +25,7 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/result/format_idr.dart';
 import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
+import 'package:textile_tracking/helpers/result/show_select_dialog.dart';
 import 'package:textile_tracking/helpers/result/to_double.dart';
 import 'package:textile_tracking/helpers/util/attachment_picker.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
@@ -32,6 +35,7 @@ import 'package:textile_tracking/screens/update/process/long_hemming.dart';
 import 'package:textile_tracking/screens/update/process/machine.dart';
 import 'package:textile_tracking/screens/update/process/sorting.dart';
 import 'package:textile_tracking/screens/update/process/packing_grade_a_source.dart';
+import 'package:textile_tracking/services/machine.dart';
 
 class UpdateProcess extends StatefulWidget {
   final id;
@@ -40,7 +44,9 @@ class UpdateProcess extends StatefulWidget {
   final data;
   final woData;
   final handleUpdate;
-  final handleSelectMachine;
+  final service;
+  final fetchMachine;
+  final getMachineOptions;
   final withMaklon;
   final maklon;
   final handleChangeInput;
@@ -51,9 +57,6 @@ class UpdateProcess extends StatefulWidget {
   final isSubmitting;
   final forDyeing;
   final grades;
-  final getMachineStatus;
-  final qty;
-  final defectQty;
   final note;
   final itemGradeOption;
   final itemTypeOption;
@@ -70,7 +73,6 @@ class UpdateProcess extends StatefulWidget {
   final finishedItemGrb;
   final finishedItemGood;
   final finishedItemMaterial;
-  final handleSelectReworkCategory;
   final reworkCategoryOption;
 
   const UpdateProcess(
@@ -89,12 +91,11 @@ class UpdateProcess extends StatefulWidget {
       this.handleUpdate,
       this.isSubmitting,
       this.forDyeing,
-      this.handleSelectMachine,
+      this.service,
+      this.fetchMachine,
+      this.getMachineOptions,
       this.grades,
-      this.getMachineStatus,
-      this.defectQty,
       this.note,
-      this.qty,
       this.itemGradeOption,
       this.itemTypeOption,
       this.defects,
@@ -110,7 +111,6 @@ class UpdateProcess extends StatefulWidget {
       this.weightGradeA,
       this.finishedItemGrb,
       this.finishedItemGood,
-      this.handleSelectReworkCategory,
       this.reworkCategoryOption,
       this.finishedItemMaterial});
 
@@ -122,6 +122,8 @@ class _UpdateProcessState extends State<UpdateProcess>
     with AutomaticKeepAliveClientMixin {
   final ValueNotifier<bool> _isLoading = ValueNotifier(false);
   bool _isMaklon = false;
+  bool _isFetchingMachine = false;
+  List<dynamic> _machineOptions = [];
   late List<Map<String, dynamic>> _grades;
   late List<Map<String, dynamic>> _defects;
   double beratLusin = 0;
@@ -153,6 +155,7 @@ class _UpdateProcessState extends State<UpdateProcess>
     _defects = (widget.defects ?? [])
         .map<Map<String, dynamic>>((e) => Map<String, dynamic>.from(e))
         .toList();
+    _mapExistingDyeingRework(widget.data);
     _allAttachments = [
       ...(widget.form['attachments'] ?? []).cast<Map<String, dynamic>>(),
       {'is_add_button': true},
@@ -196,9 +199,195 @@ class _UpdateProcessState extends State<UpdateProcess>
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadMachineOptions();
       _syncGradesWithOptions();
       _syncDefectsWithOptions();
     });
+  }
+
+  Future<void> _loadMachineOptions() async {
+    if (widget.fetchMachine == null || widget.getMachineOptions == null) return;
+    setState(() => _isFetchingMachine = true);
+    try {
+      await widget.fetchMachine(
+        widget.service,
+        List<dynamic>.from(widget.form['machine_ids'] ?? []),
+      );
+      final options = widget.getMachineOptions(widget.service);
+      if (!mounted) return;
+      setState(() => _machineOptions = List<dynamic>.from(options ?? []));
+    } finally {
+      if (mounted) setState(() => _isFetchingMachine = false);
+    }
+  }
+
+  String _getMachineStatus(dynamic machineId) {
+    final option = _machineOptions.firstWhere(
+      (item) => item['value'].toString() == machineId.toString(),
+      orElse: () => null,
+    );
+    if (option != null && option['status'] != null) {
+      return option['status'].toString();
+    }
+
+    try {
+      final service = Provider.of<MachineMasterService>(context, listen: false);
+      final machine = service.items.firstWhere(
+        (item) => item.id.toString() == machineId.toString(),
+      );
+      return machine.status ?? 'Tersedia';
+    } catch (_) {
+      return 'Tersedia';
+    }
+  }
+
+  Future<Map<String, dynamic>?> _selectMachine() async {
+    final isMultiSelect = [
+      'Dyeing',
+      'Press',
+      'Tumbler',
+      'Long Slitting',
+      'Long Hemming',
+      'Cross Cutting',
+      'Sewing',
+    ].contains(widget.label);
+
+    if (isMultiSelect) {
+      Map<String, dynamic>? selectedMachine;
+      await showSelectDialog(
+        context: context,
+        title: 'Mesin',
+        isFetching: _isFetchingMachine,
+        option: _machineOptions,
+        selected: '',
+        handleChangeValue: (selected) {
+          selectedMachine = {
+            'id': selected['value'],
+            'name': selected['label'],
+            'code': selected['code'],
+            'status': selected['status'] ?? 'Tersedia',
+          };
+        },
+      );
+      return selectedMachine;
+    }
+
+    await showSelectDialog(
+      context: context,
+      title: 'Mesin',
+      isFetching: _isFetchingMachine,
+      option: _machineOptions,
+      selected: widget.form['machine_id']?.toString() ?? '',
+      handleChangeValue: (selected) {
+        setState(() {
+          widget.form['machine_id'] = selected['value'].toString();
+          widget.form['nama_mesin'] = selected['label'].toString();
+        });
+      },
+    );
+    return null;
+  }
+
+  void _mapExistingDyeingRework(Map<String, dynamic> data) {
+    if (widget.label != 'Dyeing' || data['rework'] != true) return;
+
+    final categories = List<Map<String, dynamic>>.from(
+      data['rework_categories'] ?? [],
+    );
+    final categoryTypes = categories
+        .map((category) => category['type']?.toString())
+        .whereType<String>()
+        .toList();
+    final responseCategory = data['rework_category']?.toString();
+    final parentCategory =
+        responseCategory != null && responseCategory.isNotEmpty
+            ? responseCategory
+            : _findReworkCategoryFromResponseTypes(categoryTypes);
+    final parentIsType =
+        parentCategory != null && categoryTypes.contains(parentCategory);
+    final existingTypes = parentIsType ? <String>[] : categoryTypes;
+    final methods = categories
+        .expand((category) => List<dynamic>.from(category['methods'] ?? []))
+        .map((method) =>
+            method is Map ? method['value']?.toString() : method.toString())
+        .whereType<String>()
+        .toList();
+
+    widget.form['rework'] = true;
+    widget.form['rework_type'] = existingTypes.isNotEmpty
+        ? existingTypes
+        : List<String>.from(data['rework_type'] ?? []);
+    widget.form['rework_method'] = methods.isNotEmpty
+        ? methods
+        : List<String>.from(data['rework_method'] ?? []);
+    widget.form['rework_category'] = parentCategory ??
+        (_findParentReworkCategory(widget.form['rework_type']) ??
+            (categories.isNotEmpty ? 'perbaikan' : null));
+
+    if (widget.form['rework_category'] != 'perbaikan') {
+      widget.form['rework_type'] = <String>[];
+      widget.form['rework_method'] = <String>[];
+    }
+  }
+
+  String? _findReworkCategoryFromResponseTypes(List<String> types) {
+    if (types.isEmpty) return null;
+
+    final options = List<Map<String, dynamic>>.from(
+      widget.reworkCategoryOption ?? [],
+    );
+    for (final option in options) {
+      final value = option['value']?.toString();
+      if (value != null && types.contains(value)) return value;
+    }
+    if (types.contains('toping')) return 'toping';
+    if (types.contains('perbaikan')) return 'perbaikan';
+    return null;
+  }
+
+  String? _findParentReworkCategory(List<dynamic> types) {
+    final options = List<Map<String, dynamic>>.from(
+      widget.reworkCategoryOption ?? [],
+    );
+    for (final category in options) {
+      final children = List<Map<String, dynamic>>.from(
+        category['children'] ?? [],
+      );
+      if (children.any((child) => types.contains(child['value']?.toString()))) {
+        return category['value']?.toString();
+      }
+    }
+    return null;
+  }
+
+  void _selectReworkCategory() {
+    final options = List<dynamic>.from(widget.reworkCategoryOption ?? []);
+    if (options.isEmpty) {
+      showAlertDialog(
+        context: context,
+        title: 'Kategori Rework Tidak Tersedia',
+        message: 'Saat ini tidak ada kategori rework yang tersedia.',
+      );
+      return;
+    }
+
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      useSafeArea: true,
+      builder: (dialogContext) => SelectDialog(
+        label: 'Kategori Rework',
+        options: options,
+        selected: widget.form['rework_category']?.toString() ?? '',
+        handleChangeValue: (selected) {
+          setState(() {
+            widget.form['rework_category'] = selected['value']?.toString();
+            widget.form['rework_type'] = [];
+            widget.form['rework_method'] = [];
+          });
+        },
+      ),
+    );
   }
 
   void _syncGradesWithOptions() {
@@ -272,17 +461,6 @@ class _UpdateProcessState extends State<UpdateProcess>
     setState(() {
       _defects = updated;
       widget.form['defects'] = _defects;
-
-      // Re-initialize defect qty controllers to match synced defects
-      for (var controller in widget.defectQty) {
-        controller.dispose();
-      }
-      widget.defectQty.clear();
-      for (var defect in _defects) {
-        widget.defectQty.add(
-          TextEditingController(text: defect['qty']?.toString() ?? '0'),
-        );
-      }
     });
 
     widget.handleChangeInput('defects', _defects);
@@ -1514,17 +1692,14 @@ class _UpdateProcessState extends State<UpdateProcess>
                                           MachineEditSection(
                                             data: widget.data,
                                             form: widget.form,
-                                            getMachineStatus:
-                                                widget.getMachineStatus,
-                                            handleSelectMachine:
-                                                widget.handleSelectMachine,
+                                            getMachineStatus: _getMachineStatus,
+                                            handleSelectMachine: _selectMachine,
                                             newMachines: _newMachines,
                                           )
                                         else
                                           SelectForm(
                                             label: 'Mesin',
-                                            onTap: () =>
-                                                widget.handleSelectMachine(),
+                                            onTap: _selectMachine,
                                             selectedLabel:
                                                 widget.form['nama_mesin'] ?? '',
                                             selectedValue: widget
@@ -2406,7 +2581,7 @@ class _UpdateProcessState extends State<UpdateProcess>
             child: SelectForm(
               label: 'Kategori Rework',
               onTap: () {
-                widget.handleSelectReworkCategory?.call();
+                _selectReworkCategory();
               },
               selectedLabel: categoryLabel,
               selectedValue: categoryValue ?? '',

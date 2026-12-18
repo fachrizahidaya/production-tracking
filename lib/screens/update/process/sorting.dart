@@ -12,8 +12,8 @@ import 'package:textile_tracking/components/master/theme.dart';
 import 'package:textile_tracking/helpers/util/extract_semi_finished.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/models/option/option_item_grade.dart';
-import 'package:textile_tracking/models/option/option_item_semi_finished.dart';
+import 'package:textile_tracking/services/option_item_grade.dart';
+import 'package:textile_tracking/services/option_item_semi_finished.dart';
 
 class SortingEditSection extends StatefulWidget {
   final Map form;

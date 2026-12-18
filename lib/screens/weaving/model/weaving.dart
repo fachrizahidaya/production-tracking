@@ -1,6 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 
-import 'package:textile_tracking/helpers/service/base_crud_service.dart';
+import 'package:textile_tracking/services/master/base_crud_service.dart';
 
 class Weaving {
   final int? id;

@@ -3,7 +3,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:textile_tracking/helpers/service/base_crud_service.dart';
+import 'package:textile_tracking/services/master/base_crud_service.dart';
 import 'package:textile_tracking/providers/api_client.dart';
 
 class Warping {

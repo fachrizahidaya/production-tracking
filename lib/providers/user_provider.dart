@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:textile_tracking/helpers/auth/storage.dart';
-import 'package:textile_tracking/models/master/user.dart';
+import 'package:textile_tracking/models/user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:textile_tracking/services/fcm_service.dart';
 

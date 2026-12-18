@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
-import 'package:textile_tracking/helpers/service/token_service.dart';
+import 'package:textile_tracking/services/master/token_service.dart';
 import 'package:textile_tracking/screens/auth/login.dart';
 import 'package:textile_tracking/services/fcm_service.dart';
 

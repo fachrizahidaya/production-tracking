@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:textile_tracking/models/option/option_item_grade.dart';
-import 'package:textile_tracking/models/option/option_unit.dart';
-import 'package:textile_tracking/models/option/option_work_order.dart';
+import 'package:textile_tracking/services/option_item_grade.dart';
+import 'package:textile_tracking/services/option_unit.dart';
+import 'package:textile_tracking/services/option_work_order.dart';
 
 class FetchFunction {
   Future<List<dynamic>> fetchWorkOrder(context,

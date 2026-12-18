@@ -15,14 +15,14 @@ import 'package:textile_tracking/helpers/result/show_select_dialog.dart';
 import 'package:textile_tracking/helpers/result/to_double.dart';
 import 'package:textile_tracking/helpers/util/extract_semi_finished.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
-import 'package:textile_tracking/models/master/spk.dart';
-import 'package:textile_tracking/models/master/work_order.dart';
-import 'package:textile_tracking/models/option/option_item.dart';
-import 'package:textile_tracking/models/option/option_item_grade.dart';
-import 'package:textile_tracking/models/option/option_item_semi_finished.dart';
-import 'package:textile_tracking/models/option/option_item_type.dart';
-import 'package:textile_tracking/models/option/option_unit.dart';
-import 'package:textile_tracking/models/process/dyeing.dart';
+import 'package:textile_tracking/services/spk.dart';
+import 'package:textile_tracking/services/work_order.dart';
+import 'package:textile_tracking/services/option_item.dart';
+import 'package:textile_tracking/services/option_item_grade.dart';
+import 'package:textile_tracking/services/option_item_semi_finished.dart';
+import 'package:textile_tracking/services/option_item_type.dart';
+import 'package:textile_tracking/services/option_unit.dart';
+import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:textile_tracking/components/process/finish/functions/fetch_function.dart';
 
 class FinishProcessManual extends StatefulWidget {

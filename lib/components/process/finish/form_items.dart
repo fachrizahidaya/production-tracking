@@ -22,7 +22,7 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/note_editor.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
-import 'package:textile_tracking/screens/update/process/machine.dart';
+import 'package:textile_tracking/screens/update/process/machine_edit.dart';
 import 'package:textile_tracking/screens/update/process/packing_grade_a_source.dart';
 
 class FormItems extends StatefulWidget {

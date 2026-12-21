@@ -21,7 +21,7 @@ import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/note_editor.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
 import 'package:textile_tracking/services/option_greige_order.dart';
-import 'package:textile_tracking/screens/update/process/machine.dart';
+import 'package:textile_tracking/screens/update/process/machine_edit.dart';
 import 'package:textile_tracking/screens/warping/model/warping.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';

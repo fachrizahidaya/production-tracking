@@ -11,7 +11,7 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_select_dialog.dart';
 import 'package:textile_tracking/services/option_machine.dart';
-import 'package:textile_tracking/screens/update/process/machine.dart';
+import 'package:textile_tracking/screens/update/process/machine_edit.dart';
 import 'package:textile_tracking/screens/warping/model/warping.dart';
 
 class EditWarpingScreen extends StatefulWidget {

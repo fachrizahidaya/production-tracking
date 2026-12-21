@@ -12,7 +12,7 @@ import 'package:textile_tracking/helpers/result/show_confirmation_dialog.dart';
 import 'package:textile_tracking/helpers/result/show_select_dialog.dart';
 import 'package:textile_tracking/services/option_machine.dart';
 import 'package:textile_tracking/screens/shearing/model/shearing.dart';
-import 'package:textile_tracking/screens/update/process/machine.dart';
+import 'package:textile_tracking/screens/update/process/machine_edit.dart';
 
 class EditShearingScreen extends StatefulWidget {
   final dynamic id;

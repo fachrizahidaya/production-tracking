@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:textile_tracking/components/master/button/action_button.dart';
 import 'package:textile_tracking/components/master/card/custom_badge.dart';
 import 'package:textile_tracking/components/master/container/template.dart';
 import 'package:textile_tracking/components/master/text/no_data.dart';
@@ -15,6 +14,7 @@ import 'package:textile_tracking/helpers/util/format_bytes.dart';
 import 'package:textile_tracking/helpers/util/format_html.dart';
 import 'package:textile_tracking/helpers/util/format_number.dart';
 import 'package:textile_tracking/helpers/util/separated_column.dart';
+import 'package:textile_tracking/screens/greige-order/list/tablet/tablet_layout.dart';
 import 'package:textile_tracking/screens/pdf/pdf_viewer_screen.dart';
 import 'package:textile_tracking/screens/greige-order/%5Bgreige_order_id%5D.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -60,10 +60,16 @@ class GreigeProcessDetailList extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // _buildTopBar(context, isTablet),
                 _buildOrderGreigeInfo(context, isTablet),
                 if (isTablet)
-                  _buildTabletLayout(context, isLargeTablet)
+                  TabletLayout(
+                    data: data,
+                    processName: processName,
+                    processNoKey: processNoKey,
+                    withAttachments: withAttachments,
+                    withBrokenYarns: withBrokenYarns,
+                    withMultiMachine: withMultiMachine,
+                  )
                 else
                   _buildMobileLayout(context),
               ],
@@ -71,50 +77,6 @@ class GreigeProcessDetailList extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildTopBar(BuildContext context, bool isTablet) {
-    final canShowDelete = canDelete && data['can_delete'] != false;
-
-    final status = data['status']?.toString().toLowerCase() ?? '';
-    final canShowEdit =
-        canUpdate && (status == 'diproses' || status.contains('diproses'));
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 8, 16, 0),
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: 'Kembali',
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(
-              Icons.chevron_left_outlined,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              'Detail Proses $processName',
-              style: TextStyle(
-                fontSize: CustomTheme().fontSize('xl'),
-              ),
-            ),
-          ),
-          if (canShowEdit) ...[
-            ActionTextButton(
-              label: 'Edit',
-              onPressed: onEdit,
-            ),
-          ],
-          if (canShowDelete)
-            ActionTextButton(
-              label: 'Hapus',
-              textColor: Colors.red,
-              borderColor: Colors.red,
-              onPressed: onDelete,
-            ),
-        ],
-      ),
     );
   }
 
@@ -307,79 +269,6 @@ class GreigeProcessDetailList extends StatelessWidget {
             child: _buildNote(_mapValue(data['order_greige'])['notes']),
           ),
         ].separatedBy(CustomTheme().vGap('lg')),
-      ),
-    );
-  }
-
-  Widget _buildTabletLayout(BuildContext context, bool isLargeTablet) {
-    return Padding(
-      padding: CustomTheme().padding('card-detail'),
-      child: Column(
-        children: [
-          _buildHeaderSection(true),
-          if (withMultiMachine)
-            _buildSectionCard(
-              title: 'Informasi Mesin',
-              icon: Icons.local_laundry_service_outlined,
-              child: _buildMachine(context, true),
-            ),
-          Column(
-            children: [
-              // _buildSectionCard(
-              //   title: 'Informasi Proses',
-              //   icon: Icons.info_outline,
-              //   child: _buildProcessInfo(),
-              // ),
-              _buildSectionCard(
-                title: 'Hasil $processName',
-                icon: Icons.account_tree_outlined,
-                child: _buildResultInfo(),
-              ),
-              if (withBrokenYarns)
-                _buildSectionCard(
-                  title: 'Benang Putus',
-                  icon: Icons.content_cut_outlined,
-                  child: _buildBrokenYarns(),
-                ),
-              if (withAttachments)
-                _buildSectionCard(
-                  title: 'Lampiran',
-                  icon: Icons.attachment_outlined,
-                  child: _buildAttachmentList(context),
-                ),
-              _buildPasangSection(true),
-              _buildSectionCard(
-                title: 'Timeline Proses',
-                icon: Icons.timeline_outlined,
-                child: _buildTimelineInfo(true),
-              ),
-              _buildSectionCard(
-                title: 'Catatan $processName',
-                icon: Icons.note_outlined,
-                child: _buildNote(data['notes']),
-              ),
-            ].separatedBy(CustomTheme().vGap('xl')),
-          ),
-          Column(
-            children: [
-              _buildSectionCard(
-                title: 'Kebutuhan Benang',
-                icon: Icons.layers_outlined,
-                child: _buildYarnItems(true),
-              ),
-              _buildSectionCard(
-                title: 'Kebutuhan Loom Beam',
-                icon: Icons.inventory_2_outlined,
-                child: _buildLoomBeams(true),
-              ),
-              _buildSectionCard(
-                title: 'Catatan Order Greige',
-                icon: Icons.note_alt_outlined,
-                child: _buildNote(_mapValue(data['order_greige'])['notes']),
-              ),
-            ].separatedBy(CustomTheme().vGap('xl')),
-          ),
-        ].separatedBy(CustomTheme().vGap('xl')),
       ),
     );
   }

@@ -24,8 +24,8 @@ class TabletLayout extends StatelessWidget {
   final data;
   final no;
   final forDyeing;
-  final machines;
   final withItemGrade;
+  final withQtyAndWeight;
 
   const TabletLayout(
       {super.key,
@@ -33,8 +33,8 @@ class TabletLayout extends StatelessWidget {
       this.label,
       this.no,
       this.forDyeing,
-      this.machines,
-      this.withItemGrade});
+      this.withItemGrade,
+      this.withQtyAndWeight = false});
 
   @override
   Widget build(BuildContext context) {
@@ -61,18 +61,19 @@ class TabletLayout extends StatelessWidget {
               data: data,
             ),
           ),
-        if (forDyeing == false &&
-            withItemGrade == false &&
-            label != 'Dyeing' &&
-            label != 'Press' &&
-            label != 'Tumbler' &&
-            label != 'Stenter' &&
-            label != 'Long Slitting' &&
-            label != 'Long Hemming' &&
-            label != 'Cross Cutting' &&
-            label != 'Sewing' &&
-            label != 'Embroidery' &&
-            label != 'Printing')
+        if (withQtyAndWeight == true ||
+            (forDyeing == false &&
+                withItemGrade == false &&
+                label != 'Dyeing' &&
+                label != 'Press' &&
+                label != 'Tumbler' &&
+                label != 'Stenter' &&
+                label != 'Long Slitting' &&
+                label != 'Long Hemming' &&
+                label != 'Cross Cutting' &&
+                label != 'Sewing' &&
+                label != 'Embroidery' &&
+                label != 'Printing'))
           _buildInfoCard(
             title: 'Informasi Proses',
             icon: Icons.settings_outlined,
@@ -80,7 +81,7 @@ class TabletLayout extends StatelessWidget {
               data: data,
               forDyeing: forDyeing,
               label: label,
-              withQtyAndWeight: null,
+              withQtyAndWeight: withQtyAndWeight,
             ),
           ),
         if (data['rework'] == true)
@@ -135,7 +136,6 @@ class TabletLayout extends StatelessWidget {
             icon: Icons.inventory_2_outlined,
             child: MaterialInfo(
               data: data,
-              item: null,
               label: label,
             ),
           ),

@@ -124,7 +124,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
   late List<dynamic> itemTypeOption = [];
   late List<dynamic> finishedItemGrb = [];
   late List<dynamic> finishedItemGood = [];
-  late List<dynamic> reworkCategoryOption = [];
 
   late List<dynamic> _grades;
   late List<Map<String, dynamic>> _defects;
@@ -371,7 +370,6 @@ class _ProcessDetailState<T> extends State<ProcessDetail<T>> {
           weightGradeA: _weightGradeAController,
           finishedItemGrb: finishedItemGrb,
           finishedItemGood: finishedItemGood,
-          reworkCategoryOption: reworkCategoryOption,
         ),
       ),
     );

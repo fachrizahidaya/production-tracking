@@ -6,6 +6,7 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/press-tumbler/model/press_tumbler.dart';
 import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
+import 'package:textile_tracking/services/option_machine.dart';
 
 class PressTumblerDetail extends StatefulWidget {
   final id;
@@ -69,10 +70,13 @@ class _PressTumblerDetailState extends State<PressTumblerDetail> {
       canUpdate: widget.canUpdate,
       route: '/press',
       fetchMachine: (service, currentMachineIds) =>
-          service.fetchOptionsPressTumbler(
+          Provider.of<OptionMachineService>(context, listen: false)
+              .fetchOptionsPressTumbler(
         currentMachineIds: currentMachineIds,
       ),
-      getMachineOptions: (service) => service.dataListOption,
+      getMachineOptions: (service) =>
+          Provider.of<OptionMachineService>(context, listen: false)
+              .dataListOption,
       withItemGrade: false,
       withMaklon: false,
       forDyeing: false,

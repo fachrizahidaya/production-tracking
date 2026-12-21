@@ -6,6 +6,7 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/tumbler/model/tumbler.dart';
 import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
+import 'package:textile_tracking/services/option_machine.dart';
 
 class TumblerDetail extends StatefulWidget {
   final id;
@@ -68,10 +69,14 @@ class _TumblerDetailState extends State<TumblerDetail> {
       canDelete: widget.canDelete,
       canUpdate: widget.canUpdate,
       route: '/tumblers',
-      fetchMachine: (service, currentMachineIds) => service.fetchOptionsTumbler(
+      fetchMachine: (service, currentMachineIds) =>
+          Provider.of<OptionMachineService>(context, listen: false)
+              .fetchOptionsTumbler(
         currentMachineIds: currentMachineIds,
       ),
-      getMachineOptions: (service) => service.dataListOption,
+      getMachineOptions: (service) =>
+          Provider.of<OptionMachineService>(context, listen: false)
+              .dataListOption,
       withItemGrade: false,
       withMaklon: false,
       forDyeing: false,

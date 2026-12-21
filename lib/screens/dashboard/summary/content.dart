@@ -4,11 +4,11 @@ import 'package:textile_tracking/components/master/text/no_data.dart';
 import 'package:textile_tracking/components/master/theme.dart';
 
 class Content extends StatefulWidget {
-  final isFetching;
-  final isMobile;
+  final bool isFetching;
+  final bool isMobile;
   final activeData;
   final mapApiToSummaryCard;
-  final showProgress;
+  final bool showProgress;
   final processFilters;
   final selectedIndex;
   final isGreigeActive;
@@ -16,15 +16,15 @@ class Content extends StatefulWidget {
 
   const Content(
       {super.key,
-      this.isFetching,
+      this.isFetching = false,
       this.activeData,
       this.isGreigeActive,
       this.mapApiToSummaryCard,
       this.navigateToProcess,
       this.processFilters,
       this.selectedIndex,
-      this.showProgress,
-      this.isMobile});
+      this.showProgress = false,
+      this.isMobile = false});
 
   @override
   State<Content> createState() => _ContentState();

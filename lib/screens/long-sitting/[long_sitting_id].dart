@@ -6,6 +6,7 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/long-sitting/model/long_sitting.dart';
 import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
+import 'package:textile_tracking/services/option_machine.dart';
 
 class LongSittingDetail extends StatefulWidget {
   final String id;
@@ -69,10 +70,13 @@ class _LongSittingDetailState extends State<LongSittingDetail> {
       canUpdate: widget.canUpdate,
       route: '/long-slittings',
       fetchMachine: (service, currentMachineIds) =>
-          service.fetchOptionsLongSitting(
+          Provider.of<OptionMachineService>(context, listen: false)
+              .fetchOptionsLongSitting(
         currentMachineIds: currentMachineIds,
       ),
-      getMachineOptions: (service) => service.dataListOption,
+      getMachineOptions: (service) =>
+          Provider.of<OptionMachineService>(context, listen: false)
+              .dataListOption,
       withItemGrade: false,
       withMaklon: false,
       forDyeing: false,

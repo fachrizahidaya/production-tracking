@@ -6,6 +6,7 @@ import 'package:textile_tracking/helpers/result/show_alert_dialog.dart';
 import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/stenter/model/stenter.dart';
 import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
+import 'package:textile_tracking/services/option_machine.dart';
 
 class StenterDetail extends StatefulWidget {
   final String id;
@@ -69,8 +70,12 @@ class _StenterDetailState extends State<StenterDetail> {
       canUpdate: widget.canUpdate,
       openUpdateOnStart: widget.openUpdateOnStart,
       route: '/stenters',
-      fetchMachine: (service, _) => service.fetchOptionsStenter(),
-      getMachineOptions: (service) => service.dataListOption,
+      fetchMachine: (service, _) =>
+          Provider.of<OptionMachineService>(context, listen: false)
+              .fetchOptionsStenter(),
+      getMachineOptions: (service) =>
+          Provider.of<OptionMachineService>(context, listen: false)
+              .dataListOption,
       withItemGrade: false,
       withMaklon: false,
       forDyeing: false,

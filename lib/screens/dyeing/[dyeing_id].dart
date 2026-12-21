@@ -6,6 +6,7 @@ import 'package:textile_tracking/helpers/util/bold_message.dart';
 import 'package:textile_tracking/screens/dyeing/model/dyeing.dart';
 import 'package:provider/provider.dart';
 import 'package:textile_tracking/screens/detail/%5Bprocess_id%5D.dart';
+import 'package:textile_tracking/services/option_machine.dart';
 
 class DyeingDetail extends StatefulWidget {
   final String id;
@@ -129,12 +130,14 @@ class _DyeingDetailState extends State<DyeingDetail> {
       withQtyAndWeight: false,
       withMaklon: false,
       forDyeing: true,
-      getMachineOptions: (service) => service.dataListOption,
+      getMachineOptions: (service) =>
+          Provider.of<OptionMachineService>(context, listen: false)
+              .dataListOption,
       fetchMachine: (
         service,
         currentMachineIds,
       ) =>
-          service.fetchOptionsDyeing(
+          Provider.of<OptionMachineService>(context, listen: false).fetchOptionsDyeing(
         currentMachineIds: currentMachineIds,
       ),
       idProcess: 'dyeing_id',

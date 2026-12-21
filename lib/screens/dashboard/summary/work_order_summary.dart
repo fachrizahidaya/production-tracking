@@ -354,6 +354,7 @@ class _WorkOrderSummaryState extends State<WorkOrderSummary>
         ),
         const SizedBox(height: 12),
         Content(
+          isMobile: widget.isMobile,
           activeData: _activeData,
           isFetching: widget.isFetching,
           isGreigeActive: _isGreigeActive,
